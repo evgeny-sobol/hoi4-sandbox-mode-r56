@@ -1,3 +1,7 @@
+v0.4.5:
+* feat: the mod now runs on the 23 November Road to 56 release, so it stays in step with the version everybody downloads
+* fix: Romania stayed on the focus tree from before that patch - the update renamed six of its focuses, the sandbox weighting file no longer matched them, and the mod exported the old tree instead. Romania now plays the patched tree, and its AI weighs the renamed focuses the sandbox way instead of drifting back to vanilla priorities
+
 v0.4.4:
 * feat: the mod now runs on Hearts of Iron IV 1.20, so the game no longer flags it as outdated
 * fix: the Siamese and Australian focus trees carried a gate that never actually blocked anything - it asked whether a country may attack itself, which is always allowed, so the AI was steered by an empty condition and a nonsense line in the tooltip. The gates now name the real rival or are gone, and every remaining focus in both trees is weighed again

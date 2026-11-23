@@ -27,7 +27,7 @@ swimlane-beta TD
         n14["ROM_form_a_coalition"]
         n15["ROM_initial_political_reforms"]
         n16["ROM_public_works_programs"]
-        n17["ROM_the_general_election"]
+        n17["ROM_the_general_election_r56"]
     end
     subgraph tier_5["Tier 5"]
         n18["ROM_concessions_to_the_right"]
@@ -49,13 +49,13 @@ swimlane-beta TD
     end
     subgraph tier_7["Tier 7"]
         n32["ROM_codreanus_iron_guard"]
-        n33["ROM_constitutional_reform"]
+        n33["ROM_constitutional_reform_r56"]
         n34["ROM_preservation_of_greater_romania"]
         n35["ROM_simas_ascendancy"]
         n36["ROM_the_romanian_communist_party"]
     end
     subgraph tier_8["Tier 8"]
-        n37["ROM_build_the_carol_line"]
+        n37["ROM_build_the_carol_line_r56"]
         n38["ROM_christian_education_centers"]
         n39["ROM_expand_the_iron_guard"]
         n40["ROM_r56_german_romanian_trade_agreement"]
@@ -95,7 +95,7 @@ swimlane-beta TD
         n68["ROM_invite_the_hungarians"]
         n69["ROM_protect_our_eastern_front"]
         n70["ROM_soviet_influenced_industry"]
-        n71{"ROM_strengthen_the_sentinels"}
+        n71{"ROM_strengthen_the_sentinels_r56"}
         n72{"ROM_the_great_trial_of_year"}
         n73["ROM_the_iron_guard_threat"]
         n74["ROM_the_old_kingdom"]
@@ -113,7 +113,7 @@ swimlane-beta TD
         n84["ROM_reclaim_the_mother_church"]
         n85{"ROM_strengthen_the_balkan_pact"}
         n86["ROM_the_east"]
-        n87["ROM_the_new_kingdom"]
+        n87["ROM_the_new_kingdom_r56"]
         n88["ROM_the_tilea_affair"]
     end
     subgraph tier_13["Tier 13"]
@@ -194,7 +194,7 @@ swimlane-beta TD
         n153["ROM_reconfigure_the_government"]
     end
     subgraph tier_19["Tier 19"]
-        n154["ROM_the_capital_of_the_balkans"]
+        n154["ROM_the_capital_of_the_balkans_r56"]
         n155["ROM_the_new_greater_romania"]
     end
     n86 --> n105
@@ -347,10 +347,10 @@ swimlane-beta TD
     n54 --> n64
     n79 --> n100
     n1 --> n3
-    n152 --> n154
     n137 --> n146
     n85 --> n117
     n102 --> n117
+    n152 --> n154
     n140 --> n147
     n74 --> n86
     n11 --> n17

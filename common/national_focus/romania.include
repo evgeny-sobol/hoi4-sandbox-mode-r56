@@ -49,7 +49,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
-  focus[id = ROM_the_general_election]:
+  focus[id = ROM_the_general_election_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -461,7 +461,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
-  focus[id = ROM_the_new_kingdom]:
+  focus[id = ROM_the_new_kingdom_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -718,7 +718,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
-  focus[id = ROM_constitutional_reform]:
+  focus[id = ROM_constitutional_reform_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -736,7 +736,7 @@ focus_tree[id = romanian_focus]:
     available:
       $not_rival_of_PREV($ROM)
 
-  focus[id = ROM_build_the_carol_line]:
+  focus[id = ROM_build_the_carol_line_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -775,7 +775,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
-  focus[id = ROM_strengthen_the_sentinels]:
+  focus[id = ROM_strengthen_the_sentinels_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -854,7 +854,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
-  focus[id = ROM_the_capital_of_the_balkans]:
+  focus[id = ROM_the_capital_of_the_balkans_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

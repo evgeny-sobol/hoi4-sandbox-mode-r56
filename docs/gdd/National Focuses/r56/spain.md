@@ -539,70 +539,72 @@ swimlane-beta TD
         n247["SPR_engineering_advances"]
         n248["SPR_expand_the_naval_academy"]
         n249["SPR_exploit_spains_riches"]
-        n250["SPR_faith_in_the_cause"]
-        n251{"SPR_lessons_from_the_civil_war"}
-        n252["SPR_provide_for_the_people"]
-        n253["SPR_subvert_soviet_control"]
-        n254["SPR_the_inevitable_counterblow"]
-        n255["SPR_the_peoples_fleet"]
-        n256["SPR_the_red_tide"]
+        n250["SPR_factory_and_plant_committees"]
+        n251["SPR_faith_in_the_cause"]
+        n252{"SPR_lessons_from_the_civil_war"}
+        n253["SPR_provide_for_the_people"]
+        n254["SPR_subvert_soviet_control"]
+        n255["SPR_the_inevitable_counterblow"]
+        n256["SPR_the_peoples_fleet"]
+        n257["SPR_the_red_tide"]
     end
     subgraph tier_16["Tier 16"]
-        n257["SPR_against_fascism"]
-        n258["SPR_arm_the_tide"]
-        n259["SPR_collectivize_industry"]
-        n260["SPR_connect_the_country"]
-        n261["SPR_doctrinal_advancements"]
-        n262["SPR_improve_military_infrastructure"]
-        n263["SPR_join_the_communist_opposition"]
-        n264["SPR_militarize_the_industry"]
-        n265["SPR_militarize_the_people"]
-        n266["SPR_modernize_the_armed_forces"]
-        n267{"SPR_prepare_for_the_next_war"}
-        n268["SPR_rebuild_the_nation"]
-        n269["SPR_unify_the_london_bureau"]
-        n270{"SPR_war_of_independence"}
+        n258["SPR_against_fascism"]
+        n259["SPR_arm_the_tide"]
+        n260["SPR_collectivize_industry"]
+        n261["SPR_connect_the_country"]
+        n262["SPR_doctrinal_advancements"]
+        n263["SPR_improve_military_infrastructure"]
+        n264["SPR_join_the_communist_opposition"]
+        n265["SPR_militarize_the_industry"]
+        n266["SPR_militarize_the_people"]
+        n267["SPR_modernize_the_armed_forces"]
+        n268{"SPR_prepare_for_the_next_war"}
+        n269["SPR_rebuild_the_nation"]
+        n270["SPR_unify_the_london_bureau"]
+        n271{"SPR_war_of_independence"}
     end
     subgraph tier_17["Tier 17"]
-        n271["SPR_a_red_iberia"]
-        n272["SPR_against_trotskyism_and_stalinism"]
-        n273["SPR_anarchism_knows_no_borders"]
-        n274["SPR_communal_autarky"]
-        n275["SPR_enemies_of_our_enemy"]
-        n276["SPR_fortify_the_pyrenees"]
-        n277["SPR_join_the_global_fight_against_fascism"]
-        n278["SPR_slipway_enlargement"]
-        n279["SPR_support_french_communists"]
-        n280["SPR_those_who_would_not_help_us"]
-        n281["SPR_transplant_soviet_industry"]
-        n282["SPR_wartime_industry"]
+        n272["SPR_a_red_iberia"]
+        n273["SPR_against_trotskyism_and_stalinism"]
+        n274["SPR_anarchism_knows_no_borders"]
+        n275["SPR_communal_autarky"]
+        n276["SPR_enemies_of_our_enemy"]
+        n277["SPR_fortify_the_pyrenees"]
+        n278["SPR_join_the_global_fight_against_fascism"]
+        n279["SPR_slipway_enlargement"]
+        n280["SPR_support_french_communists"]
+        n281["SPR_those_who_would_not_help_us"]
+        n282["SPR_to_do_that_which_is_right"]
+        n283["SPR_transplant_soviet_industry"]
+        n284["SPR_wartime_industry"]
     end
     subgraph tier_18["Tier 18"]
-        n283["SPR_a_red_fleet"]
-        n284["SPR_avenge_foreign_interference"]
-        n285["SPR_deal_with_the_devil"]
-        n286["SPR_foreign_industrial_aid"]
-        n287["SPR_fortify_la_linea_de_la_concepcion"]
-        n288["SPR_fortify_the_coastlines"]
-        n289["SPR_fuel_for_the_war_machine"]
-        n290["SPR_global_defense_council"]
-        n291["SPR_ideological_allies"]
-        n292["SPR_naval_design_bureau"]
-        n293["SPR_plant_the_seeds_of_revolution"]
-        n294["SPR_the_anti_fascist_crusade"]
-        n295["SPR_the_five_year_plan"]
-        n296["SPR_voluntary_mountain_militias"]
+        n285["SPR_a_red_fleet"]
+        n286["SPR_avenge_foreign_interference"]
+        n287["SPR_deal_with_the_devil"]
+        n288["SPR_foreign_industrial_aid"]
+        n289["SPR_fortify_la_linea_de_la_concepcion"]
+        n290["SPR_fortify_the_coastlines"]
+        n291["SPR_fuel_for_the_war_machine"]
+        n292["SPR_global_defense_council"]
+        n293["SPR_ideological_allies"]
+        n294["SPR_naval_design_bureau"]
+        n295["SPR_plant_the_seeds_of_revolution"]
+        n296["SPR_the_anti_fascist_crusade"]
+        n297["SPR_the_five_year_plan"]
+        n298["SPR_voluntary_mountain_militias"]
     end
     n181 --> n190
     n222 --> n244
     n239 --> n244
     n216 --> n218
-    n278 --> n283
-    n269 --> n271
-    n263 --> n271
-    n266 --> n271
-    n256 --> n257
-    n269 --> n272
+    n279 --> n285
+    n270 --> n272
+    n264 --> n272
+    n267 --> n272
+    n257 --> n258
+    n270 --> n273
     n176 --> n179
     n198 --> n201
     n197 --> n201
@@ -610,18 +612,18 @@ swimlane-beta TD
     n219 --> n231
     n221 --> n231
     n178 --> n180
-    n265 --> n273
+    n266 --> n274
     n183 --> n191
     n236 --> n245
     n241 --> n245
     n185 --> n192
     n160 --> n162
     n160 --> n163
-    n256 --> n258
+    n257 --> n259
     n161 --> n164
     n162 --> n170
-    n271 --> n284
-    n279 --> n284
+    n272 --> n286
+    n280 --> n286
     n225 --> n232
     n188 --> n193
     n217 --> n219
@@ -629,21 +631,21 @@ swimlane-beta TD
     n170 --> n194
     n186 --> n194
     n179 --> n194
-    n252 --> n259
-    n264 --> n274
+    n253 --> n260
+    n265 --> n275
     n218 --> n233
     n207 --> n220
-    n252 --> n260
+    n253 --> n261
     n183 --> n195
-    n275 --> n285
+    n276 --> n287
     n161 --> n165
     n241 --> n246
     n157 --> n158
     n156 --> n157
-    n256 --> n261
-    n251 --> n261
+    n257 --> n262
+    n252 --> n262
     n205 --> n207
-    n270 --> n275
+    n271 --> n276
     n242 --> n247
     n239 --> n247
     n155 --> n156
@@ -657,61 +659,63 @@ swimlane-beta TD
     n212 --> n222
     n232 --> n249
     n234 --> n249
+    n237 --> n250
     n243 --> n250
+    n243 --> n251
     n187 --> n196
-    n280 --> n286
-    n275 --> n286
-    n276 --> n287
-    n210 --> n223
+    n281 --> n288
     n276 --> n288
+    n277 --> n289
+    n210 --> n223
+    n277 --> n290
     n169 --> n171
-    n262 --> n276
+    n263 --> n277
     n209 --> n224
-    n282 --> n289
-    n273 --> n290
+    n284 --> n291
+    n274 --> n292
     n164 --> n172
     n165 --> n172
-    n280 --> n291
-    n254 --> n262
+    n281 --> n293
+    n255 --> n263
     n225 --> n234
     n163 --> n173
     n164 --> n173
     n193 --> n203
     n180 --> n203
-    n251 --> n263
-    n232 --> n263
-    n267 --> n277
+    n252 --> n264
+    n232 --> n264
+    n268 --> n278
     n206 --> n208
-    n231 --> n251
+    n231 --> n252
     n194 --> n204
     n198 --> n204
     n158 --> n159
     n201 --> n209
     n187 --> n197
-    n254 --> n264
-    n254 --> n265
-    n250 --> n265
-    n234 --> n266
-    n245 --> n266
+    n255 --> n265
+    n255 --> n266
+    n251 --> n266
+    n234 --> n267
+    n245 --> n267
     n186 --> n198
     n179 --> n198
     n208 --> n225
     n211 --> n225
-    n278 --> n292
+    n279 --> n294
     n226 --> n235
     n213 --> n226
     n159 --> n168
     n177 --> n181
     n205 --> n210
     n175 --> n182
-    n273 --> n293
+    n274 --> n295
     n216 --> n227
-    n244 --> n267
-    n248 --> n267
-    n241 --> n252
+    n244 --> n268
+    n248 --> n268
+    n241 --> n253
     n178 --> n183
     n175 --> n183
-    n247 --> n268
+    n247 --> n269
     n230 --> n236
     n228 --> n236
     n203 --> n211
@@ -736,8 +740,8 @@ swimlane-beta TD
     n172 --> n187
     n163 --> n174
     n162 --> n174
-    n259 --> n278
-    n260 --> n278
+    n260 --> n279
+    n261 --> n279
     n180 --> n200
     n202 --> n214
     n214 --> n228
@@ -753,49 +757,50 @@ swimlane-beta TD
     n181 --> n205
     n161 --> n169
     n159 --> n169
-    n241 --> n253
-    n240 --> n253
+    n241 --> n254
+    n240 --> n254
     n172 --> n188
-    n266 --> n279
+    n267 --> n280
     n177 --> n189
-    n277 --> n294
+    n278 --> n296
     n158 --> n161
-    n281 --> n295
+    n283 --> n297
     n168 --> n175
-    n237 --> n254
-    n243 --> n254
+    n237 --> n255
+    n243 --> n255
     n162 --> n176
     n163 --> n176
-    n238 --> n255
+    n238 --> n256
     n167 --> n177
     n166 --> n177
-    n231 --> n256
+    n231 --> n257
     n211 --> n230
     n165 --> n178
     n164 --> n178
     n201 --> n216
-    n270 --> n280
+    n271 --> n281
+    n266 --> n282
     n218 --> n243
     n219 --> n243
     n154 --> n155
     n153 --> n155
-    n259 --> n281
-    n260 --> n281
-    n251 --> n269
-    n232 --> n269
+    n260 --> n283
+    n261 --> n283
+    n252 --> n270
+    n232 --> n270
     n193 --> n206
     n197 --> n206
-    n273 --> n296
-    n276 --> n296
-    n253 --> n270
-    n267 --> n282
+    n274 --> n298
+    n277 --> n298
+    n254 --> n271
+    n268 --> n284
     n206 --> n217
     n1 x--x n2
     n207 x--x n210
-    n275 x--x n277
-    n275 x--x n280
+    n276 x--x n278
+    n276 x--x n281
     n172 x--x n178
-    n263 x--x n269
+    n264 x--x n270
     n159 x--x n160
     n159 x--x n161
     n160 x--x n161
