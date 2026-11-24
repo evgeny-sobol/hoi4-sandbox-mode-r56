@@ -318,12 +318,14 @@ first cut of the sweep, is `_sandbox/.scratch/economic-posture/verification-run.
       (`problems: 0`, 825 plans, 275 tags; the checker's negative case fails on a
       deliberately edited value and on a fourth plan).
 
+## Second iteration (specified in `_sandbox/.scratch/salient-mechanics/spec.md`)
+
+- **Incoming `Embargo` notice**: fire a diplomatic notification `country_event` on a human target whenever an AI sends an embargo against them, and list active embargoes in the `sandbox_statecraft` header (ADR-0010).
+
 ## Out of scope
 
 - Player decisions ("embargo this country", "seek a trade agreement"): the
   vanilla actions stay as they are.
-- News events and notifications: a player who learns of an AI embargo reads the
-  diplomacy screen, as today.
 - Lend-lease bias, volunteers and loans: the same attitude link, but each needs
   its own acceptance story.
 - Tuning: the shipped numbers are starter values, calibrated from the telemetry

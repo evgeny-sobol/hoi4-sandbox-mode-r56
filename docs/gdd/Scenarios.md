@@ -434,6 +434,12 @@ engine points at must exist: the `scenario_ally` opinion modifier was missing
 and surfaced as a raw key in the diplomacy tooltip. Game-rule
 `option = sandbox_<arc>` ids are not l10n keys and need no entry.
 
+## Second iteration (specified in `_sandbox/.scratch/salient-mechanics/spec.md`)
+
+- **Ultimatum stakes and `Appeasement` outcome**: add `Defy` wargoals to `nazi_germany`, `fascist_italy` and `militarist_japan` (and fix variant-blind `crises` plus swapped `nazi_germany` `.2`/`.3` texts); attach real state transfers or concession spirits to `Submit` (base AI weight 15) and close fully yielded arcs as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick).
+- **`Join lever` war entry and Honor conflict handling**: track peak joiners in `global.sandbox_joiners[]` (bilateral `scenario_ally`, access, NAP, still no pre-war faction) and call them into the war at `Ignition` via a call-to-arms event (`+10 Honor`, or standard betrayal penalty if attacking a friend, or `-15 Honor` for shirking).
+- **World broadcasts and human crisis statecraft (ADR-0010)**: diegetic world `news_event`s at `crises`, `peak`, and `Appeasement`, plus `sandbox_statecraft` status readout and `Align with Revisionist Camp` / `Guarantee Crisis Target` decisions for human third parties (keeping ADR-0009's rule that humans are never picked as random aggressors).
+
 ## Out of scope for this iteration
 
 - Flip and imperial arcs (DLC-gated focus branches in vanilla; they live in the
@@ -451,6 +457,5 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
   `ENG_organize_the_blackshirts`; JAP differs only in its title comment.
   `docs/gdd/Scenarios Catalog.md` is generated from these specs and has to be
   regenerated after any spec edit (`core/tools/build_scenario_catalog.py <mod>`).
-- Player-facing scenario UI beyond the pinning game rule.
 - Concurrent arcs.
 - Scenario behaviour in historical mode: sandbox-only.
