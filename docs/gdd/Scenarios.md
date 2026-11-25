@@ -7,14 +7,8 @@ that pushes the AI toward war. The player either gets drawn in or watches the
 world burn. The system is designed to reuse the other sandbox mechanics (Honor,
 Tyranny, Rivals, Civil Wars, National Focuses) rather than add new ones.
 
-This is the Rt56 mod. The engine, the arc schema, the ladder, the levers and the
-lifecycle are identical to the vanilla mod (`_sandbox`); the fork differs in the
-arc specs (its own `docs/scenarios/*.toml`, from which the builder regenerates
-`docs/gdd/Scenarios Catalog.md`), in the per-mod catalog file
-`common/scripted_effects/99_sandbox_scenarios_gen.hsl`, in
-`sandbox_arc_tick_hosts()` (the fallback host chain, FRA then HUN, instead of
-`pass`), and in the focus ids an arc boosts: the Rt56 trees are overlaid, so the
-specs carry the fork's own ids.
+This is the vanilla mod. The Rt56 overlay (`_sandbox-r56`) shares the engine
+and most documentation; this file describes what is specific to vanilla.
 
 ## Design goals
 
@@ -37,13 +31,7 @@ single-variant arc uses `a`, and the index - not the letter - is what
 
 ### Pool and selection
 
-`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the six generated
-`gen_<arc>_scenario_pin()` functions, each of which asks its own
-`sandbox_scenario_pin_is_<arc>()` trigger (a raw
-`has_game_rule: { rule = sandbox_scenario option = ... }`) and sets
-`global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the
-`sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the
-rest are bare arc keys. The USA draft has no pin, because it has no arc `number`.
+`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the six generated `gen_<arc>_scenario_pin()` functions, each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
 
 - A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore apply the same predicate, `country_exists` **and** `is_ai(yes)`, and the generated `gen_<arc>_scenario_eligible()` carries both. A pinned session is unaffected: the pin bypasses the pool entirely.
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then `roll = randi(0, eligible[].size() - 1)`. An empty pool sets `sandbox_scenario = 0` (no arc).
@@ -268,6 +256,62 @@ target in both variants), `fascist_italy` (2) and `militarist_japan` (2) all
 carry it on the defied option. Before issue 07 the GER/ITA/JAP arcs only added
 war support and rivalry, which is the gap the acceptance runs below observed.
 
+**Ultimatum stakes and `Appeasement`** (issue 08): `Submit` is no longer a bare
+`-10%` war support, and its AI weight is `15` rather than `30`
+(`$sandbox_submit_ai_chance`). The weight doubles only when defiance is
+hopeless - the target fields under a quarter of the aggressor's divisions, holds
+no faction of its own and has no major guarantor (`$sandbox_submit_hopeless`).
+The threshold is a global (`global.sandbox_submit_cut`) stamped once per arc by
+`sandbox_scenario_stamp_submit_threshold()` from the aggressor's own scope,
+because an `ai_chance` modifier is a trigger body and cannot compute one; the
+stamp runs at the top of each `sandbox_fire_<arc>_peak()`.
+
+Each arc's `Submit` pays one of four prices, assembled from the
+`$sandbox_submit_*` macros in core:
+
+- **border**: the disputed states move to the aggressor
+  (`$sandbox_submit_state`), each transfer guarded on `owns_state`. A target
+  that lost the province to a third party keeps it, transfers nothing, and
+  falls back to the concession spirit, so a `Submit` never resolves to a free
+  click and no `transfer_state` ever names land the target does not hold.
+- **puppet**: micro-states whose whole existence is the demand (`LUX`, the
+  Baltic trio) are puppeted outright (`$sandbox_submit_puppet`). A target that
+  already has an overlord takes the concession spirit instead, because
+  `puppet` would quietly steal it.
+- **power**: great powers and overseas targets (`ENG`, `USA`, `SOV`, `JAP`,
+  `AST`, `MON`) keep their land and pay in industry and prestige
+  (`$sandbox_submit_concessions`): the 365-day `sandbox_appeasement_concessions`
+  spirit (`stability_factor -0.15`, `war_support_factor -0.20`), two civilian
+  factories moved off-map to the aggressor, and every active guarantee the
+  target holds on the aggressor's neighbours cancelled
+  (`$sandbox_submit_drop_guarantees`).
+- every arm ends with a mutual non-aggression pact (`$sandbox_submit_nap`) and
+  a `sc_submit` ledger entry (`$sandbox_submit_record`).
+
+The industrial concession is a factory transfer rather than
+`cic_to_target_factor`: a `targeted_modifier` needs a literal `tag =` in the
+idea definition and the aggressor is only known at runtime, which is exactly the
+per-tag idea table ADR-0011 forbids.
+
+When every live target of the active variant has yielded, the arc closes as
+`Appeasement` rather than idling to `peak_timeout`. `$sandbox_targets_all_submitted`
+tests the ledger against `global.sandbox_targets[]`, treating a target that no
+longer exists or is already the aggressor's subject as satisfied - the same rule
+the derail arm uses, so a half-annexed arc cannot disagree with itself. The check
+runs from `$sandbox_submit_record`, so the arc closes in the event that produced
+the last submission, and again in `sandbox_scenario_tick()` as a safety net.
+`sandbox_scenario_check_appeasement()` (core) is only the gate; the per-arc body
+is `sandbox_resolve_appeasement()` in each mod's catalog, beside
+`sandbox_log_scenario_success()` and for the same reason (the news event id is
+per-arc content). Resolution sets the phase to 3, raises
+`sandbox_scenario_repick_pending`, logs `sc_appeased` + `sc_end <arc>_appeased`,
+and fires that arc's settlement broadcast (`sandbox_news.13`-`.18`). `sc_success`
+is deliberately not logged: an appeased arc is neither a war nor a derail.
+
+A target's ledger entry is cleared at every pick and repick
+(`global.sandbox_submitted_targets[].clear()`), so a stale entry from a previous
+arc cannot make the next one look half-yielded.
+
 **Variant-aware crises**: phase 1 is the rung that has to respect the rolled
 target pair, because it is the first place the two variants diverge. Each
 `crises` fire function tests its own variant's lead target (`GER` A `CZE` / B
@@ -350,11 +394,9 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 
 - Tick: `on_startup` (selection, in HAI scope, **after** the country init loop so `months_elapsed` and `tyranny_home` are set before `sc_pick`) plus `on_monthly`.
 - Monthly host chain: `on_monthly` runs per country, so the tick fires in exactly one host per month. HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts()` (the per-mod fallback, `pass` in vanilla, FRA-then-HUN in Rt56). The same HAI host also runs `sandbox_civil_war_cooldown_tick()` and `sandbox_cw_backing_monthly()`.
-- Weekly: `sandbox_arc_on_weekly()` for extra fuse retries. It is `pass` in
-  vanilla; in the fork it calls `sandbox_retry_afg_bop_civil_war_fuse()`, the
-  Rt56-only retry of the AFG BoP ignition.
+- Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_end`, `sc_derail`, `sc_repick`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_end`, `sc_derail`, `sc_repick`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
@@ -396,7 +438,7 @@ Honor-free (`sandbox_honor_skip_leave_faction`), grants **mutual military
 access** with the aggressor and the `scenario_ally` opinion modifier (+40
 vanilla / +80 Rt56), and logs `sc_join`. **No faction is formed.** Making the
 aggressor a faction leader locks it out of its own war focuses, several of which
-require `is_in_faction = no` (`ITA_pact_of_steel`, `ITA_mare_nostrum_bba`,
+require `is_in_faction = no` (`ITA_pact_of_steel`, `ITA_italy_first`,
 `GER_integrate_czechoslovakia`, `JAP_sea_pressure_siam`); an observer session
 showed Italy reaching `ITA_foreign_affairs` and then stalling for six years,
 unable to open the `italian_irredentism` path to war.
@@ -426,6 +468,15 @@ Log-first. Observer sandbox. Tick only when the grep holds.
 - [ ] One world news broadcast at `crises` and one at `peak`, no third before
   the arc resolves, and no internal term ("scenario", "arc", "variant") in the
   broadcast text.
+- [ ] No `Submit` anywhere pays only war support: each transfers states, puppets
+  the target, or applies `sandbox_appeasement_concessions` plus a pact, and a
+  target whose disputed provinces are gone gets the spirit rather than nothing.
+- [ ] An arc whose every live target submits within one peak closes the same
+  event: `sc_appeased` + `sc_end <arc>_appeased`, `phase = 3`, one settlement
+  `news_event`, and a repick on a random session - never `sc_derail` and never
+  `peak_timeout`.
+- [ ] An arc with one `Defy` and one `Submit` stays at `phase = 2` and the
+  aggressor presses its wargoal against the defying target.
 
 Observer note (first vanilla session, `italian` / variant a / YUG+GRE): phases
 ran on schedule, the chosen variant was honoured, and the join lever fired
@@ -470,9 +521,9 @@ engine points at must exist: the `scenario_ally` opinion modifier was missing
 and surfaced as a raw key in the diplomacy tooltip. Game-rule
 `option = sandbox_<arc>` ids are not l10n keys and need no entry.
 
-## Second iteration (specified in `_sandbox/.scratch/salient-mechanics/spec.md`)
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Ultimatum stakes and `Appeasement` outcome**: add real state transfers or concession spirits to `Submit` (base AI weight 15) and close fully yielded arcs as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick). The `Defy` wargoals, the variant-aware `crises` functions and the split `nazi_germany` ultimatum texts shipped with issue 07 (see "Ultimatum casus belli", "Variant-aware crises" and "Target routing in `nazi_germany`" above).
+- **Ultimatum stakes and `Appeasement` outcome**: shipped with issue 08. Real state transfers or concession spirits on every `Submit` (base AI weight 15, doubled only against a hopeless target), and a fully yielded arc closes as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick) with its own settlement broadcast. The `Defy` wargoals, the variant-aware `crises` functions and the split `nazi_germany` ultimatum texts shipped with issue 07 (see "Ultimatum casus belli", "Variant-aware crises", "Target routing in `nazi_germany`" and "Ultimatum stakes and `Appeasement`" above).
 - **`Join lever` war entry and Honor conflict handling**: track peak joiners in `global.sandbox_joiners[]` (bilateral `scenario_ally`, access, NAP, still no pre-war faction) and call them into the war at `Ignition` via a call-to-arms event (`+10 Honor`, or standard betrayal penalty if attacking a friend, or `-15 Honor` for shirking).
 - **Human crisis statecraft (ADR-0010)**: `sandbox_statecraft` status readout and `Align with Revisionist Camp` / `Guarantee Crisis Target` decisions for human third parties (keeping ADR-0009's rule that humans are never picked as random aggressors). The diegetic `crises` and `peak` `news_event`s shipped with issue 07; the `Appeasement` broadcast follows the outcome in ticket 08.
 - **World crisis header block (issue 04, both mods)**: `GetSandboxStatecraftCrisis` renders only while `global.sandbox_scenario > 0` and `1 <= global.sandbox_scenario_phase <= 2`, so a session that never picked an arc and the `smolder` phase both stay silent. It prints the aggressor, the threatened targets and the stage in diegetic wording - `tension is rising, no shot fired yet` at `crises`, `the ultimatum stands, war may follow` at `peak` - and never names an internal arc slug. The aggressor is not discovered by walking the world: `sandbox_seed_from_targets()` runs in the aggressor's own scope and writes `global.sandbox_aggressor = THIS` there, so every pick and repick refreshes the value the header reads.
@@ -482,17 +533,6 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
 - Flip and imperial arcs (DLC-gated focus branches in vanilla; they live in the
   Rt56 overlay).
 - The full 28-arc catalog: only the content-portable subset ships here (six
-  arcs plus the USA draft). The fork ships the same seven specs as vanilla, with
-  content-adjusted ids: ITA and USA are byte-identical to vanilla; GER gains a
-  `suppress` list (`GER_prioritize_economic_growth`,
-  `GER_die_letzte_verschwoerung`) and drops three path focuses the Rt56 tree
-  does not have (`GER_heed_von_neuraths_concerns`,
-  `GER_integrate_czechoslovakia`, `GER_war_preparations`); FRA replaces its
-  whole `suppress` list and its last path focus (`FRA_the_new_continental_system`
-  instead of `FRA_proclaim_the_third_empire`); SOV adds `SOV_Mass_Immunizations`
-  to two paths; ENG drops `ENG_imperial_conscription` and reorders
-  `ENG_organize_the_blackshirts`; JAP differs only in its title comment.
-  `docs/gdd/Scenarios Catalog.md` is generated from these specs and has to be
-  regenerated after any spec edit (`core/tools/build_scenario_catalog.py <mod>`).
+  arcs plus the USA draft).
 - Concurrent arcs.
 - Scenario behaviour in historical mode: sandbox-only.
