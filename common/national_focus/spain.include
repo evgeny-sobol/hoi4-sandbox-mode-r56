@@ -1238,6 +1238,8 @@ focus_tree[id = spanish_focus]:
         $ai_betrayal_modifier_vs($POR)
     available:
       $POR->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      $sandbox_log_cw_ignition(SPR_portuguese_anarchism)
 
   focus[id = SPR_regional_defense_council_of_iberia]:
     +ai_will_do:
@@ -1268,6 +1270,13 @@ focus_tree[id = spanish_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+
+  focus[id = SPR_factory_and_plant_committees]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+      modifier:
+        $ai_mic_modifier()
 
   focus[id = SPR_the_inevitable_counterblow]:
     +ai_will_do:
@@ -1316,6 +1325,11 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPR_militarize_the_people]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = SPR_to_do_that_which_is_right]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -1678,6 +1692,8 @@ focus_tree[id = spanish_focus]:
         $ai_betrayal_modifier_vs($FRA)
     available:
       $FRA->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      $sandbox_log_cw_ignition(SPR_support_french_communists)
 
   focus[id = SPR_avenge_foreign_interference]:
     +ai_will_do:
