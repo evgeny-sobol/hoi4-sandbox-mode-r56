@@ -363,7 +363,25 @@ Historical: after `sandbox_start historical=1` the rest of the log must not cont
 
 `.scratch/scripts/check_cw_fuses.py` is shared from core and is byte-identical in both mods. Its baseline is **per mod** and is no longer synced: core does not carry `check_cw_fuses_baseline`, and each mod's baseline is built from its own merged roots. The script takes one or more roots in override order (`check_cw_fuses.py <root> [<root> ...] [--update]`; a later root wins at the same relative path). With a single root it behaves as before.
 
-This fork's baseline is built from the merged tree, vanilla first, then the Rt56 workshop, then the fork: `python -I .scratch/scripts/check_cw_fuses.py "<Hearts of Iron IV>" "<workshop 820260968>" "<this mod>"`. The baseline holds every `start_civil_war` the merged tree carries outside `common/national_focus` (256 sites at the rebuild), so vanilla fuses, Rt56 fuses and the fork's own fuses are all recorded. Run the same command without `--update` to check; it fails on a fuse that is not in the baseline. Add `--update` with the same three roots only after the new fuse is gated or routed into the fuse lists above. `_sandbox` keeps its single vanilla-root baseline (160 sites) and its own run.
+This fork's baseline is built from the merged tree, vanilla first, then the Rt56 workshop, then the fork: `python -I .scratch/scripts/check_cw_fuses.py "<Hearts of Iron IV>" "<workshop 820260968>" "<this mod>"`. The baseline holds every `start_civil_war` and `add_civil_war_target` the merged tree carries outside `common/national_focus` (241 sites at the last rebuild), so vanilla fuses, Rt56 fuses and the fork's own fuses are all recorded. Run the same command without `--update` to check; it fails on a fuse that is not in the baseline. Add `--update` with the same three roots only after the new fuse is gated or routed into the fuse lists above. `_sandbox` keeps its single vanilla-root baseline (141 sites) and its own run.
+
+What the guard counts as a site:
+
+- `start_civil_war` and `add_civil_war_target`, matched as substrings, so a call to a wrapper effect (`SOV_start_civil_war = yes`) is a site too. `add_civil_war_target` counts because a war declared on a released tag becomes a civil war without any `start_civil_war` (the MPL collapse above). A block whose own name holds the token (`SOV_start_civil_war = {`) is a definition: it names the sites in its body and is not one.
+- The scanned dirs include `common/bop`. Until the last rebuild the list named `common/balance_of_power`, which does not exist, so no BoP fuse was ever scanned. A BoP site is named after its range (or side) id, not the BoP id, so a new fuse in another range of the same BoP cannot hide behind an old site.
+- Lines inside an `effect_tooltip` / `custom_effect_tooltip` block are display-only and skipped. The rebuild dropped the tooltip-only sites this way (the ENG imperialist-coup decisions, `EST_stomp_the_vaps`, `germany.60` / `.63` / `.64`, `AFG_march_on_tehran` and others); their real fuses stay in the baseline.
+
+The `add_civil_war_target` sites found at that rebuild, and their state:
+
+- `lar_spain.2` / `.7` / `.8` / `.9` / `.10` and `05_lar_on_actions` `on_capitulation`: the Spanish Civil War, exempt (ADR-0012).
+- `MPL_trigger_collapse_ISR` / `MPL_trigger_collapse_PAL`: gated at `mandate_palestine.510` (Pattern C, above).
+- `ROM_setup_civil_war`: its only caller is the vanilla TTBE focus `ROM_the_peoples_revolution`, and the fork disables that tree (`common/national_focus/romania_ttbe.txt` is a commented-out copy), so it is dead here.
+- `SOV_start_civil_war`: not new, the old guard misnamed it `SOV_set_up_civil_war_army_fractions`; its callers were already in the baseline.
+- Open, baselined but not gated yet (to be handled in a separate pass):
+  - `EGY_calculate_sudanese_separatism`, run by the re-arming `EGY_sudanese_agitation` mission timeout: EGY vs SUD, a Pattern C delay candidate.
+  - `egypt.39` option `egypt.39.c`, queued by the `EGY_election_day` timeout; the event has no `ai_chance`, so the AI may pick the war option: a Pattern B candidate.
+  - `GER_civil_war_declare_wars`, run by both options of `r56.ger.25`, which only the focus `GER_political_turmoil` queues: an untagged focus ignition.
+  - `venezuela.33`, queued only by the focus `VEN_rebellion`: an untagged focus ignition.
 
 Do not run a plain `sync_core.py` in this fork; use `--check` only. The fork's baseline is not core's, and it must not be replaced by an older copy.
 
