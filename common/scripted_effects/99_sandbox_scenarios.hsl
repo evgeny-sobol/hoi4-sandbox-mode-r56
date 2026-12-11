@@ -211,6 +211,9 @@ sandbox_delay_capped_cw_missions_mod():
   $sandbox_delay_mission_if_capped(POL_bop_impending_sanation_right_uprising)
   $sandbox_delay_mission_if_capped(AFG_the_internal_crisis_mission)
   $sandbox_delay_mission_if_capped(EGY_impending_nationalist_uprising)
+  # Re-arming mission: its timeout runs EGY_calculate_sudanese_separatism, which
+  # starts the EGY vs SUD war with add_civil_war_target once Sudan is ready.
+  $sandbox_delay_mission_if_capped(EGY_sudanese_agitation)
   $sandbox_delay_mission_if_capped(LIT_communist_revolution_uprising_mission)
   $sandbox_delay_mission_if_capped(r56_CHL_nationist_uprising_1)
   # Missions whose timeout starts the war. Their decisions also carry the

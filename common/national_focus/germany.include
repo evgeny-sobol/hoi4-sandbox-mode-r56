@@ -6161,6 +6161,10 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(GER_political_turmoil)
 
   focus[id = GER_repeal_reichstag_fire_decree]:
     ai_will_do:
