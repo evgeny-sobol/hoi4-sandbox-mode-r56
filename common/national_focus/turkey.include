@@ -60,6 +60,10 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(TUR_traditionalize_the_ataturk_legacy)
 
   focus[id = TUR_pivot_to_the_past]:
     ai_will_do:
@@ -309,6 +313,10 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(TUR_democratic_transition_focus)
 
   focus[id = TUR_privatize_our_infrastructure]:
     ai_will_do:
