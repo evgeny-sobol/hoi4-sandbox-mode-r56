@@ -1,0 +1,14 @@
+# Pattern C at the Mandate of Palestine collapse (Rt56 only). mandate_palestine.510
+# ends the MPL collapse chain (.501/.502 -> ... -> .509 -> .510); its option
+# releases ISR and PAL and starts their war with add_civil_war_target. The
+# vanilla if/else payload is replaced with sandbox_mpl_collapse_on_510 (r56
+# scenarios catalog): while the civil-war AI is capped on MPL it sets
+# sandbox_mpl_collapse_deferred and logs cw_defer, and the weekly
+# sandbox_retry_mpl_collapse_fuse runs the payload once the cap clears. The
+# option tooltips stay. Outside sandbox mode sandbox_civil_war_ai_allowed() is
+# true: vanilla path.
+country_event[id = mandate_palestine.510]:
+  option[name = mandate_palestine.510.a]:
+    -if:
+    -else:
+    sandbox_mpl_collapse_on_510()

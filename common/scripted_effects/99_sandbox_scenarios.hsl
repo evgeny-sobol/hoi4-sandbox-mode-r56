@@ -147,6 +147,46 @@ sandbox_retry_afg_bop_civil_war_fuse():
         $sandbox_log_cw_focus(cw_drop, AFG_total_government_influence)
 
 
+# MPL collapse (Rt56 only; docs/gdd/Civil Wars.md, Pattern C). The option of
+# mandate_palestine.510 (events/mandate_of_palestine.include) calls
+# sandbox_mpl_collapse_on_510 in place of its vanilla if/else. The payload
+# releases ISR and PAL and starts their war with add_civil_war_target, so the
+# collapse takes two civil-war slots (PAL and ISR are distinct original tags).
+# The gate is the usual one, with no headroom for the second slot: a collapse
+# that starts one below the cap ends one above it, which is accepted. While the
+# civil-war AI is capped the option sets sandbox_mpl_collapse_deferred and logs
+# cw_defer. The allowed branch clears the flag, so a chain that runs twice never
+# leaves a stale deferral behind. Outside sandbox mode
+# sandbox_civil_war_ai_allowed() is true, so this is the vanilla payload.
+sandbox_mpl_collapse_fire_payload():
+  if has_country_flag(MPL_trigger_collapse_PAL):
+    MPL_trigger_collapse_PAL()
+  else:
+    MPL_trigger_collapse_ISR()
+
+sandbox_mpl_collapse_on_510():
+  if sandbox_civil_war_ai_blocked():
+    set_country_flag(sandbox_mpl_collapse_deferred)
+    $sandbox_log_cw_defer(mandate_palestine.510)
+  else:
+    clr_country_flag(sandbox_mpl_collapse_deferred)
+    sandbox_mpl_collapse_fire_payload()
+    $sandbox_log_cw_event(mandate_palestine.510)
+
+
+# MPL collapse retry (weekly, MPL scope). While still capped it logs cw_defer and
+# keeps the flag. Once the cap clears it clears the flag first, then runs the
+# vanilla payload once.
+sandbox_retry_mpl_collapse_fuse():
+  if original_tag(MPL) and has_country_flag(sandbox_mpl_collapse_deferred):
+    if sandbox_civil_war_ai_blocked():
+      $sandbox_log_cw_defer(mandate_palestine.510)
+    else:
+      clr_country_flag(sandbox_mpl_collapse_deferred)
+      sandbox_mpl_collapse_fire_payload()
+      $sandbox_log_cw_event(mandate_palestine.510)
+
+
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
 # common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all
@@ -155,6 +195,7 @@ sandbox_arc_on_weekly():
   sandbox_retry_aus_heimwehr_fuse()
   sandbox_retry_afg70_fuse()
   sandbox_retry_afg_bop_civil_war_fuse()
+  sandbox_retry_mpl_collapse_fuse()
 
 # The vanilla tick chain ends at USA; this mod has no extra host.
 sandbox_arc_tick_hosts():
