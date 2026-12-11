@@ -92,3 +92,13 @@ $RECYCLE.BIN/
 !common/ai_strategy_plans/ROM_TTBE_alternate_strategy_plans.txt
 !common/ai_strategy_plans/ROM_TTBE_historical_strategy_plan.txt
 !common/national_focus/romania_ttbe.txt
+
+# Vanilla files with sandbox civil-war gates that Rt56 does not ship: the base
+# game loads them, so the gated copies compiled in _sandbox are hand-kept here.
+!events/BBA_Ethiopia.txt
+!events/NSB_Estonia.txt
+!events/NSB_Lithuania.txt
+!events/ss_recruitment_event.txt
+!common/bop/ITA.txt
+!common/decisions/EST.txt
+!common/scripted_effects/BLT_scripted_effects.txt

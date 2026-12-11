@@ -4,6 +4,21 @@
 # sandbox_aus_heimwehr_deferred) and sandbox_retry_aus_heimwehr_fuse fires it
 # once the cap clears. The event is not gated here: the caller decides.
 # austria.118 is focus-queued (r56_austria.txt) and stays exempt.
+#
+# austria.0 is a pulse event (trigger, fire_only_once, no
+# is_triggered_only): it fires on its own once Austria is at war with Germany,
+# sits in Germany's faction without being its subject, or carries
+# AUS_civil_war_triggered, and both options run
+# r56_bundeslaender_civil_war_outbreak. That is AI-reachable, so the cap goes
+# into its trigger (Pattern A). A pulse event re-checks its trigger, so while
+# the AI is capped it simply waits and fires once a slot opens, if the
+# situation still holds.
+country_event[id = austria.0]:
+  trigger:
+    sandbox_civil_war_ai_allowed()
+  +immediate:
+    $sandbox_log_cw_event(austria.0)
+
 country_event[id = austria.104]:
   +immediate:
     $sandbox_log_cw_event(austria.104)
