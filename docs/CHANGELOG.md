@@ -1,3 +1,11 @@
+v0.5.3:
+* fix: the scenario was not actually random - a script error pinned the draw to the first arc that qualified, so every session (and every repick) got the same one; arcs are drawn evenly again
+* fix: the civil-war limit was missing from the vanilla civil wars this version still runs - in France, Germany, Britain, the USA, Sweden, Bulgaria, Yugoslavia, India, the Netherlands, Poland, Japan, Indonesia, Argentina, Chile, Austria, Ethiopia, Estonia, Lithuania and Italy, plus the generic low-stability civil wars; they respect it now, as in the vanilla version of the mod
+* fix: the Israeli and Palestinian uprisings, the Mandate's Syrian peace mission, Romania's Iron Guard insurrection, Japan's invasion of Mengkukuo and Estonia's Vaps crackdown wait for a free slot when their mission runs out, instead of breaking out over the limit (a playtest saw three civil wars at once under a limit of one)
+* fix: Austria's Bundeslaender civil war, which breaks out when Austria is at war with Germany or sits in its faction, now respects the civil-war limit and waits for a free slot
+* fix: the waiting Austrian Heimwehr crisis and the Afghan civil wars could not clear their waiting state because of a script error; they clear it again once they break out or are no longer needed
+* fix: with the old Soviet focus tree game rule, the Trotskyist civil wars that follow a skipped Great Purge respect the civil-war limit, and the AI takes the Great Purge at a quarter of its weight, like every other focus that starts a civil war
+
 v0.5.2:
 * feat: the mod now runs on the 7 December Road to 56 release and on Hearts of Iron IV 1.20.2
 * fix: Britain would have stayed on its focus tree from before that release - the update removed 21 British focuses the sandbox weighting file still pointed at, so the mod kept exporting the old tree. Britain now plays the patched tree, and its 13 new focuses weigh the sandbox way
