@@ -1,0 +1,23 @@
+# Pattern C at the AUS heimwehr range. The on_activate fires austria.104 only
+# while the civil-war AI is allowed. While it is capped, the on_activate sets
+# sandbox_aus_heimwehr_deferred instead, and sandbox_retry_aus_heimwehr_fuse
+# (r56 scenarios catalog, weekly) fires the event once the cap clears. On
+# deactivate the flag is cleared (logging cw_drop if it was still set), so a retry
+# never fires after the range has gone. The body lives in the catalog.
+# Outside sandbox mode sandbox_civil_war_ai_allowed() is true: vanilla path.
+AUS_heimwehr_power_balance:
+  side[id = AUS_heimwehr_side]:
+    range[id = AUS_high_heimwehr_control]:
+      -on_activate:
+      +on_activate:
+        set_power_balance_gfx:
+          id(AUS_heimwehr_power_balance)
+          side(AUS_heimwehr_side)
+          gfx(GFX_bop_AUS_heimwehr_total)
+        if has_completed_focus(AUS_old_friends_not_forgotten) and sandbox_civil_war_ai_allowed():
+          country_event(austria.104)
+        if has_completed_focus(AUS_old_friends_not_forgotten) and sandbox_civil_war_ai_blocked():
+          set_country_flag(sandbox_aus_heimwehr_deferred)
+          $sandbox_log_cw_defer(austria.104)
+      on_deactivate:
+        sandbox_aus_heimwehr_on_deactivate()

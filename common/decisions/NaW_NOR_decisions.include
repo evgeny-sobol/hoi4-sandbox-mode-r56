@@ -1,0 +1,6 @@
+# Pattern D: the Norwegian monarchist ignition decision starts a civil war.
+NOR_monarchism_on_the_rise:
+  NOR_ignite_the_monarchist_civil_war:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

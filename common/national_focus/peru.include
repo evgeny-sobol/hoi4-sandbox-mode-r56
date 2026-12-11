@@ -2119,3 +2119,37 @@ focus_tree[id = r56_peru_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = r56_peru_focus]:
+  # peru.49
+  focus[id = PRU_strengthen_nationalist_rhetoric]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(PRU_strengthen_nationalist_rhetoric)
+
+  # peru.49
+  focus[id = PRU_red_pachamama]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(PRU_red_pachamama)
+
+  # peru.49
+  focus[id = PRU_crown_an_inca]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(PRU_crown_an_inca)
+
+  # peru.50 / peru.51
+  focus[id = PRU_launch_the_coup]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(PRU_launch_the_coup)

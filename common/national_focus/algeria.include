@@ -543,3 +543,13 @@ focus_tree[id = algeria_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_mic_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = algeria_focus]:
+  # algeria.2 -> algeria.3 -> algeria.4
+  focus[id = ALG_peasant_strike]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(ALG_peasant_strike)

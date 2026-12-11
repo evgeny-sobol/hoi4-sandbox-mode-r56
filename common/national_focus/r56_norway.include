@@ -930,3 +930,13 @@ focus_tree[id = r56_norwegian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = r56_norwegian_focus]:
+  # naw_norway.75 -> naw_norway.76
+  focus[id = NOR_traditions_worth_fighting_for]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(NOR_traditions_worth_fighting_for)

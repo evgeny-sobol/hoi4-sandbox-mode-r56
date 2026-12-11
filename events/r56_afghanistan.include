@@ -1,0 +1,7 @@
+# Pattern C: r56_afghanistan.70 is queued by the AFG_march_on_tehran timeout
+# (common/decisions/r56_AFG.include), which defers it while the civil-war AI is
+# capped on PER (flag sandbox_afg70_deferred; weekly retry in the scenarios
+# catalog). The event is not gated here: the caller decides.
+country_event[id = r56_afghanistan.70]:
+  +immediate:
+    $sandbox_log_cw_event(r56_afghanistan.70)

@@ -687,16 +687,16 @@ focus_tree[id = turkish_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_end_the_southern_threat_r56]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_war_support_modifier()
-      modifier:
+      +modifier:
         $ai_antagonism_modifier($IRQ)
-      modifier:
+      +modifier:
         $ai_rivalry_modifier($IRQ)
-      modifier:
+      +modifier:
         $ai_betrayal_modifier_vs($IRQ)
     available:
       $IRQ->can_PREV_get_wargoal_on_THIS()

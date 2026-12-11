@@ -1,0 +1,8 @@
+# Pattern D: RAJ_rally_the_INA starts a civil war. Its ai_will_do is factor 0
+# plus an add modifier for the AH allegiance flags; the cap modifier is
+# appended after it so it applies to the whole weight.
+azad_hind:
+  RAJ_rally_the_INA:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

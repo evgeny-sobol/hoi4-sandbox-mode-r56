@@ -69,7 +69,7 @@ swimlane-beta TD
     end
     subgraph tier_6["Tier 6"]
         n54["SIA_asias_liberal_firebrand_r56"]
-        n55["SIA_consolidate_the_peoples_assembly_r56"]
+        n55{"SIA_consolidate_the_peoples_assembly_r56"}
         n56["SIA_continue_the_democratic_transition_r56"]
         n57["SIA_disciplined_separate_army_r56"]
         n58["SIA_economy_of_national_defense_r56"]
@@ -96,7 +96,7 @@ swimlane-beta TD
         n77["SIA_forge_a_democratic_legacy_r56"]
         n78["SIA_industrial_workers_reforms_r56"]
         n79["SIA_national_cultural_preservation_act_r56"]
-        n80{"SIA_protectors_of_the_old_order_r56"}
+        n80["SIA_protectors_of_the_old_order_r56"]
         n81["SIA_restorer_of_thailands_power_and_modernity_r56"]
     end
     n23 --> n28
@@ -161,7 +161,7 @@ swimlane-beta TD
     n20 --> n42
     n4 --> n11
     n65 --> n80
-    n80 --> n80
+    n55 --> n80
     n35 --> n64
     n48 --> n64
     n24 --> n43

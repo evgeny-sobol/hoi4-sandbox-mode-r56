@@ -1,11 +1,17 @@
-# Pattern C at the BoP caller. Skip the whole IF so AFG_had_civil_war_bop is
-# not set; weekly sandbox_retry_afg_bop_civil_war_fuse re-runs the payload
-# while the range is still live.
+# Pattern C at the AFG total-control range. The on_activate calls
+# sandbox_afg_bop_on_activate (r56 scenarios catalog). While the civil-war AI is
+# capped it sets sandbox_afg_bop_deferred and logs cw_defer; the weekly
+# sandbox_retry_afg_bop_civil_war_fuse runs the vanilla payload once the cap
+# clears, if the BoP state still holds. on_deactivate logs cw_drop for a deferral
+# still waiting, then clears the flag, so a retry never fires after the range has
+# gone. The bodies live in the catalog because they hold a start_civil_war block
+# and a macro if-body, which an overlay if-body cannot hold.
+# Outside sandbox mode sandbox_civil_war_ai_allowed() is true: vanilla path.
 AFG_power_balance:
   side[id = AFG_government_side]:
     range[id = AFG_total_government_influence]:
-      on_activate:
-        if:
-          limit:
-            sandbox_civil_war_ai_allowed()
-          $sandbox_log_cw_event(AFG_total_government_influence)
+      -on_activate:
+      +on_activate:
+        sandbox_afg_bop_on_activate()
+      on_deactivate:
+        sandbox_afg_bop_on_deactivate()

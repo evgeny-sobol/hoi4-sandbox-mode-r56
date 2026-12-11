@@ -1,0 +1,53 @@
+# Congo independence chain (Rt56 WUW_Congo). Two fuses start a civil war in
+# the target country: congo_independence_struggle.24 (fired by .9 and .20) and
+# congo_independence_struggle.15 (fired by .14 with days = 7).
+#
+# Fuses: the trigger discards the event while the AI is capped. Callers:
+# - .14 and .19 are AI choices -> Pattern B (ai_chance 0 while blocked), so the
+#   AI takes the peaceful option instead of a discarded war.
+# - .9 is a forced option (ai_chance 100) -> Pattern C: when COG is blocked at
+#   the moment .24 is queued, .9 re-queues itself after 7 days, in ROOT scope,
+#   so ROOT / COG stay as vanilla expects.
+# - .20 is forced and fires .24 from FROM; re-queuing it would change FROM, so
+#   it keeps only the fuse discard (a capped .20 path ends; it never ignites).
+#
+# sandbox_civil_war_ai_allowed() is true outside sandbox mode, so vanilla
+# behaviour is unchanged there.
+
+country_event[id = congo_independence_struggle.15]:
+  +trigger:
+    sandbox_civil_war_ai_allowed()
+  immediate:
+    $sandbox_log_cw_event(congo_independence_struggle.15)
+
+country_event[id = congo_independence_struggle.24]:
+  +trigger:
+    sandbox_civil_war_ai_allowed()
+  immediate:
+    $sandbox_log_cw_event(congo_independence_struggle.24)
+
+country_event[id = congo_independence_struggle.14]:
+  option[name = congo_independence_struggle.14.a]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        sandbox_civil_war_ai_blocked()
+
+country_event[id = congo_independence_struggle.19]:
+  option[name = congo_independence_struggle.19.a]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        sandbox_civil_war_ai_blocked()
+
+country_event[id = congo_independence_struggle.9]:
+  option[name = congo_independence_struggle.9.a]:
+    hidden_effect:
+      clr_global_flag(sandbox_cog_cw_defer)
+      COG:
+        if sandbox_civil_war_ai_blocked():
+          set_global_flag(sandbox_cog_cw_defer)
+      if has_global_flag(sandbox_cog_cw_defer):
+        clr_global_flag(sandbox_cog_cw_defer)
+        $sandbox_log_cw_defer(congo_independence_struggle.9)
+        $country_event(congo_independence_struggle.9, 7)

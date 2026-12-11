@@ -148,8 +148,8 @@ focus_tree[id = liechtenstein_focus]:
         $ai_sandbox_modifier()
 
   focus[id = LIE_alaska_staging_base_r56]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = LIE_unite_west_slavia]:
@@ -571,12 +571,19 @@ focus_tree[id = liechtenstein_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $crossroad_modifier(2)
+        $crossroad_modifier(3)
 
   focus[id = LIE_eradicate_communism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+  focus[id = LIE_complete_integration]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+      modifier:
+        $crossroad_modifier(3)
 
   focus[id = LIE_invade_the_soviets]:
     ai_will_do:
@@ -608,7 +615,7 @@ focus_tree[id = liechtenstein_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $crossroad_modifier(2)
+        $crossroad_modifier(3)
 
   focus[id = LIE_foreign_recruitment]:
     ai_will_do:

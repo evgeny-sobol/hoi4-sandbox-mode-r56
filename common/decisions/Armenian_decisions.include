@@ -1,0 +1,7 @@
+# Pattern D: the national-government decision starts a civil war in ROOT
+# (start_civil_war x3 in remove_effect). AI weight 0 while capped / cooling.
+Armenian_question_category:
+  ARM_establish_national_armenian_government:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

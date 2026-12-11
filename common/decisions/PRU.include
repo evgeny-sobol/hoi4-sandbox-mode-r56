@@ -1,0 +1,46 @@
+# Pattern D: the Peruvian (PRU) propaganda decisions start civil wars in a
+# target country. PRU is the AI actor. The vanilla decisions have no
+# ai_will_do (AI weight defaults on), so each block is created here.
+PRU_propagate_fascism_in_latin_america:
+  r56_raise_the_pro_incas_in_bolivia:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_raise_the_nacistas_in_chile:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_raise_the_fascist_in_brasil:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_raise_the_fascist_in_argentina:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_raise_gomez_in_colombia:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+
+PRU_propagate_communism_in_latin_america:
+  r56_support_socialist_leaders_in_bolivia:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_support_PCCH_in_chile:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_support_communist_leaders_in_brasil:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_support_communist_leaders_in_argentina:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+  r56_support_the_gaitan_party_in_colombia:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()

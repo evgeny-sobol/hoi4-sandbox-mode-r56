@@ -1,14 +1,39 @@
-# Timeout queues r56_afghanistan.70 on PER (fire_only_once). Gate the first
-# timeout if so the event is not consumed; weekly delay keeps the mission.
+# Pattern C at AFG_march_on_tehran. The timeout queues r56_afghanistan.70 on PER
+# (fire_only_once). Its branch logic lives in sandbox_afg_march_on_tehran_timeout
+# (r56 scenarios catalog): while the civil-war AI is capped on PER it sets
+# sandbox_afg70_deferred and logs cw_defer, and sandbox_retry_afg70_fuse fires
+# the event once the cap clears. The timeout_effect is rewritten whole because
+# its PER branch is an ungated effect_tooltip. The SOV r56_afghanistan.76 event
+# and the tooltip blocks are unchanged.
 # AFG_the_internal_crisis_mission timeout starts with start_civil_war; delay
 # only (cannot wrap the payload).
 AFG_persian_socialism_decision_category:
   AFG_march_on_tehran:
-    timeout_effect:
-      if:
-        limit:
-          sandbox_civil_war_ai_allowed()
-        $sandbox_log_cw_event(AFG_march_on_tehran)
+    -timeout_effect:
+    +timeout_effect:
+      sandbox_afg_march_on_tehran_timeout()
+      custom_effect_tooltip(r56_possible_event_effects)
+      effect_tooltip:
+        PER:
+          start_civil_war:
+            ideology(ROOT)
+            ruling_party(communism)
+            army_ratio(0.4)
+            size(0.9)
+            capital(266)
+            keep_political_leader(yes)
+            keep_political_party_members(no)
+        AFG:
+          set_autonomy:
+            target(PER)
+            autonomy_state(autonomy_puppet)
+            end_civil_wars(no)
+            end_wars(no)
+        SOV:
+          country_event:
+            id(r56_afghanistan.76)
+            days(1)
+            hours(12)
 
 AFG_internal_crisis:
   AFG_the_internal_crisis_mission:

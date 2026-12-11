@@ -14,8 +14,9 @@ sandbox_scenario_pin_is_monarchical_great_britain:
   raw has_game_rule: { rule = sandbox_scenario option = monarchical_great_britain }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
-# vanilla common/bop/ has no AFG. Consumed by sandbox_retry_afg_bop_civil_war_fuse
-# in common/scripted_effects/99_sandbox_scenarios.hsl.
+# vanilla common/bop/ has no AFG. Used as the state re-check in
+# sandbox_retry_afg_bop_civil_war_fuse (common/scripted_effects/99_sandbox_scenarios.hsl),
+# which sandbox_arc_on_weekly calls.
 sandbox_afg_bop_cw_fuse_ready:
   $is_power_balance_in_range(AFG_power_balance, AFG_total_government_influence)
   not has_government(fascism)

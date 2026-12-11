@@ -1,0 +1,9 @@
+# Pattern C: austria.104 (AUS heimwehr troops) is fired by the
+# AUS_high_heimwehr_control range on_activate (common/bop/AUS.include), not by a
+# focus. While the AI is capped that on_activate defers it (flag
+# sandbox_aus_heimwehr_deferred) and sandbox_retry_aus_heimwehr_fuse fires it
+# once the cap clears. The event is not gated here: the caller decides.
+# austria.118 is focus-queued (r56_austria.txt) and stays exempt.
+country_event[id = austria.104]:
+  +immediate:
+    $sandbox_log_cw_event(austria.104)

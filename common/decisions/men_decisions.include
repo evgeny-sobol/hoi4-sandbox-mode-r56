@@ -1,0 +1,7 @@
+# Pattern D: MEN_imminent_japanese_invasion starts a civil war. The vanilla
+# decision has no ai_will_do (AI weight defaults on), so the block is created.
+MEN_inner_mongolian_gambit:
+  MEN_imminent_japanese_invasion:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()

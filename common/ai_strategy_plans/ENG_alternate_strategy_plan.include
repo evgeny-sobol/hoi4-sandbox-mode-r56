@@ -5,7 +5,28 @@ ENG_alternate_democratic_plan:
     OR:
       is_sandbox_mode_on(yes)
 
-ENG_alternate_communist_plan:
+ENG_alternate_communist_plan_follow_moscow:
+  enable:
+    is_sandbox_mode_on(no)
+  abort:
+    OR:
+      is_sandbox_mode_on(yes)
+
+ENG_alternate_communist_plan_devolution:
+  enable:
+    is_sandbox_mode_on(no)
+  abort:
+    OR:
+      is_sandbox_mode_on(yes)
+
+ENG_alternate_communist_plan_centralism:
+  enable:
+    is_sandbox_mode_on(no)
+  abort:
+    OR:
+      is_sandbox_mode_on(yes)
+
+ENG_alternate_communist_plan_centralism_decolonization:
   enable:
     is_sandbox_mode_on(no)
   abort:

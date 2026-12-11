@@ -1,0 +1,6 @@
+# Pattern D: the monarchist coup decision starts a civil war in AUS.
+LIE_support_monarchy_in_AUS_category:
+  LIE_launch_monarchist_coup_in_AUS:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

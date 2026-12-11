@@ -1753,3 +1753,29 @@ focus_tree[id = Mongolia_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_high_tyranny_tilt()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = Mongolia_focus]:
+  # mongol.39
+  focus[id = MON_seize_the_power]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(MON_seize_the_power)
+
+  # MON_choibalsan_plot mission -> mongol.39
+  focus[id = MON_prepare_leftist_takeover]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(MON_prepare_leftist_takeover)
+
+  # MON_soviet_backed_coup mission -> mongol_democratic.2
+  focus[id = MON_strong_leader_genden]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(MON_strong_leader_genden)
