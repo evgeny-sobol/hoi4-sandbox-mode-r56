@@ -89,10 +89,29 @@ COUNTRY_TAGS = (
 )
 # Queues a CW event instead of calling start_civil_war in the focus body.
 EXTRA_IGNITION_IDS = {
-    "POR_ally_anti_colonial_resistance",
-    "POR_center_stage_against_communism",
-    "POR_avenge_the_1821_disaster",
+    "ARG_joint_military_exercises",
+    "ARG_march_to_la_casa_rosada",
+    "ENG_isolate_the_mediterranean_threat",
+    "ETH_declare_for_italy",
+    "GER_oppose_hitler_ww",
+    "GRE_ally_tito",
+    "ITA_defy_the_duce",
+    "JAP_ignite_the_korean_peninsula",
+    "JAP_revoke_the_peace_preservation_law",
+    "LIT_king_of_poland",
     "LIT_launch_the_revolution",
+    "NOR_quislings_coup",
+    "NOR_workers_and_farmers_rise",
+    "PER_revive_old_ways",
+    "POR_ally_anti_colonial_resistance",
+    "POR_avenge_the_1821_disaster",
+    "POR_center_stage_against_communism",
+    "POR_the_empire_of_brazil",
+    "SOV_coup_detat",
+    "SOV_left_opposition_coup",
+    "SOV_the_hands_do",
+    "SPR_portuguese_anarchism",
+    "SPR_support_french_communists",
 }
 
 

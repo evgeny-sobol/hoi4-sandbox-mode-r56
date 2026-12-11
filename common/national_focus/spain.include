@@ -1236,6 +1236,8 @@ focus_tree[id = spanish_focus]:
         $ai_rivalry_modifier($POR)
       modifier:
         $ai_betrayal_modifier_vs($POR)
+      modifier:
+        $ai_civil_war_ignition_modifier()
     available:
       $POR->can_PREV_get_wargoal_on_THIS()
     completion_reward:
@@ -1690,6 +1692,8 @@ focus_tree[id = spanish_focus]:
         $ai_rivalry_modifier($FRA)
       modifier:
         $ai_betrayal_modifier_vs($FRA)
+      modifier:
+        $ai_civil_war_ignition_modifier()
     available:
       $FRA->can_PREV_get_wargoal_on_THIS()
     completion_reward:
