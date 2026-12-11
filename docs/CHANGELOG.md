@@ -1,3 +1,16 @@
+v0.5.2:
+* feat: the mod now runs on the 7 December Road to 56 release and on Hearts of Iron IV 1.20.2
+* fix: Britain would have stayed on its focus tree from before that release - the update removed 21 British focuses the sandbox weighting file still pointed at, so the mod kept exporting the old tree. Britain now plays the patched tree, and its 13 new focuses weigh the sandbox way
+* fix: the focuses the release added - 79 for El Salvador, three for Germany and one for Liechtenstein - were running on their vanilla weights; they now weigh like the rest of their trees
+* fix: AI plans that ignored sandbox mode are switched off there now: Britain's four new alternate plans, the three Chinese warlord plans (Wang Jingwei, fascist, democratic) that Road to 56 now ships, and Romania's To The Bitter End plans, including the two that game update 1.20.2 added
+* fix: with To The Bitter End, Romania's focus tree from that DLC now follows the sandbox rules in the Road to 56 version too, instead of vanilla priorities
+* fix: civil wars that slipped past the civil-war limit now respect it: the Congolese independence struggle, El Salvador's revolution, about thirty decisions (among them Armenian and Georgian national governments, the Hungarian and Swedish governments in exile, Israeli, Mongolian, Norwegian, Palestinian, Indian, Romanian, Saudi and Mengkukuo uprisings, and Peru's propaganda campaigns)
+* fix: the Polish Sanation uprisings, the Afghan internal crisis, the Egyptian nationalist uprising, the Lithuanian communist revolution and the Chilean nationalist uprising now wait while the civil-war limit is full instead of breaking out anyway
+* fix: Afghanistan's total-control civil war, the Austrian Heimwehr crisis and the March on Tehran no longer vanish when the civil-war limit is full - they wait and break out once a slot frees up, provided the situation still calls for them
+* fix: the Greek and Paraguayan civil-war choices now also respect the cool-down between civil wars, not just the limit
+* fix: the AI takes the 24 focuses that start a civil war, in Germany, Austria, Algeria, Czechoslovakia, Italy, Denmark, Indonesia, Malaysia, Mongolia, Norway, Sweden, Lithuania, Portugal, Romania and Peru, at a quarter of its usual weight, like every other focus that starts a civil war
+* fix: about 740 focuses in the Siamese, Danish, Indian, Portuguese, Pakistani, Malaysian, Czechoslovak, Spanish, Finnish, Ethiopian, Turkish, Chinese Communist and Liechtenstein trees carried two priority blocks at once, so the sandbox weighting could be overridden by the original one; each has a single block again
+
 v0.5.1:
 * feat: the mod text is now shipped in all ten game languages - Brazilian Portuguese, English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese and Spanish - instead of falling back to raw keys outside English
 * fix: the Statecraft levers Emergency Crackdown, Constitutional Concessions, Suppress Opposition and Reaffirm Commitments show their Tyranny and Honor change in the tooltip again instead of an internal variable name
