@@ -1,0 +1,13 @@
+# Pattern D: both Israeli uprising decisions start a civil war. The window
+# decision has no ai_will_do (AI weight defaults on), so its block is created.
+ISR_crush_lehi_category:
+  ISR_impending_uprising:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()
+
+ISR_lehi_uprising_category:
+  ISR_window_of_oppertunity:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()

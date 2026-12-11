@@ -569,3 +569,21 @@ focus_tree[id = indonesian_focus]:
         $ai_betrayal_modifier_vs($MAL)
     available:
       $MAL->can_PREV_get_wargoal_on_THIS()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = indonesian_focus]:
+  # indonesia.8 -> indonesia.56
+  focus[id = INS_limited_autonomy]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(INS_limited_autonomy)
+
+  # indonesia.54
+  focus[id = INS_launch_the_revolution]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(INS_launch_the_revolution)

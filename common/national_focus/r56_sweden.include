@@ -675,13 +675,6 @@ focus_tree[id = swe_focus]:
     +completion_reward:
       $sandbox_log_cw_root(SWE_swedish_communism)
 
-  focus[id = SWE_rally_worker_unions]:
-    +ai_will_do:
-      modifier:
-        $ai_sandbox_modifier()
-      modifier:
-        $crossroad_modifier(2)
-
   focus[id = SWE_launch_red_coup]:
     +ai_will_do:
       modifier:
@@ -1295,3 +1288,17 @@ focus_tree[id = swe_focus]:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = swe_focus]:
+  # SWE_worker_revolt_militia mission -> sweden_soviet.40
+  focus[id = SWE_rally_worker_unions]:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_ignition_modifier()
+      modifier:
+        $ai_sandbox_modifier()
+      modifier:
+        $crossroad_modifier(2)
+    completion_reward:
+      $sandbox_log_cw_ignition(SWE_rally_worker_unions)

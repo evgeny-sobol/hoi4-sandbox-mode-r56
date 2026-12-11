@@ -202,16 +202,16 @@ focus_tree[id = finnish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = FIN_british_threat]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_war_support_modifier()
-      modifier:
+      +modifier:
         $ai_antagonism_modifier($ENG)
-      modifier:
+      +modifier:
         $ai_rivalry_modifier($ENG)
-      modifier:
+      +modifier:
         $ai_betrayal_modifier_vs($ENG)
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
@@ -299,8 +299,8 @@ focus_tree[id = finnish_focus]:
       $POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = FIN_preserve_sapmi]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = FIN_confederated_finno_russian_republics]:
@@ -1232,17 +1232,17 @@ focus_tree[id = finnish_focus]:
         $ai_mic_modifier()
 
   focus[id = fin_removeclaimfoc]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = fin_karjalafoc]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = fin_comfoc]:
@@ -1335,16 +1335,16 @@ focus_tree[id = finnish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = fin_takedownaxis]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_war_support_modifier()
-      modifier:
+      +modifier:
         $ai_antagonism_modifier($GER)
-      modifier:
+      +modifier:
         $ai_rivalry_modifier($GER)
-      modifier:
+      +modifier:
         $ai_betrayal_modifier_vs($GER)
     available:
       $GER->can_PREV_get_wargoal_on_THIS()

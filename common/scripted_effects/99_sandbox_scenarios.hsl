@@ -25,12 +25,136 @@ sandbox_set_targets():
   if global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_set_targets()
 
+# AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
+# queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
+# event is deferred (flag sandbox_afg70_deferred, weekly retry below); outside
+# sandbox mode both calls below are the vanilla queue. The AFG branch also
+# fires SOV r56_afghanistan.76 as before.
+sandbox_afg_march_on_tehran_timeout():
+  if original_tag(AFG):
+    PER:
+      if sandbox_civil_war_ai_blocked():
+        set_country_flag(sandbox_afg70_deferred)
+        $sandbox_log_cw_defer(r56_afghanistan.70)
+      if sandbox_civil_war_ai_allowed():
+        country_event:
+          id(r56_afghanistan.70)
+          hours(3)
+    hidden_effect:
+      SOV:
+        country_event:
+          id(r56_afghanistan.76)
+          days(1)
+          hours(12)
+  if original_tag(PER):
+    if sandbox_civil_war_ai_blocked():
+      set_country_flag(sandbox_afg70_deferred)
+      $sandbox_log_cw_defer(r56_afghanistan.70)
+    if sandbox_civil_war_ai_allowed():
+      country_event:
+        id(r56_afghanistan.70)
+        hours(3)
+
+
+# Pattern C retries for the Rt56 deferrals (docs/gdd/Civil Wars.md). The caller
+# sets the flag while the civil-war AI is capped; the retry acts only while the
+# flag is set and clears it before firing, so the event fires once.
+# AUS: the heimwehr range on_activate sets sandbox_aus_heimwehr_deferred and
+# on_deactivate logs cw_drop and clears it, so a retry never fires after the
+# range has gone.
+sandbox_retry_aus_heimwehr_fuse():
+  if original_tag(AUS) and has_country_flag(sandbox_aus_heimwehr_deferred):
+    if sandbox_civil_war_ai_blocked():
+      $sandbox_log_cw_defer(austria.104)
+    else:
+      clear_country_flag(sandbox_aus_heimwehr_deferred)
+      country_event(austria.104)
+
+
+# AUS range on_deactivate (common/bop/AUS.include). A deferral still waiting when
+# the heimwehr range ends is dropped: log cw_drop, then clear the flag.
+sandbox_aus_heimwehr_on_deactivate():
+  if has_country_flag(sandbox_aus_heimwehr_deferred):
+    $sandbox_log_cw_focus(cw_drop, austria.104)
+  clear_country_flag(sandbox_aus_heimwehr_deferred)
+
+
+# PER: AFG_march_on_tehran timeout sets sandbox_afg70_deferred (r56_AFG.include).
+sandbox_retry_afg70_fuse():
+  if original_tag(PER) and has_country_flag(sandbox_afg70_deferred):
+    if sandbox_civil_war_ai_blocked():
+      $sandbox_log_cw_defer(r56_afghanistan.70)
+    else:
+      clear_country_flag(sandbox_afg70_deferred)
+      country_event:
+        id(r56_afghanistan.70)
+        hours(3)
+
+
+# AFG total-control BoP (Rt56 only; docs/gdd/Civil Wars.md, Pattern C). The
+# range on_activate in common/bop/AFG.include calls sandbox_afg_bop_on_activate.
+# The vanilla payload runs while the civil-war AI is allowed. While it is capped
+# and the payload would fire, the on_activate sets sandbox_afg_bop_deferred and
+# logs cw_defer. The range on_deactivate calls sandbox_afg_bop_on_deactivate.
+# Outside sandbox mode sandbox_civil_war_ai_allowed() is true, so this is the
+# vanilla payload with the same scope and limits (NOT fascism, NOT flag,
+# has_war = no, has_civil_war = no).
+sandbox_afg_bop_fire_payload():
+  start_civil_war:
+    ideology(fascism)
+    size(0.8)
+    army_ratio(0.8)
+    air_ratio(0.8)
+    capital(267)
+  set_country_flag(AFG_had_civil_war_bop)
+
+sandbox_afg_bop_on_activate():
+  if not has_government(fascism) and not has_country_flag(AFG_had_civil_war_bop):
+    if sandbox_civil_war_ai_allowed():
+      if not has_war() and not has_civil_war():
+        sandbox_afg_bop_fire_payload()
+        custom_effect_tooltip(r56_newline)
+      custom_effect_tooltip(AFG_if_at_war_effect)
+      $sandbox_log_cw_event(AFG_total_government_influence)
+    if sandbox_civil_war_ai_blocked():
+      set_country_flag(sandbox_afg_bop_deferred)
+      $sandbox_log_cw_defer(AFG_total_government_influence)
+
+
+# AFG range on_deactivate (common/bop/AFG.include). A deferral still waiting when
+# the BoP range ends is dropped: log cw_drop, then clear the flag.
+sandbox_afg_bop_on_deactivate():
+  if has_country_flag(sandbox_afg_bop_deferred):
+    $sandbox_log_cw_focus(cw_drop, AFG_total_government_influence)
+  clear_country_flag(sandbox_afg_bop_deferred)
+
+
+# AFG BoP retry (weekly, AFG scope). While still capped it logs cw_defer and keeps
+# the flag. Once the cap clears it clears the flag first, then runs the vanilla
+# payload once, only if the BoP state still holds (sandbox_afg_bop_cw_fuse_ready:
+# range live, NOT fascism, NOT flag, no civil war, no war). If the state has gone,
+# the fuse is dropped: the flag is cleared, no payload fires, and cw_drop is logged.
+sandbox_retry_afg_bop_civil_war_fuse():
+  if original_tag(AFG) and has_country_flag(sandbox_afg_bop_deferred):
+    if sandbox_civil_war_ai_blocked():
+      $sandbox_log_cw_defer(AFG_total_government_influence)
+    else:
+      clear_country_flag(sandbox_afg_bop_deferred)
+      if sandbox_afg_bop_cw_fuse_ready():
+        sandbox_afg_bop_fire_payload()
+        $sandbox_log_cw_event(AFG_total_government_influence)
+      else:
+        $sandbox_log_cw_focus(cw_drop, AFG_total_government_influence)
+
+
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
 # common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all
 # four unconditionally, so both must exist even when empty.
 sandbox_arc_on_weekly():
-  pass
+  sandbox_retry_aus_heimwehr_fuse()
+  sandbox_retry_afg70_fuse()
+  sandbox_retry_afg_bop_civil_war_fuse()
 
 # The vanilla tick chain ends at USA; this mod has no extra host.
 sandbox_arc_tick_hosts():
@@ -38,11 +162,19 @@ sandbox_arc_tick_hosts():
 
 # Mod-specific mission ids for the shared weekly cap delay. The core loop
 # (sandbox_delay_capped_cw_missions) keeps only ids that exist in vanilla;
-# this mod has none to add (docs/gdd/Civil Wars.md).
+# these are the Rt56 mission ids whose timeout starts a civil war on an AI
+# path (docs/gdd/Civil Wars.md, Pattern C).
 sandbox_delay_capped_cw_missions_mod():
   # Vanilla-only ids: r56 replaces the POL sanation decisions.
   $sandbox_delay_mission_if_capped(POL_sanation_left_irritation)
   $sandbox_delay_mission_if_capped(POL_sanation_right_irritation)
+  # Rt56 uprising / internal-crisis missions (timeout_effect starts the war).
+  $sandbox_delay_mission_if_capped(POL_bop_impending_sanation_left_uprising)
+  $sandbox_delay_mission_if_capped(POL_bop_impending_sanation_right_uprising)
+  $sandbox_delay_mission_if_capped(AFG_the_internal_crisis_mission)
+  $sandbox_delay_mission_if_capped(EGY_impending_nationalist_uprising)
+  $sandbox_delay_mission_if_capped(LIT_communist_revolution_uprising_mission)
+  $sandbox_delay_mission_if_capped(r56_CHL_nationist_uprising_1)
 
 sandbox_pick_scenario():
   gen_nazi_germany_scenario_pin()

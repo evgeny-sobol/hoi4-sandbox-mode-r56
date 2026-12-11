@@ -583,35 +583,35 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPA_save_the_alcazar]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_martyrdom_for_primo_de_rivera]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_caudillo_of_spain]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_extol_the_martyrs_of_the_war]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_consolidate_the_north]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_mic_modifier()
 
   focus[id = SPA_foment_a_carlist_split]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_a_methodical_approach]:
@@ -650,13 +650,13 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPA_banish_the_party_leaders]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_fuse_the_parties]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_join_the_allies]:
@@ -1111,8 +1111,8 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPA_naval_equipment]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPA_rebuild_the_battlefleet]:
@@ -1758,8 +1758,8 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPR_naval_design_bureau]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPR_maintain_the_second_republic]:
@@ -1951,8 +1951,8 @@ focus_tree[id = spanish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SPR_naval_equipment]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = SPR_expand_the_naval_academy]:

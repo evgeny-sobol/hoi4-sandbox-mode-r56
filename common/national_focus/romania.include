@@ -1400,3 +1400,13 @@ focus_tree[id = romanian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = romanian_focus]:
+  # rt56.rom_general_election.5
+  focus[id = ROM_the_romanian_civil_war]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(ROM_the_romanian_civil_war)

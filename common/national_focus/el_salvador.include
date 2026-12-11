@@ -152,7 +152,19 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_mic_modifier()
 
+  focus[id = ELS_expand_the_maestranza]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
   focus[id = ELS_technical_schools]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_national_geological_survey]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -164,7 +176,21 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_mic_modifier()
 
+  focus[id = ELS_national_fuel_reserve]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
   focus[id = ELS_cement_works]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_national_steel_mill]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -257,6 +283,11 @@ focus_tree[id = el_salvador_focus]:
     +available:
       is_liberal_leader(no)
 
+  focus[id = ELS_the_pro_patria_party]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = ELS_stabilise_coffee_economy]:
     ai_will_do:
       +modifier:
@@ -305,6 +336,79 @@ focus_tree[id = el_salvador_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(3)
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_dismiss_the_german_director]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_proclaimed_list]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_coffee_for_the_allies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_intern_the_axis_nationals]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_sell_to_all_buyers]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_guard_our_own_waters]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_the_caudillos_accord]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_cooperation_modifier($PREV)
+      +modifier:
+        factor(0)
+        $PREV in rivals[]
+        is_sandbox_mode_on()
+    +available:
+      $not_rival_of_PREV($PREV)
+
+  focus[id = ELS_guarantee_our_neighbors]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_german_military_academy]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_aski_mark_trade]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_coffee_for_tokyo]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
       +modifier:
         $ai_mic_modifier()
 
@@ -625,6 +729,102 @@ focus_tree[id = el_salvador_focus]:
     +available:
       $HON->can_PREV_get_wargoal_on_THIS()
 
+  focus[id = ELS_the_isthmian_new_order]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($PREV)
+      +modifier:
+        $ai_rivalry_modifier($PREV)
+      +modifier:
+        $ai_betrayal_modifier_vs($PREV)
+    +available:
+      $PREV->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_soviet_scientific_cooperation]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_a_republic_among_nations]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_inter_american_coffee_agreement]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_stand_with_the_united_states]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_american_military_mission]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_hemispheric_defense_sites]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_join_the_allies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_destroyers_for_the_coffee_convoys]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_lend_lease_for_el_salvador]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_salvadoran_way]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_a_citizen_army]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_trade_with_all_nations]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_the_democratic_league_of_the_americas]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_invite_the_caribbean_democracies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_invite_the_south_american_democracies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = ELS_against_the_dictators]:
     ai_will_do:
       +modifier:
@@ -672,6 +872,38 @@ focus_tree[id = el_salvador_focus]:
     +available:
       $PREV->can_PREV_get_wargoal_on_THIS()
 
+  focus[id = ELS_appeal_to_moscow]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_bases_for_the_red_fleet]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_soviet_air_bases]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_comintern_outpost_in_the_americas]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_gifts_for_the_motherland]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_spearhead_of_the_comintern]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = ELS_the_caribbean_revolution]:
     ai_will_do:
       +modifier:
@@ -686,6 +918,51 @@ focus_tree[id = el_salvador_focus]:
         $ai_betrayal_modifier_vs($PREV)
     +available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_revolution_in_colombia]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($COL)
+      +modifier:
+        $ai_rivalry_modifier($COL)
+      +modifier:
+        $ai_betrayal_modifier_vs($COL)
+    +available:
+      $COL->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_revolution_in_venezuela]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($VEN)
+      +modifier:
+        $ai_rivalry_modifier($VEN)
+      +modifier:
+        $ai_betrayal_modifier_vs($VEN)
+    +available:
+      $VEN->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_revolution_in_brazil]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($BRA)
+      +modifier:
+        $ai_rivalry_modifier($BRA)
+      +modifier:
+        $ai_betrayal_modifier_vs($BRA)
+    +available:
+      $BRA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ELS_revolution_in_mexico]:
     ai_will_do:
@@ -724,6 +1001,11 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $root_modifier()
 
+  focus[id = ELS_welcome_european_refugees]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = ELS_the_peso_centroamericano]:
     ai_will_do:
       +modifier:
@@ -740,6 +1022,28 @@ focus_tree[id = el_salvador_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+  focus[id = ELS_atomic_research_program]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_central_american_intelligence_agency]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_bank_of_central_america]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_central_american_state_companies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
 
   focus[id = ELS_beyond_coffee]:
     ai_will_do:
@@ -818,6 +1122,199 @@ focus_tree[id = el_salvador_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ELS_costa_rican_bauxite]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_federal_armed_forces]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_federal_conscription_law]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_guard_the_frontiers]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_army_of_the_five_republics]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_federal_navy]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_ports_on_two_oceans]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_establish_a_naval_headquarters]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_light_carriers]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_federal_marine_corps]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_federal_air_force]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_defend_our_skies]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_patrol_the_caribbean]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_federal_bomber_fleet]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_our_place_in_the_americas]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_good_neighbors]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_good_neighbor_treaty]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_mic_modifier()
+
+  focus[id = ELS_the_pan_american_conference]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_caribbean_league]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_guardians_of_the_hemisphere]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_isthmian_hegemony]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_reclaim_the_soconusco]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($PREV)
+      +modifier:
+        $ai_rivalry_modifier($PREV)
+      +modifier:
+        $ai_betrayal_modifier_vs($PREV)
+    available:
+      $PREV->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_mastery_of_the_caribbean]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_antagonism_modifier($PREV)
+      +modifier:
+        $ai_rivalry_modifier($PREV)
+      +modifier:
+        $ai_betrayal_modifier_vs($PREV)
+    available:
+      $PREV->can_PREV_get_wargoal_on_THIS()
+
+  focus[id = ELS_integrate_the_conquests]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_workers_of_the_americas]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_caribbean_bureau]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_african_bureau]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_south_american_bureau]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_north_american_bureau]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_exporting_the_revolution]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_hour_of_revolution]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_arms_for_the_comrades]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_the_revolutionary_front_of_the_americas]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = ELS_beacon_of_the_americas]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

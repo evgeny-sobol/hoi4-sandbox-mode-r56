@@ -1,0 +1,6 @@
+# Pattern D: MPL_syria_peace starts a civil war.
+MPL_syria_war_category:
+  MPL_syria_peace:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

@@ -1,0 +1,10 @@
+# Pattern D: the two Saudi rebellion decisions start civil wars.
+SAU_east_destabilized:
+  SAU_rebellion_in_yemen:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()
+  SAU_rebellion_in_oman:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

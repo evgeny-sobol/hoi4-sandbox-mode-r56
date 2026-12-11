@@ -1,0 +1,14 @@
+# Pattern D: the Palestinian uprising decisions start civil wars. The
+# islamist-resistance decision has no ai_will_do (AI weight defaults on), so
+# its block is created here.
+PAL_containing_husseinism:
+  PAL_islamist_resistance:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()
+
+PAL_islamist_uprising_category:
+  PAL_ignite_civilwar:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

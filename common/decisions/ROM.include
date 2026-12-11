@@ -1,0 +1,7 @@
+# Pattern D: ROM_the_iron_guard_insurrection starts a civil war. The vanilla
+# decision has no ai_will_do (AI weight defaults on), so the block is created.
+ROM_the_iron_guard_threat_category:
+  ROM_the_iron_guard_insurrection:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_decision_cap()

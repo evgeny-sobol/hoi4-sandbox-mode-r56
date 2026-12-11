@@ -63,7 +63,6 @@ $RECYCLE.BIN/
 !common/ai_strategy_plans/AUS_alternate_strategy_plan.txt
 !common/ai_strategy_plans/AUS_historical_strategy_plan.txt
 !common/ai_strategy_plans/BLT_alternate_strategy_plan.txt
-!common/ai_strategy_plans/CHI_sea_alternative_strategy_plan.txt
 !common/ai_strategy_plans/CZE_mun_alternate_strategy_plan.txt
 !common/ai_strategy_plans/CZE_mun_historical_strategy_plan.txt
 !common/ai_strategy_plans/HOL_TAOG_alternate_strategy_plan.txt
@@ -86,3 +85,10 @@ $RECYCLE.BIN/
 !common/ai_strategy_plans/SPC_alternate_strategy_plan.txt
 !common/ai_strategy_plans/SPD_alternate_strategy_plan.txt
 !common/ai_strategy_plans/SPD_historical_strategy_plan.txt
+
+# Vanilla 1.20.2 files that Rt56 does not override (descriptor replace_path covers
+# history/states and map/strategicregions only): the base game loads them, so the
+# sandbox-gated copies are hand-kept, compiled against the vanilla install.
+!common/ai_strategy_plans/ROM_TTBE_alternate_strategy_plans.txt
+!common/ai_strategy_plans/ROM_TTBE_historical_strategy_plan.txt
+!common/national_focus/romania_ttbe.txt

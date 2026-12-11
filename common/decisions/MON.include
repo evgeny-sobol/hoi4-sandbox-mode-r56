@@ -1,0 +1,12 @@
+# Pattern D: the Mongolian uprising and liberation decisions start civil wars.
+MON_a_puppet_republic:
+  MON_launch_an_uprising:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()
+
+MON_central_asian_diplomacy:
+  MON_liberate_country:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

@@ -32,10 +32,10 @@ focus_tree[id = eth_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ETH_black_lions]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $root_modifier()
 
   focus[id = ETH_regimental_system]:
@@ -218,8 +218,8 @@ focus_tree[id = eth_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ETH_demand_summit]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = ETH_r56_rebuilding_the_country]:
@@ -233,10 +233,10 @@ focus_tree[id = eth_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ETH_diplomatic_legitimacy]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = ETH_red_sea_focus]:

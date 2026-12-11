@@ -1193,3 +1193,13 @@ focus_tree[id = lithuania_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = lithuania_focus]:
+  # lithuania.109
+  focus[id = LIT_vote_on_monarchy]:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(LIT_vote_on_monarchy)

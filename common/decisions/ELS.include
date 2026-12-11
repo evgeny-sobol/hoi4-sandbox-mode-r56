@@ -1,0 +1,5 @@
+ELS_hour_of_revolution_category:
+  ELS_ignite_the_revolution:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

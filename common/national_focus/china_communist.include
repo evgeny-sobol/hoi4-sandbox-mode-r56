@@ -30,16 +30,16 @@ focus_tree[id = china_communist_focus]:
       $SHX->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PRC_crush_xueliangs_army_r56]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_war_support_modifier()
-      modifier:
+      +modifier:
         $ai_antagonism_modifier($XIC)
-      modifier:
+      +modifier:
         $ai_rivalry_modifier($XIC)
-      modifier:
+      +modifier:
         $ai_betrayal_modifier_vs($XIC)
     available:
       $XIC->can_PREV_get_wargoal_on_THIS()

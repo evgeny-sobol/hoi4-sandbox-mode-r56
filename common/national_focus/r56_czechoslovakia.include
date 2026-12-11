@@ -137,8 +137,8 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_mic_modifier()
 
   focus[id = CZE_R56_nuclear_physics_institute]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_R56_rocket_research]:
@@ -602,18 +602,18 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_soviet_intelligence]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_uranium_for_soviets]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_soviet_treaties]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_acquire_access_for_soviets]:
@@ -627,13 +627,13 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_invite_yugoslavia]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_invite_romania]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_hungary_intervention]:
@@ -672,20 +672,20 @@ focus_tree[id = czechoslovakian_focus_r56]:
       $GER->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_czechoslovak_government_reform]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $root_modifier()
 
   focus[id = CZE_extend_military_service]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_sokol_movement]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_empower_internationalism]:
@@ -699,13 +699,13 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_democratic_reforms]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_boycott_press_law]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_collectivize_key_industries]:
@@ -714,42 +714,42 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_state_defense_guard]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_national_unity_government]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_sudetenland_autonomy]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_levy_liechtenstein_properties]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_partial_mobilization]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_mic_modifier()
 
   focus[id = CZE_military_coup]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
-      modifier:
+      +modifier:
         $ai_high_tyranny_tilt()
 
   focus[id = CZE_zaolzie_for_alliance]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_together_against_berlin]:
@@ -788,8 +788,8 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_petition_league_of_nations]:
-    +ai_will_do:
-      modifier:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = CZE_join_allies]:
@@ -818,11 +818,6 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_currency_reform]:
-    +ai_will_do:
-      modifier:
-        $ai_sandbox_modifier()
-
-  focus[id = CZE_handle_the_communist_power_grab]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -863,6 +858,18 @@ focus_tree[id = czechoslovakian_focus_r56]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_faction_research_exchange]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = czechoslovakian_focus_r56]:
+  # cold_war.6
+  focus[id = CZE_handle_the_communist_power_grab]:
     +ai_will_do:
       modifier:
+        $ai_civil_war_ignition_modifier()
+      modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(CZE_handle_the_communist_power_grab)

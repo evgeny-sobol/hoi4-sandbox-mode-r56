@@ -1797,13 +1797,6 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_mic_modifier()
 
-  focus[id = ITA_request_civil_war_support]:
-    +ai_will_do:
-      modifier:
-        $ai_sandbox_modifier()
-      modifier:
-        $ai_mic_modifier()
-
   focus[id = ITA_setting_course]:
     +ai_will_do:
       modifier:
@@ -3227,3 +3220,17 @@ focus_tree[id = italian_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+
+# Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
+focus_tree[id = italian_focus]:
+  # cold_war.46 -> cold_war.47
+  focus[id = ITA_request_civil_war_support]:
+    +ai_will_do:
+      modifier:
+        $ai_civil_war_ignition_modifier()
+      modifier:
+        $ai_sandbox_modifier()
+      modifier:
+        $ai_mic_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(ITA_request_civil_war_support)

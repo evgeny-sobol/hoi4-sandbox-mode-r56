@@ -1,0 +1,10 @@
+# Pattern D: the government-in-exile decisions start a civil war (one each).
+HUN_bernadotte_dynastic_ties_decision_category:
+  HUN_form_swedish_democratic_government_in_exile:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()
+  SWE_form_hungarian_democratic_government_in_exile:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

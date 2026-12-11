@@ -1,0 +1,7 @@
+# Pattern D: the national-government decision starts a civil war in ROOT
+# (start_civil_war x3). AI weight 0 while capped / cooling.
+fate_of_georgia_category:
+  GEO_establish_national_georgian_government:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()
