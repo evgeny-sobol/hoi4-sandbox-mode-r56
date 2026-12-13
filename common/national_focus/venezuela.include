@@ -635,6 +635,10 @@ focus_tree[id = venezuela_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(VEN_rebellion)
 
   focus[id = VEN_cult_of_creole]:
     ai_will_do:

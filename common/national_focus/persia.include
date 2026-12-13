@@ -1073,6 +1073,8 @@ focus_tree[id = persian_focus_tree]:
         f = (mtth:monarchy_factor) / (3 * mtth:monarchy_factor) * 3
         factor(f)
         is_sandbox_mode_on()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(PER_revive_old_ways)
 

@@ -1,3 +1,16 @@
+v0.5.3:
+* fix: the scenario was not actually random - a script error pinned the draw to the first arc that qualified, so every session (and every repick) got the same one; arcs are drawn evenly again
+* fix: the civil-war limit was missing from the vanilla civil wars this version still runs - in France, Germany, Britain, the USA, Sweden, Bulgaria, Yugoslavia, India, the Netherlands, Poland, Japan, Indonesia, Argentina, Chile, Austria, Ethiopia, Estonia, Lithuania and Italy, plus the generic low-stability civil wars; they respect it now, as in the vanilla version of the mod
+* fix: the Israeli and Palestinian uprisings, the Mandate's Syrian peace mission, Romania's Iron Guard insurrection, Japan's invasion of Mengkukuo and Estonia's Vaps crackdown wait for a free slot when their mission runs out, instead of breaking out over the limit
+* fix: Austria's Bundeslaender civil war, which breaks out when Austria is at war with Germany or sits in its faction, now respects the civil-war limit and waits for a free slot
+* fix: the waiting Austrian Heimwehr crisis and the Afghan civil wars could not clear their waiting state because of a script error; they clear it again once they break out or are no longer needed
+* fix: with the old Soviet focus tree game rule, the Trotskyist civil wars that follow a skipped Great Purge respect the civil-war limit, and the AI takes the Great Purge at a quarter of its weight, like every other focus that starts a civil war
+* fix: the Spanish Civil War is no longer held back by the civil-war limit or the cool-down between civil wars - they could push it from 1936 into 1937, and then it broke out over the limit anyway through the plot missions. Spain's war of 1936 now breaks out on its own schedule, and it still takes a slot once it starts
+* fix: the Mandate of Palestine's collapse, which releases Israel and Palestine at war with each other, slipped past the civil-war limit; it now waits for a free slot and breaks out once one frees up
+* fix: Egypt's Sudanese agitation mission waits for a free slot instead of starting the war with Sudan over the limit, and while the limit is full the AI settles the Sudanese crisis peacefully instead of going to war
+* fix: 23 focuses that start a civil war - in Argentina, Britain, Ethiopia, Germany, Greece, Italy, Japan, Lithuania, Norway, Persia, Portugal, the Soviet Union, Spain, Turkey and Venezuela, among them Italy's Defy the Duce, Turkey's Traditionalize the Ataturk Legacy and Venezuela's Second Alvarado Rebellion - ran at full weight; the AI now takes them at a quarter of its weight, like every other focus that starts a civil war
+* fix: the civil-war limit no longer checks two Polish Sanation decisions that Road to 56 removed, which wrote an error to the log every week
+
 v0.5.2:
 * feat: the mod now runs on the 7 December Road to 56 release and on Hearts of Iron IV 1.20.2
 * fix: Britain would have stayed on its focus tree from before that release - the update removed 21 British focuses the sandbox weighting file still pointed at, so the mod kept exporting the old tree. Britain now plays the patched tree, and its 13 new focuses weigh the sandbox way

@@ -67,7 +67,7 @@ sandbox_retry_aus_heimwehr_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(austria.104)
     else:
-      clear_country_flag(sandbox_aus_heimwehr_deferred)
+      clr_country_flag(sandbox_aus_heimwehr_deferred)
       country_event(austria.104)
 
 
@@ -76,7 +76,7 @@ sandbox_retry_aus_heimwehr_fuse():
 sandbox_aus_heimwehr_on_deactivate():
   if has_country_flag(sandbox_aus_heimwehr_deferred):
     $sandbox_log_cw_focus(cw_drop, austria.104)
-  clear_country_flag(sandbox_aus_heimwehr_deferred)
+  clr_country_flag(sandbox_aus_heimwehr_deferred)
 
 
 # PER: AFG_march_on_tehran timeout sets sandbox_afg70_deferred (r56_AFG.include).
@@ -85,7 +85,7 @@ sandbox_retry_afg70_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(r56_afghanistan.70)
     else:
-      clear_country_flag(sandbox_afg70_deferred)
+      clr_country_flag(sandbox_afg70_deferred)
       country_event:
         id(r56_afghanistan.70)
         hours(3)
@@ -126,7 +126,7 @@ sandbox_afg_bop_on_activate():
 sandbox_afg_bop_on_deactivate():
   if has_country_flag(sandbox_afg_bop_deferred):
     $sandbox_log_cw_focus(cw_drop, AFG_total_government_influence)
-  clear_country_flag(sandbox_afg_bop_deferred)
+  clr_country_flag(sandbox_afg_bop_deferred)
 
 
 # AFG BoP retry (weekly, AFG scope). While still capped it logs cw_defer and keeps
@@ -139,12 +139,52 @@ sandbox_retry_afg_bop_civil_war_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(AFG_total_government_influence)
     else:
-      clear_country_flag(sandbox_afg_bop_deferred)
+      clr_country_flag(sandbox_afg_bop_deferred)
       if sandbox_afg_bop_cw_fuse_ready():
         sandbox_afg_bop_fire_payload()
         $sandbox_log_cw_event(AFG_total_government_influence)
       else:
         $sandbox_log_cw_focus(cw_drop, AFG_total_government_influence)
+
+
+# MPL collapse (Rt56 only; docs/gdd/Civil Wars.md, Pattern C). The option of
+# mandate_palestine.510 (events/mandate_of_palestine.include) calls
+# sandbox_mpl_collapse_on_510 in place of its vanilla if/else. The payload
+# releases ISR and PAL and starts their war with add_civil_war_target, so the
+# collapse takes two civil-war slots (PAL and ISR are distinct original tags).
+# The gate is the usual one, with no headroom for the second slot: a collapse
+# that starts one below the cap ends one above it, which is accepted. While the
+# civil-war AI is capped the option sets sandbox_mpl_collapse_deferred and logs
+# cw_defer. The allowed branch clears the flag, so a chain that runs twice never
+# leaves a stale deferral behind. Outside sandbox mode
+# sandbox_civil_war_ai_allowed() is true, so this is the vanilla payload.
+sandbox_mpl_collapse_fire_payload():
+  if has_country_flag(MPL_trigger_collapse_PAL):
+    MPL_trigger_collapse_PAL()
+  else:
+    MPL_trigger_collapse_ISR()
+
+sandbox_mpl_collapse_on_510():
+  if sandbox_civil_war_ai_blocked():
+    set_country_flag(sandbox_mpl_collapse_deferred)
+    $sandbox_log_cw_defer(mandate_palestine.510)
+  else:
+    clr_country_flag(sandbox_mpl_collapse_deferred)
+    sandbox_mpl_collapse_fire_payload()
+    $sandbox_log_cw_event(mandate_palestine.510)
+
+
+# MPL collapse retry (weekly, MPL scope). While still capped it logs cw_defer and
+# keeps the flag. Once the cap clears it clears the flag first, then runs the
+# vanilla payload once.
+sandbox_retry_mpl_collapse_fuse():
+  if original_tag(MPL) and has_country_flag(sandbox_mpl_collapse_deferred):
+    if sandbox_civil_war_ai_blocked():
+      $sandbox_log_cw_defer(mandate_palestine.510)
+    else:
+      clr_country_flag(sandbox_mpl_collapse_deferred)
+      sandbox_mpl_collapse_fire_payload()
+      $sandbox_log_cw_event(mandate_palestine.510)
 
 
 # Hand-written arc hooks for the shared on_actions skeleton. The two
@@ -155,6 +195,7 @@ sandbox_arc_on_weekly():
   sandbox_retry_aus_heimwehr_fuse()
   sandbox_retry_afg70_fuse()
   sandbox_retry_afg_bop_civil_war_fuse()
+  sandbox_retry_mpl_collapse_fuse()
 
 # The vanilla tick chain ends at USA; this mod has no extra host.
 sandbox_arc_tick_hosts():
@@ -165,16 +206,26 @@ sandbox_arc_tick_hosts():
 # these are the Rt56 mission ids whose timeout starts a civil war on an AI
 # path (docs/gdd/Civil Wars.md, Pattern C).
 sandbox_delay_capped_cw_missions_mod():
-  # Vanilla-only ids: r56 replaces the POL sanation decisions.
-  $sandbox_delay_mission_if_capped(POL_sanation_left_irritation)
-  $sandbox_delay_mission_if_capped(POL_sanation_right_irritation)
   # Rt56 uprising / internal-crisis missions (timeout_effect starts the war).
   $sandbox_delay_mission_if_capped(POL_bop_impending_sanation_left_uprising)
   $sandbox_delay_mission_if_capped(POL_bop_impending_sanation_right_uprising)
   $sandbox_delay_mission_if_capped(AFG_the_internal_crisis_mission)
   $sandbox_delay_mission_if_capped(EGY_impending_nationalist_uprising)
+  # Re-arming mission: its timeout runs EGY_calculate_sudanese_separatism, which
+  # starts the EGY vs SUD war with add_civil_war_target once Sudan is ready.
+  $sandbox_delay_mission_if_capped(EGY_sudanese_agitation)
   $sandbox_delay_mission_if_capped(LIT_communist_revolution_uprising_mission)
   $sandbox_delay_mission_if_capped(r56_CHL_nationist_uprising_1)
+  # Missions whose timeout starts the war. Their decisions also carry the
+  # ai_will_do cap (Pattern D), but that only gates the moment the AI selects
+  # the mission (or nothing, when it has an activation block); the timeout
+  # fires months later whatever the cap says, so it is delayed here too.
+  $sandbox_delay_mission_if_capped(ISR_impending_uprising)
+  $sandbox_delay_mission_if_capped(ISR_window_of_oppertunity)
+  $sandbox_delay_mission_if_capped(PAL_islamist_resistance)
+  $sandbox_delay_mission_if_capped(MPL_syria_peace)
+  $sandbox_delay_mission_if_capped(ROM_the_iron_guard_insurrection)
+  $sandbox_delay_mission_if_capped(MEN_imminent_japanese_invasion)
 
 sandbox_pick_scenario():
   gen_nazi_germany_scenario_pin()
@@ -197,8 +248,13 @@ sandbox_pick_scenario():
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
-      eligible_max = eligible[].size() - 1
-      roll = randi(0, eligible_max)
+      # No inline math on the array size: `{ value = eligible^num subtract = 1 }`
+      # failed to parse in the engine ("Errors occurred while reading math
+      # expression defaulting to 0"), so the roll bounds fell back to 0. Copy
+      # the size into a plain temp variable first (vanilla form), then roll.
+      eligible_last = eligible[].size()
+      eligible_last -= 1
+      roll = randi(0, eligible_last)
       global.&sandbox_scenario = eligible[roll]
   global.&sandbox_scenario_phase = 0
   global.&sandbox_scenario_civil_war_months = 0
@@ -284,8 +340,9 @@ sandbox_scenario_maybe_repick():
     else:
       # Roll like the initial pick (docs/gdd/Scenarios.md "Selection": random
       # repicks). Taking eligible[0] walked the arcs in ascending id order.
-      repick_max = eligible[].size() - 1
-      repick_roll = randi(0, repick_max)
+      repick_last = eligible[].size()
+      repick_last -= 1
+      repick_roll = randi(0, repick_last)
       global.&sandbox_scenario = eligible[repick_roll]
       global.&sandbox_scenario_phase = 0
       global.&sandbox_scenario_civil_war_months = 0

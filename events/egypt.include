@@ -1,0 +1,14 @@
+# Pattern B at the Sudanese independence vote (Rt56 only). egypt.39 is queued by
+# the EGY_election_day timeout. Options a and b release SUD in peace; option c
+# declares war on SUD and makes it a civil war with add_civil_war_target. The
+# event has no ai_chance, so option c gets one: base 1, and factor 0 while the
+# civil-war AI is blocked (cap or cooldown), which steers the AI to a peaceful
+# release. The player still sees all three options.
+country_event[id = egypt.39]:
+  option[name = egypt.39.c]:
+    +ai_chance:
+      base(1)
+      modifier:
+        factor(0)
+        sandbox_civil_war_ai_blocked()
+    $sandbox_log_cw_event(egypt.39.c)

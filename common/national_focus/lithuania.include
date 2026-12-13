@@ -550,8 +550,12 @@ focus_tree[id = lithuania_tree]:
         $ai_rivalry_modifier($POL)
       +modifier:
         $ai_betrayal_modifier_vs($POL)
+      +modifier:
+        $ai_civil_war_ignition_modifier()
     available:
       $POL->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      $sandbox_log_cw_ignition(LIT_king_of_poland)
 
   focus[id = LIT_POL_union]:
     ai_will_do:

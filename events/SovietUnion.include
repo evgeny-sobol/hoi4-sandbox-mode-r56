@@ -1,0 +1,25 @@
+# Old Soviet tree only (game rule SOV_focus_tree_selection = OLD_TREE; the
+# default STANDARD_TREE never sets sov_old_focus_tree, so none of this fires).
+#
+# soviet.48 is a pulse event: an old-tree SOV that has not done
+# SOV_great_purge gets it once NSB_news.200 has set
+# SOV_fourth_international_fired (date-driven). Option a queues soviet.49,
+# option b soviet.28; both are pulse events whose only option runs
+# start_civil_war. No focus starts this path, so the cap goes into their
+# triggers (Pattern A): a pulse event re-checks its trigger, so while the AI is
+# capped it waits and fires once a slot opens.
+#
+# soviet.50 / .51 / .52 follow SOV_great_purge (SOV_purged_1..3) and stay
+# ungated: the focus carries the ignition tag (common/national_focus/soviet_old).
+
+country_event[id = soviet.28]:
+  trigger:
+    sandbox_civil_war_ai_allowed()
+  +immediate:
+    $sandbox_log_cw_event(soviet.28)
+
+country_event[id = soviet.49]:
+  trigger:
+    sandbox_civil_war_ai_allowed()
+  +immediate:
+    $sandbox_log_cw_event(soviet.49)

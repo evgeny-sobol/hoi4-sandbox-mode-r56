@@ -368,14 +368,21 @@ focus_tree[id = soviet_focus_old]:
       modifier:
         $ai_sandbox_modifier()
 
+  # Unless every purge is carried out (SOV_purged_4), completion sets
+  # SOV_purged_1..3, and soviet.50 / .51 / .52 (pulse, MTTH 90 days) start the
+  # Trotskyist civil war. Focus-started chain: tagged, not gated.
   focus[id = SOV_great_purge]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $root_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
     available:
       is_liberal_leader(no)
+    completion_reward:
+      $sandbox_log_cw_ignition(SOV_great_purge)
 
   focus[id = SOV_stalin_constitution]:
     ai_will_do:
