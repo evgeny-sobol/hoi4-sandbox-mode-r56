@@ -1,3 +1,8 @@
+v0.6.0:
+* feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted
+* feat: scenario aggressors actively build up their army and military industry from the start of their arc whenever their coalition falls short of surpassing their strongest target's coalition
+* feat: scenario aggressors hold back from declaring war on any target whose coalition outmatches them (including Honor-aware handling of overlapping allies and guarantors), gradually relaxing the threshold during the peak window and backing down as deterred if they still cannot match any live target by the end of peak
+
 v0.5.3:
 * fix: the scenario was not actually random - a script error pinned the draw to the first arc that qualified, so every session (and every repick) got the same one; arcs are drawn evenly again
 * fix: the civil-war limit was missing from the vanilla civil wars this version still runs - in France, Germany, Britain, the USA, Sweden, Bulgaria, Yugoslavia, India, the Netherlands, Poland, Japan, Indonesia, Argentina, Chile, Austria, Ethiopia, Estonia, Lithuania and Italy, plus the generic low-stability civil wars; they respect it now, as in the vanilla version of the mod

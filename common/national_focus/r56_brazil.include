@@ -630,6 +630,10 @@ focus_tree[id = brazilian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ARG) + $opinion_factor($URG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ARG)
+        $force_assessment_target_into($URG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -695,6 +699,10 @@ focus_tree[id = brazilian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($PAR) + $opinion_factor($COL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($COL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

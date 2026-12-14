@@ -195,6 +195,12 @@ focus_tree[id = scotland_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($NIR) + $opinion_factor($PREV) + $opinion_factor($IRE) + $opinion_factor($WLS)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($NIR)
+        $force_assessment_target_into($PREV)
+        $force_assessment_target_into($IRE)
+        $force_assessment_target_into($WLS)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -222,6 +228,10 @@ focus_tree[id = scotland_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BRI) + $opinion_factor($PREV)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BRI)
+        $force_assessment_target_into($PREV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -217,6 +217,13 @@ focus_tree[id = pakistani_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($TMS) + $opinion_factor($UZB) + $opinion_factor($TAJ) + $opinion_factor($KYR) + $opinion_factor($KAZ)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($TMS)
+        $force_assessment_target_into($UZB)
+        $force_assessment_target_into($TAJ)
+        $force_assessment_target_into($KYR)
+        $force_assessment_target_into($KAZ)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

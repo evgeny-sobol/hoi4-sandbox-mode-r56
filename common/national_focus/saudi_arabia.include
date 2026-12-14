@@ -347,6 +347,10 @@ focus_tree[id = saudi_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($YEM) + $opinion_factor($OMA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($YEM)
+        $force_assessment_target_into($OMA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -436,6 +440,12 @@ focus_tree[id = saudi_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($ITA)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

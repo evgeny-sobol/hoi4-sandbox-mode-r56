@@ -334,6 +334,10 @@ focus_tree[id = r56_india]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAK) + $opinion_factor($BAN)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAK)
+        $force_assessment_target_into($BAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -1,5 +1,5 @@
 name="Sandbox Mode Overhaul for The Road to 56"
-version="0.5.3"
+version="0.6.0"
 dependencies={
 	"The Road to 56"
 }

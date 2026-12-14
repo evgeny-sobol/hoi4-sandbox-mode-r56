@@ -465,6 +465,10 @@ focus_tree[id = malaysia_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIA) + $opinion_factor($INS)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SIA)
+        $force_assessment_target_into($INS)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

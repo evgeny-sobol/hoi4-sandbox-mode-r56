@@ -1269,6 +1269,10 @@ focus_tree[id = r56_peru_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($DOM) + $opinion_factor($HAI)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($HAI)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -729,6 +729,10 @@ focus_tree[id = turkish_focus_r56]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SAU) + $opinion_factor($YEM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($YEM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -838,6 +842,12 @@ focus_tree[id = turkish_focus_r56]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ROM) + $opinion_factor($YUG) + $opinion_factor($SER) + $opinion_factor($BOS)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($SER)
+        $force_assessment_target_into($BOS)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1184,6 +1194,11 @@ focus_tree[id = turkish_focus_r56]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SAU) + $opinion_factor($YEM) + $opinion_factor($OMA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($YEM)
+        $force_assessment_target_into($OMA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
