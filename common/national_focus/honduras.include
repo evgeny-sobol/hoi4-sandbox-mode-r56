@@ -379,6 +379,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ECU) + $opinion_factor($COL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ECU)
+        $force_assessment_target_into($COL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -586,6 +590,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($MEX)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PREV)
+        $force_assessment_target_into($MEX)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -607,6 +615,11 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CUB) + $opinion_factor($DOM) + $opinion_factor($HAI)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($HAI)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -632,6 +645,11 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($COL) + $opinion_factor($VEN) + $opinion_factor($ECU)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($COL)
+        $force_assessment_target_into($VEN)
+        $force_assessment_target_into($ECU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -657,6 +675,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PRU) + $opinion_factor($BOL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PRU)
+        $force_assessment_target_into($BOL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -678,6 +700,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ARG) + $opinion_factor($CHL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ARG)
+        $force_assessment_target_into($CHL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -699,6 +725,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAR) + $opinion_factor($URG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($URG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -720,6 +750,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($BRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PREV)
+        $force_assessment_target_into($BRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -827,6 +861,11 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ITA) + $opinion_factor($JAP)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($JAP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1177,6 +1216,10 @@ focus_tree[id = hon_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($HAI) + $opinion_factor($DOM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($DOM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

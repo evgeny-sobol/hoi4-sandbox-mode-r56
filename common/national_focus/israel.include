@@ -1222,6 +1222,10 @@ focus_tree[id = israel_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($EGY) + $opinion_factor($PAL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($PAL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

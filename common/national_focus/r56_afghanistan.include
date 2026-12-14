@@ -1403,6 +1403,10 @@ focus_tree[id = r56_afghanistan_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ISR) + $opinion_factor($MPL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ISR)
+        $force_assessment_target_into($MPL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -316,6 +316,10 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($KHM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1545,6 +1549,10 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($KHM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1658,6 +1666,10 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($NXM) + $opinion_factor($GSM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1734,6 +1746,10 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CUG) + $opinion_factor($PREV)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($CUG)
+        $force_assessment_target_into($PREV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1849,6 +1865,14 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($XSM) + $opinion_factor($KHM) + $opinion_factor($SIK) + $opinion_factor($GSM) + $opinion_factor($NXM) + $opinion_factor($KUM)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($KUM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2084,6 +2108,11 @@ focus_tree[id = new_warlord_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAN) + $opinion_factor($MEN) + $opinion_factor($JAP)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($MAN)
+        $force_assessment_target_into($MEN)
+        $force_assessment_target_into($JAP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

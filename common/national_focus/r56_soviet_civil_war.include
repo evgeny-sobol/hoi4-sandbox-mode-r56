@@ -209,6 +209,10 @@ focus_tree[id = soviet_civil_war_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MON) + $opinion_factor($TAN)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -230,6 +234,10 @@ focus_tree[id = soviet_civil_war_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAN) + $opinion_factor($JAP)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MAN)
+        $force_assessment_target_into($JAP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -281,6 +289,10 @@ focus_tree[id = soviet_civil_war_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ROM) + $opinion_factor($MOL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($MOL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

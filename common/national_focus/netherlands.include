@@ -684,6 +684,10 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -798,6 +802,10 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($LUX)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($LUX)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -819,6 +827,11 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($SAF)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($SAF)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -971,6 +984,10 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($LUX)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($LUX)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -1002,6 +1019,11 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($USA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1212,6 +1234,10 @@ focus_tree[id = netherlands_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

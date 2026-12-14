@@ -35,6 +35,13 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ADU) + $opinion_factor($CNR) + $opinion_factor($CAT) + $opinion_factor($GLC) + $opinion_factor($NAV)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($ADU)
+        $force_assessment_target_into($CNR)
+        $force_assessment_target_into($CAT)
+        $force_assessment_target_into($GLC)
+        $force_assessment_target_into($NAV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -288,6 +295,10 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -309,6 +320,12 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($BRA) + $opinion_factor($MZB) + $opinion_factor($ANG) + $opinion_factor($GNB)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BRA)
+        $force_assessment_target_into($MZB)
+        $force_assessment_target_into($ANG)
+        $force_assessment_target_into($GNB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -376,6 +393,16 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ARG) + $opinion_factor($CHL) + $opinion_factor($PRU) + $opinion_factor($VEN) + $opinion_factor($COL) + $opinion_factor($BOL) + $opinion_factor($MEX) + $opinion_factor($USA)) / 8
+        $force_assessment_init()
+        $force_assessment_target_into($ARG)
+        $force_assessment_target_into($CHL)
+        $force_assessment_target_into($PRU)
+        $force_assessment_target_into($VEN)
+        $force_assessment_target_into($COL)
+        $force_assessment_target_into($BOL)
+        $force_assessment_target_into($MEX)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -1030,6 +1057,11 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($HOL) + $opinion_factor($BEL) + $opinion_factor($LUX)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($LUX)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -1079,6 +1111,11 @@ focus_tree[id = spanish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($USA) + $opinion_factor($PHI) + $opinion_factor($CUB)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($USA)
+        $force_assessment_target_into($PHI)
+        $force_assessment_target_into($CUB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
