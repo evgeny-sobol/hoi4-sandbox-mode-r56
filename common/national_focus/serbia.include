@@ -374,6 +374,11 @@ focus_tree[id = serbia_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BOS) + $opinion_factor($CRO) + $opinion_factor($SLV)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($BOS)
+        $force_assessment_target_into($CRO)
+        $force_assessment_target_into($SLV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -421,6 +426,12 @@ focus_tree[id = serbia_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAC) + $opinion_factor($CRO) + $opinion_factor($BOS) + $opinion_factor($SLV)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($MAC)
+        $force_assessment_target_into($CRO)
+        $force_assessment_target_into($BOS)
+        $force_assessment_target_into($SLV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

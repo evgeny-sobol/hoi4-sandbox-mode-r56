@@ -188,6 +188,10 @@ focus_tree[id = australia_taog_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($MAL) + $opinion_factor($BRM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MAL)
+        $force_assessment_target_into($BRM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -644,6 +648,10 @@ focus_tree[id = australia_taog_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SOL) + $opinion_factor($NZL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOL)
+        $force_assessment_target_into($NZL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -739,6 +747,10 @@ focus_tree[id = australia_taog_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SPD)
+        $force_assessment_target_into($SPR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

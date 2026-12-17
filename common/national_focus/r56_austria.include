@@ -1004,6 +1004,12 @@ focus_tree[id = austrian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($HUN) + $opinion_factor($CZE) + $opinion_factor($YUG) + $opinion_factor($SWI)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($SWI)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

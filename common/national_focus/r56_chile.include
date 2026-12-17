@@ -487,6 +487,11 @@ focus_tree[id = chile_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BOL) + $opinion_factor($PAR) + $opinion_factor($PRU)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($BOL)
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($PRU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -242,6 +242,11 @@ focus_tree[id = Iceland_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($NOR) + $opinion_factor($DEN) + $opinion_factor($SWE)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($SWE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

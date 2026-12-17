@@ -1005,6 +1005,10 @@ focus_tree[id = quebec_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($USA) + $opinion_factor($CSA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($USA)
+        $force_assessment_target_into($CSA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
