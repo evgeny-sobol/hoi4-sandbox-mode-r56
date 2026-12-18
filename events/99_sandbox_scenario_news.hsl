@@ -726,6 +726,45 @@ news_event:
   option:
     name(sandbox_news_53_a)
 
+# arabian_expansion: crises rung. A concentrates on the southern
+# frontier, B on the northern. Rt56-only numbering continues after
+# communist_britain's shared 52-54 range.
+news_event:
+  id(sandbox_news.67)
+  title(sandbox_news_67_t)
+  desc:
+    text(sandbox_news_67_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_67_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_67_a)
+
+# arabian_expansion: peak rung. A sends notes to Sanaa and Muscat,
+# B to Baghdad and Tehran.
+news_event:
+  id(sandbox_news.68)
+  title(sandbox_news_68_t)
+  desc:
+    text(sandbox_news_68_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_68_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_68_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -1094,3 +1133,22 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_54_a)
+
+# arabian_expansion: A closes with Sanaa and Muscat, B with Baghdad
+# and Tehran.
+news_event:
+  id(sandbox_news.69)
+  title(sandbox_news_69_t)
+  desc:
+    text(sandbox_news_69_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_69_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_69_a)

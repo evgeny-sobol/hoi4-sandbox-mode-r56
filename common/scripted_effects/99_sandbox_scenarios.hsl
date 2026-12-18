@@ -7,7 +7,7 @@
 #     12 communist_america, 13 kmt_china, 14 gran_colombia,
 #     15 greater_yugoslavia, 16 ottoman_restoration, 17 estado_novo,
 #     18 last_conspiracy, 19 romanov_russia, 20 communist_france,
-#     21 communist_britain
+#     21 communist_britain, 22 arabian_expansion
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -57,6 +57,8 @@ sandbox_set_targets():
     gen_communist_france_scenario_set_targets()
   if global.sandbox_scenario == 21:
     gen_communist_britain_scenario_set_targets()
+  if global.sandbox_scenario == 22:
+    gen_arabian_expansion_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -281,6 +283,7 @@ sandbox_pick_scenario():
   gen_romanov_russia_scenario_pin()
   gen_communist_france_scenario_pin()
   gen_communist_britain_scenario_pin()
+  gen_arabian_expansion_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -306,6 +309,7 @@ sandbox_pick_scenario():
     gen_romanov_russia_scenario_eligible()
     gen_communist_france_scenario_eligible()
     gen_communist_britain_scenario_eligible()
+    gen_arabian_expansion_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -345,6 +349,7 @@ sandbox_pick_scenario():
   gen_romanov_russia_scenario_roll_variant()
   gen_communist_france_scenario_roll_variant()
   gen_communist_britain_scenario_roll_variant()
+  gen_arabian_expansion_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -367,6 +372,7 @@ sandbox_pick_scenario():
   gen_romanov_russia_scenario_pick_log()
   gen_communist_france_scenario_pick_log()
   gen_communist_britain_scenario_pick_log()
+  gen_arabian_expansion_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -393,6 +399,7 @@ sandbox_scenario_log_variant():
   gen_romanov_russia_scenario_log_variant()
   gen_communist_france_scenario_log_variant()
   gen_communist_britain_scenario_log_variant()
+  gen_arabian_expansion_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -449,6 +456,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(20)
     if country_exists(ENG) and ENG->is_ai(yes) and 21 not in global.sandbox_derailed_arcs[] and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
       eligible[].add(21)
+    if country_exists(SAU) and SAU->is_ai(yes) and 22 not in global.sandbox_derailed_arcs[] and not SAU->has_war_with(YEM) and not SAU->has_war_with(OMA) and not SAU->has_war_with(IRQ) and not SAU->has_war_with(PER):
+      eligible[].add(22)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -503,6 +512,7 @@ sandbox_scenario_maybe_repick():
       gen_romanov_russia_scenario_roll_variant()
       gen_communist_france_scenario_roll_variant()
       gen_communist_britain_scenario_roll_variant()
+      gen_arabian_expansion_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -565,6 +575,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 21:
         $sandbox_log_sc(sc_repick, communist_britain)
         $sandbox_log_sc(sc_pick, communist_britain)
+      if global.sandbox_scenario == 22:
+        $sandbox_log_sc(sc_repick, arabian_expansion)
+        $sandbox_log_sc(sc_pick, arabian_expansion)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -612,6 +625,8 @@ sandbox_seed_actors():
     gen_communist_france_scenario_seed()
   if global.sandbox_scenario == 21:
     gen_communist_britain_scenario_seed()
+  if global.sandbox_scenario == 22:
+    gen_arabian_expansion_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -668,6 +683,7 @@ sandbox_scenario_tick():
   gen_romanov_russia_scenario_tick()
   gen_communist_france_scenario_tick()
   gen_communist_britain_scenario_tick()
+  gen_arabian_expansion_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -2027,6 +2043,78 @@ sandbox_fire_communist_britain_peak():
         id(sandbox_news.53)
       sandbox_select_communist_britain_joiners()
 
+# Crises phase for arabian_expansion: provocation lands on the
+# aggressor's desk. The variant picks the frontier: A presses Sanaa,
+# B presses Baghdad, so a variant whose own lead target is gone
+# raises no crisis instead of the other variant's. The world
+# broadcast rides the rung and fires once either way.
+sandbox_fire_arabian_expansion_crises():
+  if global.sandbox_scenario == 22 and global.sandbox_scenario_phase == 1:
+    SAU:
+      if global.sandbox_target_variant == 0 and country_exists(YEM) and not SAU->has_war_with(YEM):
+        country_event:
+          id(sandbox_arabian_expansion.1)
+      elif global.sandbox_target_variant != 0 and country_exists(IRQ) and not SAU->has_war_with(IRQ):
+        country_event:
+          id(sandbox_arabian_expansion.1)
+      news_event:
+        id(sandbox_news.67)
+
+# Peak phase for arabian_expansion: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_arabian_expansion_peak():
+  if global.sandbox_scenario == 22 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    SAU:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(YEM):
+        YEM:
+          $sandbox_log_target_status(SAU)
+      else:
+        SAU:
+          $sandbox_log_sc(sc_target, yem_gone)
+      if country_exists(YEM) and not SAU->has_war_with(YEM):
+        YEM:
+          country_event:
+            id(sandbox_arabian_expansion.2)
+      if country_exists(OMA):
+        OMA:
+          $sandbox_log_target_status(SAU)
+      else:
+        SAU:
+          $sandbox_log_sc(sc_target, oma_gone)
+      if country_exists(OMA) and not SAU->has_war_with(OMA):
+        OMA:
+          country_event:
+            id(sandbox_arabian_expansion.3)
+    else:
+      if country_exists(IRQ):
+        IRQ:
+          $sandbox_log_target_status(SAU)
+      else:
+        SAU:
+          $sandbox_log_sc(sc_target, irq_gone)
+      if country_exists(IRQ) and not SAU->has_war_with(IRQ):
+        IRQ:
+          country_event:
+            id(sandbox_arabian_expansion.6)
+      if country_exists(PER):
+        PER:
+          $sandbox_log_target_status(SAU)
+      else:
+        SAU:
+          $sandbox_log_sc(sc_target, per_gone)
+      if country_exists(PER) and not SAU->has_war_with(PER):
+        PER:
+          country_event:
+            id(sandbox_arabian_expansion.7)
+    SAU:
+      news_event:
+        id(sandbox_news.68)
+      sandbox_select_arabian_expansion_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -2069,6 +2157,8 @@ sandbox_scenario_s7_telemetry():
     gen_communist_france_scenario_telemetry()
   if global.sandbox_scenario == 21 and global.sandbox_scenario_phase < 3:
     gen_communist_britain_scenario_telemetry()
+  if global.sandbox_scenario == 22 and global.sandbox_scenario_phase < 3:
+    gen_arabian_expansion_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -2166,6 +2256,10 @@ sandbox_resolve_appeasement():
     ENG:
       if $sandbox_targets_all_submitted(ENG):
         $sandbox_appease_arc(communist_britain_appeased, sandbox_news.54)
+  elif global.sandbox_scenario == 22:
+    SAU:
+      if $sandbox_targets_all_submitted(SAU):
+        $sandbox_appease_arc(arabian_expansion_appeased, sandbox_news.69)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -2254,6 +2348,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, communist_britain_war)
     $sandbox_log_sc(sc_success, communist_britain_war)
     $sandbox_log_sc(sc_end, communist_britain_war)
+  elif global.sandbox_scenario == 22:
+    $sandbox_log_sc(sc_ignite, arabian_expansion_war)
+    $sandbox_log_sc(sc_success, arabian_expansion_war)
+    $sandbox_log_sc(sc_end, arabian_expansion_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -2323,6 +2421,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 21:
       ENG:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 22:
+      SAU:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -2387,6 +2488,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 21:
       ENG:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 22:
+      SAU:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -2461,6 +2565,9 @@ sandbox_log_peak_timeout_detail():
     elif global.sandbox_scenario == 21:
       ENG:
         sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 22:
+      SAU:
+        sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
 sandbox_log_peak_timeout_actor():
@@ -2527,3 +2634,5 @@ sandbox_scenario_check_derail():
     gen_communist_france_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 21:
     gen_communist_britain_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 22:
+    gen_arabian_expansion_scenario_derail()

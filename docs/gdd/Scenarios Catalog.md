@@ -1397,3 +1397,91 @@ flowchart TD
         BRA_petropolis_line x--x BRA_vassouras_line
     end
 ```
+
+## Saudi_arabia
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 22 | SAU | Arabian expansion scenario | YEM, OMA | IRQ, PER | `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `war_with_yemen_and_oman`, `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `crush_the_golden_square`, `attack_iran` | ready |
+
+### Arc 22: Arabian expansion scenario
+
+The unification arc: Saudi Arabia unifies the tribes, does its
+diplomacy in the sand, seeks German arms and shelters Fritz Grobba,
+moves toward German alignment, spreads Islam by force and destabilizes
+the east. The variant roll picks the southern pair (YEM, OMA) behind
+the war for Yemen and Oman, or crushes the Golden Square and attacks
+Iran in the north. The long ladder accounts for the late-summer 1937
+gate on the trunk: claims and incidents at the crises rung and
+ultimatums plus join offers at peak. The arc holds its clock until the
+fascist government lands.
+
+**Telemetry labels**: `sc_goal`: irq_on_sau, oma_on_sau, per_on_sau, sau_on_irq, sau_on_oma, sau_on_per, sau_on_yem, yem_on_sau; `sc_justify`: sau_on_irq, sau_on_oma, sau_on_per, sau_on_yem.
+
+```mermaid
+flowchart TD
+    subgraph arc22
+        SAU_2_Invite_the_Soviet_oil_barons["SAU_2_Invite_the_Soviet_oil_barons"]
+        SAU_attack_iran[["SAU_attack_iran"]]
+        SAU_concessions_to_standard_oil["SAU_concessions_to_standard_oil"]
+        SAU_crush_the_golden_square(["SAU_crush_the_golden_square"])
+        SAU_deal_with_bp["SAU_deal_with_bp"]
+        SAU_destabilize_the_east[["SAU_destabilize_the_east"]]
+        SAU_diplomacy_in_the_sand[["SAU_diplomacy_in_the_sand"]]
+        SAU_enforce_the_zakat["SAU_enforce_the_zakat"]
+        SAU_improve_our_infrastructure["SAU_improve_our_infrastructure"]
+        SAU_increase_oil_exportations_to_the_allies(["SAU_increase_oil_exportations_to_the_allies"])
+        SAU_influence_the_king["SAU_influence_the_king"]
+        SAU_invite_brabag["SAU_invite_brabag"]
+        SAU_invite_foreign_investors["SAU_invite_foreign_investors"]
+        SAU_invite_western_advisors(["SAU_invite_western_advisors"])
+        SAU_liberalize_the_market["SAU_liberalize_the_market"]
+        SAU_move_toward_german_alignment[["SAU_move_toward_german_alignment"]]
+        SAU_placate_the_tribes["SAU_placate_the_tribes"]
+        SAU_political_correctness(["SAU_political_correctness"])
+        SAU_provide_shelter_for_fritz_gobba[["SAU_provide_shelter_for_fritz_gobba"]]
+        SAU_reform_the_tax_system(["SAU_reform_the_tax_system"])
+        SAU_reject_the_riyadh_line["SAU_reject_the_riyadh_line"]
+        SAU_seek_german_arms[["SAU_seek_german_arms"]]
+        SAU_solve_the_jafurah_dispute["SAU_solve_the_jafurah_dispute"]
+        SAU_spread_islam_force[["SAU_spread_islam_force"]]
+        SAU_the_unifier(["SAU_the_unifier"])
+        SAU_war_with_yemen_and_oman[["SAU_war_with_yemen_and_oman"]]
+        SAU_2_Invite_the_Soviet_oil_barons --> SAU_placate_the_tribes
+        SAU_concessions_to_standard_oil --> SAU_liberalize_the_market
+        SAU_deal_with_bp --> SAU_improve_our_infrastructure
+        SAU_deal_with_bp --> SAU_liberalize_the_market
+        SAU_destabilize_the_east --> SAU_attack_iran
+        SAU_destabilize_the_east --> SAU_war_with_yemen_and_oman
+        SAU_diplomacy_in_the_sand --> SAU_seek_german_arms
+        SAU_enforce_the_zakat --> SAU_influence_the_king
+        SAU_invite_brabag --> SAU_invite_foreign_investors
+        SAU_invite_brabag --> SAU_placate_the_tribes
+        SAU_invite_foreign_investors --> SAU_seek_german_arms
+        SAU_liberalize_the_market --> SAU_diplomacy_in_the_sand
+        SAU_liberalize_the_market --> SAU_seek_german_arms
+        SAU_move_toward_german_alignment --> SAU_spread_islam_force
+        SAU_placate_the_tribes --> SAU_diplomacy_in_the_sand
+        SAU_placate_the_tribes --> SAU_seek_german_arms
+        SAU_political_correctness --> SAU_destabilize_the_east
+        SAU_provide_shelter_for_fritz_gobba --> SAU_move_toward_german_alignment
+        SAU_reform_the_tax_system --> SAU_influence_the_king
+        SAU_reject_the_riyadh_line --> SAU_2_Invite_the_Soviet_oil_barons
+        SAU_reject_the_riyadh_line --> SAU_concessions_to_standard_oil
+        SAU_reject_the_riyadh_line --> SAU_invite_brabag
+        SAU_seek_german_arms --> SAU_enforce_the_zakat
+        SAU_seek_german_arms --> SAU_provide_shelter_for_fritz_gobba
+        SAU_solve_the_jafurah_dispute --> SAU_concessions_to_standard_oil
+        SAU_solve_the_jafurah_dispute --> SAU_deal_with_bp
+        SAU_spread_islam_force --> SAU_destabilize_the_east
+        SAU_the_unifier --> SAU_reject_the_riyadh_line
+        SAU_the_unifier --> SAU_solve_the_jafurah_dispute
+        SAU_2_Invite_the_Soviet_oil_barons x--x SAU_concessions_to_standard_oil
+        SAU_2_Invite_the_Soviet_oil_barons x--x SAU_deal_with_bp
+        SAU_2_Invite_the_Soviet_oil_barons x--x SAU_invite_brabag
+        SAU_concessions_to_standard_oil x--x SAU_deal_with_bp
+        SAU_concessions_to_standard_oil x--x SAU_invite_brabag
+        SAU_deal_with_bp x--x SAU_invite_brabag
+        SAU_reject_the_riyadh_line x--x SAU_solve_the_jafurah_dispute
+    end
+```

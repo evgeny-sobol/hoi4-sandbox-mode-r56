@@ -3217,3 +3217,172 @@ sandbox_select_communist_britain_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_arabian_expansion_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(YEM)
+    global.&sandbox_targets[].add(OMA)
+  else:
+    global.&sandbox_targets[].add(IRQ)
+    global.&sandbox_targets[].add(PER)
+
+gen_arabian_expansion_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  SAU:
+    sandbox_seed_from_targets()
+
+gen_arabian_expansion_scenario_tick():
+  if global.sandbox_scenario == 22 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 20:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_arabian_expansion_crises()
+  elif global.sandbox_scenario == 22 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 36:
+    if global.sandbox_target_variant == 0:
+      SAU:
+        if has_completed_focus(SAU_war_with_yemen_and_oman):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_arabian_expansion_peak()
+        elif global.sandbox_scenario_arc_months >= 48:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_arabian_expansion_peak()
+    else:
+      SAU:
+        if has_completed_focus(SAU_attack_iran):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_arabian_expansion_peak()
+        elif global.sandbox_scenario_arc_months >= 48:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_arabian_expansion_peak()
+
+gen_arabian_expansion_scenario_roll_variant():
+  if global.sandbox_scenario == 22:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_arabian_expansion_scenario_log_variant():
+  if global.sandbox_scenario == 22 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 22 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_arabian_expansion_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    SAU:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(YEM):
+      YEM:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(SAU) or is_justifying_wargoal_against(SAU):
+          $sandbox_log_sc(sc_goal, yem_on_sau)
+    if country_exists(OMA):
+      OMA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(SAU) or is_justifying_wargoal_against(SAU):
+          $sandbox_log_sc(sc_goal, oma_on_sau)
+    SAU:
+      if has_wargoal_against(YEM) or is_justifying_wargoal_against(YEM):
+        $sandbox_log_sc(sc_goal, sau_on_yem)
+      if is_justifying_wargoal_against(YEM):
+        $sandbox_log_sc(sc_justify, sau_on_yem)
+      if has_wargoal_against(OMA) or is_justifying_wargoal_against(OMA):
+        $sandbox_log_sc(sc_goal, sau_on_oma)
+      if is_justifying_wargoal_against(OMA):
+        $sandbox_log_sc(sc_justify, sau_on_oma)
+  else:
+    SAU:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(IRQ):
+      IRQ:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(SAU) or is_justifying_wargoal_against(SAU):
+          $sandbox_log_sc(sc_goal, irq_on_sau)
+    if country_exists(PER):
+      PER:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(SAU) or is_justifying_wargoal_against(SAU):
+          $sandbox_log_sc(sc_goal, per_on_sau)
+    SAU:
+      if has_wargoal_against(IRQ) or is_justifying_wargoal_against(IRQ):
+        $sandbox_log_sc(sc_goal, sau_on_irq)
+      if is_justifying_wargoal_against(IRQ):
+        $sandbox_log_sc(sc_justify, sau_on_irq)
+      if has_wargoal_against(PER) or is_justifying_wargoal_against(PER):
+        $sandbox_log_sc(sc_goal, sau_on_per)
+      if is_justifying_wargoal_against(PER):
+        $sandbox_log_sc(sc_justify, sau_on_per)
+
+gen_arabian_expansion_scenario_derail():
+  if country_exists(SAU) and not SAU->has_government(fascism):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 36:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(SAU):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, sau_gone)
+      $sandbox_log_sc(sc_end, sau_gone)
+    elif SAU->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, sau_capitulated)
+      $sandbox_log_sc(sc_end, sau_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail2(SAU, YEM, OMA)
+      else:
+        $sandbox_check_targets_derail2(SAU, IRQ, PER)
+
+gen_arabian_expansion_scenario_pin():
+  if sandbox_scenario_pin_is_arabian_expansion():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 22
+
+gen_arabian_expansion_scenario_eligible():
+  if country_exists(SAU) and SAU->is_ai(yes) and not SAU->has_war_with(YEM) and not SAU->has_war_with(OMA) and not SAU->has_war_with(IRQ) and not SAU->has_war_with(PER):
+    eligible[].add(22)
+
+gen_arabian_expansion_scenario_pick_log():
+  if global.sandbox_scenario == 22:
+    $sandbox_log_sc(sc_pick, arabian_expansion)
+
+
+sandbox_select_arabian_expansion_joiners():
+  global.&scenario_join_same_ideology = 1
+  global.&scenario_join_same_continent = 0
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_arabian_expansion.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_arabian_expansion.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0
