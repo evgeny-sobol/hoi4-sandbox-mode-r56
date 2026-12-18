@@ -123,3 +123,10 @@ sandbox_arc_wargoal_expire_hook():
     else:
       if tag(BRA | BOL | CHL):
         $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 18:
+    if global.sandbox_target_variant == 0:
+      if tag(GER | SOV):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(GER | ITA | USA):
+        $sandbox_log_sc(sc_goal_end, goal_expired)

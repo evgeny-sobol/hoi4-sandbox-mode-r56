@@ -573,6 +573,45 @@ news_event:
   option:
     name(sandbox_news_38_a)
 
+# last_conspiracy: crises rung. A turns east, B turns south with
+# Washington's name behind it. Rt56-only numbering continues after
+# greater_yugoslavia (see sandbox_news.55).
+news_event:
+  id(sandbox_news.64)
+  title(sandbox_news_64_t)
+  desc:
+    text(sandbox_news_64_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_64_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_64_a)
+
+# last_conspiracy: peak rung. A sends one note to Moscow, B adds Rome
+# and Washington.
+news_event:
+  id(sandbox_news.65)
+  title(sandbox_news_65_t)
+  desc:
+    text(sandbox_news_65_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_65_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_65_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -866,3 +905,22 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_39_a)
+
+# last_conspiracy: A closes with Moscow alone, B with Rome and
+# Washington.
+news_event:
+  id(sandbox_news.66)
+  title(sandbox_news_66_t)
+  desc:
+    text(sandbox_news_66_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_66_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_66_a)

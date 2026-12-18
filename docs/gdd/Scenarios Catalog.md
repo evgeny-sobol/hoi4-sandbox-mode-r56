@@ -108,6 +108,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 1 | GER | Nazi germany scenario | CZE, POL | FRA, ENG | `remilitarize_the_rhineland`, `anschluss`, `demand_sudetenland`, `danzig_or_war`, `around_maginot`, `war_with_france` | ready |
+| 18 | GER | Last conspiracy scenario | SOV | ITA, USA | `die_letzte_verschwoerung`, `found_the_german_interim_government`, `found_the_new_german_state`, `vanquish_the_eastern_threat`, `die_letzte_verschwoerung`, `found_the_german_interim_government`, `found_the_new_german_state`, `clear_the_facist_lair`, `blitzkrieg_across_the_pacific` | ready |
 
 ### Arc 1: Nazi germany scenario
 
@@ -144,6 +145,95 @@ flowchart TD
         GER_reassert_eastern_claims --> GER_danzig_or_war
         GER_remilitarize_the_rhineland --> GER_reorganize_the_wehrmacht
         GER_reorganize_the_wehrmacht --> GER_anschluss
+    end
+```
+
+### Arc 18: Last conspiracy scenario
+
+The conspiracy arc: Germany's conspirators end the old regime from
+within, found an interim government and a new German state, then turn
+outward - east against Moscow in variant A, or south and across the
+Pacific against Rome and Washington in variant B. The arc holds its
+clock until the regime change lands and tolerates a longer civil war
+than the standard cap while the conspiracy fights through. The ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak.
+
+**Telemetry labels**: `sc_goal`: ger_on_ita, ger_on_sov, ger_on_usa, ita_on_ger, sov_on_ger, usa_on_ger; `sc_justify`: ger_on_ita, ger_on_sov, ger_on_usa.
+
+```mermaid
+flowchart TD
+    subgraph arc18
+        GER_a_human_face_for_europe["GER_a_human_face_for_europe"]
+        GER_a_new_reich["GER_a_new_reich"]
+        GER_ally_chiang_kai_shek["GER_ally_chiang_kai_shek"]
+        GER_anti_comintern_pact(["GER_anti_comintern_pact"])
+        GER_asia_department["GER_asia_department"]
+        GER_befriend_china["GER_befriend_china"]
+        GER_befriend_japan["GER_befriend_japan"]
+        GER_blitzkrieg_across_the_pacific[["GER_blitzkrieg_across_the_pacific"]]
+        GER_build_a_pakt_around_berlin["GER_build_a_pakt_around_berlin"]
+        GER_clear_the_facist_lair[["GER_clear_the_facist_lair"]]
+        GER_die_letzte_verschwoerung(["GER_die_letzte_verschwoerung"])
+        GER_found_the_german_interim_government[["GER_found_the_german_interim_government"]]
+        GER_found_the_new_german_state[["GER_found_the_new_german_state"]]
+        GER_heed_von_neuraths_concerns(["GER_heed_von_neuraths_concerns"])
+        GER_japanese_naval_cooperation["GER_japanese_naval_cooperation"]
+        GER_kill_hitler(["GER_kill_hitler"])
+        GER_move_to_restore_brest_litovsk["GER_move_to_restore_brest_litovsk"]
+        GER_negotiate_old_colonies_in_the_east["GER_negotiate_old_colonies_in_the_east"]
+        GER_rally_the_monarchists["GER_rally_the_monarchists"]
+        GER_reaffirm_territorial_claims["GER_reaffirm_territorial_claims"]
+        GER_reapproach_the_west["GER_reapproach_the_west"]
+        GER_rekindle_the_franco_german_rivalry["GER_rekindle_the_franco_german_rivalry"]
+        GER_restore_the_central_powers["GER_restore_the_central_powers"]
+        GER_restore_the_empire["GER_restore_the_empire"]
+        GER_return_of_conservative_exiles["GER_return_of_conservative_exiles"]
+        GER_sentinels_of_the_pacific["GER_sentinels_of_the_pacific"]
+        GER_solve_the_danzig_issue["GER_solve_the_danzig_issue"]
+        GER_south_east_asian_natural_wealth["GER_south_east_asian_natural_wealth"]
+        GER_step_back_into_the_international_community["GER_step_back_into_the_international_community"]
+        GER_support_freikorps["GER_support_freikorps"]
+        GER_vanquish_the_eastern_threat[["GER_vanquish_the_eastern_threat"]]
+        GER_a_human_face_for_europe --> GER_vanquish_the_eastern_threat
+        GER_a_new_reich --> GER_restore_the_empire
+        GER_ally_chiang_kai_shek --> GER_south_east_asian_natural_wealth
+        GER_anti_comintern_pact --> GER_befriend_japan
+        GER_asia_department --> GER_befriend_china
+        GER_asia_department --> GER_befriend_japan
+        GER_befriend_china --> GER_ally_chiang_kai_shek
+        GER_befriend_japan --> GER_japanese_naval_cooperation
+        GER_befriend_japan --> GER_negotiate_old_colonies_in_the_east
+        GER_build_a_pakt_around_berlin --> GER_a_human_face_for_europe
+        GER_die_letzte_verschwoerung --> GER_found_the_german_interim_government
+        GER_die_letzte_verschwoerung --> GER_found_the_new_german_state
+        GER_die_letzte_verschwoerung --> GER_step_back_into_the_international_community
+        GER_heed_von_neuraths_concerns --> GER_step_back_into_the_international_community
+        GER_japanese_naval_cooperation --> GER_sentinels_of_the_pacific
+        GER_kill_hitler --> GER_rally_the_monarchists
+        GER_move_to_restore_brest_litovsk --> GER_vanquish_the_eastern_threat
+        GER_negotiate_old_colonies_in_the_east --> GER_sentinels_of_the_pacific
+        GER_negotiate_old_colonies_in_the_east --> GER_south_east_asian_natural_wealth
+        GER_rally_the_monarchists --> GER_return_of_conservative_exiles
+        GER_rally_the_monarchists --> GER_support_freikorps
+        GER_reaffirm_territorial_claims --> GER_rekindle_the_franco_german_rivalry
+        GER_reaffirm_territorial_claims --> GER_solve_the_danzig_issue
+        GER_reapproach_the_west --> GER_clear_the_facist_lair
+        GER_rekindle_the_franco_german_rivalry --> GER_clear_the_facist_lair
+        GER_restore_the_central_powers --> GER_asia_department
+        GER_restore_the_empire --> GER_restore_the_central_powers
+        GER_return_of_conservative_exiles --> GER_a_new_reich
+        GER_sentinels_of_the_pacific --> GER_blitzkrieg_across_the_pacific
+        GER_solve_the_danzig_issue --> GER_move_to_restore_brest_litovsk
+        GER_south_east_asian_natural_wealth --> GER_blitzkrieg_across_the_pacific
+        GER_step_back_into_the_international_community --> GER_build_a_pakt_around_berlin
+        GER_step_back_into_the_international_community --> GER_reaffirm_territorial_claims
+        GER_step_back_into_the_international_community --> GER_reapproach_the_west
+        GER_support_freikorps --> GER_a_new_reich
+        GER_a_human_face_for_europe x--x GER_move_to_restore_brest_litovsk
+        GER_befriend_china x--x GER_befriend_japan
+        GER_found_the_german_interim_government x--x GER_found_the_new_german_state
+        GER_reapproach_the_west x--x GER_rekindle_the_franco_german_rivalry
     end
 ```
 

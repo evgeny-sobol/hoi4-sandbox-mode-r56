@@ -2577,3 +2577,160 @@ sandbox_select_estado_novo_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_last_conspiracy_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(SOV)
+  else:
+    global.&sandbox_targets[].add(ITA)
+    global.&sandbox_targets[].add(USA)
+
+gen_last_conspiracy_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 18
+  GER:
+    sandbox_seed_from_targets()
+
+gen_last_conspiracy_scenario_tick():
+  if global.sandbox_scenario == 18 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 16:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_last_conspiracy_crises()
+  elif global.sandbox_scenario == 18 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 32:
+    if global.sandbox_target_variant == 0:
+      GER:
+        if has_completed_focus(GER_vanquish_the_eastern_threat):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_last_conspiracy_peak()
+        elif global.sandbox_scenario_arc_months >= 44:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_last_conspiracy_peak()
+    else:
+      GER:
+        if has_completed_focus(GER_blitzkrieg_across_the_pacific):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_last_conspiracy_peak()
+        elif global.sandbox_scenario_arc_months >= 44:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_last_conspiracy_peak()
+
+gen_last_conspiracy_scenario_roll_variant():
+  if global.sandbox_scenario == 18:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_last_conspiracy_scenario_log_variant():
+  if global.sandbox_scenario == 18 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 18 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_last_conspiracy_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    GER:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(SOV):
+      SOV:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, sov_on_ger)
+    GER:
+      if has_wargoal_against(SOV) or is_justifying_wargoal_against(SOV):
+        $sandbox_log_sc(sc_goal, ger_on_sov)
+      if is_justifying_wargoal_against(SOV):
+        $sandbox_log_sc(sc_justify, ger_on_sov)
+  else:
+    GER:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(ITA):
+      ITA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, ita_on_ger)
+    if country_exists(USA):
+      USA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, usa_on_ger)
+    GER:
+      if has_wargoal_against(ITA) or is_justifying_wargoal_against(ITA):
+        $sandbox_log_sc(sc_goal, ger_on_ita)
+      if is_justifying_wargoal_against(ITA):
+        $sandbox_log_sc(sc_justify, ger_on_ita)
+      if has_wargoal_against(USA) or is_justifying_wargoal_against(USA):
+        $sandbox_log_sc(sc_goal, ger_on_usa)
+      if is_justifying_wargoal_against(USA):
+        $sandbox_log_sc(sc_justify, ger_on_usa)
+
+gen_last_conspiracy_scenario_derail():
+  if country_exists(GER) and not GER->has_government(neutrality):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 30:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(GER):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, ger_gone)
+      $sandbox_log_sc(sc_end, ger_gone)
+    elif GER->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, ger_capitulated)
+      $sandbox_log_sc(sc_end, ger_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail1(GER, SOV)
+      else:
+        $sandbox_check_targets_derail2(GER, ITA, USA)
+
+gen_last_conspiracy_scenario_pin():
+  if sandbox_scenario_pin_is_last_conspiracy():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 18
+
+gen_last_conspiracy_scenario_eligible():
+  if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(SOV) and not GER->has_war_with(ITA) and not GER->has_war_with(USA):
+    eligible[].add(18)
+
+gen_last_conspiracy_scenario_pick_log():
+  if global.sandbox_scenario == 18:
+    $sandbox_log_sc(sc_pick, last_conspiracy)
+
+
+sandbox_select_last_conspiracy_joiners():
+  global.&scenario_join_same_ideology = 1
+  global.&scenario_join_same_continent = 0
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_last_conspiracy.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_last_conspiracy.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

@@ -71,3 +71,7 @@ sandbox_scenario:
     name(estado_novo)
     text("RULE_OPTION_SANDBOX_ESTADO_NOVO")
     desc("RULE_OPTION_SANDBOX_ESTADO_NOVO_DESC")
+  option:
+    name(last_conspiracy)
+    text("RULE_OPTION_SANDBOX_LAST_CONSPIRACY")
+    desc("RULE_OPTION_SANDBOX_LAST_CONSPIRACY_DESC")

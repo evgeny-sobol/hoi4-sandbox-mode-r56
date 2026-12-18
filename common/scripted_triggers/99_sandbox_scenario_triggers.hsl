@@ -32,6 +32,8 @@ sandbox_scenario_pin_is_ottoman_restoration:
   raw has_game_rule: { rule = sandbox_scenario option = ottoman_restoration }
 sandbox_scenario_pin_is_estado_novo:
   raw has_game_rule: { rule = sandbox_scenario option = estado_novo }
+sandbox_scenario_pin_is_last_conspiracy:
+  raw has_game_rule: { rule = sandbox_scenario option = last_conspiracy }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
