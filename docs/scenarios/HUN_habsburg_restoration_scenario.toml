@@ -1,0 +1,74 @@
+# Arc 10: Habsburg restoration (Rt56 default wuw_hungarian_focus tree).
+
+id = "habsburg_restoration_scenario"
+number = 10
+status = "ready"
+aggressor = "HUN"
+key = "habsburg_restoration"
+
+# The Rt56 default Hungarian tree is the Gotterdammerung wuw tree
+# (hungary_wuw.txt gates its country entry on this DLC), so the arc is
+# excluded from the pool without it. `tree` names the graph and splice
+# stem for this arc only: hungary_wuw, not the vanilla hungary alias.
+tree = "hungary_wuw"
+has_dlc = ["Gotterdammerung"]
+
+targets = { a = ["AUS"], b = ["AUS", "CZE"] }
+
+# Rival forks off the Habsburg path in hungary_wuw.txt: keeping the
+# regency or ending the white terror instead of ending the regency, the
+# Little Entente stipulations instead of the pragmatic sanction (and the
+# fascist king downstream of them), and the old king instead of Otto.
+suppress = [
+  "wuw_HUN_continue_the_regency",
+  "wuw_HUN_end_the_white_terror",
+  "wuw_HUN_abide_by_the_little_ententes_stipulations",
+  "wuw_HUN_the_old_habsburg_king",
+  "wuw_HUN_elect_a_fascist_king"
+]
+
+notes = """
+The restoration arc: Hungary ends the regency, subverts the Gombos
+troops and cracks down on the radicals, reinstates the pragmatic sanction and
+invites Otto to the throne, then demands the Austrian restoration.
+Variant A ends with Austria alone; variant B also protects
+Czechoslovakia. The ladder releases claims and incidents at the crises
+rung and ultimatums plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 32
+crises_func = "sandbox_fire_habsburg_restoration_crises"
+peak_func = "sandbox_fire_habsburg_restoration_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_habsburg_restoration.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "wuw_HUN_subvert_gombos_troops",
+  "wuw_HUN_crack_down_on_radicals",
+  "wuw_HUN_reach_out_to_candidates",
+  "wuw_HUN_reinstate_the_pragmatic_sanction",
+  "wuw_HUN_invite_otto_to_the_throne",
+  "wuw_HUN_the_lands_of_the_crown_of_saint_stephen",
+  "wuw_HUN_demand_austrian_restoration"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "wuw_HUN_subvert_gombos_troops",
+  "wuw_HUN_crack_down_on_radicals",
+  "wuw_HUN_reach_out_to_candidates",
+  "wuw_HUN_reinstate_the_pragmatic_sanction",
+  "wuw_HUN_invite_otto_to_the_throne",
+  "wuw_HUN_the_lands_of_the_crown_of_saint_stephen",
+  "wuw_HUN_demand_austrian_restoration",
+  "wuw_HUN_protect_czechoslovakia"
+]

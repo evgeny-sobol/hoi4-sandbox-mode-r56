@@ -640,3 +640,44 @@ flowchart TD
         ROM_the_royal_guard --> ROM_strengthen_the_balkan_pact
     end
 ```
+
+## Hungary
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 10 | HUN | Habsburg restoration scenario | AUS | AUS, CZE | `wuw_HUN_subvert_gombos_troops`, `wuw_HUN_crack_down_on_radicals`, `wuw_HUN_reach_out_to_candidates`, `wuw_HUN_reinstate_the_pragmatic_sanction`, `wuw_HUN_invite_otto_to_the_throne`, `wuw_HUN_the_lands_of_the_crown_of_saint_stephen`, `wuw_HUN_demand_austrian_restoration`, `wuw_HUN_subvert_gombos_troops`, `wuw_HUN_crack_down_on_radicals`, `wuw_HUN_reach_out_to_candidates`, `wuw_HUN_reinstate_the_pragmatic_sanction`, `wuw_HUN_invite_otto_to_the_throne`, `wuw_HUN_the_lands_of_the_crown_of_saint_stephen`, `wuw_HUN_demand_austrian_restoration`, `wuw_HUN_protect_czechoslovakia` | ready |
+
+### Arc 10: Habsburg restoration scenario
+
+The restoration arc: Hungary ends the regency, subverts the Gombos
+troops and cracks down on the radicals, reinstates the pragmatic sanction and
+invites Otto to the throne, then demands the Austrian restoration.
+Variant A ends with Austria alone; variant B also protects
+Czechoslovakia. The ladder releases claims and incidents at the crises
+rung and ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: aus_on_hun, cze_on_hun, hun_on_aus, hun_on_cze; `sc_justify`: hun_on_aus, hun_on_cze.
+
+```mermaid
+flowchart TD
+    subgraph arc10
+        wuw_HUN_crack_down_on_radicals[["wuw_HUN_crack_down_on_radicals"]]
+        wuw_HUN_demand_austrian_restoration[["wuw_HUN_demand_austrian_restoration"]]
+        wuw_HUN_end_the_regency(["wuw_HUN_end_the_regency"])
+        wuw_HUN_invite_otto_to_the_throne[["wuw_HUN_invite_otto_to_the_throne"]]
+        wuw_HUN_protect_czechoslovakia[["wuw_HUN_protect_czechoslovakia"]]
+        wuw_HUN_reach_out_to_candidates[["wuw_HUN_reach_out_to_candidates"]]
+        wuw_HUN_reinstate_the_pragmatic_sanction[["wuw_HUN_reinstate_the_pragmatic_sanction"]]
+        wuw_HUN_subvert_gombos_troops[["wuw_HUN_subvert_gombos_troops"]]
+        wuw_HUN_the_lands_of_the_crown_of_saint_stephen[["wuw_HUN_the_lands_of_the_crown_of_saint_stephen"]]
+        wuw_HUN_crack_down_on_radicals --> wuw_HUN_reach_out_to_candidates
+        wuw_HUN_demand_austrian_restoration --> wuw_HUN_protect_czechoslovakia
+        wuw_HUN_end_the_regency --> wuw_HUN_crack_down_on_radicals
+        wuw_HUN_end_the_regency --> wuw_HUN_subvert_gombos_troops
+        wuw_HUN_invite_otto_to_the_throne --> wuw_HUN_the_lands_of_the_crown_of_saint_stephen
+        wuw_HUN_reach_out_to_candidates --> wuw_HUN_reinstate_the_pragmatic_sanction
+        wuw_HUN_reinstate_the_pragmatic_sanction --> wuw_HUN_invite_otto_to_the_throne
+        wuw_HUN_subvert_gombos_troops --> wuw_HUN_reach_out_to_candidates
+        wuw_HUN_the_lands_of_the_crown_of_saint_stephen --> wuw_HUN_demand_austrian_restoration
+    end
+```

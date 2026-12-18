@@ -265,6 +265,44 @@ news_event:
   option:
     name(sandbox_news_23_a)
 
+# habsburg_restoration: crises rung. A concentrates on the Austrian
+# frontier, B adds demands on Prague behind it.
+news_event:
+  id(sandbox_news.25)
+  title(sandbox_news_25_t)
+  desc:
+    text(sandbox_news_25_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_25_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_25_a)
+
+# habsburg_restoration: peak rung. A sends one note to Vienna, B adds
+# Prague and the Bohemian crown lands.
+news_event:
+  id(sandbox_news.26)
+  title(sandbox_news_26_t)
+  desc:
+    text(sandbox_news_26_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_26_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_26_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -408,3 +446,22 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_24_a)
+
+# habsburg_restoration: A closes with Vienna alone, B adds Prague and
+# the crown lands on the southern frontier.
+news_event:
+  id(sandbox_news.27)
+  title(sandbox_news_27_t)
+  desc:
+    text(sandbox_news_27_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_27_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_27_a)

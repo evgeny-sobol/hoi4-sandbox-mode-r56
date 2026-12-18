@@ -16,6 +16,8 @@ sandbox_scenario_pin_is_sanation_revanchism:
   raw has_game_rule: { rule = sandbox_scenario option = sanation_revanchism }
 sandbox_scenario_pin_is_balkan_dominance:
   raw has_game_rule: { rule = sandbox_scenario option = balkan_dominance }
+sandbox_scenario_pin_is_habsburg_restoration:
+  raw has_game_rule: { rule = sandbox_scenario option = habsburg_restoration }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
