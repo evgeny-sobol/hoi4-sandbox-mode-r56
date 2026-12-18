@@ -18,9 +18,10 @@ country_event[id = new_ger.1]:
   +immediate:
     $sandbox_log_cw_event(new_ger.1)
 
+# Focus ignition, exempt from the cap (ADR-0006): only
+# GER_shake_off_the_fascist_yoke fires .29, and that focus needs a running
+# German civil war, so a gate here would always discard it. Log only.
 country_event[id = new_ger.29]:
-  +trigger:
-    sandbox_civil_war_ai_allowed()
   +immediate:
     $sandbox_log_cw_event(new_ger.29)
 
