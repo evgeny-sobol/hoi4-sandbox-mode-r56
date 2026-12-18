@@ -253,6 +253,24 @@ sandbox_restraint_GER:
     id(GER)
     value(-200)
 
+sandbox_restraint_GRE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(GRE)
+    GRE in global.sandbox_targets[]
+    GRE->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(GRE)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(GRE)
+    value(-200)
+
 sandbox_restraint_HOL:
   allowed:
     always()

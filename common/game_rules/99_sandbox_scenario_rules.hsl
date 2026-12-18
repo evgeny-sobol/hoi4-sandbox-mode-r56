@@ -63,3 +63,7 @@ sandbox_scenario:
     name(greater_yugoslavia)
     text("RULE_OPTION_SANDBOX_GREATER_YUGOSLAVIA")
     desc("RULE_OPTION_SANDBOX_GREATER_YUGOSLAVIA_DESC")
+  option:
+    name(ottoman_restoration)
+    text("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION")
+    desc("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION_DESC")
