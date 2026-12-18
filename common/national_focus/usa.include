@@ -812,6 +812,10 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(USA_voter_registration_act)
 
   focus[id = USA_ally_with_the_silver_shirts]:
     ai_will_do:
