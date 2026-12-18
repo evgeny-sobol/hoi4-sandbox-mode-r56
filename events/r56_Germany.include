@@ -8,10 +8,13 @@ country_event[id = r56.ger.39]:
     $sandbox_log_cw_event(r56.ger.39.b)
 
 # Valkyrie / KPD payloads. Not fire_only_once. Discard for a capped AI;
-# Pattern D on the decisions that queue .1 is the main gate.
+# Pattern D on the decisions that queue .1 is the main gate. Arc 18 cannot
+# advance without .1, so it is exempt while that arc is live (ADR-0014).
 country_event[id = new_ger.1]:
   +trigger:
-    sandbox_civil_war_ai_allowed()
+    OR:
+      sandbox_civil_war_ai_allowed()
+      sandbox_arc_requires_valkyrie_war()
   +immediate:
     $sandbox_log_cw_event(new_ger.1)
 

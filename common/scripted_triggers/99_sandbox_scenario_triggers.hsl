@@ -60,6 +60,11 @@ sandbox_afg_bop_cw_fuse_ready:
 # the cooldown (ADR-0014). One trigger per required war; only the fuses of that
 # war read it, so the aggressor's other fuses stay capped. THIS is the country
 # that would split. The number is the arc's `number` in docs/scenarios/.
+# Arc 18 (GER last_conspiracy): the Valkyrie war, new_ger.1.
+sandbox_arc_requires_valkyrie_war:
+  is_live_scenario_driving_aggressor()
+  global.sandbox_scenario == 18
+
 # Arc 19 (SOV romanov_russia): the exiles' war, NSB_Soviet_fascist_civil_war.001.
 # The core retry sandbox_retry_sov_civil_war_fuse calls this by name.
 sandbox_arc_requires_soviet_war:
