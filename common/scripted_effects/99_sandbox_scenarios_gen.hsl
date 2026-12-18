@@ -2102,3 +2102,150 @@ sandbox_select_gran_colombia_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_greater_yugoslavia_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(BUL)
+  else:
+    global.&sandbox_targets[].add(BUL)
+    global.&sandbox_targets[].add(ALB)
+
+gen_greater_yugoslavia_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  YUG:
+    sandbox_seed_from_targets()
+
+gen_greater_yugoslavia_scenario_tick():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 18:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_greater_yugoslavia_crises()
+  elif global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 36:
+    if global.sandbox_target_variant == 0:
+      YUG:
+        if has_completed_focus(YUG_claim_bulgaria):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_greater_yugoslavia_peak()
+        elif global.sandbox_scenario_arc_months >= 48:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_greater_yugoslavia_peak()
+    else:
+      YUG:
+        if has_completed_focus(YUG_subjugate_albania):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_greater_yugoslavia_peak()
+        elif global.sandbox_scenario_arc_months >= 48:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_greater_yugoslavia_peak()
+
+gen_greater_yugoslavia_scenario_roll_variant():
+  if global.sandbox_scenario == 15:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_greater_yugoslavia_scenario_log_variant():
+  if global.sandbox_scenario == 15 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 15 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_greater_yugoslavia_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    YUG:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BUL):
+      BUL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(YUG) or is_justifying_wargoal_against(YUG):
+          $sandbox_log_sc(sc_goal, bul_on_yug)
+    YUG:
+      if has_wargoal_against(BUL) or is_justifying_wargoal_against(BUL):
+        $sandbox_log_sc(sc_goal, yug_on_bul)
+      if is_justifying_wargoal_against(BUL):
+        $sandbox_log_sc(sc_justify, yug_on_bul)
+  else:
+    YUG:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BUL):
+      BUL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(YUG) or is_justifying_wargoal_against(YUG):
+          $sandbox_log_sc(sc_goal, bul_on_yug)
+    if country_exists(ALB):
+      ALB:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(YUG) or is_justifying_wargoal_against(YUG):
+          $sandbox_log_sc(sc_goal, alb_on_yug)
+    YUG:
+      if has_wargoal_against(BUL) or is_justifying_wargoal_against(BUL):
+        $sandbox_log_sc(sc_goal, yug_on_bul)
+      if is_justifying_wargoal_against(BUL):
+        $sandbox_log_sc(sc_justify, yug_on_bul)
+      if has_wargoal_against(ALB) or is_justifying_wargoal_against(ALB):
+        $sandbox_log_sc(sc_goal, yug_on_alb)
+      if is_justifying_wargoal_against(ALB):
+        $sandbox_log_sc(sc_justify, yug_on_alb)
+
+gen_greater_yugoslavia_scenario_derail():
+  if not country_exists(YUG):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, yug_gone)
+    $sandbox_log_sc(sc_end, yug_gone)
+  elif YUG->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, yug_capitulated)
+    $sandbox_log_sc(sc_end, yug_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail1(YUG, BUL)
+    else:
+      $sandbox_check_targets_derail2(YUG, BUL, ALB)
+
+gen_greater_yugoslavia_scenario_pin():
+  if sandbox_scenario_pin_is_greater_yugoslavia():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 15
+
+gen_greater_yugoslavia_scenario_eligible():
+  if country_exists(YUG) and YUG->is_ai(yes) and not YUG->has_war_with(BUL) and not YUG->has_war_with(ALB):
+    eligible[].add(15)
+
+gen_greater_yugoslavia_scenario_pick_log():
+  if global.sandbox_scenario == 15:
+    $sandbox_log_sc(sc_pick, greater_yugoslavia)
+
+
+sandbox_select_greater_yugoslavia_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_greater_yugoslavia.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_greater_yugoslavia.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

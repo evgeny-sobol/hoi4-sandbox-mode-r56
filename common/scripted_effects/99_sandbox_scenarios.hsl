@@ -4,7 +4,8 @@
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
 #     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism,
 #     9 balkan_dominance, 10 habsburg_restoration, 11 pahlavi_imperium,
-#     12 communist_america, 13 kmt_china, 14 gran_colombia
+#     12 communist_america, 13 kmt_china, 14 gran_colombia,
+#     15 greater_yugoslavia
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -40,6 +41,8 @@ sandbox_set_targets():
     gen_kmt_china_scenario_set_targets()
   if global.sandbox_scenario == 14:
     gen_gran_colombia_scenario_set_targets()
+  if global.sandbox_scenario == 15:
+    gen_greater_yugoslavia_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -257,6 +260,7 @@ sandbox_pick_scenario():
   gen_communist_america_scenario_pin()
   gen_kmt_china_scenario_pin()
   gen_gran_colombia_scenario_pin()
+  gen_greater_yugoslavia_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -275,6 +279,7 @@ sandbox_pick_scenario():
     gen_communist_america_scenario_eligible()
     gen_kmt_china_scenario_eligible()
     gen_gran_colombia_scenario_eligible()
+    gen_greater_yugoslavia_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -307,6 +312,7 @@ sandbox_pick_scenario():
   gen_communist_america_scenario_roll_variant()
   gen_kmt_china_scenario_roll_variant()
   gen_gran_colombia_scenario_roll_variant()
+  gen_greater_yugoslavia_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -322,6 +328,7 @@ sandbox_pick_scenario():
   gen_communist_america_scenario_pick_log()
   gen_kmt_china_scenario_pick_log()
   gen_gran_colombia_scenario_pick_log()
+  gen_greater_yugoslavia_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -341,6 +348,7 @@ sandbox_scenario_log_variant():
   gen_communist_america_scenario_log_variant()
   gen_kmt_china_scenario_log_variant()
   gen_gran_colombia_scenario_log_variant()
+  gen_greater_yugoslavia_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -383,6 +391,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(13)
     if country_exists(COL) and COL->is_ai(yes) and 14 not in global.sandbox_derailed_arcs[] and not COL->has_war_with(PAN) and not COL->has_war_with(ECU) and not COL->has_war_with(VEN) and not COL->has_war_with(PRU) and has_dlc("Trial of Allegiance"):
       eligible[].add(14)
+    if country_exists(YUG) and YUG->is_ai(yes) and 15 not in global.sandbox_derailed_arcs[] and not YUG->has_war_with(BUL) and not YUG->has_war_with(ALB):
+      eligible[].add(15)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -430,6 +440,7 @@ sandbox_scenario_maybe_repick():
       gen_communist_america_scenario_roll_variant()
       gen_kmt_china_scenario_roll_variant()
       gen_gran_colombia_scenario_roll_variant()
+      gen_greater_yugoslavia_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -471,6 +482,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 14:
         $sandbox_log_sc(sc_repick, gran_colombia)
         $sandbox_log_sc(sc_pick, gran_colombia)
+      if global.sandbox_scenario == 15:
+        $sandbox_log_sc(sc_repick, greater_yugoslavia)
+        $sandbox_log_sc(sc_pick, greater_yugoslavia)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -504,6 +518,8 @@ sandbox_seed_actors():
     gen_kmt_china_scenario_seed()
   if global.sandbox_scenario == 14:
     gen_gran_colombia_scenario_seed()
+  if global.sandbox_scenario == 15:
+    gen_greater_yugoslavia_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -553,6 +569,7 @@ sandbox_scenario_tick():
   gen_communist_america_scenario_tick()
   gen_kmt_china_scenario_tick()
   gen_gran_colombia_scenario_tick()
+  gen_greater_yugoslavia_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -1461,6 +1478,64 @@ sandbox_fire_gran_colombia_peak():
         id(sandbox_news.59)
       sandbox_select_gran_colombia_joiners()
 
+# Crises phase for greater_yugoslavia: provocation lands on the
+# aggressor's desk. Bulgaria is in both variants, so the crisis always
+# presses Sofia; the world broadcast rides the rung and fires once
+# either way.
+sandbox_fire_greater_yugoslavia_crises():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 1:
+    YUG:
+      if country_exists(BUL) and not YUG->has_war_with(BUL):
+        country_event:
+          id(sandbox_greater_yugoslavia.1)
+      news_event:
+        id(sandbox_news.61)
+
+# Peak phase for greater_yugoslavia: ultimatums to the chosen targets,
+# then join offers. Bulgaria takes the same note in both variants.
+sandbox_fire_greater_yugoslavia_peak():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    YUG:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(BUL):
+        BUL:
+          $sandbox_log_target_status(YUG)
+      else:
+        YUG:
+          $sandbox_log_sc(sc_target, bul_gone)
+      if country_exists(BUL) and not YUG->has_war_with(BUL):
+        BUL:
+          country_event:
+            id(sandbox_greater_yugoslavia.2)
+    else:
+      if country_exists(BUL):
+        BUL:
+          $sandbox_log_target_status(YUG)
+      else:
+        YUG:
+          $sandbox_log_sc(sc_target, bul_gone)
+      if country_exists(BUL) and not YUG->has_war_with(BUL):
+        BUL:
+          country_event:
+            id(sandbox_greater_yugoslavia.2)
+      if country_exists(ALB):
+        ALB:
+          $sandbox_log_target_status(YUG)
+      else:
+        YUG:
+          $sandbox_log_sc(sc_target, alb_gone)
+      if country_exists(ALB) and not YUG->has_war_with(ALB):
+        ALB:
+          country_event:
+            id(sandbox_greater_yugoslavia.6)
+    YUG:
+      news_event:
+        id(sandbox_news.62)
+      sandbox_select_greater_yugoslavia_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -1489,6 +1564,8 @@ sandbox_scenario_s7_telemetry():
     gen_kmt_china_scenario_telemetry()
   if global.sandbox_scenario == 14 and global.sandbox_scenario_phase < 3:
     gen_gran_colombia_scenario_telemetry()
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase < 3:
+    gen_greater_yugoslavia_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -1558,6 +1635,10 @@ sandbox_resolve_appeasement():
     COL:
       if $sandbox_targets_all_submitted(COL):
         $sandbox_appease_arc(gran_colombia_appeased, sandbox_news.60)
+  elif global.sandbox_scenario == 15:
+    YUG:
+      if $sandbox_targets_all_submitted(YUG):
+        $sandbox_appease_arc(greater_yugoslavia_appeased, sandbox_news.63)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1618,6 +1699,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, gran_colombia_war)
     $sandbox_log_sc(sc_success, gran_colombia_war)
     $sandbox_log_sc(sc_end, gran_colombia_war)
+  elif global.sandbox_scenario == 15:
+    $sandbox_log_sc(sc_ignite, greater_yugoslavia_war)
+    $sandbox_log_sc(sc_success, greater_yugoslavia_war)
+    $sandbox_log_sc(sc_end, greater_yugoslavia_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1666,6 +1751,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 14:
       COL:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 15:
+      YUG:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1709,6 +1797,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 14:
       COL:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 15:
+      YUG:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1762,6 +1853,9 @@ sandbox_log_peak_timeout_detail():
     elif global.sandbox_scenario == 14:
       COL:
         sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 15:
+      YUG:
+        sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
 sandbox_log_peak_timeout_actor():
@@ -1814,3 +1908,5 @@ sandbox_scenario_check_derail():
     gen_kmt_china_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 14:
     gen_gran_colombia_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 15:
+    gen_greater_yugoslavia_scenario_derail()

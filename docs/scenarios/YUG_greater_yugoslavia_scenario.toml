@@ -1,0 +1,69 @@
+# Arc 15: Greater Yugoslavia (Rt56 yugoslavian_focus, DLC-free).
+# Aggressor YUG takes the western road, ends the regency, turns
+# irredentist toward Italy and claims Bulgaria, with Albania added in
+# variant B.
+
+id = "greater_yugoslavia_scenario"
+number = 15
+status = "ready"
+aggressor = "YUG"
+key = "greater_yugoslavia"
+
+# No has_dlc gate: Rt56 yugoslavian_focus loads without any DLC.
+targets = { a = ["BUL"], b = ["BUL", "ALB"] }
+
+# Direct mutually exclusive rivals of path focuses in yugoslavia.txt:
+# recognizing the Soviet Union against western_focus, limited
+# self-government against evolution, joining the Axis against ending
+# the regency, and surrendering the Italian claims or taking Zara from
+# the Axis against irredentism toward Italy. None sits in the boost
+# closure (the claim focuses run through attack_italy instead).
+suppress = [
+  "YUG_recognize_the_soviet_union",
+  "YUG_limited_self_government",
+  "YUG_join_axis",
+  "YUG_surrender_italian_claims",
+  "YUG_zara_for_axis"
+]
+
+notes = """
+The gathering arc: Yugoslavia takes the western road, evolves through
+the attractions of the allied and Axis capitals, ends the regency on
+its September 1938 gate and turns irredentist toward Italy, then claims
+Bulgaria. Variant B adds the subjugation of Albania behind it. The
+long ladder accounts for the regency date gate: claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 18
+peak_at_month = 36
+crises_func = "sandbox_fire_greater_yugoslavia_crises"
+peak_func = "sandbox_fire_greater_yugoslavia_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_greater_yugoslavia.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "YUG_western_focus",
+  "YUG_evolution",
+  "YUG_end_the_regency",
+  "YUG_irredentism_towards_italy",
+  "YUG_claim_bulgaria"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "YUG_western_focus",
+  "YUG_evolution",
+  "YUG_end_the_regency",
+  "YUG_irredentism_towards_italy",
+  "YUG_claim_bulgaria",
+  "YUG_subjugate_albania"
+]

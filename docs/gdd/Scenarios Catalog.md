@@ -841,3 +841,86 @@ flowchart TD
         COL_political_effort --> COL_collectivist_ethos
     end
 ```
+
+## Yugoslavia
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 15 | YUG | Greater yugoslavia scenario | BUL | BUL, ALB | `western_focus`, `evolution`, `end_the_regency`, `irredentism_towards_italy`, `claim_bulgaria`, `western_focus`, `evolution`, `end_the_regency`, `irredentism_towards_italy`, `claim_bulgaria`, `subjugate_albania` | ready |
+
+### Arc 15: Greater yugoslavia scenario
+
+The gathering arc: Yugoslavia takes the western road, evolves through
+the attractions of the allied and Axis capitals, ends the regency on
+its September 1938 gate and turns irredentist toward Italy, then claims
+Bulgaria. Variant B adds the subjugation of Albania behind it. The
+long ladder accounts for the regency date gate: claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: alb_on_yug, bul_on_yug, yug_on_alb, yug_on_bul; `sc_justify`: yug_on_alb, yug_on_bul.
+
+```mermaid
+flowchart TD
+    subgraph arc15
+        YUG_attack_italy["YUG_attack_italy"]
+        YUG_attract_allied_capital["YUG_attract_allied_capital"]
+        YUG_attract_axis_capital["YUG_attract_axis_capital"]
+        YUG_ban_slovene_nationalist_parties["YUG_ban_slovene_nationalist_parties"]
+        YUG_claim_bulgaria[["YUG_claim_bulgaria"]]
+        YUG_concessions_for_macedonians["YUG_concessions_for_macedonians"]
+        YUG_crush_the_ustasa["YUG_crush_the_ustasa"]
+        YUG_devolved_croatia(["YUG_devolved_croatia"])
+        YUG_dissolve_serbia(["YUG_dissolve_serbia"])
+        YUG_divide_bosnia["YUG_divide_bosnia"]
+        YUG_end_the_regency[["YUG_end_the_regency"]]
+        YUG_establish_the_banovina_of_croatia["YUG_establish_the_banovina_of_croatia"]
+        YUG_evolution[["YUG_evolution"]]
+        YUG_fate_of_banat["YUG_fate_of_banat"]
+        YUG_friendship_treaty_with_italy["YUG_friendship_treaty_with_italy"]
+        YUG_irredentism_towards_italy[["YUG_irredentism_towards_italy"]]
+        YUG_reinforce_old_alliances["YUG_reinforce_old_alliances"]
+        YUG_safeguard_bosnia["YUG_safeguard_bosnia"]
+        YUG_slovenia_for_support["YUG_slovenia_for_support"]
+        YUG_subjugate_albania[["YUG_subjugate_albania"]]
+        YUG_surrender_macedonia["YUG_surrender_macedonia"]
+        YUG_united_autonomous_croatia(["YUG_united_autonomous_croatia"])
+        YUG_western_focus(["YUG_western_focus"])
+        YUG_attack_italy --> YUG_claim_bulgaria
+        YUG_attack_italy --> YUG_subjugate_albania
+        YUG_attract_axis_capital --> YUG_evolution
+        YUG_ban_slovene_nationalist_parties --> YUG_concessions_for_macedonians
+        YUG_ban_slovene_nationalist_parties --> YUG_surrender_macedonia
+        YUG_concessions_for_macedonians --> YUG_end_the_regency
+        YUG_crush_the_ustasa --> YUG_ban_slovene_nationalist_parties
+        YUG_crush_the_ustasa --> YUG_slovenia_for_support
+        YUG_devolved_croatia --> YUG_divide_bosnia
+        YUG_devolved_croatia --> YUG_safeguard_bosnia
+        YUG_dissolve_serbia --> YUG_fate_of_banat
+        YUG_divide_bosnia --> YUG_fate_of_banat
+        YUG_end_the_regency --> YUG_irredentism_towards_italy
+        YUG_establish_the_banovina_of_croatia --> YUG_ban_slovene_nationalist_parties
+        YUG_establish_the_banovina_of_croatia --> YUG_slovenia_for_support
+        YUG_evolution --> YUG_crush_the_ustasa
+        YUG_evolution --> YUG_establish_the_banovina_of_croatia
+        YUG_fate_of_banat --> YUG_end_the_regency
+        YUG_friendship_treaty_with_italy --> YUG_attract_allied_capital
+        YUG_friendship_treaty_with_italy --> YUG_attract_axis_capital
+        YUG_irredentism_towards_italy --> YUG_attack_italy
+        YUG_reinforce_old_alliances --> YUG_attract_allied_capital
+        YUG_reinforce_old_alliances --> YUG_attract_axis_capital
+        YUG_safeguard_bosnia --> YUG_fate_of_banat
+        YUG_slovenia_for_support --> YUG_concessions_for_macedonians
+        YUG_slovenia_for_support --> YUG_surrender_macedonia
+        YUG_surrender_macedonia --> YUG_end_the_regency
+        YUG_united_autonomous_croatia --> YUG_divide_bosnia
+        YUG_united_autonomous_croatia --> YUG_safeguard_bosnia
+        YUG_western_focus --> YUG_friendship_treaty_with_italy
+        YUG_western_focus --> YUG_reinforce_old_alliances
+        YUG_ban_slovene_nationalist_parties x--x YUG_slovenia_for_support
+        YUG_concessions_for_macedonians x--x YUG_surrender_macedonia
+        YUG_crush_the_ustasa x--x YUG_establish_the_banovina_of_croatia
+        YUG_devolved_croatia x--x YUG_united_autonomous_croatia
+        YUG_divide_bosnia x--x YUG_safeguard_bosnia
+        YUG_friendship_treaty_with_italy x--x YUG_reinforce_old_alliances
+    end
+```

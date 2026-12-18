@@ -19,6 +19,24 @@ sandbox_restraint_AFG:
     id(AFG)
     value(-200)
 
+sandbox_restraint_ALB:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ALB)
+    ALB in global.sandbox_targets[]
+    ALB->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ALB)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ALB)
+    value(-200)
+
 sandbox_restraint_AST:
   allowed:
     always()

@@ -458,6 +458,45 @@ news_event:
   option:
     name(sandbox_news_59_a)
 
+# greater_yugoslavia: crises rung. A concentrates on the eastern
+# frontier, B adds demands on Tirana behind it. Rt56-only numbering
+# continues after gran_colombia (see sandbox_news.55).
+news_event:
+  id(sandbox_news.61)
+  title(sandbox_news_61_t)
+  desc:
+    text(sandbox_news_61_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_61_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_61_a)
+
+# greater_yugoslavia: peak rung. A sends one note to Sofia, B adds
+# Tirana and the Adriatic shore.
+news_event:
+  id(sandbox_news.62)
+  title(sandbox_news_62_t)
+  desc:
+    text(sandbox_news_62_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_62_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_62_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -695,3 +734,21 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_60_a)
+
+# greater_yugoslavia: A closes with Sofia alone, B adds Tirana.
+news_event:
+  id(sandbox_news.63)
+  title(sandbox_news_63_t)
+  desc:
+    text(sandbox_news_63_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_63_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_63_a)

@@ -26,6 +26,8 @@ sandbox_scenario_pin_is_kmt_china:
   raw has_game_rule: { rule = sandbox_scenario option = kmt_china }
 sandbox_scenario_pin_is_gran_colombia:
   raw has_game_rule: { rule = sandbox_scenario option = gran_colombia }
+sandbox_scenario_pin_is_greater_yugoslavia:
+  raw has_game_rule: { rule = sandbox_scenario option = greater_yugoslavia }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
