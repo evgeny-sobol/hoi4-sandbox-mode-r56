@@ -5,7 +5,7 @@
 #     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism,
 #     9 balkan_dominance, 10 habsburg_restoration, 11 pahlavi_imperium,
 #     12 communist_america, 13 kmt_china, 14 gran_colombia,
-#     15 greater_yugoslavia, 16 ottoman_restoration
+#     15 greater_yugoslavia, 16 ottoman_restoration, 17 estado_novo
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -45,6 +45,8 @@ sandbox_set_targets():
     gen_greater_yugoslavia_scenario_set_targets()
   if global.sandbox_scenario == 16:
     gen_ottoman_restoration_scenario_set_targets()
+  if global.sandbox_scenario == 17:
+    gen_estado_novo_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -264,6 +266,7 @@ sandbox_pick_scenario():
   gen_gran_colombia_scenario_pin()
   gen_greater_yugoslavia_scenario_pin()
   gen_ottoman_restoration_scenario_pin()
+  gen_estado_novo_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -284,6 +287,7 @@ sandbox_pick_scenario():
     gen_gran_colombia_scenario_eligible()
     gen_greater_yugoslavia_scenario_eligible()
     gen_ottoman_restoration_scenario_eligible()
+    gen_estado_novo_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -318,6 +322,7 @@ sandbox_pick_scenario():
   gen_gran_colombia_scenario_roll_variant()
   gen_greater_yugoslavia_scenario_roll_variant()
   gen_ottoman_restoration_scenario_roll_variant()
+  gen_estado_novo_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -335,6 +340,7 @@ sandbox_pick_scenario():
   gen_gran_colombia_scenario_pick_log()
   gen_greater_yugoslavia_scenario_pick_log()
   gen_ottoman_restoration_scenario_pick_log()
+  gen_estado_novo_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -356,6 +362,7 @@ sandbox_scenario_log_variant():
   gen_gran_colombia_scenario_log_variant()
   gen_greater_yugoslavia_scenario_log_variant()
   gen_ottoman_restoration_scenario_log_variant()
+  gen_estado_novo_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -402,6 +409,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(15)
     if country_exists(TUR) and TUR->is_ai(yes) and 16 not in global.sandbox_derailed_arcs[] and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
       eligible[].add(16)
+    if country_exists(BRA) and BRA->is_ai(yes) and 17 not in global.sandbox_derailed_arcs[] and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
+      eligible[].add(17)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -451,6 +460,7 @@ sandbox_scenario_maybe_repick():
       gen_gran_colombia_scenario_roll_variant()
       gen_greater_yugoslavia_scenario_roll_variant()
       gen_ottoman_restoration_scenario_roll_variant()
+      gen_estado_novo_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -498,6 +508,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 16:
         $sandbox_log_sc(sc_repick, ottoman_restoration)
         $sandbox_log_sc(sc_pick, ottoman_restoration)
+      if global.sandbox_scenario == 17:
+        $sandbox_log_sc(sc_repick, estado_novo)
+        $sandbox_log_sc(sc_pick, estado_novo)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -535,6 +548,8 @@ sandbox_seed_actors():
     gen_greater_yugoslavia_scenario_seed()
   if global.sandbox_scenario == 16:
     gen_ottoman_restoration_scenario_seed()
+  if global.sandbox_scenario == 17:
+    gen_estado_novo_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -586,6 +601,7 @@ sandbox_scenario_tick():
   gen_gran_colombia_scenario_tick()
   gen_greater_yugoslavia_scenario_tick()
   gen_ottoman_restoration_scenario_tick()
+  gen_estado_novo_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -1620,6 +1636,73 @@ sandbox_fire_ottoman_restoration_peak():
         id(sandbox_news.35)
       sandbox_select_ottoman_restoration_joiners()
 
+# Crises phase for estado_novo: provocation lands on the aggressor's
+# desk. Bolivia is in both variants, so the crisis always presses La
+# Paz; the world broadcast rides the rung and fires once either way.
+sandbox_fire_estado_novo_crises():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1:
+    BRA:
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        country_event:
+          id(sandbox_estado_novo.1)
+      news_event:
+        id(sandbox_news.37)
+
+# Peak phase for estado_novo: ultimatums to the chosen targets, then
+# join offers. Bolivia takes the same note in both variants.
+sandbox_fire_estado_novo_peak():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    BRA:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(BOL):
+        BOL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, bol_gone)
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        BOL:
+          country_event:
+            id(sandbox_estado_novo.2)
+      if country_exists(URG):
+        URG:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, urg_gone)
+      if country_exists(URG) and not BRA->has_war_with(URG):
+        URG:
+          country_event:
+            id(sandbox_estado_novo.3)
+    else:
+      if country_exists(BOL):
+        BOL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, bol_gone)
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        BOL:
+          country_event:
+            id(sandbox_estado_novo.2)
+      if country_exists(CHL):
+        CHL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, chl_gone)
+      if country_exists(CHL) and not BRA->has_war_with(CHL):
+        CHL:
+          country_event:
+            id(sandbox_estado_novo.6)
+    BRA:
+      news_event:
+        id(sandbox_news.38)
+      sandbox_select_estado_novo_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -1652,6 +1735,8 @@ sandbox_scenario_s7_telemetry():
     gen_greater_yugoslavia_scenario_telemetry()
   if global.sandbox_scenario == 16 and global.sandbox_scenario_phase < 3:
     gen_ottoman_restoration_scenario_telemetry()
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase < 3:
+    gen_estado_novo_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -1729,6 +1814,10 @@ sandbox_resolve_appeasement():
     TUR:
       if $sandbox_targets_all_submitted(TUR):
         $sandbox_appease_arc(ottoman_restoration_appeased, sandbox_news.36)
+  elif global.sandbox_scenario == 17:
+    BRA:
+      if $sandbox_targets_all_submitted(BRA):
+        $sandbox_appease_arc(estado_novo_appeased, sandbox_news.39)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1797,6 +1886,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, ottoman_restoration_war)
     $sandbox_log_sc(sc_success, ottoman_restoration_war)
     $sandbox_log_sc(sc_end, ottoman_restoration_war)
+  elif global.sandbox_scenario == 17:
+    $sandbox_log_sc(sc_ignite, estado_novo_war)
+    $sandbox_log_sc(sc_success, estado_novo_war)
+    $sandbox_log_sc(sc_end, estado_novo_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1851,6 +1944,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 16:
       TUR:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 17:
+      BRA:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1900,6 +1996,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 16:
       TUR:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 17:
+      BRA:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1959,6 +2058,9 @@ sandbox_log_peak_timeout_detail():
     elif global.sandbox_scenario == 16:
       TUR:
         sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 17:
+      BRA:
+        sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
 sandbox_log_peak_timeout_actor():
@@ -2015,3 +2117,5 @@ sandbox_scenario_check_derail():
     gen_greater_yugoslavia_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 16:
     gen_ottoman_restoration_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 17:
+    gen_estado_novo_scenario_derail()
