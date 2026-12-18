@@ -6,7 +6,7 @@
 #     9 balkan_dominance, 10 habsburg_restoration, 11 pahlavi_imperium,
 #     12 communist_america, 13 kmt_china, 14 gran_colombia,
 #     15 greater_yugoslavia, 16 ottoman_restoration, 17 estado_novo,
-#     18 last_conspiracy
+#     18 last_conspiracy, 19 romanov_russia
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -50,6 +50,8 @@ sandbox_set_targets():
     gen_estado_novo_scenario_set_targets()
   if global.sandbox_scenario == 18:
     gen_last_conspiracy_scenario_set_targets()
+  if global.sandbox_scenario == 19:
+    gen_romanov_russia_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -271,6 +273,7 @@ sandbox_pick_scenario():
   gen_ottoman_restoration_scenario_pin()
   gen_estado_novo_scenario_pin()
   gen_last_conspiracy_scenario_pin()
+  gen_romanov_russia_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -293,6 +296,7 @@ sandbox_pick_scenario():
     gen_ottoman_restoration_scenario_eligible()
     gen_estado_novo_scenario_eligible()
     gen_last_conspiracy_scenario_eligible()
+    gen_romanov_russia_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -329,6 +333,7 @@ sandbox_pick_scenario():
   gen_ottoman_restoration_scenario_roll_variant()
   gen_estado_novo_scenario_roll_variant()
   gen_last_conspiracy_scenario_roll_variant()
+  gen_romanov_russia_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -348,6 +353,7 @@ sandbox_pick_scenario():
   gen_ottoman_restoration_scenario_pick_log()
   gen_estado_novo_scenario_pick_log()
   gen_last_conspiracy_scenario_pick_log()
+  gen_romanov_russia_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -371,6 +377,7 @@ sandbox_scenario_log_variant():
   gen_ottoman_restoration_scenario_log_variant()
   gen_estado_novo_scenario_log_variant()
   gen_last_conspiracy_scenario_log_variant()
+  gen_romanov_russia_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -421,6 +428,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(17)
     if country_exists(GER) and GER->is_ai(yes) and 18 not in global.sandbox_derailed_arcs[] and not GER->has_war_with(SOV) and not GER->has_war_with(ITA) and not GER->has_war_with(USA):
       eligible[].add(18)
+    if country_exists(SOV) and SOV->is_ai(yes) and 19 not in global.sandbox_derailed_arcs[] and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
+      eligible[].add(19)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -472,6 +481,7 @@ sandbox_scenario_maybe_repick():
       gen_ottoman_restoration_scenario_roll_variant()
       gen_estado_novo_scenario_roll_variant()
       gen_last_conspiracy_scenario_roll_variant()
+      gen_romanov_russia_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -525,6 +535,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 18:
         $sandbox_log_sc(sc_repick, last_conspiracy)
         $sandbox_log_sc(sc_pick, last_conspiracy)
+      if global.sandbox_scenario == 19:
+        $sandbox_log_sc(sc_repick, romanov_russia)
+        $sandbox_log_sc(sc_pick, romanov_russia)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -566,6 +579,8 @@ sandbox_seed_actors():
     gen_estado_novo_scenario_seed()
   if global.sandbox_scenario == 18:
     gen_last_conspiracy_scenario_seed()
+  if global.sandbox_scenario == 19:
+    gen_romanov_russia_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -619,6 +634,7 @@ sandbox_scenario_tick():
   gen_ottoman_restoration_scenario_tick()
   gen_estado_novo_scenario_tick()
   gen_last_conspiracy_scenario_tick()
+  gen_romanov_russia_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -1782,6 +1798,78 @@ sandbox_fire_last_conspiracy_peak():
         id(sandbox_news.65)
       sandbox_select_last_conspiracy_joiners()
 
+# Crises phase for romanov_russia: provocation lands on the
+# aggressor's desk. The variant picks the ocean: A presses Ottawa, B
+# presses Hsinking, so a variant whose own lead target is gone raises
+# no crisis instead of the other variant's. The world broadcast rides
+# the rung and fires once either way.
+sandbox_fire_romanov_russia_crises():
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 1:
+    SOV:
+      if global.sandbox_target_variant == 0 and country_exists(CAN) and not SOV->has_war_with(CAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      elif global.sandbox_target_variant != 0 and country_exists(MAN) and not SOV->has_war_with(MAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      news_event:
+        id(sandbox_news.46)
+
+# Peak phase for romanov_russia: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_romanov_russia_peak():
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    SOV:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(CAN):
+        CAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, can_gone)
+      if country_exists(CAN) and not SOV->has_war_with(CAN):
+        CAN:
+          country_event:
+            id(sandbox_romanov_russia.2)
+      if country_exists(USA):
+        USA:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, usa_gone)
+      if country_exists(USA) and not SOV->has_war_with(USA):
+        USA:
+          country_event:
+            id(sandbox_romanov_russia.3)
+    else:
+      if country_exists(MAN):
+        MAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, man_gone)
+      if country_exists(MAN) and not SOV->has_war_with(MAN):
+        MAN:
+          country_event:
+            id(sandbox_romanov_russia.6)
+      if country_exists(JAP):
+        JAP:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, jap_gone)
+      if country_exists(JAP) and not SOV->has_war_with(JAP):
+        JAP:
+          country_event:
+            id(sandbox_romanov_russia.7)
+    SOV:
+      news_event:
+        id(sandbox_news.47)
+      sandbox_select_romanov_russia_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -1818,6 +1906,8 @@ sandbox_scenario_s7_telemetry():
     gen_estado_novo_scenario_telemetry()
   if global.sandbox_scenario == 18 and global.sandbox_scenario_phase < 3:
     gen_last_conspiracy_scenario_telemetry()
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase < 3:
+    gen_romanov_russia_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -1903,6 +1993,10 @@ sandbox_resolve_appeasement():
     GER:
       if $sandbox_targets_all_submitted(GER):
         $sandbox_appease_arc(last_conspiracy_appeased, sandbox_news.66)
+  elif global.sandbox_scenario == 19:
+    SOV:
+      if $sandbox_targets_all_submitted(SOV):
+        $sandbox_appease_arc(romanov_russia_appeased, sandbox_news.48)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1979,6 +2073,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, last_conspiracy_war)
     $sandbox_log_sc(sc_success, last_conspiracy_war)
     $sandbox_log_sc(sc_end, last_conspiracy_war)
+  elif global.sandbox_scenario == 19:
+    $sandbox_log_sc(sc_ignite, romanov_russia_war)
+    $sandbox_log_sc(sc_success, romanov_russia_war)
+    $sandbox_log_sc(sc_end, romanov_russia_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -2039,6 +2137,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 18:
       GER:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 19:
+      SOV:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -2094,6 +2195,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 18:
       GER:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 19:
+      SOV:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -2159,6 +2263,9 @@ sandbox_log_peak_timeout_detail():
     elif global.sandbox_scenario == 18:
       GER:
         sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 19:
+      SOV:
+        sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
 sandbox_log_peak_timeout_actor():
@@ -2219,3 +2326,5 @@ sandbox_scenario_check_derail():
     gen_estado_novo_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 18:
     gen_last_conspiracy_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 19:
+    gen_romanov_russia_scenario_derail()
