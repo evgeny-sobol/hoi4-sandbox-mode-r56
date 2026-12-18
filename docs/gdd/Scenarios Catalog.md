@@ -702,6 +702,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Variant c | Variant d | Key focuses | Status |
 |---|---|---|---|---|---|---|---|---|
 | 6 | ENG | Monarchical great britain scenario | ITA, IRE | JAP, IRE | SOV, IRE | USA, IRE | `consolidate_the_british_isles`, `take_out_the_regia_marina`, `consolidate_the_british_isles`, `bring_the_dominions_back_into_the_fold`, `consolidate_the_british_isles`, `pre_empt_the_ideological_threat`, `consolidate_the_british_isles`, `unite_the_anglosphere` | ready |
+| 21 | ENG | Communist britain scenario | GER | USA |  |  | `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `follow_moscow`, `liberate_the_home_of_marx`, `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `follow_moscow`, `crush_the_dream` | ready |
 
 ### Arc 6: Monarchical great britain scenario
 
@@ -754,6 +755,67 @@ flowchart TD
         ENG_the_kings_party --> ENG_reassess_continental_commitments
         ENG_alliance_with_germany x--x ENG_noninterference_treaty_with_germany
         ENG_organize_the_blackshirts x--x ENG_the_kings_party
+    end
+```
+
+### Arc 21: Communist britain scenario
+
+The revolution arc: Britain takes a change in course, concedes to the
+trade unions, settles accounts with the royal family and the upper
+class, follows Moscow and emerges under a communist government - then
+carries the revolution to Germany in variant A or across the Atlantic
+to the United States in variant B. The ladder releases claims and
+incidents at the crises rung and ultimatums plus join offers at peak.
+The arc holds its clock until the regime change lands.
+
+**Telemetry labels**: `sc_goal`: eng_on_ger, eng_on_usa, ger_on_eng, usa_on_eng; `sc_justify`: eng_on_ger, eng_on_usa.
+
+```mermaid
+flowchart TD
+    subgraph arc21
+        ENG_a_change_in_course(["ENG_a_change_in_course"])
+        ENG_bermuda_invasion_launch_point["ENG_bermuda_invasion_launch_point"]
+        ENG_concessions_to_the_trade_unions[["ENG_concessions_to_the_trade_unions"]]
+        ENG_crush_the_dream[["ENG_crush_the_dream"]]
+        ENG_eliminate_the_upper_class[["ENG_eliminate_the_upper_class"]]
+        ENG_emphasize_centralism["ENG_emphasize_centralism"]
+        ENG_enforce_decolonization["ENG_enforce_decolonization"]
+        ENG_follow_moscow[["ENG_follow_moscow"]]
+        ENG_for_the_good_of_the_revolution[["ENG_for_the_good_of_the_revolution"]]
+        ENG_liberate_the_home_of_marx[["ENG_liberate_the_home_of_marx"]]
+        ENG_politicize_the_ministries["ENG_politicize_the_ministries"]
+        ENG_preparing_the_second_front["ENG_preparing_the_second_front"]
+        ENG_reach_out_across_the_channel["ENG_reach_out_across_the_channel"]
+        ENG_revolution_and_devolution["ENG_revolution_and_devolution"]
+        ENG_tackle_capitalism["ENG_tackle_capitalism"]
+        ENG_tackle_fascism["ENG_tackle_fascism"]
+        ENG_the_fate_of_the_royal_family[["ENG_the_fate_of_the_royal_family"]]
+        ENG_the_one_true_revolution["ENG_the_one_true_revolution"]
+        ENG_a_change_in_course --> ENG_concessions_to_the_trade_unions
+        ENG_bermuda_invasion_launch_point --> ENG_crush_the_dream
+        ENG_concessions_to_the_trade_unions --> ENG_follow_moscow
+        ENG_eliminate_the_upper_class --> ENG_for_the_good_of_the_revolution
+        ENG_emphasize_centralism --> ENG_enforce_decolonization
+        ENG_emphasize_centralism --> ENG_reach_out_across_the_channel
+        ENG_enforce_decolonization --> ENG_the_one_true_revolution
+        ENG_follow_moscow --> ENG_eliminate_the_upper_class
+        ENG_follow_moscow --> ENG_the_fate_of_the_royal_family
+        ENG_for_the_good_of_the_revolution --> ENG_politicize_the_ministries
+        ENG_for_the_good_of_the_revolution --> ENG_tackle_capitalism
+        ENG_for_the_good_of_the_revolution --> ENG_tackle_fascism
+        ENG_politicize_the_ministries --> ENG_emphasize_centralism
+        ENG_politicize_the_ministries --> ENG_revolution_and_devolution
+        ENG_preparing_the_second_front --> ENG_liberate_the_home_of_marx
+        ENG_reach_out_across_the_channel --> ENG_the_one_true_revolution
+        ENG_revolution_and_devolution --> ENG_enforce_decolonization
+        ENG_revolution_and_devolution --> ENG_reach_out_across_the_channel
+        ENG_tackle_capitalism --> ENG_bermuda_invasion_launch_point
+        ENG_tackle_capitalism --> ENG_preparing_the_second_front
+        ENG_tackle_fascism --> ENG_preparing_the_second_front
+        ENG_the_fate_of_the_royal_family --> ENG_for_the_good_of_the_revolution
+        ENG_the_one_true_revolution --> ENG_liberate_the_home_of_marx
+        ENG_emphasize_centralism x--x ENG_revolution_and_devolution
+        ENG_enforce_decolonization x--x ENG_reach_out_across_the_channel
     end
 ```
 
