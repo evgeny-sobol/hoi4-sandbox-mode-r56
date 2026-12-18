@@ -606,9 +606,10 @@ flowchart TD
 
 ## France
 
-| # | Aggressor | Arc | Variant a | Key focuses | Status |
-|---|---|---|---|---|---|
-| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX | `the_new_continental_system`, `army_reform` | ready |
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `the_new_continental_system`, `army_reform` | ready |
+| 20 | FRA | Communist france scenario | ENG, GER | SPR, ITA | `radicalize_front`, `work_with_the_cgt`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `strike_empire`, `fascist_threat`, `radicalize_front`, `work_with_the_cgt`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `help_the_spanish_republicans`, `fascist_threat` | ready |
 
 ### Arc 5: Napoleonic france scenario
 
@@ -653,6 +654,46 @@ flowchart TD
         FRA_repeal_the_law_of_exile --> FRA_brumaire_movement
         FRA_the_mas38 --> FRA_army_reform
         FRA_de_gaulle_strategy x--x FRA_giraud_plan
+    end
+```
+
+### Arc 20: Communist france scenario
+
+The revolution arc: France radicalizes the Front, works with the CGT,
+indoctrinates, proclaims the Commune and collectivises under the new
+government, then carries the revolution abroad - north and east
+against London and Berlin in variant A, south against Madrid and Rome
+in variant B. The arc holds its clock until the regime change lands
+and tolerates a longer civil war than the standard cap while the
+revolution is fought for. The ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: eng_on_fra, fra_on_eng, fra_on_ger, fra_on_ita, fra_on_spr, ger_on_fra, ita_on_fra, spr_on_fra; `sc_justify`: fra_on_eng, fra_on_ger, fra_on_ita, fra_on_spr.
+
+```mermaid
+flowchart TD
+    subgraph arc20
+        FRA_collectivisation[["FRA_collectivisation"]]
+        FRA_commune_proclamation[["FRA_commune_proclamation"]]
+        FRA_fascist_threat[["FRA_fascist_threat"]]
+        FRA_help_the_spanish_republicans[["FRA_help_the_spanish_republicans"]]
+        FRA_humanite_unie[["FRA_humanite_unie"]]
+        FRA_ideological_indoctrination[["FRA_ideological_indoctrination"]]
+        FRA_radicalize_front(["FRA_radicalize_front"])
+        FRA_strike_empire[["FRA_strike_empire"]]
+        FRA_syndicalist_revolution["FRA_syndicalist_revolution"]
+        FRA_work_with_the_cgt[["FRA_work_with_the_cgt"]]
+        FRA_collectivisation --> FRA_humanite_unie
+        FRA_commune_proclamation --> FRA_collectivisation
+        FRA_humanite_unie --> FRA_fascist_threat
+        FRA_humanite_unie --> FRA_help_the_spanish_republicans
+        FRA_humanite_unie --> FRA_strike_empire
+        FRA_ideological_indoctrination --> FRA_commune_proclamation
+        FRA_ideological_indoctrination --> FRA_syndicalist_revolution
+        FRA_radicalize_front --> FRA_work_with_the_cgt
+        FRA_syndicalist_revolution --> FRA_collectivisation
+        FRA_work_with_the_cgt --> FRA_ideological_indoctrination
+        FRA_work_with_the_cgt --> FRA_syndicalist_revolution
     end
 ```
 

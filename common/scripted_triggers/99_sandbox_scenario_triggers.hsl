@@ -36,6 +36,8 @@ sandbox_scenario_pin_is_last_conspiracy:
   raw has_game_rule: { rule = sandbox_scenario option = last_conspiracy }
 sandbox_scenario_pin_is_romanov_russia:
   raw has_game_rule: { rule = sandbox_scenario option = romanov_russia }
+sandbox_scenario_pin_is_communist_france:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_france }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
