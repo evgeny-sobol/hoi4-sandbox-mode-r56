@@ -303,6 +303,44 @@ news_event:
   option:
     name(sandbox_news_26_a)
 
+# pahlavi_imperium: crises rung. A concentrates on the eastern passes,
+# B adds demands on Baghdad behind them.
+news_event:
+  id(sandbox_news.28)
+  title(sandbox_news_28_t)
+  desc:
+    text(sandbox_news_28_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_28_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_28_a)
+
+# pahlavi_imperium: peak rung. A sends one note to Kabul, B adds
+# Baghdad and the river districts.
+news_event:
+  id(sandbox_news.29)
+  title(sandbox_news_29_t)
+  desc:
+    text(sandbox_news_29_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_29_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_29_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -465,3 +503,22 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_27_a)
+
+# pahlavi_imperium: A closes with Kabul alone, B adds Baghdad and the
+# demanded districts on both borders.
+news_event:
+  id(sandbox_news.30)
+  title(sandbox_news_30_t)
+  desc:
+    text(sandbox_news_30_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_30_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_30_a)

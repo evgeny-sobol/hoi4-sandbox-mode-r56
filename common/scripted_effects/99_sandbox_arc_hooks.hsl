@@ -74,3 +74,10 @@ sandbox_arc_wargoal_expire_hook():
     else:
       if tag(HUN | AUS | CZE):
         $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 11:
+    if global.sandbox_target_variant == 0:
+      if tag(PER | AFG):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(PER | AFG | IRQ):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
