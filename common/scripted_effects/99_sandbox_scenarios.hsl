@@ -4,7 +4,7 @@
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
 #     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism,
 #     9 balkan_dominance, 10 habsburg_restoration, 11 pahlavi_imperium,
-#     12 communist_america
+#     12 communist_america, 13 kmt_china
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -36,6 +36,8 @@ sandbox_set_targets():
     gen_pahlavi_imperium_scenario_set_targets()
   if global.sandbox_scenario == 12:
     gen_communist_america_scenario_set_targets()
+  if global.sandbox_scenario == 13:
+    gen_kmt_china_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -251,6 +253,7 @@ sandbox_pick_scenario():
   gen_habsburg_restoration_scenario_pin()
   gen_pahlavi_imperium_scenario_pin()
   gen_communist_america_scenario_pin()
+  gen_kmt_china_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -267,6 +270,7 @@ sandbox_pick_scenario():
     gen_habsburg_restoration_scenario_eligible()
     gen_pahlavi_imperium_scenario_eligible()
     gen_communist_america_scenario_eligible()
+    gen_kmt_china_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -297,6 +301,7 @@ sandbox_pick_scenario():
   gen_habsburg_restoration_scenario_roll_variant()
   gen_pahlavi_imperium_scenario_roll_variant()
   gen_communist_america_scenario_roll_variant()
+  gen_kmt_china_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -310,6 +315,7 @@ sandbox_pick_scenario():
   gen_habsburg_restoration_scenario_pick_log()
   gen_pahlavi_imperium_scenario_pick_log()
   gen_communist_america_scenario_pick_log()
+  gen_kmt_china_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -327,6 +333,7 @@ sandbox_scenario_log_variant():
   gen_habsburg_restoration_scenario_log_variant()
   gen_pahlavi_imperium_scenario_log_variant()
   gen_communist_america_scenario_log_variant()
+  gen_kmt_china_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -365,6 +372,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(11)
     if country_exists(USA) and USA->is_ai(yes) and 12 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER):
       eligible[].add(12)
+    if country_exists(CHI) and CHI->is_ai(yes) and 13 not in global.sandbox_derailed_arcs[] and not CHI->has_war_with(PRC) and not CHI->has_war_with(XIC) and not CHI->has_war_with(MAN):
+      eligible[].add(13)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -410,6 +419,7 @@ sandbox_scenario_maybe_repick():
       gen_habsburg_restoration_scenario_roll_variant()
       gen_pahlavi_imperium_scenario_roll_variant()
       gen_communist_america_scenario_roll_variant()
+      gen_kmt_china_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -445,6 +455,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 12:
         $sandbox_log_sc(sc_repick, communist_america)
         $sandbox_log_sc(sc_pick, communist_america)
+      if global.sandbox_scenario == 13:
+        $sandbox_log_sc(sc_repick, kmt_china)
+        $sandbox_log_sc(sc_pick, kmt_china)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -474,6 +487,8 @@ sandbox_seed_actors():
     gen_pahlavi_imperium_scenario_seed()
   if global.sandbox_scenario == 12:
     gen_communist_america_scenario_seed()
+  if global.sandbox_scenario == 13:
+    gen_kmt_china_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -521,6 +536,7 @@ sandbox_scenario_tick():
   gen_habsburg_restoration_scenario_tick()
   gen_pahlavi_imperium_scenario_tick()
   gen_communist_america_scenario_tick()
+  gen_kmt_china_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -1285,6 +1301,78 @@ sandbox_fire_communist_america_peak():
         id(sandbox_news.32)
       sandbox_select_communist_america_joiners()
 
+# Crises phase for kmt_china: provocation lands on the aggressor's desk.
+# The variant picks the frontier: A presses the communist basin, B
+# presses Manchuria, so a variant whose own lead target is gone raises
+# no crisis instead of the other variant's. The world broadcast rides
+# the rung and fires once either way.
+sandbox_fire_kmt_china_crises():
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 1:
+    CHI:
+      if global.sandbox_target_variant == 0 and country_exists(PRC) and not CHI->has_war_with(PRC):
+        country_event:
+          id(sandbox_kmt_china.1)
+      elif global.sandbox_target_variant != 0 and country_exists(MAN) and not CHI->has_war_with(MAN):
+        country_event:
+          id(sandbox_kmt_china.1)
+      news_event:
+        id(sandbox_news.55)
+
+# Peak phase for kmt_china: ultimatums to the chosen targets, then join
+# offers. The communist basin takes the same note in both variants.
+sandbox_fire_kmt_china_peak():
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    CHI:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(PRC):
+        PRC:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, prc_gone)
+      if country_exists(PRC) and not CHI->has_war_with(PRC):
+        PRC:
+          country_event:
+            id(sandbox_kmt_china.2)
+      if country_exists(XIC):
+        XIC:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, xic_gone)
+      if country_exists(XIC) and not CHI->has_war_with(XIC):
+        XIC:
+          country_event:
+            id(sandbox_kmt_china.3)
+    else:
+      if country_exists(MAN):
+        MAN:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, man_gone)
+      if country_exists(MAN) and not CHI->has_war_with(MAN):
+        MAN:
+          country_event:
+            id(sandbox_kmt_china.6)
+      if country_exists(PRC):
+        PRC:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, prc_gone)
+      if country_exists(PRC) and not CHI->has_war_with(PRC):
+        PRC:
+          country_event:
+            id(sandbox_kmt_china.2)
+    CHI:
+      news_event:
+        id(sandbox_news.56)
+      sandbox_select_kmt_china_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -1309,6 +1397,8 @@ sandbox_scenario_s7_telemetry():
     gen_pahlavi_imperium_scenario_telemetry()
   if global.sandbox_scenario == 12 and global.sandbox_scenario_phase < 3:
     gen_communist_america_scenario_telemetry()
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase < 3:
+    gen_kmt_china_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -1370,6 +1460,10 @@ sandbox_resolve_appeasement():
     USA:
       if $sandbox_targets_all_submitted(USA):
         $sandbox_appease_arc(communist_america_appeased, sandbox_news.33)
+  elif global.sandbox_scenario == 13:
+    CHI:
+      if $sandbox_targets_all_submitted(CHI):
+        $sandbox_appease_arc(kmt_china_appeased, sandbox_news.57)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1422,6 +1516,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, communist_america_war)
     $sandbox_log_sc(sc_success, communist_america_war)
     $sandbox_log_sc(sc_end, communist_america_war)
+  elif global.sandbox_scenario == 13:
+    $sandbox_log_sc(sc_ignite, kmt_china_war)
+    $sandbox_log_sc(sc_success, kmt_china_war)
+    $sandbox_log_sc(sc_end, kmt_china_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1464,6 +1562,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 12:
       USA:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 13:
+      CHI:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1501,6 +1602,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 12:
       USA:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 13:
+      CHI:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1547,6 +1651,9 @@ sandbox_log_peak_timeout_detail():
         sandbox_log_peak_timeout_actor()
     elif global.sandbox_scenario == 12:
       USA:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 13:
+      CHI:
         sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
@@ -1596,3 +1703,5 @@ sandbox_scenario_check_derail():
     gen_pahlavi_imperium_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 12:
     gen_communist_america_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 13:
+    gen_kmt_china_scenario_derail()

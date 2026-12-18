@@ -760,3 +760,50 @@ flowchart TD
         PER_war_plan_darius --> PER_usurp_afghanistan
     end
 ```
+
+## China_nationalist
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 13 | CHI | Kmt china scenario | PRC, XIC | MAN, PRC | `KMT_nationalism`, `KMT_the_true_enemy`, `KMT_disband_the_bandit_suppression_headquarters`, `KMT_march_into_the_communist_basin`, `KMT_nationalism`, `KMT_the_true_enemy`, `KMT_military_planning_corps`, `KMT_retake_manchuria`, `KMT_prepare_for_the_civil_war`, `KMT_end_the_red_menace_once_and_for_all` | ready |
+
+### Arc 13: Kmt china scenario
+
+The unification arc: Nationalist China names the true enemy at home,
+then turns on the communists in the basin with the Xi'an clique beside
+them in variant A, or plans the northern campaign, prepares for the
+civil war and ends the red menace in variant B, Manchuria first. The
+ladder releases claims and incidents at the crises rung and ultimatums
+plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: chi_on_man, chi_on_prc, chi_on_xic, man_on_chi, prc_on_chi, xic_on_chi; `sc_justify`: chi_on_man, chi_on_prc, chi_on_xic.
+
+```mermaid
+flowchart TD
+    subgraph arc13
+        KMT_collaborate_with_collaborators["KMT_collaborate_with_collaborators"]
+        KMT_disband_the_bandit_suppression_headquarters[["KMT_disband_the_bandit_suppression_headquarters"]]
+        KMT_end_the_red_menace_once_and_for_all[["KMT_end_the_red_menace_once_and_for_all"]]
+        KMT_harsh_takeover_foc["KMT_harsh_takeover_foc"]
+        KMT_march_into_the_communist_basin[["KMT_march_into_the_communist_basin"]]
+        KMT_military_planning_corps[["KMT_military_planning_corps"]]
+        KMT_nationalism(["KMT_nationalism"])
+        KMT_prepare_for_the_civil_war[["KMT_prepare_for_the_civil_war"]]
+        KMT_prepare_national_liberation["KMT_prepare_national_liberation"]
+        KMT_retake_manchuria[["KMT_retake_manchuria"]]
+        KMT_the_true_enemy[["KMT_the_true_enemy"]]
+        KMT_collaborate_with_collaborators --> KMT_prepare_for_the_civil_war
+        KMT_disband_the_bandit_suppression_headquarters --> KMT_march_into_the_communist_basin
+        KMT_harsh_takeover_foc --> KMT_prepare_for_the_civil_war
+        KMT_military_planning_corps --> KMT_retake_manchuria
+        KMT_nationalism --> KMT_the_true_enemy
+        KMT_prepare_for_the_civil_war --> KMT_end_the_red_menace_once_and_for_all
+        KMT_prepare_national_liberation --> KMT_retake_manchuria
+        KMT_retake_manchuria --> KMT_collaborate_with_collaborators
+        KMT_retake_manchuria --> KMT_harsh_takeover_foc
+        KMT_the_true_enemy --> KMT_disband_the_bandit_suppression_headquarters
+        KMT_the_true_enemy --> KMT_military_planning_corps
+        KMT_the_true_enemy --> KMT_prepare_national_liberation
+        KMT_collaborate_with_collaborators x--x KMT_harsh_takeover_foc
+    end
+```

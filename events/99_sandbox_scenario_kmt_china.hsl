@@ -1,0 +1,146 @@
+# docs/gdd/Scenarios Catalog.md: arc events for kmt_china (Rt56).
+add_namespace(sandbox_kmt_china)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats PRC, variant B heats MAN.
+country_event:
+  id(sandbox_kmt_china.1)
+  title(sandbox_kmt_china_1_t)
+  desc(sandbox_kmt_china_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(CHI)
+  option:
+    name(sandbox_kmt_china_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, kmt_china_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(PRC, 10)
+    else:
+      $sandbox_add_rivalry_vs(MAN, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_kmt_china_1_b)
+    ai_chance:
+      factor(15)
+
+# Ultimatum 2 (PRC): the communist basin accepting Nanjing authority is
+# the demand, so submission is puppeting outright - the soft form of
+# the annexation variant B threatens in the tree itself.
+country_event:
+  id(sandbox_kmt_china.2)
+  title(sandbox_kmt_china_2_t)
+  desc(sandbox_kmt_china_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(PRC)
+  option:
+    name(sandbox_kmt_china_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_2_submit)
+  option:
+    name(sandbox_kmt_china_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_2_defy)
+
+# Ultimatum 3 (XIC): the Xi'an clique on the same unification terms.
+country_event:
+  id(sandbox_kmt_china.3)
+  title(sandbox_kmt_china_3_t)
+  desc(sandbox_kmt_china_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(XIC)
+  option:
+    name(sandbox_kmt_china_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_3_submit)
+  option:
+    name(sandbox_kmt_china_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_3_defy)
+
+# Ultimatum 6 (MAN): Manchuria back under Nanjing authority, so
+# submission is puppeting outright on the same terms.
+country_event:
+  id(sandbox_kmt_china.6)
+  title(sandbox_kmt_china_6_t)
+  desc(sandbox_kmt_china_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(MAN)
+  option:
+    name(sandbox_kmt_china_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_6_submit)
+  option:
+    name(sandbox_kmt_china_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, kmt_china_ult_6_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in
+# the bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]`
+# with mutual access, a mutual pact and the bloc opinion (issue 09);
+# the `Ignition` call to arms reads that ledger and sends
+# `sandbox_join.1`. No faction is formed. The exit from any old faction
+# is Honor-free (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_kmt_china.4)
+  title(sandbox_kmt_china_4_t)
+  desc(sandbox_kmt_china_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(CHI)
+  option:
+    name(sandbox_kmt_china_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_skip_leave_faction)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(CHI)
+    $sandbox_log_sc(sc_join, kmt_china_joined)
+  option:
+    name(sandbox_kmt_china_4_b)
+    ai_chance:
+      factor(10)

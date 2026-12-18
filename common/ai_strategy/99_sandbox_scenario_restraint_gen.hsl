@@ -379,6 +379,24 @@ sandbox_restraint_LUX:
     id(LUX)
     value(-200)
 
+sandbox_restraint_MAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(MAN)
+    MAN in global.sandbox_targets[]
+    MAN->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(MAN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(MAN)
+    value(-200)
+
 sandbox_restraint_MEX:
   allowed:
     always()
@@ -431,6 +449,24 @@ sandbox_restraint_POL:
   ai_strategy:
     type(conquer)
     id(POL)
+    value(-200)
+
+sandbox_restraint_PRC:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PRC)
+    PRC in global.sandbox_targets[]
+    PRC->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(PRC)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(PRC)
     value(-200)
 
 sandbox_restraint_ROM:
@@ -503,6 +539,24 @@ sandbox_restraint_USA:
   ai_strategy:
     type(conquer)
     id(USA)
+    value(-200)
+
+sandbox_restraint_XIC:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(XIC)
+    XIC in global.sandbox_targets[]
+    XIC->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(XIC)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(XIC)
     value(-200)
 
 sandbox_restraint_YUG:

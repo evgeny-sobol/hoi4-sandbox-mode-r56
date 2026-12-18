@@ -1784,3 +1784,162 @@ sandbox_select_communist_america_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_kmt_china_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(PRC)
+    global.&sandbox_targets[].add(XIC)
+  else:
+    global.&sandbox_targets[].add(MAN)
+    global.&sandbox_targets[].add(PRC)
+
+gen_kmt_china_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  CHI:
+    sandbox_seed_from_targets()
+
+gen_kmt_china_scenario_tick():
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 12:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_kmt_china_crises()
+  elif global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 24:
+    if global.sandbox_target_variant == 0:
+      CHI:
+        if has_completed_focus(KMT_march_into_the_communist_basin):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kmt_china_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kmt_china_peak()
+    else:
+      CHI:
+        if has_completed_focus(KMT_end_the_red_menace_once_and_for_all):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kmt_china_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kmt_china_peak()
+
+gen_kmt_china_scenario_roll_variant():
+  if global.sandbox_scenario == 13:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_kmt_china_scenario_log_variant():
+  if global.sandbox_scenario == 13 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 13 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_kmt_china_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    CHI:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(PRC):
+      PRC:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, prc_on_chi)
+    if country_exists(XIC):
+      XIC:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, xic_on_chi)
+    CHI:
+      if has_wargoal_against(PRC) or is_justifying_wargoal_against(PRC):
+        $sandbox_log_sc(sc_goal, chi_on_prc)
+      if is_justifying_wargoal_against(PRC):
+        $sandbox_log_sc(sc_justify, chi_on_prc)
+      if has_wargoal_against(XIC) or is_justifying_wargoal_against(XIC):
+        $sandbox_log_sc(sc_goal, chi_on_xic)
+      if is_justifying_wargoal_against(XIC):
+        $sandbox_log_sc(sc_justify, chi_on_xic)
+  else:
+    CHI:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(MAN):
+      MAN:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, man_on_chi)
+    if country_exists(PRC):
+      PRC:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, prc_on_chi)
+    CHI:
+      if has_wargoal_against(MAN) or is_justifying_wargoal_against(MAN):
+        $sandbox_log_sc(sc_goal, chi_on_man)
+      if is_justifying_wargoal_against(MAN):
+        $sandbox_log_sc(sc_justify, chi_on_man)
+      if has_wargoal_against(PRC) or is_justifying_wargoal_against(PRC):
+        $sandbox_log_sc(sc_goal, chi_on_prc)
+      if is_justifying_wargoal_against(PRC):
+        $sandbox_log_sc(sc_justify, chi_on_prc)
+
+gen_kmt_china_scenario_derail():
+  if not country_exists(CHI):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, chi_gone)
+    $sandbox_log_sc(sc_end, chi_gone)
+  elif CHI->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, chi_capitulated)
+    $sandbox_log_sc(sc_end, chi_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(CHI, PRC, XIC)
+    else:
+      $sandbox_check_targets_derail2(CHI, MAN, PRC)
+
+gen_kmt_china_scenario_pin():
+  if sandbox_scenario_pin_is_kmt_china():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 13
+
+gen_kmt_china_scenario_eligible():
+  if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(PRC) and not CHI->has_war_with(XIC) and not CHI->has_war_with(MAN):
+    eligible[].add(13)
+
+gen_kmt_china_scenario_pick_log():
+  if global.sandbox_scenario == 13:
+    $sandbox_log_sc(sc_pick, kmt_china)
+
+
+sandbox_select_kmt_china_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_kmt_china.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_kmt_china.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

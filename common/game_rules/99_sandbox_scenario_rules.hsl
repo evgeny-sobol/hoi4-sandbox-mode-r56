@@ -51,3 +51,7 @@ sandbox_scenario:
     name(communist_america)
     text("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA")
     desc("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA_DESC")
+  option:
+    name(kmt_china)
+    text("RULE_OPTION_SANDBOX_KMT_CHINA")
+    desc("RULE_OPTION_SANDBOX_KMT_CHINA_DESC")

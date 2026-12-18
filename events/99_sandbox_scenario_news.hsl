@@ -379,6 +379,46 @@ news_event:
   option:
     name(sandbox_news_32_a)
 
+# kmt_china: crises rung. A concentrates on the communist basin, B on
+# Manchuria and the northern frontier. Rt56-only numbering: the shared
+# keys 34-54 belong to the vanilla mod's later arcs, so this arc takes
+# the next free numbers in the shared localisation.
+news_event:
+  id(sandbox_news.55)
+  title(sandbox_news_55_t)
+  desc:
+    text(sandbox_news_55_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_55_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_55_a)
+
+# kmt_china: peak rung. A sends notes to Yan'an and Xi'an, B to
+# Hsinking and Yan'an.
+news_event:
+  id(sandbox_news.56)
+  title(sandbox_news_56_t)
+  desc:
+    text(sandbox_news_56_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_56_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_56_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -579,3 +619,21 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_33_a)
+
+# kmt_china: A closes with Yan'an and Xi'an, B with Hsinking and Yan'an.
+news_event:
+  id(sandbox_news.57)
+  title(sandbox_news_57_t)
+  desc:
+    text(sandbox_news_57_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_57_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_57_a)

@@ -22,6 +22,8 @@ sandbox_scenario_pin_is_pahlavi_imperium:
   raw has_game_rule: { rule = sandbox_scenario option = pahlavi_imperium }
 sandbox_scenario_pin_is_communist_america:
   raw has_game_rule: { rule = sandbox_scenario option = communist_america }
+sandbox_scenario_pin_is_kmt_china:
+  raw has_game_rule: { rule = sandbox_scenario option = kmt_china }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
