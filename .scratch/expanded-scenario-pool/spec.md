@@ -1,6 +1,6 @@
 # Expanded Scenario Pool (`_sandbox-r56`, Road to 56)
 
-Status: planned
+Status: done
 Scope: Road to 56 (`_sandbox-r56`, compiling against Rt56 workshop root)
 
 ## Decisions

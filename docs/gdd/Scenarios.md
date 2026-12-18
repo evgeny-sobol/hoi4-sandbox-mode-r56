@@ -9,7 +9,7 @@ Tyranny, Rivals, Civil Wars, National Focuses) rather than add new ones.
 
 This is the Rt56 overlay (`_sandbox-r56`); it shares the engine and most
 documentation with the vanilla mod, and this file describes the Rt56 pool:
-arcs 1-6, 8-15 (arc 7 remains parked, see "Parked arc 7" below).
+arcs 1-6 and 8-23 (arc 7 remains parked, see "Parked arc 7" below).
 
 ## Design goals
 
@@ -26,7 +26,9 @@ One arc per session, chosen at startup: pinned by a game rule or rolled at
 random over the arcs whose aggressor exists **and is run by the AI**. Arc ids are fixed per major
 (1 GER, 2 ITA, 3 JAP, 4 SOV, 5 FRA, 6 ENG); Wave 1 adds regional and
 second-major arcs in the same uniform pool (8 POL, 9 ROM, 10 HUN, 11 PER,
-12 USA, 13 CHI, 14 COL, 15 YUG). The fascist-America USA spec is an authored
+12 USA, 13 CHI, 14 COL, 15 YUG), and Wave 2 adds the civil-war, deep and
+regime-flip arcs (16 TUR, 17 BRA, 18 GER second arc, 19 SOV second arc,
+20 FRA second arc, 21 ENG second arc, 22 SAU, 23 POR). The fascist-America USA spec is an authored
 draft without a `number` (id 7, parked), so the builder emits no code for
 it and it cannot be picked. An arc whose spec declares `has_dlc` /
 `has_dlc_any` requirements it does not meet is likewise kept out of the
@@ -37,7 +39,7 @@ single-variant arc uses `a`, and the index - not the letter - is what
 
 ### Pool and selection
 
-`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the fourteen generated `gen_<arc>_scenario_pin()` functions, each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
+`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the twenty-two generated `gen_<arc>_scenario_pin()` functions, each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
 
 - A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore apply the same predicate, `country_exists` **and** `is_ai(yes)`, and the generated `gen_<arc>_scenario_eligible()` carries both. A pinned session is unaffected: the pin bypasses the pool entirely.
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then `roll = randi(0, eligible[].size() - 1)`. An empty pool sets `sandbox_scenario = 0` (no arc). Majors and regional powers draw from the one pool with equal weights (ADR-0013/ADR-0014); a DLC-gated arc appends only when every `has_dlc` name is owned and at least one `has_dlc_any` name is owned, so it is simply absent from the roll without its DLCs.
@@ -215,15 +217,18 @@ thresholds in `[ladder]`.
 | Rung | Phase | Fires at (`crises_at_month` / `peak_at_month`) | Releases |
 |---|---|---|---|
 | smolder | 0 | month 0 | seed only |
-| crises | 1 | 10 (ENG), 12 (GER, ITA, JAP, CHI, COL), 14 (FRA), 16 (POL, SOV, HUN, PER, USA), 18 (YUG), 20 (ROM) | crisis events (claims, incidents) |
-| peak | 2 | 20 (ENG), 24 (GER, ITA, JAP, CHI, COL), 28 (PER), 30 (FRA, POL), 32 (SOV, HUN, USA), 36 (YUG), 40 (ROM) | ultimatums to targets, join offers |
+| crises | 1 | 10 (ENG arc 6), 12 (GER, ITA, JAP, CHI, COL), 14 (FRA arc 5, BRA, FRA arc 20, ENG arc 21), 16 (POL, SOV arc 4, HUN, PER, USA, SOV arc 19, POR), 18 (YUG, TUR, GER arc 18), 20 (ROM, SAU) | crisis events (claims, incidents) |
+| peak | 2 | 20 (ENG arc 6), 24 (GER arc 1, ITA, JAP, CHI, COL), 28 (PER, BRA, FRA arc 20, ENG arc 21), 30 (FRA arc 5, POL), 32 (SOV arc 4, HUN, USA, GER arc 18, SOV arc 19, POR), 34 (TUR), 36 (YUG, SAU), 40 (ROM) | ultimatums to targets, join offers |
 
-There is no single template calendar: the values above are what the fourteen
-shipped specs declare (arcs 1-6 and Wave 1 arcs 8-15). GER / ITA / JAP sit on
-the original 12-and-24 template (CHI and COL join them in Wave 1); ENG runs
-a compressed 10/20, FRA and POL 14-16/30, SOV, HUN and USA 16/32, PER 16/28,
-YUG 18/36 (its regency focus is date-gated to 1938.09.06) and ROM a deep
-20/40. The cartesian calendar in
+There is no single template calendar: the values above are what the twenty-two
+shipped specs declare (arcs 1-6 and Waves 1-2 arcs 8-23). GER / ITA / JAP sit
+on the original 12-and-24 template (CHI and COL join them); ENG arc 6 runs
+a compressed 10/20 while ENG arc 21 sits at 14/28; FRA arc 5 is 14/30 and
+FRA arc 20 14/28; POL 16/30; SOV arc 4, HUN and USA 16/32; PER and BRA 16/28
+and 14/28; YUG 18/36 (its regency focus is date-gated to 1938.09.06); ROM a
+deep 20/40; TUR 18/34; GER arc 18 and SOV arc 19 at 16/32 and 16/32 by
+variant; SAU 20/36 past its 1937.8.1 trunk gate; POR 16/32. The cartesian
+calendar in
 364-day months (36.1.1 / 37.1.1 / 38.1.1) is the same for a 12/24 arc.
 
 **Peak gating.** The peak rung does not simply fire at `peak_at_month`. The
@@ -265,7 +270,14 @@ is a key focus. Which focuses each arc boosts is drawn per arc in
 target variants, `$ai_scenario_focus_gate_after(FOCUS_ID)` with `factor(5)` when
 the spec's path entry declares `after`, and `$ai_scenario_focus_suppress()`
 (factor 0) for the spec's `suppress` list, so a wrong fork cannot win the AI's
-pick even before the boost applies. Every boosted focus also gets
+pick even before the boost applies. When one aggressor carries more than
+one wired arc (GER 1/18, SOV 4/19, FRA 5/20, ENG 6/21), every splice is
+arc-scoped instead: `$ai_scenario_focus_boost_arc(N)`,
+`$ai_scenario_focus_boost_variant_arc(N, V)` and
+`$ai_scenario_focus_suppress_arc(N)` hold only while arc `N` is the live
+scenario, so the two arcs never cross-talk (one arc's boost and the
+other's suppress can coexist on the same focus; single-arc aggressors
+keep the unscoped forms). Every boosted focus also gets
 `$sandbox_log_sc_focus(FOCUS_ID)` in its completion reward, which is the only
 evidence that the AI is actually walking the path.
 
@@ -288,7 +300,7 @@ No faction is formed.
 wargoal (`$create_wargoal(PREV, topple_government)` from the `hsd` stdlib
 macro), or ignition waits on the AI's own war decision and can miss the
 `peak_timeout`. Coverage is total across the shipped pool (arcs 1-6 and
-Wave 1 arcs 8-15): every defied ultimatum in every arc event file carries
+8-23): every defied ultimatum in every arc event file carries
 it on the defied option. Before issue 07 the GER/ITA/JAP arcs only added
 war support and rivalry, which is the gap the acceptance runs below observed.
 
@@ -343,7 +355,7 @@ is `sandbox_resolve_appeasement()` in each mod's catalog, beside
 per-arc content). Resolution sets the phase to 3, raises
 `sandbox_scenario_repick_pending`, logs `sc_appeased` + `sc_end <arc>_appeased`,
 and fires that arc's settlement broadcast (arcs 1-6: `sandbox_news.13`-`.18`;
-Wave 1 arcs: their own settlement events in the same news file). `sc_success`
+later arcs: their own settlement events in the same news file). `sc_success`
 is deliberately not logged: an appeased arc is neither a war nor a derail.
 
 A target's ledger entry is cleared at every pick and repick
@@ -362,7 +374,9 @@ variant and need no gate. Wave 1 arcs follow the same rule: lead-target
 variants gate on their own lead (`USA` ENG/JAP, `ROM` BUL in both variants
 so no gate is needed beyond BUL existing, `CHI` PRC/MAN), and
 common-target arcs (`POL` LIT, `PER` AFG, `YUG` BUL) raise their crisis
-whenever the shared lead target stands.
+whenever the shared lead target stands. Wave 2 arcs follow the same rule
+(GER arc 18 SOV/ITA, SOV arc 19 CAN/MAN, FRA arc 20 ENG/ITA, ENG arc 21
+GER/USA; `TUR` GRE and `BRA` BOL are common to both variants).
 
 **Target routing in `nazi_germany`**: `.2` and `.3` are no longer shared by two
 capitals. Each of the four targets has its own event and its own prose -
@@ -379,8 +393,8 @@ and frontiers, never the director, the arc key or the target variant
 (`CONTEXT.md`: Crisis). Wording that differs by variant lives in the event's
 conditional `desc: text(...) trigger:` blocks, and single-variant arcs
 (`napoleonic_france`, `monarchical_great_britain`) use a plain `desc(...)`. The
-events live in `events/99_sandbox_scenario_news.hsl` (`sandbox_news.1`-`.63`
-in this mod; the Rt56-only arcs use the 55-63 range, see the schema note on
+events live in `events/99_sandbox_scenario_news.hsl` (`sandbox_news.1`-`.72`
+in this mod; the Rt56-only arcs use the 55-72 range, see the schema note on
 shared localisation numbering).
 
 ## Lifecycle
@@ -428,7 +442,7 @@ which the next tick consumes for the same repick.
 On a random session the repick appends the arc to `global.sandbox_derailed_arcs[]`,
 clears every country's `scenario_enemies[]`, and rolls a fresh arc over the
 eligible, never-derailed ids (equal weights, like the initial pick; ids 1-6
-and 8-15 ship, 7 remains the parked USA draft and is never eligible in
+and 8-23 ship, 7 remains the parked USA draft and is never eligible in
 practice, and DLC-gated arcs join only when their DLCs are owned). Nothing eligible
 logs `sc_repick none_eligible` plus a `sc_repick_detail` line naming the
 `country_exists` flags. Pinned sessions (`sandbox_scenario_pin == 1`) go quiet:
@@ -651,10 +665,18 @@ Log-first. Observer sandbox. Tick only when the grep holds.
 - [ ] Wave 1 arcs 8-15 pick, roll variants and reach peak on their own ladders
   (ROM 20/40 and YUG past its 1938.09.06 regency gate included); arc 7 never
   picks.
+- [ ] Wave 2 arcs 16-23 pick, hold on their regime gates, stamp their
+  `civil_war_max_months` caps (18 for arcs 18/20, 24 for arc 19) and reach
+  peak on their ladders (SAU past its 1937.8.1 trunk gate included).
+- [ ] Second arcs (GER 18, SOV 19, FRA 20, ENG 21) never fire the first
+  arc's boosts or suppresses: every splice in `germany.include`,
+  `soviet.include`, `france.include` and `uk.include` is arc-scoped.
 - [ ] A DLC-gated arc (10 HUN `Gotterdammerung`, 11 PER
-  `Graveyard of Empires`, 14 COL `Trial of Allegiance`) never appears in
-  `sc_pick` without its DLC owned, and pinned picks still work for it.
-- [ ] Every shipped arc id (1-6, 8-15) has a game-rule pin option, a pin
+  `Graveyard of Empires`, 14 COL / 17 BRA / 23 POR `Trial of Allegiance`,
+  16 TUR `Battle for the Bosporus`, 19 SOV `No Step Back`, 21 ENG
+  `Man the Guns`) never appears in `sc_pick` without its DLC owned, and
+  pinned picks still work for it.
+- [ ] Every shipped arc id (1-6, 8-23) has a game-rule pin option, a pin
   trigger, a settlement broadcast and a defied-ultimatum wargoal; `ROM` is
   spelled `ROM`, never `ROU`, in labels.
 
@@ -711,9 +733,8 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
 
 ## Out of scope for this iteration
 
-- Wave 2 arcs (civil-war, deep and regime-flip designs, arcs 16-23 in
-  ADR-0013) and the parked fascist-America draft (arc 7) beyond their specs.
-- The full catalog beyond Wave 1: fourteen arcs ship here (arcs 1-6 and
-  8-15) plus the parked USA draft spec.
+- The parked fascist-America draft (arc 7) beyond its spec.
+- The full catalog beyond Waves 1-2: twenty-two arcs ship here (arcs 1-6
+  and 8-23) plus the parked USA draft spec.
 - Concurrent arcs.
 - Scenario behaviour in historical mode: sandbox-only.
