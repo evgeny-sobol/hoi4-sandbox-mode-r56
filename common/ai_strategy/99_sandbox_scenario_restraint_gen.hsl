@@ -109,6 +109,24 @@ sandbox_restraint_BOL:
     id(BOL)
     value(-200)
 
+sandbox_restraint_BRA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BRA)
+    BRA in global.sandbox_targets[]
+    BRA->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(BRA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(BRA)
+    value(-200)
+
 sandbox_restraint_BUL:
   allowed:
     always()

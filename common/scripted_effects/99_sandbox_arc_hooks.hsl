@@ -158,3 +158,7 @@ sandbox_arc_wargoal_expire_hook():
     else:
       if tag(SAU | IRQ | PER):
         $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 23:
+    if global.sandbox_target_variant == 0:
+      if tag(POR | BRA):
+        $sandbox_log_sc(sc_goal_end, goal_expired)

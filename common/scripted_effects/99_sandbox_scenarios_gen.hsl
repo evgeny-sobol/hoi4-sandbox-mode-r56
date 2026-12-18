@@ -3386,3 +3386,113 @@ sandbox_select_arabian_expansion_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_brazil_revenge_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(BRA)
+
+gen_brazil_revenge_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  POR:
+    sandbox_seed_from_targets()
+
+gen_brazil_revenge_scenario_tick():
+  if global.sandbox_scenario == 23 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 16:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_brazil_revenge_crises()
+  elif global.sandbox_scenario == 23 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 32:
+    if global.sandbox_target_variant == 0:
+      POR:
+        if has_completed_focus(POR_avenge_the_1821_disaster):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_brazil_revenge_peak()
+        elif global.sandbox_scenario_arc_months >= 44:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_brazil_revenge_peak()
+
+gen_brazil_revenge_scenario_roll_variant():
+  if global.sandbox_scenario == 23:
+    variant_roll = randi(0, 0)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+
+gen_brazil_revenge_scenario_log_variant():
+  if global.sandbox_scenario == 23 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+
+gen_brazil_revenge_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    POR:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BRA):
+      BRA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POR) or is_justifying_wargoal_against(POR):
+          $sandbox_log_sc(sc_goal, bra_on_por)
+    POR:
+      if has_wargoal_against(BRA) or is_justifying_wargoal_against(BRA):
+        $sandbox_log_sc(sc_goal, por_on_bra)
+      if is_justifying_wargoal_against(BRA):
+        $sandbox_log_sc(sc_justify, por_on_bra)
+
+gen_brazil_revenge_scenario_derail():
+  if country_exists(POR) and not POR->has_government(fascism):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 30:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(POR):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, por_gone)
+      $sandbox_log_sc(sc_end, por_gone)
+    elif POR->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, por_capitulated)
+      $sandbox_log_sc(sc_end, por_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail1(POR, BRA)
+
+gen_brazil_revenge_scenario_pin():
+  if sandbox_scenario_pin_is_brazil_revenge():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 23
+
+gen_brazil_revenge_scenario_eligible():
+  if country_exists(POR) and POR->is_ai(yes) and not POR->has_war_with(BRA) and has_dlc("Trial of Allegiance"):
+    eligible[].add(23)
+
+gen_brazil_revenge_scenario_pick_log():
+  if global.sandbox_scenario == 23:
+    $sandbox_log_sc(sc_pick, brazil_revenge)
+
+
+sandbox_select_brazil_revenge_joiners():
+  global.&scenario_join_same_ideology = 1
+  global.&scenario_join_same_continent = 0
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_brazil_revenge.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_brazil_revenge.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

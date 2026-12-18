@@ -1485,3 +1485,43 @@ flowchart TD
         SAU_reject_the_riyadh_line x--x SAU_solve_the_jafurah_dispute
     end
 ```
+
+## R56_portugal
+
+| # | Aggressor | Arc | Variant a | Key focuses | Status |
+|---|---|---|---|---|---|
+| 23 | POR | Brazil revenge scenario | BRA | `restore_valiance_to_the_nation`, `radicalize_salazars_allies`, `march_on_lisbon`, `restore_the_empire`, `strengthen_the_colonial_administration`, `avenge_our_overseas_losses`, `destabilize_brazil`, `avenge_the_1821_disaster` | ready |
+
+### Arc 23: Brazil revenge scenario
+
+The revenge arc: Portugal restores valiance to the nation, radicalizes
+Salazar's allies, marches on Lisbon and restores the empire, then
+strengthens the colonial administration, avenges its overseas losses,
+destabilizes Brazil and avenges the 1821 disaster. A single target
+(BRA) means no variant roll. The ladder releases claims and incidents
+at the crises rung and the ultimatum plus join offers at peak. The arc
+holds its clock until the fascist government lands.
+
+**Telemetry labels**: `sc_goal`: bra_on_por, por_on_bra; `sc_justify`: por_on_bra.
+
+```mermaid
+flowchart TD
+    subgraph arc23
+        POR_avenge_our_overseas_losses[["POR_avenge_our_overseas_losses"]]
+        POR_avenge_the_1821_disaster[["POR_avenge_the_1821_disaster"]]
+        POR_continue_the_public_works_r56(["POR_continue_the_public_works_r56"])
+        POR_destabilize_brazil[["POR_destabilize_brazil"]]
+        POR_march_on_lisbon[["POR_march_on_lisbon"]]
+        POR_radicalize_salazars_allies[["POR_radicalize_salazars_allies"]]
+        POR_restore_the_empire[["POR_restore_the_empire"]]
+        POR_restore_valiance_to_the_nation(["POR_restore_valiance_to_the_nation"])
+        POR_strengthen_the_colonial_administration[["POR_strengthen_the_colonial_administration"]]
+        POR_avenge_our_overseas_losses --> POR_destabilize_brazil
+        POR_continue_the_public_works_r56 --> POR_strengthen_the_colonial_administration
+        POR_destabilize_brazil --> POR_avenge_the_1821_disaster
+        POR_march_on_lisbon --> POR_restore_the_empire
+        POR_radicalize_salazars_allies --> POR_march_on_lisbon
+        POR_restore_the_empire --> POR_avenge_our_overseas_losses
+        POR_restore_valiance_to_the_nation --> POR_radicalize_salazars_allies
+    end
+```

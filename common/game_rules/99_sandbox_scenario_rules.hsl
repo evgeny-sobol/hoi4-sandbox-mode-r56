@@ -91,3 +91,7 @@ sandbox_scenario:
     name(arabian_expansion)
     text("RULE_OPTION_SANDBOX_ARABIAN_EXPANSION")
     desc("RULE_OPTION_SANDBOX_ARABIAN_EXPANSION_DESC")
+  option:
+    name(brazil_revenge)
+    text("RULE_OPTION_SANDBOX_BRAZIL_REVENGE")
+    desc("RULE_OPTION_SANDBOX_BRAZIL_REVENGE_DESC")
