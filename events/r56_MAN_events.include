@@ -5,11 +5,18 @@ country_event[id = MAN_56_event.3]:
   +immediate:
     $sandbox_log_cw_event(MAN_56_event.3)
 
-# Pattern B: .13.b stays.
+# Pattern B. Upstream gives .13.b a weight of 0 when MAN carries
+# MAN_ai_will_go_free, so a blocked .13.a alone leaves both options at 0 and
+# the AI still takes .a. The second modifier keeps .b selectable.
 country_event[id = MAN_56_event.13]:
   option[name = MAN_56_event.13.a]:
     ai_chance:
       +modifier:
         factor(0)
-        sandbox_civil_war_cap_reached()
+        sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(MAN_56_event.13.a)
+  option[name = MAN_56_event.13.b]:
+    ai_chance:
+      +modifier:
+        add(1)
+        sandbox_civil_war_ai_blocked()
