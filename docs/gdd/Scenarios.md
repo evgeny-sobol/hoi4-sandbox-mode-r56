@@ -214,11 +214,11 @@ The rungs are arc-relative: every arc counts `sandbox_scenario_arc_months` from
 its own pick (a repick resets the clock to 0), and each spec sets its own
 thresholds in `[ladder]`.
 
-| Rung | Phase | Fires at (`crises_at_month` / `peak_at_month`) | Releases |
-|---|---|---|---|
-| smolder | 0 | month 0 | seed only |
-| crises | 1 | 10 (ENG arc 6), 12 (GER, ITA, JAP, CHI, COL), 14 (FRA arc 5, BRA, FRA arc 20, ENG arc 21), 16 (POL, SOV arc 4, HUN, PER, USA, SOV arc 19, POR), 18 (YUG, TUR, GER arc 18), 20 (ROM, SAU) | crisis events (claims, incidents) |
-| peak | 2 | 20 (ENG arc 6), 24 (GER arc 1, ITA, JAP, CHI, COL), 28 (PER, BRA, FRA arc 20, ENG arc 21), 30 (FRA arc 5, POL), 32 (SOV arc 4, HUN, USA, GER arc 18, SOV arc 19, POR), 34 (TUR), 36 (YUG, SAU), 40 (ROM) | ultimatums to targets, join offers |
+| Rung    | Phase | Fires at (`crises_at_month` / `peak_at_month`)                                                                                                                                                           | Releases                           |
+|---------|-------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|
+| smolder | 0     | month 0                                                                                                                                                                                                  | seed only                          |
+| crises  | 1     | 10 (ENG arc 6), 12 (GER arc 1, ITA, JAP, CHI, COL), 14 (FRA arc 5, BRA, FRA arc 20, ENG arc 21), 16 (POL, SOV arc 4, HUN, PER, USA, GER arc 18, SOV arc 19, POR), 18 (YUG, TUR), 20 (ROM, SAU)           | crisis events (claims, incidents)  |
+| peak    | 2     | 20 (ENG arc 6), 24 (GER arc 1, ITA, JAP, CHI, COL), 28 (PER, BRA, FRA arc 20, ENG arc 21), 30 (FRA arc 5, POL), 32 (SOV arc 4, HUN, USA, GER arc 18, SOV arc 19, POR), 34 (TUR), 36 (YUG, SAU), 40 (ROM) | ultimatums to targets, join offers |
 
 There is no single template calendar: the values above are what the twenty-two
 shipped specs declare (arcs 1-6 and Waves 1-2 arcs 8-23). GER / ITA / JAP sit
