@@ -1,0 +1,68 @@
+# Arc 9: Balkan dominance (Rt56 reworked romanian_focus, DLC-free).
+
+id = "balkan_dominance_scenario"
+number = 9
+status = "ready"
+aggressor = "ROM"
+key = "balkan_dominance"
+
+# No has_dlc gate: Rt56 loads romanian_focus without any DLC.
+targets = { a = ["BUL"], b = ["BUL", "HUN"] }
+
+# ROM_clamp_down_on_extremism is an OR alternative on the way to
+# ROM_the_general_election_r56 (suppress wins over the boost closure, the
+# path runs through ROM_restrict_freedom_of_press instead), and
+# ROM_exile_or_execution starts a civil war on completion in Rt56.
+suppress = [
+  "ROM_clamp_down_on_extremism",
+  "ROM_exile_or_execution"
+]
+
+notes = """
+The Balkan arc: Romania works through the flawed democracy to the royal
+dictatorship, secures the greater Romania settlement and the Balkan pact,
+then moves on Bulgaria first. The variant roll then turns west: variant A
+ends with preempting the Bulgarian threat alone, variant B formalizes the
+Balkan Entente and deals with the Hungarians. The deep Rt56 tree stretches
+the ladder: claims and incidents at the crises rung (month 20) and
+ultimatums plus join offers at peak (month 40).
+"""
+
+[ladder]
+crises_at_month = 20
+peak_at_month = 40
+crises_func = "sandbox_fire_balkan_dominance_crises"
+peak_func = "sandbox_fire_balkan_dominance_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_balkan_dominance.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "ROM_a_flawed_democracy",
+  "ROM_tatarescus_regime",
+  "ROM_the_general_election_r56",
+  "ROM_dissolve_the_parliament",
+  "ROM_enforce_royal_dictatorship",
+  "ROM_preservation_of_greater_romania",
+  "ROM_strengthen_the_balkan_pact",
+  "ROM_preempt_the_bulgarian_threat"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "ROM_a_flawed_democracy",
+  "ROM_tatarescus_regime",
+  "ROM_the_general_election_r56",
+  "ROM_dissolve_the_parliament",
+  "ROM_enforce_royal_dictatorship",
+  "ROM_preservation_of_greater_romania",
+  "ROM_strengthen_the_balkan_pact",
+  "ROM_formalize_the_balkan_entente",
+  "ROM_deal_with_the_hungarians"
+]

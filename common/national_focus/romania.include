@@ -5,12 +5,22 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_a_flawed_democracy)
+
 
   focus[id = ROM_tatarescus_regime]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_tatarescus_regime)
+
 
   focus[id = ROM_finalize_the_tax_reforms]:
     ai_will_do:
@@ -38,21 +48,38 @@ focus_tree[id = romanian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_public_department_buildings)
+
 
   focus[id = ROM_clamp_down_on_extremism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = ROM_restrict_freedom_of_press]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_restrict_freedom_of_press)
+
 
   focus[id = ROM_the_general_election_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_the_general_election_r56)
+
 
   focus[id = ROM_hold_emergency_election]:
     ai_will_do:
@@ -92,6 +119,8 @@ focus_tree[id = romanian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $ai_civil_war_ignition_modifier()
     +completion_reward:
@@ -707,21 +736,41 @@ focus_tree[id = romanian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_dissolve_the_parliament)
+
 
   focus[id = ROM_enforce_royal_dictatorship]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_enforce_royal_dictatorship)
+
 
   focus[id = ROM_preservation_of_greater_romania]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_preservation_of_greater_romania)
+
 
   focus[id = ROM_constitutional_reform_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_constitutional_reform_r56)
+
 
   focus[id = ROM_western_diplomacy]:
     ai_will_do:
@@ -746,7 +795,12 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_r56_german_romanian_trade_agreement)
+
 
   focus[id = ROM_invite_german_military_advisors]:
     ai_will_do:
@@ -758,27 +812,52 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_the_german_four_year_plan)
+
 
   focus[id = ROM_subvert_fascism_in_romania]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_subvert_fascism_in_romania)
+
 
   focus[id = ROM_the_royal_guard]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_the_royal_guard)
+
 
   focus[id = ROM_anti_communist_measures]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_anti_communist_measures)
+
 
   focus[id = ROM_strengthen_the_sentinels_r56]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_strengthen_the_sentinels_r56)
+
 
   focus[id = ROM_axis_membership]:
     ai_will_do:
@@ -881,6 +960,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         cooperation = 1 + ($opinion_factor($ROM) + $opinion_factor($YUG)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
@@ -893,11 +974,16 @@ focus_tree[id = romanian_focus]:
     +available:
       $not_rival_of_PREV($ROM)
       $not_rival_of_PREV($YUG)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_strengthen_the_balkan_pact)
+
 
   focus[id = ROM_preempt_the_bulgarian_threat]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -908,11 +994,16 @@ focus_tree[id = romanian_focus]:
         $ai_betrayal_modifier_vs($BUL)
     available:
       $BUL->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_preempt_the_bulgarian_threat)
+
 
   focus[id = ROM_invite_bulgaria_to_the_pact]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
       +modifier:
         $ai_cooperation_modifier($BUL)
       +modifier:
@@ -921,6 +1012,9 @@ focus_tree[id = romanian_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($BUL)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_invite_bulgaria_to_the_pact)
+
 
   focus[id = ROM_the_capital_of_the_balkans_monarchist]:
     ai_will_do:
@@ -931,6 +1025,11 @@ focus_tree[id = romanian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_formalize_the_balkan_entente)
+
 
   focus[id = ROM_balkan_research_institute]:
     ai_will_do:
@@ -942,6 +1041,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($HUN)
@@ -951,6 +1052,9 @@ focus_tree[id = romanian_focus]:
         $ai_betrayal_modifier_vs($HUN)
     available:
       $HUN->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_deal_with_the_hungarians)
+
 
   focus[id = ROM_invite_albania]:
     ai_will_do:

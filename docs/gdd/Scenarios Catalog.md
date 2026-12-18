@@ -574,3 +574,69 @@ flowchart TD
         POL_Third_Europe x--x POL_align_with_the_west
     end
 ```
+
+## Romania
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 9 | ROM | Balkan dominance scenario | BUL | BUL, HUN | `a_flawed_democracy`, `tatarescus_regime`, `the_general_election_r56`, `dissolve_the_parliament`, `enforce_royal_dictatorship`, `preservation_of_greater_romania`, `strengthen_the_balkan_pact`, `preempt_the_bulgarian_threat`, `a_flawed_democracy`, `tatarescus_regime`, `the_general_election_r56`, `dissolve_the_parliament`, `enforce_royal_dictatorship`, `preservation_of_greater_romania`, `strengthen_the_balkan_pact`, `formalize_the_balkan_entente`, `deal_with_the_hungarians` | ready |
+
+### Arc 9: Balkan dominance scenario
+
+The Balkan arc: Romania works through the flawed democracy to the royal
+dictatorship, secures the greater Romania settlement and the Balkan pact,
+then moves on Bulgaria first. The variant roll then turns west: variant A
+ends with preempting the Bulgarian threat alone, variant B formalizes the
+Balkan Entente and deals with the Hungarians. The deep Rt56 tree stretches
+the ladder: claims and incidents at the crises rung (month 20) and
+ultimatums plus join offers at peak (month 40).
+
+**Telemetry labels**: `sc_goal`: bul_on_rom, hun_on_rom, rom_on_bul, rom_on_hun; `sc_justify`: rom_on_bul, rom_on_hun.
+
+```mermaid
+flowchart TD
+    subgraph arc9
+        ROM_a_flawed_democracy(["ROM_a_flawed_democracy"])
+        ROM_anti_communist_measures["ROM_anti_communist_measures"]
+        ROM_clamp_down_on_extremism["ROM_clamp_down_on_extremism"]
+        ROM_constitutional_reform_r56["ROM_constitutional_reform_r56"]
+        ROM_deal_with_the_hungarians[["ROM_deal_with_the_hungarians"]]
+        ROM_dissolve_the_parliament[["ROM_dissolve_the_parliament"]]
+        ROM_enforce_royal_dictatorship[["ROM_enforce_royal_dictatorship"]]
+        ROM_formalize_the_balkan_entente[["ROM_formalize_the_balkan_entente"]]
+        ROM_preempt_the_bulgarian_threat[["ROM_preempt_the_bulgarian_threat"]]
+        ROM_preservation_of_greater_romania[["ROM_preservation_of_greater_romania"]]
+        ROM_public_department_buildings["ROM_public_department_buildings"]
+        ROM_r56_german_romanian_trade_agreement["ROM_r56_german_romanian_trade_agreement"]
+        ROM_restrict_freedom_of_press["ROM_restrict_freedom_of_press"]
+        ROM_strengthen_the_balkan_pact[["ROM_strengthen_the_balkan_pact"]]
+        ROM_strengthen_the_sentinels_r56["ROM_strengthen_the_sentinels_r56"]
+        ROM_subvert_fascism_in_romania["ROM_subvert_fascism_in_romania"]
+        ROM_tatarescus_regime[["ROM_tatarescus_regime"]]
+        ROM_the_general_election_r56[["ROM_the_general_election_r56"]]
+        ROM_the_german_four_year_plan["ROM_the_german_four_year_plan"]
+        ROM_the_royal_guard["ROM_the_royal_guard"]
+        ROM_a_flawed_democracy --> ROM_tatarescus_regime
+        ROM_anti_communist_measures --> ROM_strengthen_the_sentinels_r56
+        ROM_clamp_down_on_extremism --> ROM_the_general_election_r56
+        ROM_constitutional_reform_r56 --> ROM_r56_german_romanian_trade_agreement
+        ROM_dissolve_the_parliament --> ROM_enforce_royal_dictatorship
+        ROM_enforce_royal_dictatorship --> ROM_constitutional_reform_r56
+        ROM_enforce_royal_dictatorship --> ROM_preservation_of_greater_romania
+        ROM_formalize_the_balkan_entente --> ROM_deal_with_the_hungarians
+        ROM_preempt_the_bulgarian_threat --> ROM_formalize_the_balkan_entente
+        ROM_preservation_of_greater_romania --> ROM_r56_german_romanian_trade_agreement
+        ROM_public_department_buildings --> ROM_clamp_down_on_extremism
+        ROM_public_department_buildings --> ROM_restrict_freedom_of_press
+        ROM_r56_german_romanian_trade_agreement --> ROM_the_german_four_year_plan
+        ROM_restrict_freedom_of_press --> ROM_the_general_election_r56
+        ROM_strengthen_the_balkan_pact --> ROM_preempt_the_bulgarian_threat
+        ROM_strengthen_the_sentinels_r56 --> ROM_strengthen_the_balkan_pact
+        ROM_subvert_fascism_in_romania --> ROM_the_royal_guard
+        ROM_tatarescus_regime --> ROM_public_department_buildings
+        ROM_the_general_election_r56 --> ROM_dissolve_the_parliament
+        ROM_the_german_four_year_plan --> ROM_anti_communist_measures
+        ROM_the_german_four_year_plan --> ROM_subvert_fascism_in_romania
+        ROM_the_royal_guard --> ROM_strengthen_the_balkan_pact
+    end
+```
