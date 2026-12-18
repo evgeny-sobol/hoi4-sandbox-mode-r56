@@ -145,6 +145,24 @@ sandbox_restraint_CZE:
     id(CZE)
     value(-200)
 
+sandbox_restraint_ECU:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ECU)
+    ECU in global.sandbox_targets[]
+    ECU->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ECU)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ECU)
+    value(-200)
+
 sandbox_restraint_ENG:
   allowed:
     always()
@@ -433,6 +451,24 @@ sandbox_restraint_MON:
     id(MON)
     value(-200)
 
+sandbox_restraint_PAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PAN)
+    PAN in global.sandbox_targets[]
+    PAN->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(PAN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(PAN)
+    value(-200)
+
 sandbox_restraint_POL:
   allowed:
     always()
@@ -467,6 +503,24 @@ sandbox_restraint_PRC:
   ai_strategy:
     type(conquer)
     id(PRC)
+    value(-200)
+
+sandbox_restraint_PRU:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PRU)
+    PRU in global.sandbox_targets[]
+    PRU->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(PRU)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(PRU)
     value(-200)
 
 sandbox_restraint_ROM:
@@ -539,6 +593,24 @@ sandbox_restraint_USA:
   ai_strategy:
     type(conquer)
     id(USA)
+    value(-200)
+
+sandbox_restraint_VEN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(VEN)
+    VEN in global.sandbox_targets[]
+    VEN->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(VEN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(VEN)
     value(-200)
 
 sandbox_restraint_XIC:

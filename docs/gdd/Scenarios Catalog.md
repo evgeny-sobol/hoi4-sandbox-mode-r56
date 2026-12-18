@@ -807,3 +807,37 @@ flowchart TD
         KMT_collaborate_with_collaborators x--x KMT_harsh_takeover_foc
     end
 ```
+
+## Colombia
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 14 | COL | Gran colombia scenario | PAN, ECU | VEN, PRU | `political_effort`, `collectivist_ethos`, `nationalism_focus`, `gran_colombia`, `political_effort`, `collectivist_ethos`, `nationalism_focus`, `gran_colombia`, `hermano_bolivariano`, `war_with_andeans` | ready |
+
+### Arc 14: Gran colombia scenario
+
+The union arc: Colombia makes the political effort, takes the
+collectivist ethos and the nationalism focus, and restores Gran
+Colombia. The variant roll picks the isthmus-and-Andes pair (PAN, ECU)
+or the plains-and-south pair (VEN, PRU) behind the Bolivarian brother
+focus; the ladder releases claims and incidents at the crises rung and
+ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: col_on_ecu, col_on_pan, col_on_pru, col_on_ven, ecu_on_col, pan_on_col, pru_on_col, ven_on_col; `sc_justify`: col_on_ecu, col_on_pan, col_on_pru, col_on_ven.
+
+```mermaid
+flowchart TD
+    subgraph arc14
+        COL_collectivist_ethos[["COL_collectivist_ethos"]]
+        COL_gran_colombia[["COL_gran_colombia"]]
+        COL_hermano_bolivariano[["COL_hermano_bolivariano"]]
+        COL_nationalism_focus[["COL_nationalism_focus"]]
+        COL_political_effort(["COL_political_effort"])
+        COL_war_with_andeans[["COL_war_with_andeans"]]
+        COL_collectivist_ethos --> COL_nationalism_focus
+        COL_gran_colombia --> COL_hermano_bolivariano
+        COL_hermano_bolivariano --> COL_war_with_andeans
+        COL_nationalism_focus --> COL_gran_colombia
+        COL_political_effort --> COL_collectivist_ethos
+    end
+```

@@ -55,3 +55,7 @@ sandbox_scenario:
     name(kmt_china)
     text("RULE_OPTION_SANDBOX_KMT_CHINA")
     desc("RULE_OPTION_SANDBOX_KMT_CHINA_DESC")
+  option:
+    name(gran_colombia)
+    text("RULE_OPTION_SANDBOX_GRAN_COLOMBIA")
+    desc("RULE_OPTION_SANDBOX_GRAN_COLOMBIA_DESC")

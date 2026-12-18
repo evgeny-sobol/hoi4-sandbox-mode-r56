@@ -1943,3 +1943,162 @@ sandbox_select_kmt_china_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_gran_colombia_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(PAN)
+    global.&sandbox_targets[].add(ECU)
+  else:
+    global.&sandbox_targets[].add(VEN)
+    global.&sandbox_targets[].add(PRU)
+
+gen_gran_colombia_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  COL:
+    sandbox_seed_from_targets()
+
+gen_gran_colombia_scenario_tick():
+  if global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 12:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_gran_colombia_crises()
+  elif global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 24:
+    if global.sandbox_target_variant == 0:
+      COL:
+        if has_completed_focus(COL_gran_colombia):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_gran_colombia_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_gran_colombia_peak()
+    else:
+      COL:
+        if has_completed_focus(COL_war_with_andeans):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_gran_colombia_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_gran_colombia_peak()
+
+gen_gran_colombia_scenario_roll_variant():
+  if global.sandbox_scenario == 14:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_gran_colombia_scenario_log_variant():
+  if global.sandbox_scenario == 14 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 14 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_gran_colombia_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    COL:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(PAN):
+      PAN:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(COL) or is_justifying_wargoal_against(COL):
+          $sandbox_log_sc(sc_goal, pan_on_col)
+    if country_exists(ECU):
+      ECU:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(COL) or is_justifying_wargoal_against(COL):
+          $sandbox_log_sc(sc_goal, ecu_on_col)
+    COL:
+      if has_wargoal_against(PAN) or is_justifying_wargoal_against(PAN):
+        $sandbox_log_sc(sc_goal, col_on_pan)
+      if is_justifying_wargoal_against(PAN):
+        $sandbox_log_sc(sc_justify, col_on_pan)
+      if has_wargoal_against(ECU) or is_justifying_wargoal_against(ECU):
+        $sandbox_log_sc(sc_goal, col_on_ecu)
+      if is_justifying_wargoal_against(ECU):
+        $sandbox_log_sc(sc_justify, col_on_ecu)
+  else:
+    COL:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(VEN):
+      VEN:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(COL) or is_justifying_wargoal_against(COL):
+          $sandbox_log_sc(sc_goal, ven_on_col)
+    if country_exists(PRU):
+      PRU:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(COL) or is_justifying_wargoal_against(COL):
+          $sandbox_log_sc(sc_goal, pru_on_col)
+    COL:
+      if has_wargoal_against(VEN) or is_justifying_wargoal_against(VEN):
+        $sandbox_log_sc(sc_goal, col_on_ven)
+      if is_justifying_wargoal_against(VEN):
+        $sandbox_log_sc(sc_justify, col_on_ven)
+      if has_wargoal_against(PRU) or is_justifying_wargoal_against(PRU):
+        $sandbox_log_sc(sc_goal, col_on_pru)
+      if is_justifying_wargoal_against(PRU):
+        $sandbox_log_sc(sc_justify, col_on_pru)
+
+gen_gran_colombia_scenario_derail():
+  if not country_exists(COL):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, col_gone)
+    $sandbox_log_sc(sc_end, col_gone)
+  elif COL->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, col_capitulated)
+    $sandbox_log_sc(sc_end, col_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(COL, PAN, ECU)
+    else:
+      $sandbox_check_targets_derail2(COL, VEN, PRU)
+
+gen_gran_colombia_scenario_pin():
+  if sandbox_scenario_pin_is_gran_colombia():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 14
+
+gen_gran_colombia_scenario_eligible():
+  if country_exists(COL) and COL->is_ai(yes) and not COL->has_war_with(PAN) and not COL->has_war_with(ECU) and not COL->has_war_with(VEN) and not COL->has_war_with(PRU) and has_dlc("Trial of Allegiance"):
+    eligible[].add(14)
+
+gen_gran_colombia_scenario_pick_log():
+  if global.sandbox_scenario == 14:
+    $sandbox_log_sc(sc_pick, gran_colombia)
+
+
+sandbox_select_gran_colombia_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_gran_colombia.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_gran_colombia.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

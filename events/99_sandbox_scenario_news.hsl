@@ -419,6 +419,45 @@ news_event:
   option:
     name(sandbox_news_56_a)
 
+# gran_colombia: crises rung. A concentrates on the isthmus with Quito
+# behind it, B on the eastern frontier with Lima behind it. Rt56-only
+# numbering continues after kmt_china (see sandbox_news.55).
+news_event:
+  id(sandbox_news.58)
+  title(sandbox_news_58_t)
+  desc:
+    text(sandbox_news_58_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_58_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_58_a)
+
+# gran_colombia: peak rung. A sends notes to Panama and Quito, B to
+# Caracas and Lima.
+news_event:
+  id(sandbox_news.59)
+  title(sandbox_news_59_t)
+  desc:
+    text(sandbox_news_59_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_59_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_59_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -637,3 +676,22 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_57_a)
+
+# gran_colombia: A closes with Panama and Quito, B with Caracas and
+# Lima.
+news_event:
+  id(sandbox_news.60)
+  title(sandbox_news_60_t)
+  desc:
+    text(sandbox_news_60_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_60_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_60_a)
