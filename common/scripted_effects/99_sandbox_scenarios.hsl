@@ -2,7 +2,7 @@
 # once at on_startup in HAI scope; the ladder tick runs monthly.
 # State (globals, all 0 until picked):
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
-#     5 napoleonic_france, 6 monarchical_great_britain
+#     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -24,6 +24,8 @@ sandbox_set_targets():
     gen_napoleonic_france_scenario_set_targets()
   if global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_set_targets()
+  if global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_set_targets()
 
 # AFG_march_on_tehran timeout (r56_AFG.include timeout_effect). The timeout
 # queues r56_afghanistan.70 on PER. While the civil-war AI is capped on PER the
@@ -234,6 +236,7 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_pin()
   gen_napoleonic_france_scenario_pin()
   gen_monarchical_great_britain_scenario_pin()
+  gen_sanation_revanchism_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -245,6 +248,7 @@ sandbox_pick_scenario():
     gen_soviet_west_scenario_eligible()
     gen_napoleonic_france_scenario_eligible()
     gen_monarchical_great_britain_scenario_eligible()
+    gen_sanation_revanchism_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -270,6 +274,7 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_roll_variant()
   gen_napoleonic_france_scenario_roll_variant()
   gen_monarchical_great_britain_scenario_roll_variant()
+  gen_sanation_revanchism_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -278,6 +283,7 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_pick_log()
   gen_napoleonic_france_scenario_pick_log()
   gen_monarchical_great_britain_scenario_pick_log()
+  gen_sanation_revanchism_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -290,6 +296,7 @@ sandbox_scenario_log_variant():
   gen_soviet_west_scenario_log_variant()
   gen_napoleonic_france_scenario_log_variant()
   gen_monarchical_great_britain_scenario_log_variant()
+  gen_sanation_revanchism_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -318,6 +325,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(6)
     if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
       eligible[].add(7)
+    if country_exists(POL) and POL->is_ai(yes) and 8 not in global.sandbox_derailed_arcs[] and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST):
+      eligible[].add(8)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -358,6 +367,7 @@ sandbox_scenario_maybe_repick():
       gen_soviet_west_scenario_roll_variant()
       gen_napoleonic_france_scenario_roll_variant()
       gen_monarchical_great_britain_scenario_roll_variant()
+      gen_sanation_revanchism_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -378,6 +388,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 6:
         $sandbox_log_sc(sc_repick, monarchical_great_britain)
         $sandbox_log_sc(sc_pick, monarchical_great_britain)
+      if global.sandbox_scenario == 8:
+        $sandbox_log_sc(sc_repick, sanation_revanchism)
+        $sandbox_log_sc(sc_pick, sanation_revanchism)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -397,6 +410,8 @@ sandbox_seed_actors():
     gen_napoleonic_france_scenario_seed()
   if global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_seed()
+  if global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -439,6 +454,7 @@ sandbox_scenario_tick():
   gen_soviet_west_scenario_tick()
   gen_napoleonic_france_scenario_tick()
   gen_monarchical_great_britain_scenario_tick()
+  gen_sanation_revanchism_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -888,6 +904,75 @@ sandbox_fire_monarchical_great_britain_peak():
         id(sandbox_news.12)
       sandbox_select_monarchical_great_britain_joiners()
 
+# Crises phase for sanation_revanchism: provocation lands on the
+# aggressor's desk. Lithuania is in both variants, so the crisis raises
+# whenever Kaunas is still standing; the world broadcast rides the rung
+# and fires once either way.
+sandbox_fire_sanation_revanchism_crises():
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 1:
+    POL:
+      if country_exists(LIT) and not POL->has_war_with(LIT):
+        country_event:
+          id(sandbox_sanation_revanchism.1)
+      news_event:
+        id(sandbox_news.19)
+
+# Peak phase for sanation_revanchism: ultimatums to the chosen targets,
+# then join offers. Variant A presses Lithuania alone; variant B presses
+# the Baltic trio.
+sandbox_fire_sanation_revanchism_peak():
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    POL:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(LIT):
+        LIT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lit_gone)
+      if country_exists(LIT) and not POL->has_war_with(LIT):
+        LIT:
+          country_event:
+            id(sandbox_sanation_revanchism.2)
+    else:
+      if country_exists(LIT):
+        LIT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lit_gone)
+      if country_exists(LIT) and not POL->has_war_with(LIT):
+        LIT:
+          country_event:
+            id(sandbox_sanation_revanchism.2)
+      if country_exists(LAT):
+        LAT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lat_gone)
+      if country_exists(LAT) and not POL->has_war_with(LAT):
+        LAT:
+          country_event:
+            id(sandbox_sanation_revanchism.3)
+      if country_exists(EST):
+        EST:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, est_gone)
+      if country_exists(EST) and not POL->has_war_with(EST):
+        EST:
+          country_event:
+            id(sandbox_sanation_revanchism.5)
+    POL:
+      news_event:
+        id(sandbox_news.20)
+      sandbox_select_sanation_revanchism_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -902,6 +987,8 @@ sandbox_scenario_s7_telemetry():
     gen_napoleonic_france_scenario_telemetry()
   if global.sandbox_scenario == 6 and global.sandbox_scenario_phase < 3:
     gen_monarchical_great_britain_scenario_telemetry()
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase < 3:
+    gen_sanation_revanchism_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -943,6 +1030,10 @@ sandbox_resolve_appeasement():
     ENG:
       if $sandbox_targets_all_submitted(ENG):
         $sandbox_appease_arc(monarchical_great_britain_appeased, sandbox_news.18)
+  elif global.sandbox_scenario == 8:
+    POL:
+      if $sandbox_targets_all_submitted(POL):
+        $sandbox_appease_arc(sanation_revanchism_appeased, sandbox_news.21)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -975,6 +1066,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, monarchical_great_britain_war)
     $sandbox_log_sc(sc_success, monarchical_great_britain_war)
     $sandbox_log_sc(sc_end, monarchical_great_britain_war)
+  elif global.sandbox_scenario == 8:
+    $sandbox_log_sc(sc_ignite, sanation_revanchism_war)
+    $sandbox_log_sc(sc_success, sanation_revanchism_war)
+    $sandbox_log_sc(sc_end, sanation_revanchism_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1002,6 +1097,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 6:
       ENG:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 8:
+      POL:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1024,6 +1122,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 6:
       ENG:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 8:
+      POL:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1055,6 +1156,9 @@ sandbox_log_peak_timeout_detail():
         sandbox_log_peak_timeout_actor()
     elif global.sandbox_scenario == 6:
       ENG:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 8:
+      POL:
         sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
@@ -1094,3 +1198,5 @@ sandbox_scenario_check_derail():
     gen_napoleonic_france_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_derail()

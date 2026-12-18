@@ -195,6 +195,41 @@ news_event:
   option:
     name(sandbox_news_12_a)
 
+# sanation_revanchism: crises rung. One text serves both Rt56 variants
+# (Lithuania is in each): the shared _d_a key, demands on Kaunas along the
+# northern frontier. The _d_b Prague text is the vanilla mod's variant B
+# and has no Rt56 counterpart.
+news_event:
+  id(sandbox_news.19)
+  title(sandbox_news_19_t)
+  desc(sandbox_news_19_d_a)
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_19_a)
+
+# sanation_revanchism: peak rung. Variant A sends one note to Kaunas (the
+# Rt56-only _d_c key); variant B sends notes to Kaunas, Riga and Tallinn
+# (the shared _d_a key, identical in both mods). The _d_b Prague text is
+# the vanilla mod's variant B and is unused here.
+news_event:
+  id(sandbox_news.20)
+  title(sandbox_news_20_t)
+  desc:
+    text(sandbox_news_20_d_c)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_20_d_a)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_20_a)
+
 # ---------------------------------------------------------------------------
 # Settlements (issue 08). One per arc, fired when every live target of the
 # variant yielded and the director closes the arc as `Appeasement`. The cadence
@@ -297,3 +332,23 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_18_a)
+
+# sanation_revanchism: variant A closes with Kaunas alone (the Rt56-only
+# _d_c key); variant B closes with the Baltic capitals (the shared _d_a
+# key). The _d_b Prague text is the vanilla mod's variant B, unused here.
+news_event:
+  id(sandbox_news.21)
+  title(sandbox_news_21_t)
+  desc:
+    text(sandbox_news_21_d_c)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_21_d_a)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_21_a)

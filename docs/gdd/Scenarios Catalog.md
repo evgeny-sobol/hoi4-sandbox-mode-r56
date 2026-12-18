@@ -507,3 +507,70 @@ flowchart TD
         ENG_organize_the_blackshirts x--x ENG_the_kings_party
     end
 ```
+
+## Poland
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 8 | POL | Sanation revanchism scenario | LIT | LIT, LAT, EST | `complete_april_constitution`, `polish_militarism`, `consolidate_sanation_government`, `the_sanation_right`, `second_man_of_the_state`, `ozon`, `align_with_the_west`, `lithuanian_annexation`, `complete_april_constitution`, `polish_militarism`, `consolidate_sanation_government`, `the_sanation_right`, `second_man_of_the_state`, `ozon`, `Polish_Revanchism`, `Third_Europe`, `lithuanian_annexation`, `baltic_ultimatums` | ready |
+
+### Arc 8: Sanation revanchism scenario
+
+The Sanation arc: Poland completes the April constitution, consolidates the
+Sanation government around the colonels, and turns outward. The variant roll
+picks Lithuania alone or the Baltic trio (LIT, LAT, EST); the ladder releases
+claims and incidents at the crises rung and ultimatums plus join offers at
+peak. Rt56 keeps the capital-R POL_Polish_Revanchism id on the Baltic path.
+
+**Telemetry labels**: `sc_goal`: est_on_pol, lat_on_pol, lit_on_pol, pol_on_est, pol_on_lat, pol_on_lit; `sc_justify`: pol_on_est, pol_on_lat, pol_on_lit.
+
+```mermaid
+flowchart TD
+    subgraph arc8
+        POL_Consolidate_The_Nationalist_Wing["POL_Consolidate_The_Nationalist_Wing"]
+        POL_Mend_Ties_With_Czechoslovakia["POL_Mend_Ties_With_Czechoslovakia"]
+        POL_Nationalist_Rhetoric(["POL_Nationalist_Rhetoric"])
+        POL_Polish_Czechoslovakian_Alliance["POL_Polish_Czechoslovakian_Alliance"]
+        POL_Polish_Revanchism[["POL_Polish_Revanchism"]]
+        POL_The_Endecja_Movement["POL_The_Endecja_Movement"]
+        POL_The_National_Radical_Camp["POL_The_National_Radical_Camp"]
+        POL_Third_Europe[["POL_Third_Europe"]]
+        POL_align_with_the_west[["POL_align_with_the_west"]]
+        POL_baltic_ultimatums[["POL_baltic_ultimatums"]]
+        POL_common_organization_of_society(["POL_common_organization_of_society"])
+        POL_complete_april_constitution(["POL_complete_april_constitution"])
+        POL_consolidate_sanation_government[["POL_consolidate_sanation_government"]]
+        POL_lithuanian_annexation[["POL_lithuanian_annexation"]]
+        POL_ozon[["POL_ozon"]]
+        POL_polish_militarism[["POL_polish_militarism"]]
+        POL_second_man_of_the_state[["POL_second_man_of_the_state"]]
+        POL_the_castle["POL_the_castle"]
+        POL_the_sanation_left["POL_the_sanation_left"]
+        POL_the_sanation_right[["POL_the_sanation_right"]]
+        POL_Consolidate_The_Nationalist_Wing --> POL_Polish_Revanchism
+        POL_Mend_Ties_With_Czechoslovakia --> POL_Polish_Czechoslovakian_Alliance
+        POL_Nationalist_Rhetoric --> POL_The_Endecja_Movement
+        POL_Nationalist_Rhetoric --> POL_The_National_Radical_Camp
+        POL_Polish_Czechoslovakian_Alliance --> POL_Third_Europe
+        POL_Polish_Revanchism --> POL_Third_Europe
+        POL_The_Endecja_Movement --> POL_Consolidate_The_Nationalist_Wing
+        POL_The_Endecja_Movement --> POL_Mend_Ties_With_Czechoslovakia
+        POL_The_National_Radical_Camp --> POL_Mend_Ties_With_Czechoslovakia
+        POL_Third_Europe --> POL_baltic_ultimatums
+        POL_Third_Europe --> POL_lithuanian_annexation
+        POL_align_with_the_west --> POL_lithuanian_annexation
+        POL_complete_april_constitution --> POL_polish_militarism
+        POL_consolidate_sanation_government --> POL_Consolidate_The_Nationalist_Wing
+        POL_consolidate_sanation_government --> POL_the_castle
+        POL_consolidate_sanation_government --> POL_the_sanation_left
+        POL_consolidate_sanation_government --> POL_the_sanation_right
+        POL_lithuanian_annexation --> POL_baltic_ultimatums
+        POL_ozon --> POL_Third_Europe
+        POL_ozon --> POL_align_with_the_west
+        POL_polish_militarism --> POL_consolidate_sanation_government
+        POL_second_man_of_the_state --> POL_ozon
+        POL_the_sanation_right --> POL_second_man_of_the_state
+        POL_The_Endecja_Movement x--x POL_The_National_Radical_Camp
+        POL_Third_Europe x--x POL_align_with_the_west
+    end
+```
