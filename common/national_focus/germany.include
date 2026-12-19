@@ -5929,10 +5929,6 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(18)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_found_the_new_german_state)
 
 
   focus[id = GER_the_abwehrs_germany]:

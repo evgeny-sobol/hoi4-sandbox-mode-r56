@@ -21,9 +21,8 @@ The unification arc: Saudi Arabia unifies the tribes, does its
 diplomacy in the sand, seeks German arms and shelters Fritz Grobba,
 moves toward German alignment, spreads Islam by force and destabilizes
 the east. The variant roll picks the southern pair (YEM, OMA) behind
-the war for Yemen and Oman, or crushes the Golden Square and attacks
-Iran in the north. The long ladder accounts for the late-summer 1937
-gate on the trunk: claims and incidents at the crises rung and
+the war for Yemen and Oman, or attacks Iran in the north. The long
+ladder accounts for the late-summer 1937 gate on the trunk: claims and incidents at the crises rung and
 ultimatums plus join offers at peak. The arc holds its clock until the
 fascist government lands.
 """
@@ -68,6 +67,5 @@ focuses = [
   "SAU_move_toward_german_alignment",
   "SAU_spread_islam_force",
   "SAU_destabilize_the_east",
-  "SAU_crush_the_golden_square",
   "SAU_attack_iran"
 ]

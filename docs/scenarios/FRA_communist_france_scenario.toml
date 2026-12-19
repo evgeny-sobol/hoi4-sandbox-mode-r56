@@ -24,9 +24,9 @@ suppress = [
 ]
 
 notes = """
-The revolution arc: France radicalizes the Front, works with the CGT,
-indoctrinates, proclaims the Commune and collectivises under the new
-government, then carries the revolution abroad - north and east
+The revolution arc: France radicalizes the Front, builds the PCF-SFIO
+coalition, indoctrinates, proclaims the Commune and collectivises under
+the new government, then carries the revolution abroad - north and east
 against London and Berlin in variant A, south against Madrid and Rome
 in variant B. The arc holds its clock until the regime change lands
 and tolerates a longer civil war than the standard cap while the
@@ -56,7 +56,7 @@ require = ["same_ideology"]
 variants = ["a"]
 focuses = [
   "FRA_radicalize_front",
-  "FRA_work_with_the_cgt",
+  "FRA_pcf_sfio_coalition",
   "FRA_ideological_indoctrination",
   "FRA_commune_proclamation",
   "FRA_collectivisation",
@@ -69,7 +69,7 @@ focuses = [
 variants = ["b"]
 focuses = [
   "FRA_radicalize_front",
-  "FRA_work_with_the_cgt",
+  "FRA_pcf_sfio_coalition",
   "FRA_ideological_indoctrination",
   "FRA_commune_proclamation",
   "FRA_collectivisation",

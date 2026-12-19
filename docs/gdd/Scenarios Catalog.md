@@ -108,7 +108,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 1 | GER | Nazi germany scenario | CZE, POL | FRA, ENG | `remilitarize_the_rhineland`, `anschluss`, `demand_sudetenland`, `danzig_or_war`, `around_maginot`, `war_with_france` | ready |
-| 18 | GER | Last conspiracy scenario | SOV | ITA, USA | `die_letzte_verschwoerung`, `found_the_german_interim_government`, `found_the_new_german_state`, `vanquish_the_eastern_threat`, `die_letzte_verschwoerung`, `found_the_german_interim_government`, `found_the_new_german_state`, `clear_the_facist_lair`, `blitzkrieg_across_the_pacific` | ready |
+| 18 | GER | Last conspiracy scenario | SOV | ITA, USA | `die_letzte_verschwoerung`, `found_the_german_interim_government`, `vanquish_the_eastern_threat`, `die_letzte_verschwoerung`, `found_the_german_interim_government`, `clear_the_facist_lair`, `blitzkrieg_across_the_pacific` | ready |
 
 ### Arc 1: Nazi germany scenario
 
@@ -151,8 +151,8 @@ flowchart TD
 ### Arc 18: Last conspiracy scenario
 
 The conspiracy arc: Germany's conspirators end the old regime from
-within, found an interim government and a new German state, then turn
-outward - east against Moscow in variant A, or south and across the
+within, found an interim government, then turn outward -
+east against Moscow in variant A, or south and across the
 Pacific against Rome and Washington in variant B. The arc holds its
 clock until the regime change lands and tolerates a longer civil war
 than the standard cap while the conspiracy fights through. The ladder
@@ -176,7 +176,6 @@ flowchart TD
         GER_clear_the_facist_lair[["GER_clear_the_facist_lair"]]
         GER_die_letzte_verschwoerung(["GER_die_letzte_verschwoerung"])
         GER_found_the_german_interim_government[["GER_found_the_german_interim_government"]]
-        GER_found_the_new_german_state[["GER_found_the_new_german_state"]]
         GER_heed_von_neuraths_concerns(["GER_heed_von_neuraths_concerns"])
         GER_japanese_naval_cooperation["GER_japanese_naval_cooperation"]
         GER_kill_hitler(["GER_kill_hitler"])
@@ -206,7 +205,6 @@ flowchart TD
         GER_befriend_japan --> GER_negotiate_old_colonies_in_the_east
         GER_build_a_pakt_around_berlin --> GER_a_human_face_for_europe
         GER_die_letzte_verschwoerung --> GER_found_the_german_interim_government
-        GER_die_letzte_verschwoerung --> GER_found_the_new_german_state
         GER_die_letzte_verschwoerung --> GER_step_back_into_the_international_community
         GER_heed_von_neuraths_concerns --> GER_step_back_into_the_international_community
         GER_japanese_naval_cooperation --> GER_sentinels_of_the_pacific
@@ -232,7 +230,6 @@ flowchart TD
         GER_support_freikorps --> GER_a_new_reich
         GER_a_human_face_for_europe x--x GER_move_to_restore_brest_litovsk
         GER_befriend_china x--x GER_befriend_japan
-        GER_found_the_german_interim_government x--x GER_found_the_new_german_state
         GER_reapproach_the_west x--x GER_rekindle_the_franco_german_rivalry
     end
 ```
@@ -448,7 +445,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `Mass_Immunizations`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `Mass_Immunizations`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
-| 19 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `restore_the_old_eastern_empire`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
+| 19 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
 
 ### Arc 4: Soviet west scenario
 
@@ -529,7 +526,11 @@ reconvened and the Romanov reconstruction begins - through a civil war
 for the crown that this arc tolerates longer than the standard cap.
 The variant roll picks the old eastern empire overseas (CAN, USA) or
 the Pacific empire (MAN, JAP); the ladder releases claims and incidents
-at the crises rung and ultimatums plus join offers at peak.
+at the crises rung and ultimatums plus join offers at peak. Variant A
+ends at the Romanov reconstruction: the old eastern empire focus needs
+the dismantled zemsky sobor, which excludes the reconstruction, so the
+casus belli against Canada and the USA comes from the peak ultimatum
+alone (ticket 38).
 
 **Telemetry labels**: `sc_goal`: can_on_sov, jap_on_sov, man_on_sov, sov_on_can, sov_on_jap, sov_on_man, sov_on_usa, usa_on_sov; `sc_justify`: sov_on_can, sov_on_jap, sov_on_man, sov_on_usa.
 
@@ -540,10 +541,8 @@ flowchart TD
         SOV_article_124["SOV_article_124"]
         SOV_beaten_but_not_defeated(["SOV_beaten_but_not_defeated"])
         SOV_consolidate_power["SOV_consolidate_power"]
-        SOV_eastern_expansion["SOV_eastern_expansion"]
         SOV_embrace_the_black_hundreds[["SOV_embrace_the_black_hundreds"]]
         SOV_fascist_youth_union["SOV_fascist_youth_union"]
-        SOV_intervention_in_the_americas["SOV_intervention_in_the_americas"]
         SOV_memories_of_1905["SOV_memories_of_1905"]
         SOV_muster_the_old_guard["SOV_muster_the_old_guard"]
         SOV_national_unification["SOV_national_unification"]
@@ -553,7 +552,6 @@ flowchart TD
         SOV_reconvene_the_zemsky_sobor[["SOV_reconvene_the_zemsky_sobor"]]
         SOV_reformalize_the_role_of_the_patriarchate["SOV_reformalize_the_role_of_the_patriarchate"]
         SOV_reopen_novodevichi["SOV_reopen_novodevichi"]
-        SOV_restore_the_old_eastern_empire[["SOV_restore_the_old_eastern_empire"]]
         SOV_romanov_reconstruction[["SOV_romanov_reconstruction"]]
         SOV_south_manchuria_railway["SOV_south_manchuria_railway"]
         SOV_the_declaration["SOV_the_declaration"]
@@ -569,20 +567,17 @@ flowchart TD
         SOV_beaten_but_not_defeated --> SOV_article_124
         SOV_beaten_but_not_defeated --> SOV_unification_of_the_exiles
         SOV_consolidate_power --> SOV_reconvene_the_zemsky_sobor
-        SOV_eastern_expansion --> SOV_intervention_in_the_americas
         SOV_embrace_the_black_hundreds --> SOV_fascist_youth_union
         SOV_embrace_the_black_hundreds --> SOV_muster_the_old_guard
         SOV_fascist_youth_union --> SOV_organize_wreckers
         SOV_fascist_youth_union --> SOV_south_manchuria_railway
         SOV_fascist_youth_union --> SOV_tolkachi
-        SOV_intervention_in_the_americas --> SOV_restore_the_old_eastern_empire
         SOV_memories_of_1905 --> SOV_the_lonely_island
         SOV_muster_the_old_guard --> SOV_organize_wreckers
         SOV_muster_the_old_guard --> SOV_south_manchuria_railway
         SOV_muster_the_old_guard --> SOV_tolkachi
         SOV_national_unification --> SOV_embrace_the_black_hundreds
         SOV_organize_wreckers --> SOV_the_eyes_fear
-        SOV_pacify_the_rim --> SOV_eastern_expansion
         SOV_pacify_the_rim --> SOV_rebuild_the_far_eastern_fleet
         SOV_rebuild_the_far_eastern_fleet --> SOV_memories_of_1905
         SOV_reconvene_the_zemsky_sobor --> SOV_romanov_reconstruction
@@ -609,7 +604,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `the_new_continental_system`, `army_reform` | ready |
-| 20 | FRA | Communist france scenario | ENG, GER | SPR, ITA | `radicalize_front`, `work_with_the_cgt`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `strike_empire`, `fascist_threat`, `radicalize_front`, `work_with_the_cgt`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `help_the_spanish_republicans`, `fascist_threat` | ready |
+| 20 | FRA | Communist france scenario | ENG, GER | SPR, ITA | `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `strike_empire`, `fascist_threat`, `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `help_the_spanish_republicans`, `fascist_threat` | ready |
 
 ### Arc 5: Napoleonic france scenario
 
@@ -659,9 +654,9 @@ flowchart TD
 
 ### Arc 20: Communist france scenario
 
-The revolution arc: France radicalizes the Front, works with the CGT,
-indoctrinates, proclaims the Commune and collectivises under the new
-government, then carries the revolution abroad - north and east
+The revolution arc: France radicalizes the Front, builds the PCF-SFIO
+coalition, indoctrinates, proclaims the Commune and collectivises under
+the new government, then carries the revolution abroad - north and east
 against London and Berlin in variant A, south against Madrid and Rome
 in variant B. The arc holds its clock until the regime change lands
 and tolerates a longer civil war than the standard cap while the
@@ -679,10 +674,10 @@ flowchart TD
         FRA_help_the_spanish_republicans[["FRA_help_the_spanish_republicans"]]
         FRA_humanite_unie[["FRA_humanite_unie"]]
         FRA_ideological_indoctrination[["FRA_ideological_indoctrination"]]
+        FRA_pcf_sfio_coalition[["FRA_pcf_sfio_coalition"]]
         FRA_radicalize_front(["FRA_radicalize_front"])
         FRA_strike_empire[["FRA_strike_empire"]]
         FRA_syndicalist_revolution["FRA_syndicalist_revolution"]
-        FRA_work_with_the_cgt[["FRA_work_with_the_cgt"]]
         FRA_collectivisation --> FRA_humanite_unie
         FRA_commune_proclamation --> FRA_collectivisation
         FRA_humanite_unie --> FRA_fascist_threat
@@ -690,10 +685,10 @@ flowchart TD
         FRA_humanite_unie --> FRA_strike_empire
         FRA_ideological_indoctrination --> FRA_commune_proclamation
         FRA_ideological_indoctrination --> FRA_syndicalist_revolution
-        FRA_radicalize_front --> FRA_work_with_the_cgt
+        FRA_pcf_sfio_coalition --> FRA_commune_proclamation
+        FRA_pcf_sfio_coalition --> FRA_ideological_indoctrination
+        FRA_radicalize_front --> FRA_pcf_sfio_coalition
         FRA_syndicalist_revolution --> FRA_collectivisation
-        FRA_work_with_the_cgt --> FRA_ideological_indoctrination
-        FRA_work_with_the_cgt --> FRA_syndicalist_revolution
     end
 ```
 
@@ -1402,7 +1397,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 22 | SAU | Arabian expansion scenario | YEM, OMA | IRQ, PER | `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `war_with_yemen_and_oman`, `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `crush_the_golden_square`, `attack_iran` | ready |
+| 22 | SAU | Arabian expansion scenario | YEM, OMA | IRQ, PER | `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `war_with_yemen_and_oman`, `the_unifier`, `diplomacy_in_the_sand`, `seek_german_arms`, `provide_shelter_for_fritz_gobba`, `move_toward_german_alignment`, `spread_islam_force`, `destabilize_the_east`, `attack_iran` | ready |
 
 ### Arc 22: Arabian expansion scenario
 
@@ -1410,9 +1405,8 @@ The unification arc: Saudi Arabia unifies the tribes, does its
 diplomacy in the sand, seeks German arms and shelters Fritz Grobba,
 moves toward German alignment, spreads Islam by force and destabilizes
 the east. The variant roll picks the southern pair (YEM, OMA) behind
-the war for Yemen and Oman, or crushes the Golden Square and attacks
-Iran in the north. The long ladder accounts for the late-summer 1937
-gate on the trunk: claims and incidents at the crises rung and
+the war for Yemen and Oman, or attacks Iran in the north. The long
+ladder accounts for the late-summer 1937 gate on the trunk: claims and incidents at the crises rung and
 ultimatums plus join offers at peak. The arc holds its clock until the
 fascist government lands.
 
@@ -1424,7 +1418,6 @@ flowchart TD
         SAU_2_Invite_the_Soviet_oil_barons["SAU_2_Invite_the_Soviet_oil_barons"]
         SAU_attack_iran[["SAU_attack_iran"]]
         SAU_concessions_to_standard_oil["SAU_concessions_to_standard_oil"]
-        SAU_crush_the_golden_square(["SAU_crush_the_golden_square"])
         SAU_deal_with_bp["SAU_deal_with_bp"]
         SAU_destabilize_the_east[["SAU_destabilize_the_east"]]
         SAU_diplomacy_in_the_sand[["SAU_diplomacy_in_the_sand"]]

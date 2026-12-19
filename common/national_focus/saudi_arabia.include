@@ -172,7 +172,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_variant(a)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_invite_western_advisors)
 
@@ -280,7 +280,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_variant(a)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -491,8 +491,6 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($IRQ)
@@ -502,8 +500,6 @@ focus_tree[id = saudi_focus]:
         $ai_betrayal_modifier_vs($IRQ)
     +available:
       $IRQ->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(SAU_crush_the_golden_square)
 
 
   focus[id = SAU_establish_labor_camps]:

@@ -297,16 +297,17 @@ focus_tree[id = french_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(20)
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_work_with_the_cgt)
 
 
   focus[id = FRA_pcf_sfio_coalition]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_pcf_sfio_coalition)
+
 
   focus[id = FRA_ideological_indoctrination]:
     ai_will_do:
