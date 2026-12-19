@@ -857,10 +857,6 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(18)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_heed_von_neuraths_concerns)
 
 
   focus[id = GER_reorganize_the_wehrmacht]:
@@ -1630,10 +1626,6 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_anti_comintern_pact)
 
 
   focus[id = GER_anti_soviet_pact]:
@@ -1770,8 +1762,6 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-      +modifier:
         $ai_cooperation_modifier($CHI)
       +modifier:
         factor(0)
@@ -1779,16 +1769,12 @@ focus_tree[id = german_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($CHI)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_befriend_china)
 
 
   focus[id = GER_befriend_japan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
       +modifier:
         $ai_cooperation_modifier($JAP)
       +modifier:
@@ -1797,8 +1783,6 @@ focus_tree[id = german_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($JAP)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_befriend_japan)
 
 
   focus[id = GER_reclaim_former_african_colonies]:
@@ -1833,28 +1817,18 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_ally_chiang_kai_shek)
 
 
   focus[id = GER_japanese_naval_cooperation]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_japanese_naval_cooperation)
 
 
   focus[id = GER_negotiate_old_colonies_in_the_east]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
       +modifier:
         $ai_cooperation_modifier($JAP)
       +modifier:
@@ -1863,18 +1837,12 @@ focus_tree[id = german_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($JAP)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_negotiate_old_colonies_in_the_east)
 
 
   focus[id = GER_sentinels_of_the_pacific]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_sentinels_of_the_pacific)
 
 
   focus[id = GER_create_asian_reichskommissariat]:
@@ -1886,10 +1854,6 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_south_east_asian_natural_wealth)
 
 
   focus[id = GER_the_proud_eagle_and_the_resurgent_dragon]:
@@ -1912,8 +1876,6 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($USA)
@@ -1923,8 +1885,6 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($USA)
     available:
       $USA->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_blitzkrieg_across_the_pacific)
 
 
   focus[id = GER_fuhrerprinzip]:
@@ -5121,20 +5081,12 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(18)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_step_back_into_the_international_community)
 
 
   focus[id = GER_reaffirm_territorial_claims]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(18)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_reaffirm_territorial_claims)
 
 
   focus[id = GER_heavy_handed_foreign_policy]:
@@ -5151,10 +5103,6 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, a)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_build_a_pakt_around_berlin)
 
 
   focus[id = GER_encircle_the_entente_powers]:
@@ -5190,8 +5138,6 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -5202,16 +5148,12 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($BEL)
     available:
       $BEL->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_rekindle_the_franco_german_rivalry)
 
 
   focus[id = GER_reapproach_the_west]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
       modifier:
         cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
         factor(cooperation)
@@ -5225,8 +5167,6 @@ focus_tree[id = german_focus]:
     available:
       $not_rival_of_PREV($FRA)
       $not_rival_of_PREV($ENG)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_reapproach_the_west)
 
 
   focus[id = GER_reestablish_colonial_claims]:
@@ -5238,8 +5178,6 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -5250,8 +5188,6 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($ITA)
     available:
       $ITA->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_clear_the_facist_lair)
 
 
   focus[id = GER_secure_western_science_funding]:
@@ -5290,38 +5226,24 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, a)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_solve_the_danzig_issue)
 
 
   focus[id = GER_move_to_restore_brest_litovsk]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, a)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_move_to_restore_brest_litovsk)
 
 
   focus[id = GER_a_human_face_for_europe]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, a)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_a_human_face_for_europe)
 
 
   focus[id = GER_vanquish_the_eastern_threat]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, a)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -5332,8 +5254,6 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($SOV)
     available:
       $SOV->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_vanquish_the_eastern_threat)
 
 
   focus[id = GER_germans_everywhere_united]:
@@ -6383,11 +6303,7 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-      +modifier:
         $root_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_kill_hitler)
 
 
   focus[id = GER_political_turmoil]:
@@ -6461,10 +6377,6 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_rally_the_monarchists)
 
 
   focus[id = GER_contact_ludendorff]:
@@ -6476,20 +6388,12 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_support_freikorps)
 
 
   focus[id = GER_return_of_conservative_exiles]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_return_of_conservative_exiles)
 
 
   focus[id = GER_a_new_reich]:
@@ -6497,21 +6401,13 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_a_new_reich)
 
 
   focus[id = GER_restore_the_empire]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_restore_the_empire)
 
 
   focus[id = GER_restore_the_central_powers]:
@@ -6519,21 +6415,13 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-      +modifier:
         $crossroad_modifier(2)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_restore_the_central_powers)
 
 
   focus[id = GER_asia_department]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(18, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(GER_asia_department)
 
 
   focus[id = GER_asia_department_dummy]:

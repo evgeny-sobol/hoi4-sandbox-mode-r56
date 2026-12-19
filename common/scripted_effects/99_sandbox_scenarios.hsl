@@ -666,7 +666,12 @@ sandbox_scenario_tick():
     phase_at_tick_start = global.sandbox_scenario_phase
     sandbox_scenario_check_ignite_by_war()
     sandbox_scenario_check_appeasement()
+    phase_before_derail = global.sandbox_scenario_phase
     sandbox_scenario_check_derail()
+    # A derail takes back a flag the pick granted to an aggressor that never
+    # started the path it unlocks; ignition and appeasement keep it.
+    if phase_before_derail < 3 and global.sandbox_scenario_phase == 3:
+      gen_scenario_release_grants()
     # Two ways an arc can be over on entry: it ended during this tick (both
     # paths, derail or ignition), or it ignited from on_declare_war an hour
     # earlier and left the pending flag behind. A pinned session is handled by

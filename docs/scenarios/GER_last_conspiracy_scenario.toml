@@ -1,7 +1,6 @@
 # Arc 18: Last Conspiracy (Rt56 default R56_TREE). Aggressor GER runs
-# the Goerdeler conspiracy branch: found the interim government, then
-# vanquish the eastern threat in variant A
-# or clear the fascist lair and blitz across the Pacific in variant B.
+# the Goerdeler conspiracy branch up to the interim government. The path
+# ends there for both variants; the war comes from the peak ultimatum.
 # Second arc for GER (see Arc 1): splices are arc-scoped by number.
 
 id = "last_conspiracy_scenario"
@@ -21,7 +20,9 @@ notes = """
 The conspiracy arc: Germany's conspirators end the old regime from
 within, found an interim government, then turn outward -
 east against Moscow in variant A, or south and across the
-Pacific against Rome and Washington in variant B. The arc holds its
+ocean against Rome and Washington in variant B. The peak
+ultimatum gives the war goals: the tree's war focuses wait for
+elections the arc does not control. The arc holds its
 clock until the regime change lands and tolerates a longer civil war
 than the standard cap while the conspiracy fights through. The ladder
 releases claims and incidents at the crises rung and ultimatums plus
@@ -47,18 +48,7 @@ invite_event = "sandbox_last_conspiracy.4"
 require = ["same_ideology"]
 
 [[paths]]
-variants = ["a"]
 focuses = [
   "GER_die_letzte_verschwoerung",
-  "GER_found_the_german_interim_government",
-  "GER_vanquish_the_eastern_threat"
-]
-
-[[paths]]
-variants = ["b"]
-focuses = [
-  "GER_die_letzte_verschwoerung",
-  "GER_found_the_german_interim_government",
-  "GER_clear_the_facist_lair",
-  "GER_blitzkrieg_across_the_pacific"
+  "GER_found_the_german_interim_government"
 ]

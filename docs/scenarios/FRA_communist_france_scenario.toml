@@ -61,8 +61,7 @@ focuses = [
   "FRA_commune_proclamation",
   "FRA_collectivisation",
   "FRA_humanite_unie",
-  "FRA_strike_empire",
-  "FRA_fascist_threat"
+  "FRA_strike_empire"
 ]
 
 [[paths]]
@@ -74,6 +73,5 @@ focuses = [
   "FRA_commune_proclamation",
   "FRA_collectivisation",
   "FRA_humanite_unie",
-  "FRA_help_the_spanish_republicans",
-  "FRA_fascist_threat"
+  "FRA_help_the_spanish_republicans"
 ]

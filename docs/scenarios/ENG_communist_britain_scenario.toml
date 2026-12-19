@@ -29,6 +29,8 @@ incidents at the crises rung and ultimatums plus join offers at peak.
 The arc holds its clock until the regime change lands.
 """
 
+skip_if = "sandbox_eng_refused_to_abdicate"
+
 [gate]
 hold_ideology = "communism"
 hold_max_months = 30

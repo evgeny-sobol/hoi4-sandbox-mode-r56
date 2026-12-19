@@ -37,7 +37,6 @@ require = ["same_ideology"]
 variants = ["a"]
 focuses = [
   "SOV_Mass_Immunizations",
-  "SOV_restoration_and_development",
   "SOV_the_bloc_of_rights_and_trotskyites",
   "SOV_the_comintern",
   "SOV_baltic_security",
@@ -50,7 +49,6 @@ focuses = [
 variants = ["b"]
 focuses = [
   "SOV_Mass_Immunizations",
-  "SOV_restoration_and_development",
   "SOV_the_bloc_of_rights_and_trotskyites",
   "SOV_the_comintern",
   "SOV_baltic_security",

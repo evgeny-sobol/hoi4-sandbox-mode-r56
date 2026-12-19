@@ -108,7 +108,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 1 | GER | Nazi germany scenario | CZE, POL | FRA, ENG | `remilitarize_the_rhineland`, `anschluss`, `demand_sudetenland`, `danzig_or_war`, `around_maginot`, `war_with_france` | ready |
-| 18 | GER | Last conspiracy scenario | SOV | ITA, USA | `die_letzte_verschwoerung`, `found_the_german_interim_government`, `vanquish_the_eastern_threat`, `die_letzte_verschwoerung`, `found_the_german_interim_government`, `clear_the_facist_lair`, `blitzkrieg_across_the_pacific` | ready |
+| 18 | GER | Last conspiracy scenario | SOV | ITA, USA | `die_letzte_verschwoerung`, `found_the_german_interim_government` | ready |
 
 ### Arc 1: Nazi germany scenario
 
@@ -153,7 +153,9 @@ flowchart TD
 The conspiracy arc: Germany's conspirators end the old regime from
 within, found an interim government, then turn outward -
 east against Moscow in variant A, or south and across the
-Pacific against Rome and Washington in variant B. The arc holds its
+ocean against Rome and Washington in variant B. The peak
+ultimatum gives the war goals: the tree's war focuses wait for
+elections the arc does not control. The arc holds its
 clock until the regime change lands and tolerates a longer civil war
 than the standard cap while the conspiracy fights through. The ladder
 releases claims and incidents at the crises rung and ultimatums plus
@@ -164,73 +166,9 @@ join offers at peak.
 ```mermaid
 flowchart TD
     subgraph arc18
-        GER_a_human_face_for_europe["GER_a_human_face_for_europe"]
-        GER_a_new_reich["GER_a_new_reich"]
-        GER_ally_chiang_kai_shek["GER_ally_chiang_kai_shek"]
-        GER_anti_comintern_pact(["GER_anti_comintern_pact"])
-        GER_asia_department["GER_asia_department"]
-        GER_befriend_china["GER_befriend_china"]
-        GER_befriend_japan["GER_befriend_japan"]
-        GER_blitzkrieg_across_the_pacific[["GER_blitzkrieg_across_the_pacific"]]
-        GER_build_a_pakt_around_berlin["GER_build_a_pakt_around_berlin"]
-        GER_clear_the_facist_lair[["GER_clear_the_facist_lair"]]
         GER_die_letzte_verschwoerung(["GER_die_letzte_verschwoerung"])
         GER_found_the_german_interim_government[["GER_found_the_german_interim_government"]]
-        GER_heed_von_neuraths_concerns(["GER_heed_von_neuraths_concerns"])
-        GER_japanese_naval_cooperation["GER_japanese_naval_cooperation"]
-        GER_kill_hitler(["GER_kill_hitler"])
-        GER_move_to_restore_brest_litovsk["GER_move_to_restore_brest_litovsk"]
-        GER_negotiate_old_colonies_in_the_east["GER_negotiate_old_colonies_in_the_east"]
-        GER_rally_the_monarchists["GER_rally_the_monarchists"]
-        GER_reaffirm_territorial_claims["GER_reaffirm_territorial_claims"]
-        GER_reapproach_the_west["GER_reapproach_the_west"]
-        GER_rekindle_the_franco_german_rivalry["GER_rekindle_the_franco_german_rivalry"]
-        GER_restore_the_central_powers["GER_restore_the_central_powers"]
-        GER_restore_the_empire["GER_restore_the_empire"]
-        GER_return_of_conservative_exiles["GER_return_of_conservative_exiles"]
-        GER_sentinels_of_the_pacific["GER_sentinels_of_the_pacific"]
-        GER_solve_the_danzig_issue["GER_solve_the_danzig_issue"]
-        GER_south_east_asian_natural_wealth["GER_south_east_asian_natural_wealth"]
-        GER_step_back_into_the_international_community["GER_step_back_into_the_international_community"]
-        GER_support_freikorps["GER_support_freikorps"]
-        GER_vanquish_the_eastern_threat[["GER_vanquish_the_eastern_threat"]]
-        GER_a_human_face_for_europe --> GER_vanquish_the_eastern_threat
-        GER_a_new_reich --> GER_restore_the_empire
-        GER_ally_chiang_kai_shek --> GER_south_east_asian_natural_wealth
-        GER_anti_comintern_pact --> GER_befriend_japan
-        GER_asia_department --> GER_befriend_china
-        GER_asia_department --> GER_befriend_japan
-        GER_befriend_china --> GER_ally_chiang_kai_shek
-        GER_befriend_japan --> GER_japanese_naval_cooperation
-        GER_befriend_japan --> GER_negotiate_old_colonies_in_the_east
-        GER_build_a_pakt_around_berlin --> GER_a_human_face_for_europe
         GER_die_letzte_verschwoerung --> GER_found_the_german_interim_government
-        GER_die_letzte_verschwoerung --> GER_step_back_into_the_international_community
-        GER_heed_von_neuraths_concerns --> GER_step_back_into_the_international_community
-        GER_japanese_naval_cooperation --> GER_sentinels_of_the_pacific
-        GER_kill_hitler --> GER_rally_the_monarchists
-        GER_move_to_restore_brest_litovsk --> GER_vanquish_the_eastern_threat
-        GER_negotiate_old_colonies_in_the_east --> GER_sentinels_of_the_pacific
-        GER_negotiate_old_colonies_in_the_east --> GER_south_east_asian_natural_wealth
-        GER_rally_the_monarchists --> GER_return_of_conservative_exiles
-        GER_rally_the_monarchists --> GER_support_freikorps
-        GER_reaffirm_territorial_claims --> GER_rekindle_the_franco_german_rivalry
-        GER_reaffirm_territorial_claims --> GER_solve_the_danzig_issue
-        GER_reapproach_the_west --> GER_clear_the_facist_lair
-        GER_rekindle_the_franco_german_rivalry --> GER_clear_the_facist_lair
-        GER_restore_the_central_powers --> GER_asia_department
-        GER_restore_the_empire --> GER_restore_the_central_powers
-        GER_return_of_conservative_exiles --> GER_a_new_reich
-        GER_sentinels_of_the_pacific --> GER_blitzkrieg_across_the_pacific
-        GER_solve_the_danzig_issue --> GER_move_to_restore_brest_litovsk
-        GER_south_east_asian_natural_wealth --> GER_blitzkrieg_across_the_pacific
-        GER_step_back_into_the_international_community --> GER_build_a_pakt_around_berlin
-        GER_step_back_into_the_international_community --> GER_reaffirm_territorial_claims
-        GER_step_back_into_the_international_community --> GER_reapproach_the_west
-        GER_support_freikorps --> GER_a_new_reich
-        GER_a_human_face_for_europe x--x GER_move_to_restore_brest_litovsk
-        GER_befriend_china x--x GER_befriend_japan
-        GER_reapproach_the_west x--x GER_rekindle_the_franco_german_rivalry
     end
 ```
 
@@ -372,7 +310,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 3 | JAP | Militarist japan scenario | CHI, AST | SOV, MON | `reinforce_the_beijing_garrison`, `new_order_in_east_asia`, `sea_greater_east_asian_co_properity_sphere`, `nanshin_ron`, `ensure_temporary_peace_with_china`, `formalize_japan_china_manchukuo_alliance`, `sea_greater_east_asian_co_properity_sphere`, `hokushin_ron` | ready |
+| 3 | JAP | Militarist japan scenario | CHI, AST | SOV, MON | `reinforce_the_beijing_garrison`, `new_order_in_east_asia`, `sea_greater_east_asian_co_properity_sphere`, `nanshin_ron`, `ensure_temporary_peace_with_china`, `sea_greater_east_asian_co_properity_sphere`, `hokushin_ron` | ready |
 
 ### Arc 3: Militarist japan scenario
 
@@ -389,7 +327,6 @@ flowchart TD
     subgraph arc3
         JAP_enact_religious_organizations_law["JAP_enact_religious_organizations_law"]
         JAP_ensure_temporary_peace_with_china[["JAP_ensure_temporary_peace_with_china"]]
-        JAP_formalize_japan_china_manchukuo_alliance[["JAP_formalize_japan_china_manchukuo_alliance"]]
         JAP_hokushin_ron[["JAP_hokushin_ron"]]
         JAP_imperial_rule_assistance_association["JAP_imperial_rule_assistance_association"]
         JAP_issue_the_ten_commandments_for_marriage["JAP_issue_the_ten_commandments_for_marriage"]
@@ -418,7 +355,6 @@ flowchart TD
         JAP_new_order_movement --> JAP_imperial_rule_assistance_association
         JAP_promulgate_the_military_ministers_system --> JAP_reprimand_hamada_kunimatsu
         JAP_promulgate_the_military_ministers_system --> JAP_the_harakiri_debate
-        JAP_reiterate_the_three_principles_of_hirota --> JAP_formalize_japan_china_manchukuo_alliance
         JAP_reiterate_the_three_principles_of_hirota --> JAP_sea_national_spiritual_mobliization_movement
         JAP_reprimand_hamada_kunimatsu --> JAP_reiterate_the_three_principles_of_hirota
         JAP_revere_the_emperor_destroy_the_traitors --> JAP_hokushin_ron
@@ -444,7 +380,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `Mass_Immunizations`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `Mass_Immunizations`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
+| 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `Mass_Immunizations`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `Mass_Immunizations`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
 | 19 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
 
 ### Arc 4: Soviet west scenario
@@ -466,16 +402,9 @@ flowchart TD
         SOV_claims_on_poland[["SOV_claims_on_poland"]]
         SOV_control_scandinavia[["SOV_control_scandinavia"]]
         SOV_demand_eastern_poland[["SOV_demand_eastern_poland"]]
-        SOV_finish_the_five_year_plan["SOV_finish_the_five_year_plan"]
         SOV_heavy_industry(["SOV_heavy_industry"])
-        SOV_industrial_modernization["SOV_industrial_modernization"]
-        SOV_infrastructure_effort_nsb(["SOV_infrastructure_effort_nsb"])
-        SOV_optimize_production_lines["SOV_optimize_production_lines"]
-        SOV_reorganize_the_pc_of_heavy_industry["SOV_reorganize_the_pc_of_heavy_industry"]
         SOV_respect_baltic_self_determination[["SOV_respect_baltic_self_determination"]]
-        SOV_restoration_and_development[["SOV_restoration_and_development"]]
         SOV_secure_leningrad[["SOV_secure_leningrad"]]
-        SOV_shift_to_armaments_production["SOV_shift_to_armaments_production"]
         SOV_the_anti_soviet_trotskyist_center["SOV_the_anti_soviet_trotskyist_center"]
         SOV_the_bloc_of_rights_and_trotskyites[["SOV_the_bloc_of_rights_and_trotskyites"]]
         SOV_the_centre["SOV_the_centre"]
@@ -485,23 +414,15 @@ flowchart TD
         SOV_the_stalin_constitution["SOV_the_stalin_constitution"]
         SOV_the_workers_dictatorship["SOV_the_workers_dictatorship"]
         SOV_the_zinovyevite_terrorist_center["SOV_the_zinovyevite_terrorist_center"]
-        SOV_third_five_year_plan["SOV_third_five_year_plan"]
         SOV_baltic_security --> SOV_claims_in_baltic
         SOV_baltic_security --> SOV_respect_baltic_self_determination
         SOV_claims_in_baltic --> SOV_claims_on_poland
         SOV_claims_in_baltic --> SOV_secure_leningrad
         SOV_claims_on_poland --> SOV_demand_eastern_poland
-        SOV_finish_the_five_year_plan --> SOV_third_five_year_plan
         SOV_heavy_industry --> SOV_Mass_Immunizations
-        SOV_heavy_industry --> SOV_finish_the_five_year_plan
-        SOV_industrial_modernization --> SOV_restoration_and_development
-        SOV_infrastructure_effort_nsb --> SOV_finish_the_five_year_plan
-        SOV_optimize_production_lines --> SOV_restoration_and_development
-        SOV_reorganize_the_pc_of_heavy_industry --> SOV_industrial_modernization
         SOV_respect_baltic_self_determination --> SOV_claims_on_poland
         SOV_respect_baltic_self_determination --> SOV_secure_leningrad
         SOV_secure_leningrad --> SOV_control_scandinavia
-        SOV_shift_to_armaments_production --> SOV_optimize_production_lines
         SOV_the_anti_soviet_trotskyist_center --> SOV_the_workers_dictatorship
         SOV_the_centre --> SOV_the_stalin_constitution
         SOV_the_comintern --> SOV_baltic_security
@@ -511,10 +432,7 @@ flowchart TD
         SOV_the_stalin_constitution --> SOV_the_zinovyevite_terrorist_center
         SOV_the_workers_dictatorship --> SOV_the_military_conspiracy
         SOV_the_zinovyevite_terrorist_center --> SOV_the_anti_soviet_trotskyist_center
-        SOV_third_five_year_plan --> SOV_reorganize_the_pc_of_heavy_industry
-        SOV_third_five_year_plan --> SOV_shift_to_armaments_production
         SOV_claims_in_baltic x--x SOV_respect_baltic_self_determination
-        SOV_reorganize_the_pc_of_heavy_industry x--x SOV_shift_to_armaments_production
     end
 ```
 
@@ -604,7 +522,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `the_new_continental_system`, `army_reform` | ready |
-| 20 | FRA | Communist france scenario | ENG, GER | SPR, ITA | `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `strike_empire`, `fascist_threat`, `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `help_the_spanish_republicans`, `fascist_threat` | ready |
+| 20 | FRA | Communist france scenario | ENG, GER | SPR, ITA | `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `strike_empire`, `radicalize_front`, `pcf_sfio_coalition`, `ideological_indoctrination`, `commune_proclamation`, `collectivisation`, `humanite_unie`, `help_the_spanish_republicans` | ready |
 
 ### Arc 5: Napoleonic france scenario
 
@@ -670,7 +588,6 @@ flowchart TD
     subgraph arc20
         FRA_collectivisation[["FRA_collectivisation"]]
         FRA_commune_proclamation[["FRA_commune_proclamation"]]
-        FRA_fascist_threat[["FRA_fascist_threat"]]
         FRA_help_the_spanish_republicans[["FRA_help_the_spanish_republicans"]]
         FRA_humanite_unie[["FRA_humanite_unie"]]
         FRA_ideological_indoctrination[["FRA_ideological_indoctrination"]]
@@ -680,7 +597,6 @@ flowchart TD
         FRA_syndicalist_revolution["FRA_syndicalist_revolution"]
         FRA_collectivisation --> FRA_humanite_unie
         FRA_commune_proclamation --> FRA_collectivisation
-        FRA_humanite_unie --> FRA_fascist_threat
         FRA_humanite_unie --> FRA_help_the_spanish_republicans
         FRA_humanite_unie --> FRA_strike_empire
         FRA_ideological_indoctrination --> FRA_commune_proclamation
