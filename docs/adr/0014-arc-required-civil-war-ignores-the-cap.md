@@ -58,7 +58,7 @@ cooldown.
 
 - `cw_count` can rise above `cap` right after `cw_event new_ger.1` or
   `cw_event NSB_Soviet_fascist_civil_war.001`. That is expected while the arc is
-  live, as it is for a focus ignition or Spain (ADR-0012).
+  live, as it is for a focus ignition. Spain takes no slot (ADR-0015).
 - A new arc whose regime change runs through a capped fuse needs its own
   trigger and a read of it at each fuse. Renumbering an arc means changing the
   number in the trigger.
