@@ -224,6 +224,15 @@ sandbox_retry_mpl_collapse_fuse():
       $sandbox_log_cw_event(mandate_palestine.510)
 
 
+# sfl.1 is Pattern A (events/r56_japan.include): a discarded trigger cannot log,
+# so the wait is logged here each week.
+sandbox_log_waiting_jap_sfl_fuse():
+  if is_sandbox_mode_on() and has_global_flag(sandbox_log_civil_wars):
+    if sandbox_civil_war_ai_blocked():
+      if sandbox_jap_sfl_fuse_ready():
+        $sandbox_log_cw_defer(sfl.1)
+
+
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
 # common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all
@@ -233,6 +242,7 @@ sandbox_arc_on_weekly():
   sandbox_retry_afg70_fuse()
   sandbox_retry_afg_bop_civil_war_fuse()
   sandbox_retry_mpl_collapse_fuse()
+  sandbox_log_waiting_jap_sfl_fuse()
 
 # The vanilla tick chain ends at USA; this mod has no extra host.
 sandbox_arc_tick_hosts():
