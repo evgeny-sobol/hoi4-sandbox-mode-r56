@@ -135,24 +135,27 @@ gen_nazi_germany_scenario_pin():
 
 gen_nazi_germany_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
-    if GER->sandbox_nazi_germany_path_closed():
-      $sandbox_log_sc(sc_skip, nazi_germany)
+    if GER->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, nazi_germany)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(GER, CZE)
-      $sandbox_count_dead_target(GER, POL)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(GER, FRA)
-      $sandbox_count_dead_target(GER, ENG)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, nazi_germany)
+      if GER->sandbox_nazi_germany_path_closed():
+        $sandbox_log_sc(sc_skip, nazi_germany)
       else:
-        eligible[].add(1)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(GER, CZE)
+        $sandbox_count_dead_target(GER, POL)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(GER, FRA)
+        $sandbox_count_dead_target(GER, ENG)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, nazi_germany)
+        else:
+          eligible[].add(1)
 
 gen_nazi_germany_scenario_pick_log():
   if global.sandbox_scenario == 1:
@@ -311,24 +314,27 @@ gen_fascist_italy_scenario_pin():
 
 gen_fascist_italy_scenario_eligible():
   if country_exists(ITA) and ITA->is_ai(yes) and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
-    if ITA->sandbox_fascist_italy_path_closed():
-      $sandbox_log_sc(sc_skip, fascist_italy)
+    if ITA->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, fascist_italy)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ITA, ENG)
-      $sandbox_count_dead_target(ITA, FRA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ITA, YUG)
-      $sandbox_count_dead_target(ITA, SWI)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, fascist_italy)
+      if ITA->sandbox_fascist_italy_path_closed():
+        $sandbox_log_sc(sc_skip, fascist_italy)
       else:
-        eligible[].add(2)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ITA, ENG)
+        $sandbox_count_dead_target(ITA, FRA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ITA, YUG)
+        $sandbox_count_dead_target(ITA, SWI)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, fascist_italy)
+        else:
+          eligible[].add(2)
 
 gen_fascist_italy_scenario_pick_log():
   if global.sandbox_scenario == 2:
@@ -487,24 +493,27 @@ gen_militarist_japan_scenario_pin():
 
 gen_militarist_japan_scenario_eligible():
   if country_exists(JAP) and JAP->is_ai(yes) and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
-    if JAP->sandbox_militarist_japan_path_closed():
-      $sandbox_log_sc(sc_skip, militarist_japan)
+    if JAP->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, militarist_japan)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(JAP, CHI)
-      $sandbox_count_dead_target(JAP, AST)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(JAP, SOV)
-      $sandbox_count_dead_target(JAP, MON)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, militarist_japan)
+      if JAP->sandbox_militarist_japan_path_closed():
+        $sandbox_log_sc(sc_skip, militarist_japan)
       else:
-        eligible[].add(3)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(JAP, CHI)
+        $sandbox_count_dead_target(JAP, AST)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(JAP, SOV)
+        $sandbox_count_dead_target(JAP, MON)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, militarist_japan)
+        else:
+          eligible[].add(3)
 
 gen_militarist_japan_scenario_pick_log():
   if global.sandbox_scenario == 3:
@@ -675,25 +684,28 @@ gen_soviet_west_scenario_pin():
 
 gen_soviet_west_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
-    if SOV->sandbox_soviet_west_path_closed():
-      $sandbox_log_sc(sc_skip, soviet_west)
+    if SOV->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, soviet_west)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SOV, EST)
-      $sandbox_count_dead_target(SOV, LAT)
-      $sandbox_count_dead_target(SOV, LIT)
-      if sandbox_dead_targets == 3:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SOV, POL)
-      $sandbox_count_dead_target(SOV, ROM)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, soviet_west)
+      if SOV->sandbox_soviet_west_path_closed():
+        $sandbox_log_sc(sc_skip, soviet_west)
       else:
-        eligible[].add(4)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SOV, EST)
+        $sandbox_count_dead_target(SOV, LAT)
+        $sandbox_count_dead_target(SOV, LIT)
+        if sandbox_dead_targets == 3:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SOV, POL)
+        $sandbox_count_dead_target(SOV, ROM)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, soviet_west)
+        else:
+          eligible[].add(4)
 
 gen_soviet_west_scenario_pick_log():
   if global.sandbox_scenario == 4:
@@ -817,20 +829,23 @@ gen_napoleonic_france_scenario_pin():
 
 gen_napoleonic_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
-    if FRA->sandbox_napoleonic_france_path_closed():
-      $sandbox_log_sc(sc_skip, napoleonic_france)
+    if FRA->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, napoleonic_france)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(FRA, BEL)
-      $sandbox_count_dead_target(FRA, HOL)
-      $sandbox_count_dead_target(FRA, LUX)
-      if sandbox_dead_targets == 3:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, napoleonic_france)
+      if FRA->sandbox_napoleonic_france_path_closed():
+        $sandbox_log_sc(sc_skip, napoleonic_france)
       else:
-        eligible[].add(5)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(FRA, BEL)
+        $sandbox_count_dead_target(FRA, HOL)
+        $sandbox_count_dead_target(FRA, LUX)
+        if sandbox_dead_targets == 3:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, napoleonic_france)
+        else:
+          eligible[].add(5)
 
 gen_napoleonic_france_scenario_pick_log():
   if global.sandbox_scenario == 5:
@@ -1089,34 +1104,37 @@ gen_monarchical_great_britain_scenario_pin():
 
 gen_monarchical_great_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
-    if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
-      $sandbox_log_sc(sc_skip, monarchical_great_britain)
+    if ENG->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, monarchical_great_britain)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, ITA)
-      $sandbox_count_dead_target(ENG, IRE)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, JAP)
-      $sandbox_count_dead_target(ENG, IRE)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, SOV)
-      $sandbox_count_dead_target(ENG, IRE)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, USA)
-      $sandbox_count_dead_target(ENG, IRE)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, monarchical_great_britain)
+      if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
+        $sandbox_log_sc(sc_skip, monarchical_great_britain)
       else:
-        eligible[].add(6)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, ITA)
+        $sandbox_count_dead_target(ENG, IRE)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, JAP)
+        $sandbox_count_dead_target(ENG, IRE)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, SOV)
+        $sandbox_count_dead_target(ENG, IRE)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, USA)
+        $sandbox_count_dead_target(ENG, IRE)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, monarchical_great_britain)
+        else:
+          eligible[].add(6)
 
 gen_monarchical_great_britain_scenario_pick_log():
   if global.sandbox_scenario == 6:
@@ -1275,24 +1293,27 @@ gen_sanation_revanchism_scenario_pin():
 
 gen_sanation_revanchism_scenario_eligible():
   if country_exists(POL) and POL->is_ai(yes) and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST):
-    if POL->sandbox_sanation_revanchism_path_closed():
-      $sandbox_log_sc(sc_skip, sanation_revanchism)
+    if POL->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, sanation_revanchism)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(POL, LIT)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(POL, LIT)
-      $sandbox_count_dead_target(POL, LAT)
-      $sandbox_count_dead_target(POL, EST)
-      if sandbox_dead_targets == 3:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, sanation_revanchism)
+      if POL->sandbox_sanation_revanchism_path_closed():
+        $sandbox_log_sc(sc_skip, sanation_revanchism)
       else:
-        eligible[].add(8)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(POL, LIT)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(POL, LIT)
+        $sandbox_count_dead_target(POL, LAT)
+        $sandbox_count_dead_target(POL, EST)
+        if sandbox_dead_targets == 3:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, sanation_revanchism)
+        else:
+          eligible[].add(8)
 
 gen_sanation_revanchism_scenario_pick_log():
   if global.sandbox_scenario == 8:
@@ -1439,23 +1460,26 @@ gen_balkan_dominance_scenario_pin():
 
 gen_balkan_dominance_scenario_eligible():
   if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN):
-    if ROM->sandbox_balkan_dominance_path_closed():
-      $sandbox_log_sc(sc_skip, balkan_dominance)
+    if ROM->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, balkan_dominance)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ROM, BUL)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ROM, BUL)
-      $sandbox_count_dead_target(ROM, HUN)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, balkan_dominance)
+      if ROM->sandbox_balkan_dominance_path_closed():
+        $sandbox_log_sc(sc_skip, balkan_dominance)
       else:
-        eligible[].add(9)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ROM, BUL)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ROM, BUL)
+        $sandbox_count_dead_target(ROM, HUN)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, balkan_dominance)
+        else:
+          eligible[].add(9)
 
 gen_balkan_dominance_scenario_pick_log():
   if global.sandbox_scenario == 9:
@@ -1602,23 +1626,26 @@ gen_habsburg_restoration_scenario_pin():
 
 gen_habsburg_restoration_scenario_eligible():
   if country_exists(HUN) and HUN->is_ai(yes) and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE) and has_dlc("Gotterdammerung"):
-    if HUN->sandbox_habsburg_restoration_path_closed():
-      $sandbox_log_sc(sc_skip, habsburg_restoration)
+    if HUN->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, habsburg_restoration)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(HUN, AUS)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(HUN, AUS)
-      $sandbox_count_dead_target(HUN, CZE)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, habsburg_restoration)
+      if HUN->sandbox_habsburg_restoration_path_closed():
+        $sandbox_log_sc(sc_skip, habsburg_restoration)
       else:
-        eligible[].add(10)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(HUN, AUS)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(HUN, AUS)
+        $sandbox_count_dead_target(HUN, CZE)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, habsburg_restoration)
+        else:
+          eligible[].add(10)
 
 gen_habsburg_restoration_scenario_pick_log():
   if global.sandbox_scenario == 10:
@@ -1765,23 +1792,26 @@ gen_pahlavi_imperium_scenario_pin():
 
 gen_pahlavi_imperium_scenario_eligible():
   if country_exists(PER) and PER->is_ai(yes) and not PER->has_war_with(AFG) and not PER->has_war_with(IRQ) and has_dlc("Graveyard of Empires"):
-    if PER->sandbox_pahlavi_imperium_path_closed():
-      $sandbox_log_sc(sc_skip, pahlavi_imperium)
+    if PER->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, pahlavi_imperium)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(PER, AFG)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(PER, AFG)
-      $sandbox_count_dead_target(PER, IRQ)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, pahlavi_imperium)
+      if PER->sandbox_pahlavi_imperium_path_closed():
+        $sandbox_log_sc(sc_skip, pahlavi_imperium)
       else:
-        eligible[].add(11)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(PER, AFG)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(PER, AFG)
+        $sandbox_count_dead_target(PER, IRQ)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, pahlavi_imperium)
+        else:
+          eligible[].add(11)
 
 gen_pahlavi_imperium_scenario_pick_log():
   if global.sandbox_scenario == 11:
@@ -1940,24 +1970,27 @@ gen_communist_america_scenario_pin():
 
 gen_communist_america_scenario_eligible():
   if country_exists(USA) and USA->is_ai(yes) and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER):
-    if USA->sandbox_communist_america_path_closed():
-      $sandbox_log_sc(sc_skip, communist_america)
+    if USA->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, communist_america)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(USA, ENG)
-      $sandbox_count_dead_target(USA, FRA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(USA, JAP)
-      $sandbox_count_dead_target(USA, GER)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, communist_america)
+      if USA->sandbox_communist_america_path_closed():
+        $sandbox_log_sc(sc_skip, communist_america)
       else:
-        eligible[].add(12)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(USA, ENG)
+        $sandbox_count_dead_target(USA, FRA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(USA, JAP)
+        $sandbox_count_dead_target(USA, GER)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, communist_america)
+        else:
+          eligible[].add(12)
 
 gen_communist_america_scenario_pick_log():
   if global.sandbox_scenario == 12:
@@ -2116,24 +2149,27 @@ gen_kmt_china_scenario_pin():
 
 gen_kmt_china_scenario_eligible():
   if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(PRC) and not CHI->has_war_with(XIC) and not CHI->has_war_with(MAN):
-    if CHI->sandbox_kmt_china_path_closed():
-      $sandbox_log_sc(sc_skip, kmt_china)
+    if CHI->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, kmt_china)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(CHI, PRC)
-      $sandbox_count_dead_target(CHI, XIC)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(CHI, MAN)
-      $sandbox_count_dead_target(CHI, PRC)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, kmt_china)
+      if CHI->sandbox_kmt_china_path_closed():
+        $sandbox_log_sc(sc_skip, kmt_china)
       else:
-        eligible[].add(13)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(CHI, PRC)
+        $sandbox_count_dead_target(CHI, XIC)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(CHI, MAN)
+        $sandbox_count_dead_target(CHI, PRC)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, kmt_china)
+        else:
+          eligible[].add(13)
 
 gen_kmt_china_scenario_pick_log():
   if global.sandbox_scenario == 13:
@@ -2292,24 +2328,27 @@ gen_gran_colombia_scenario_pin():
 
 gen_gran_colombia_scenario_eligible():
   if country_exists(COL) and COL->is_ai(yes) and not COL->has_war_with(PAN) and not COL->has_war_with(ECU) and not COL->has_war_with(VEN) and not COL->has_war_with(PRU) and has_dlc("Trial of Allegiance"):
-    if COL->sandbox_gran_colombia_path_closed():
-      $sandbox_log_sc(sc_skip, gran_colombia)
+    if COL->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, gran_colombia)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(COL, PAN)
-      $sandbox_count_dead_target(COL, ECU)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(COL, VEN)
-      $sandbox_count_dead_target(COL, PRU)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, gran_colombia)
+      if COL->sandbox_gran_colombia_path_closed():
+        $sandbox_log_sc(sc_skip, gran_colombia)
       else:
-        eligible[].add(14)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(COL, PAN)
+        $sandbox_count_dead_target(COL, ECU)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(COL, VEN)
+        $sandbox_count_dead_target(COL, PRU)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, gran_colombia)
+        else:
+          eligible[].add(14)
 
 gen_gran_colombia_scenario_pick_log():
   if global.sandbox_scenario == 14:
@@ -2456,23 +2495,26 @@ gen_greater_yugoslavia_scenario_pin():
 
 gen_greater_yugoslavia_scenario_eligible():
   if country_exists(YUG) and YUG->is_ai(yes) and not YUG->has_war_with(BUL) and not YUG->has_war_with(ALB):
-    if YUG->sandbox_greater_yugoslavia_path_closed():
-      $sandbox_log_sc(sc_skip, greater_yugoslavia)
+    if YUG->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, greater_yugoslavia)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(YUG, BUL)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(YUG, BUL)
-      $sandbox_count_dead_target(YUG, ALB)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, greater_yugoslavia)
+      if YUG->sandbox_greater_yugoslavia_path_closed():
+        $sandbox_log_sc(sc_skip, greater_yugoslavia)
       else:
-        eligible[].add(15)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(YUG, BUL)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(YUG, BUL)
+        $sandbox_count_dead_target(YUG, ALB)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, greater_yugoslavia)
+        else:
+          eligible[].add(15)
 
 gen_greater_yugoslavia_scenario_pick_log():
   if global.sandbox_scenario == 15:
@@ -2631,24 +2673,27 @@ gen_ottoman_restoration_scenario_pin():
 
 gen_ottoman_restoration_scenario_eligible():
   if country_exists(TUR) and TUR->is_ai(yes) and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
-    if TUR->sandbox_ottoman_restoration_path_closed():
-      $sandbox_log_sc(sc_skip, ottoman_restoration)
+    if TUR->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, ottoman_restoration)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(TUR, GRE)
-      $sandbox_count_dead_target(TUR, IRQ)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(TUR, GRE)
-      $sandbox_count_dead_target(TUR, YUG)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, ottoman_restoration)
+      if TUR->sandbox_ottoman_restoration_path_closed():
+        $sandbox_log_sc(sc_skip, ottoman_restoration)
       else:
-        eligible[].add(16)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(TUR, GRE)
+        $sandbox_count_dead_target(TUR, IRQ)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(TUR, GRE)
+        $sandbox_count_dead_target(TUR, YUG)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, ottoman_restoration)
+        else:
+          eligible[].add(16)
 
 gen_ottoman_restoration_scenario_pick_log():
   if global.sandbox_scenario == 16:
@@ -2817,24 +2862,27 @@ gen_estado_novo_scenario_pin():
 
 gen_estado_novo_scenario_eligible():
   if country_exists(BRA) and BRA->is_ai(yes) and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
-    if BRA->sandbox_estado_novo_path_closed():
-      $sandbox_log_sc(sc_skip, estado_novo)
+    if BRA->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, estado_novo)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(BRA, BOL)
-      $sandbox_count_dead_target(BRA, URG)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(BRA, BOL)
-      $sandbox_count_dead_target(BRA, CHL)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, estado_novo)
+      if BRA->sandbox_estado_novo_path_closed():
+        $sandbox_log_sc(sc_skip, estado_novo)
       else:
-        eligible[].add(17)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(BRA, BOL)
+        $sandbox_count_dead_target(BRA, URG)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(BRA, BOL)
+        $sandbox_count_dead_target(BRA, CHL)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, estado_novo)
+        else:
+          eligible[].add(17)
 
 gen_estado_novo_scenario_pick_log():
   if global.sandbox_scenario == 17:
@@ -2991,23 +3039,26 @@ gen_last_conspiracy_scenario_pin():
 
 gen_last_conspiracy_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(SOV) and not GER->has_war_with(ITA) and not GER->has_war_with(USA):
-    if GER->sandbox_last_conspiracy_path_closed():
-      $sandbox_log_sc(sc_skip, last_conspiracy)
+    if GER->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, last_conspiracy)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(GER, SOV)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(GER, ITA)
-      $sandbox_count_dead_target(GER, USA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, last_conspiracy)
+      if GER->sandbox_last_conspiracy_path_closed():
+        $sandbox_log_sc(sc_skip, last_conspiracy)
       else:
-        eligible[].add(18)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(GER, SOV)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(GER, ITA)
+        $sandbox_count_dead_target(GER, USA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, last_conspiracy)
+        else:
+          eligible[].add(18)
 
 gen_last_conspiracy_scenario_pick_log():
   if global.sandbox_scenario == 18:
@@ -3176,24 +3227,27 @@ gen_romanov_russia_scenario_pin():
 
 gen_romanov_russia_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
-    if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
-      $sandbox_log_sc(sc_skip, romanov_russia)
+    if SOV->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, romanov_russia)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SOV, CAN)
-      $sandbox_count_dead_target(SOV, USA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SOV, MAN)
-      $sandbox_count_dead_target(SOV, JAP)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, romanov_russia)
+      if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
+        $sandbox_log_sc(sc_skip, romanov_russia)
       else:
-        eligible[].add(19)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SOV, CAN)
+        $sandbox_count_dead_target(SOV, USA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SOV, MAN)
+        $sandbox_count_dead_target(SOV, JAP)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, romanov_russia)
+        else:
+          eligible[].add(19)
 
 gen_romanov_russia_scenario_pick_log():
   if global.sandbox_scenario == 19:
@@ -3362,24 +3416,27 @@ gen_communist_france_scenario_pin():
 
 gen_communist_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(ENG) and not FRA->has_war_with(GER) and not FRA->has_war_with(SPR) and not FRA->has_war_with(ITA):
-    if FRA->sandbox_communist_france_path_closed():
-      $sandbox_log_sc(sc_skip, communist_france)
+    if FRA->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, communist_france)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(FRA, ENG)
-      $sandbox_count_dead_target(FRA, GER)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(FRA, SPR)
-      $sandbox_count_dead_target(FRA, ITA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, communist_france)
+      if FRA->sandbox_communist_france_path_closed():
+        $sandbox_log_sc(sc_skip, communist_france)
       else:
-        eligible[].add(20)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(FRA, ENG)
+        $sandbox_count_dead_target(FRA, GER)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(FRA, SPR)
+        $sandbox_count_dead_target(FRA, ITA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, communist_france)
+        else:
+          eligible[].add(20)
 
 gen_communist_france_scenario_pick_log():
   if global.sandbox_scenario == 20:
@@ -3524,22 +3581,25 @@ gen_communist_britain_scenario_pin():
 
 gen_communist_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
-    if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
-      $sandbox_log_sc(sc_skip, communist_britain)
+    if ENG->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, communist_britain)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, GER)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(ENG, USA)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, communist_britain)
+      if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
+        $sandbox_log_sc(sc_skip, communist_britain)
       else:
-        eligible[].add(21)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, GER)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(ENG, USA)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, communist_britain)
+        else:
+          eligible[].add(21)
 
 gen_communist_britain_scenario_pick_log():
   if global.sandbox_scenario == 21:
@@ -3708,24 +3768,27 @@ gen_arabian_expansion_scenario_pin():
 
 gen_arabian_expansion_scenario_eligible():
   if country_exists(SAU) and SAU->is_ai(yes) and not SAU->has_war_with(YEM) and not SAU->has_war_with(OMA) and not SAU->has_war_with(IRQ) and not SAU->has_war_with(PER):
-    if SAU->sandbox_arabian_expansion_path_closed():
-      $sandbox_log_sc(sc_skip, arabian_expansion)
+    if SAU->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, arabian_expansion)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SAU, YEM)
-      $sandbox_count_dead_target(SAU, OMA)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(SAU, IRQ)
-      $sandbox_count_dead_target(SAU, PER)
-      if sandbox_dead_targets == 2:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, arabian_expansion)
+      if SAU->sandbox_arabian_expansion_path_closed():
+        $sandbox_log_sc(sc_skip, arabian_expansion)
       else:
-        eligible[].add(22)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SAU, YEM)
+        $sandbox_count_dead_target(SAU, OMA)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(SAU, IRQ)
+        $sandbox_count_dead_target(SAU, PER)
+        if sandbox_dead_targets == 2:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, arabian_expansion)
+        else:
+          eligible[].add(22)
 
 gen_arabian_expansion_scenario_pick_log():
   if global.sandbox_scenario == 22:
@@ -3835,18 +3898,21 @@ gen_brazil_revenge_scenario_pin():
 
 gen_brazil_revenge_scenario_eligible():
   if country_exists(POR) and POR->is_ai(yes) and not POR->has_war_with(BRA) and has_dlc("Trial of Allegiance"):
-    if POR->sandbox_brazil_revenge_path_closed():
-      $sandbox_log_sc(sc_skip, brazil_revenge)
+    if POR->has_capitulated():
+      $sandbox_log_sc(sc_skip_capitulated, brazil_revenge)
     else:
-      sandbox_variant_dead = 0
-      sandbox_dead_targets = 0
-      $sandbox_count_dead_target(POR, BRA)
-      if sandbox_dead_targets == 1:
-        sandbox_variant_dead = 1
-      if sandbox_variant_dead == 1:
-        $sandbox_log_sc(sc_skip_targets, brazil_revenge)
+      if POR->sandbox_brazil_revenge_path_closed():
+        $sandbox_log_sc(sc_skip, brazil_revenge)
       else:
-        eligible[].add(23)
+        sandbox_variant_dead = 0
+        sandbox_dead_targets = 0
+        $sandbox_count_dead_target(POR, BRA)
+        if sandbox_dead_targets == 1:
+          sandbox_variant_dead = 1
+        if sandbox_variant_dead == 1:
+          $sandbox_log_sc(sc_skip_targets, brazil_revenge)
+        else:
+          eligible[].add(23)
 
 gen_brazil_revenge_scenario_pick_log():
   if global.sandbox_scenario == 23:
