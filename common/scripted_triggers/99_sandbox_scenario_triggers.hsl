@@ -81,3 +81,13 @@ sandbox_arc_requires_valkyrie_war:
 sandbox_arc_requires_soviet_war:
   is_live_scenario_driving_aggressor()
   global.sandbox_scenario == 19
+
+# The mod's tail of the upkeep host chain (core sandbox_is_host), asked only
+# once HAI, GER, SOV, JAP, ITA, ENG and USA are gone.
+# Rt56: FRA, then HUN (docs/gdd/Scenarios.md "Monthly host chain").
+sandbox_arc_tick_hosts:
+  OR:
+    tag(FRA)
+    AND:
+      not country_exists(FRA)
+      tag(HUN)
