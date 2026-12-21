@@ -1,6 +1,6 @@
 # A civil war the live arc requires ignores the AI civil-war cap
 
-Status: accepted
+Status: accepted, amended by ADR-0016
 
 ## Context
 
