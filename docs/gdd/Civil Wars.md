@@ -45,6 +45,26 @@ Country-agnostic global `sandbox_civil_war_count`: number of **distinct `origina
 
 Both sides of one war share an `original_tag` (USA and CSA, a Baltic government and its rebel). Counting tags, not countries, means one war is 1, not 2-4.
 
+**Exception: a war made by `add_civil_war_target`.** The effect turns an ordinary war into a civil war: the engine documentation says it "adds a country as a civil war target (added to both sides)", and `has_civil_war` is true for a participant "as revolter or target". Between two countries with different original tags such a war takes two slots. This mod has three such pairs (below).
+
+The cap reads only `sandbox_civil_war_count >= 1`, and the cooldown rolls when the count reaches 0, so event and mission gating is the same as for one war. What differs:
+
+- `cw_count` and `cw=` read 2, and each side has its own 12-month clock.
+- Backing treats the two sides as one war (ADR-0018, "Backing across a pair of static sides" below, for the pairs the mod lists); before that rule `cw_support` printed `rival=0` and a major matching both sides backed both.
+- The log may have no `cw_declare` and no `cw_end` for it: `cw_declare` needs both sides to read `has_civil_war` in `on_declare_war`, and `cw_end` comes only from `on_civil_war_end`.
+
+The pairs of this mod:
+
+| Pair      | Made by                                                        | Under the cap                     |
+|-----------|----------------------------------------------------------------|-----------------------------------|
+| PAL / ISR | `MPL_trigger_collapse_PAL` / `_ISR` at `mandate_palestine.510` | deferred while capped (Pattern C) |
+| EGY / SUD | `egypt.39.c`; `EGY_calculate_sudanese_separatism`              | AI choice gated; mission delayed  |
+| VEN / VCW | `venezuela.33`, queued by the focus `VEN_rebellion`            | focus ignition, exempt            |
+
+Seen once, in the first Rt56 session of 2026-12-21: `cw_event mandate_palestine.510` on 9 November 1936, `cw_count 0->2` at the weekly recount of 15 November, `cw_count 2->0` on 5 September 1937, and no `cw_declare`, `cw_end` or `cw_protracted` line. All these scripts declare the war first and call `add_civil_war_target` after it, which would leave neither side marked at the declaration (an inference; when the engine runs `on_declare_war` for a scripted declaration is not established). How that war ended is not established, nor whether `on_civil_war_end` fires for such a war. EGY/SUD and VEN/VCW have not been seen in a run.
+
+`declare_war_on` with `type = civil_war` and no `add_civil_war_target` also occurs between different tags (VIN on FRI after a peace conference, KAT in `WUW_Congo`); whether that alone makes a side read `has_civil_war` is not established.
+
 Rebuild every `on_weekly` (and on `on_civil_war_end` so a slot frees without waiting a week). Also rebuild on `on_declare_war` when **both** ROOT and FROM have `has_civil_war` (so a new slot is visible the same day, without treating Italy intervening in Spain as a new civil war):
 
 ```
@@ -125,13 +145,22 @@ The sides of one war share an original tag, so the legitimate government is the 
 
 The picked side must also not be at war with the major; a matching legitimate government at war with the major does not pass the backing to a rebel. And the major must hold no side of that war yet.
 
+#### Backing across a pair of static sides
+
+Some wars are made between two static tags with `add_civil_war_target`, so their sides have different original tags and neither is a legitimate government (ADR-0018). Each mod lists its pairs in `sandbox_cw_pair_partner` (`common/scripted_triggers/99_sandbox_scenario_triggers.hsl`, a per-mod file that `sync_core.py` does not overwrite; THIS = the other side, PREV = the side asked about). Here it lists PAL / ISR, EGY / SUD and VEN / VCW (the table under "Active-war counter" above); the partner must read `has_civil_war()` and be at war with the side asked about. For a listed side:
+
+- It is not offered when its partner rules the major's government group, or when the major's ledger holds the partner. A major that matches both sides backs neither, the same outcome as a war with no legitimate government.
+- Its rival side is its partner. The walks by original tag run after it and override it, so a war with dynamic sides keeps its rival.
+
+The list is exact, with no false positives, and it is a list: a pair that is not on it keeps the old behaviour (both sides backed, `rival=0`) until someone adds it. A major that matches both sides of EGY / SUD or VEN / VCW backs neither, so the real government gets no backing from it. The counter, the cap, the cooldown and the `cw_declare` / `cw_end` lines are not part of the rule. A backing taken before it keeps until its war ends.
+
 The sweep (`sandbox_cw_backing_sweep()`) runs weekly in the host country (`docs/gdd/Scenarios.md` "Monthly host chain"), fans out to every eligible major, and each major runs its own pass (`sandbox_cw_backing_for_major()`).
 
 The choice is **frozen: only a war end drops it.** There is no ongoing check that the side still matches the backer's government. A backer that changes its own government mid-war re-evaluates on `on_government_change` (`sandbox_cw_backing_on_gov_change()`), which runs the same pass in strict mode: it drops any kin side it no longer matches, logging `cw_withdraw`, and runs the same pick again without waiting for the weekly sweep. Nothing else re-evaluates: a side that changes its government mid-war neither moves a backing nor adds a second one.
 
 Per backed war, from the major's scope:
 
-- **Opinion**: `cw_back_kin` (+20 in vanilla, +40 in Rt56) toward the kin side, and `cw_back_rival` (-20 in vanilla, -40 in Rt56) toward the **rival side**: a side of the same war that is at war with the kin side, one of another government group when there is such a side (found by walking `every_country_with_original_tag`). The ledger is per major: `cw_back_kin[]` / `cw_back_rival[]` hold the two sides of each backed war, index-aligned, with `0` in `cw_back_rival[]` when no side of the war fights the kin side; `cw_support` then prints `rival=0`.
+- **Opinion**: `cw_back_kin` (+20 in vanilla, +40 in Rt56) toward the kin side, and `cw_back_rival` (-20 in vanilla, -40 in Rt56) toward the **rival side**: a side of the same war that is at war with the kin side, one of another government group when there is such a side (found by walking `every_country_with_original_tag`, and for a listed side its pair partner first). The ledger is per major: `cw_back_kin[]` / `cw_back_rival[]` hold the two sides of each backed war, index-aligned, with `0` in `cw_back_rival[]` when no side of the war fights the kin side; `cw_support` then prints `rival=0`.
 - **Access and AI pressure**: `give_military_access` to the kin side, `send_lend_lease_desire` (`value = 200`), and `send_volunteers_desire` (`value = 200` when the backer is fascist or communist).
 - **Material aid**: `sandbox_cw_backing_monthly()` sends `infantry_equipment` monthly to each backed kin side, `clamp(5 * num_of_military_factories, 100, 2000)` with a floor of 100 when the backer has no military factories. It runs monthly in the host country, so the grant repeats while the war runs and stops once the prune drops the ended war.
 - **Lifecycle**: backing is logged once per (backer, war) as `cw_support`, and a war the pick skips writes no line; the weekly sweep is the prune and drops a backing (plus its two opinion modifiers) once the kin side no longer has `has_civil_war()`.

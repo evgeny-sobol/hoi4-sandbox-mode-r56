@@ -91,3 +91,36 @@ sandbox_arc_tick_hosts:
     AND:
       not country_exists(FRA)
       tag(HUN)
+
+# The other side of a listed pair war (docs/adr/0018). THIS = the other side,
+# PREV = the side asked about. The shared backing code reads it in
+# sandbox_cw_kin_candidate and sandbox_cw_back_enrol. These scripts make a civil
+# war between two static tags with add_civil_war_target, so the sides have
+# different original tags and no legitimate government:
+#   PAL / ISR  MPL_trigger_collapse_PAL / _ISR at mandate_palestine.510
+#   EGY / SUD  egypt.39.c, EGY_calculate_sudanese_separatism
+#   VEN / VCW  venezuela.33, queued by the focus VEN_rebellion
+# A pair Rt56 adds later is not known here until it is added to this list. The
+# partner must read has_civil_war() and be at war with the side asked about.
+sandbox_cw_pair_partner:
+  has_civil_war()
+  has_war_with(PREV)
+  OR:
+    AND:
+      tag(PAL)
+      PREV->tag(ISR)
+    AND:
+      tag(ISR)
+      PREV->tag(PAL)
+    AND:
+      tag(EGY)
+      PREV->tag(SUD)
+    AND:
+      tag(SUD)
+      PREV->tag(EGY)
+    AND:
+      tag(VEN)
+      PREV->tag(VCW)
+    AND:
+      tag(VCW)
+      PREV->tag(VEN)
