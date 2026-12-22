@@ -1,0 +1,12 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+on_actions:
+  on_government_change:
+    effect:
+      if[1]:
+        AFG:
+          $release_pact(THIS, $TUR, on_government_change)
+          $release_pact($TUR, THIS, on_government_change)
+          $lapse_guarantee(THIS, $TUR, on_government_change)
+        TUR:
+          $lapse_guarantee(THIS, $AFG, on_government_change)

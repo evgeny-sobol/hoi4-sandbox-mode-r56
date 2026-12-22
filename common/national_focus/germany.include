@@ -1756,6 +1756,12 @@ focus_tree[id = german_focus]:
       $MON->can_PREV_get_wargoal_on_THIS()
       $TAN->can_PREV_get_wargoal_on_THIS()
       $SIK->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      hidden_effect:
+        every_other_country:
+          if[1]:
+            ROOT:
+              $release_pact(PREV, THIS, GER_the_final_blow_to_communism)
 
   focus[id = GER_befriend_china]:
     ai_will_do:
@@ -2310,6 +2316,11 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        if[2]:
+          ROOT:
+            $release_pact(PREV, THIS, GER_the_end_to_fascist_europe)
 
   focus[id = GER_root_out_imperialism]:
     +ai_will_do:
@@ -2355,6 +2366,11 @@ focus_tree[id = german_focus]:
       $ENG->can_PREV_get_wargoal_on_THIS()
       $FRA->can_PREV_get_wargoal_on_THIS()
       $ITA->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        if[2]:
+          ROOT:
+            $release_pact(PREV, THIS, GER_hegemony_over_europe)
 
   focus[id = GER_align_south_america]:
     +ai_will_do:
@@ -2667,6 +2683,11 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        if[2]:
+          ROOT:
+            $release_pact(PREV, THIS, GER_democratic_shield)
 
   focus[id = GER_reverse_the_brain_drain_ww]:
     +ai_will_do:
@@ -3234,6 +3255,11 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        if[2]:
+          ROOT:
+            $release_pact(PREV, THIS, GER_end_european_communism)
 
   focus[id = GER_reject_the_locarno_treaty]:
     +ai_will_do:
@@ -4701,6 +4727,13 @@ focus_tree[id = german_focus]:
         cooperation = 1 + ($opinion_factor($LAT) + $opinion_factor($EST) + $opinion_factor($SOV)) / 3
         factor(cooperation)
         is_sandbox_mode_on()
+    completion_reward:
+      IF:
+        $release_pact($LAT, THIS, GER_an_eye_towards_the_east)
+      IF[1]:
+        $release_pact($EST, THIS, GER_an_eye_towards_the_east)
+      IF[2]:
+        $release_pact($SOV, THIS, GER_an_eye_towards_the_east)
 
   focus[id = GER_strike_the_baltic]:
     ai_will_do:

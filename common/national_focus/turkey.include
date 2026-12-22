@@ -659,6 +659,10 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      if[1]:
+        ROM:
+          $lapse_guarantee(THIS, $TUR, TUR_the_anglo_turkish_agreement)
 
   focus[id = TUR_bomber_schematics]:
     ai_will_do:
@@ -687,6 +691,10 @@ focus_tree[id = turkish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($TUR)
+    completion_reward:
+      if:
+        ROM:
+          $lapse_guarantee(THIS, $TUR, TUR_the_chester_concession)
 
   focus[id = TUR_american_motor_factories]:
     ai_will_do:
@@ -789,6 +797,10 @@ focus_tree[id = turkish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($TUR)
+    completion_reward:
+      if:
+        ROM:
+          $lapse_guarantee(THIS, $TUR, TUR_the_italo_turkish_friendship_treaty)
 
   focus[id = TUR_deal_for_the_oniki_islands]:
     ai_will_do:
@@ -818,6 +830,10 @@ focus_tree[id = turkish_focus]:
         $ai_scenario_focus_boost_variant(a)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_the_german_turkish_friendship_treaty)
+    completion_reward:
+      if:
+        ROM:
+          $lapse_guarantee(THIS, $TUR, TUR_the_german_turkish_friendship_treaty)
 
 
   focus[id = TUR_the_clodius_agreement]:
@@ -1025,6 +1041,10 @@ focus_tree[id = turkish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($TUR)
+    completion_reward:
+      if:
+        ROM:
+          $lapse_guarantee(THIS, $TUR, TUR_renew_the_turkish_soviet_non_aggression_pact)
 
   focus[id = TUR_the_batumi_accord]:
     ai_will_do:

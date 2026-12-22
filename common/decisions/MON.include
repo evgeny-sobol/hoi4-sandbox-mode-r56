@@ -10,3 +10,16 @@ MON_central_asian_diplomacy:
     ai_will_do:
       +modifier:
         $ai_civil_war_decision_cap()
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+MON_on_the_crossroads_of_the_world_category:
+  MON_prepare_invasion_of_sov_insurgents:
+    remove_effect:
+      if:
+        $release_pact(FROM, THIS, MON_prepare_invasion_of_sov_insurgents)
+MON_central_asian_diplomacy:
+  MON_prepare_invasion_of_nation_in_asia:
+    remove_effect:
+      if:
+        $release_pact(FROM, THIS, MON_prepare_invasion_of_nation_in_asia)

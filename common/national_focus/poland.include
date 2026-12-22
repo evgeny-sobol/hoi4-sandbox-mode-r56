@@ -2125,6 +2125,9 @@ focus_tree[id = polish_focus]:
       $not_rival_of_PREV($GER)
     +completion_reward:
       $sandbox_log_sc_focus(POL_Nationalist_Rhetoric)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Nationalist_Rhetoric)
 
 
   focus[id = POL_The_National_Radical_Camp]:
@@ -2401,6 +2404,9 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($GER)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Silesia_Or_War)
 
   focus[id = POL_Invite_Nationalist_Spain]:
     ai_will_do:
@@ -2506,6 +2512,9 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($GER)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Draw_Closer_To_France)
 
   focus[id = POL_Preemptive_Strike]:
     ai_will_do:
@@ -2658,3 +2667,6 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($SOV)
+    completion_reward:
+      POL:
+        $release_pact($SOV, THIS, POL_Minsk_Or_War)

@@ -1028,6 +1028,19 @@ focus_tree[id = venezuela_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        USA:
+          $lapse_guarantee(THIS, PREV, VEN_latin_america_guardian)
+      every_other_country[1]:
+        USA:
+          $lapse_guarantee(THIS, PREV, VEN_latin_america_guardian)
+      every_other_country[2]:
+        USA:
+          $lapse_guarantee(THIS, PREV, VEN_latin_america_guardian)
+      every_other_country[3]:
+        USA:
+          $lapse_guarantee(THIS, PREV, VEN_latin_america_guardian)
 
   focus[id = VEN_attack_japan]:
     ai_will_do:

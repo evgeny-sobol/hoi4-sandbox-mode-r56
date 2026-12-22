@@ -1,0 +1,17 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = yugoslavia.2]:
+  option[name = yugoslavia.2.a]:
+    $release_pact($GER, THIS, yugoslavia.2)
+country_event[id = yugoslavia.25]:
+  option[name = yugoslavia.25.b]:
+    +set_country_flag:
+      flag(sandbox_ends_pact_group)
+      raw days = 40
+      raw value = 1
+country_event[id = yugoslavia.27]:
+  option[name = yugoslavia.27.b]:
+    +set_country_flag:
+      flag(sandbox_ends_pact_group)
+      raw days = 40
+      raw value = 1

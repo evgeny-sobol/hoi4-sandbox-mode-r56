@@ -934,6 +934,10 @@ focus_tree[id = Mongolia_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        if:
+          $release_pact(THIS, PREV, MON_rebuke_1932_mediation_issue)
 
   focus[id = MON_changing_times]:
     ai_will_do:

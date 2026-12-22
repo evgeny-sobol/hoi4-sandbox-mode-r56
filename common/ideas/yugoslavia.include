@@ -1,0 +1,23 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+ideas:
+  country:
+    r56_YUG_little_entente:
+      on_remove:
+        every_country:
+          every_other_country:
+            if:
+              $release_pact_of_group(THIS, PREV, r56_YUG_little_entente)
+        hidden_effect:
+          if:
+            YUG:
+              $release_pact_of_group(THIS, $ROM, r56_YUG_little_entente)
+    r56_YUG_balkan_pact:
+      on_remove:
+        every_country:
+          every_other_country:
+            $release_pact_of_group(THIS, PREV, r56_YUG_balkan_pact)
+        hidden_effect:
+          if:
+            YUG:
+              $release_pact_of_group(THIS, $ROM, r56_YUG_balkan_pact)

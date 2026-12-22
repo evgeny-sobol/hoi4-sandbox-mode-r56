@@ -497,6 +497,11 @@ focus_tree[id = japan_wtt_focus]:
       $PRC->can_PREV_get_wargoal_on_THIS()
       $MON->can_PREV_get_wargoal_on_THIS()
       $TAN->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      every_other_country:
+        IF[2]:
+          ROOT:
+            $release_pact(PREV, THIS, JAP_strike_down_the_enemy_of_the_people)
 
   focus[id = JAP_prepare_for_the_final_war]:
     ai_will_do:
@@ -1529,6 +1534,9 @@ focus_tree[id = japan_wtt_focus]:
         $ai_betrayal_modifier_vs($SIA)
     available:
       $SIA->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      if:
+        $release_pact($SIA, THIS, JAP_occupy_siam)
 
   focus[id = JAP_strike_the_southern_road]:
     ai_will_do:
