@@ -1,0 +1,7 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+operations:
+  SOV_follow_stipulations_of_pact_with_germany:
+    remove_effect:
+      if:
+        $release_pact($POL, THIS, SOV_follow_stipulations_of_pact_with_germany)

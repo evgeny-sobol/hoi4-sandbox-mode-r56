@@ -50,8 +50,10 @@ variants are catalog alts; a single-variant arc always uses A.
 _Avoid_: target set, option, side
 
 **Aggressor**:
-The arc's driving country, the one the director seeds, boosts and gates. Its
-tag is passed explicitly into derail/gate checks, never read from scope.
+The arc's driving country, the one the director seeds, boosts and gates. It
+may be a major power or a regional power, and a single country may be the
+aggressor of more than one arc. Its tag is passed explicitly into derail/gate
+checks, never read from scope.
 _Avoid_: attacker, actor, protagonist
 
 **Ladder**:
@@ -101,6 +103,12 @@ substitution and without a DLC gate. Portability is a per-mod property: an arc
 can be portable in one mod and not another.
 _Avoid_: compatible, supported, available
 
+**DLC-gated arc**:
+An arc whose focus tree or key branch requires one or more paid DLCs. It
+declares its required DLCs in the arc spec and is excluded from the random
+pool when any required DLC is absent.
+_Avoid_: paid arc, expansion arc, optional arc
+
 **Character**:
 A person record: name, portraits, and one or more roles.
 _Avoid_: advisor (a role, not the person)
@@ -121,6 +129,28 @@ _Avoid_: rivalry, relation
 The mod's own 0-100 per-slot intensity toward a declared rival; it feeds
 opinion through fixed modifiers and never reads it.
 _Avoid_: opinion, hostility
+
+**Withdrawn guarantee**:
+A guarantee that ended by its guarantor's own decision: in diplomacy, by its own
+focus or by its own choice in an event. It costs the guarantor Honor. A
+guarantee that ended for an unknown reason counts as withdrawn.
+_Avoid_: dropped guarantee, cancelled guarantee
+
+**Lapsed guarantee**:
+A guarantee that ended without a decision of its guarantor, for example by an act
+of the guaranteed country. It costs no Honor.
+_Avoid_: withdrawn guarantee, betrayed guarantee
+
+**Cancelled pact**:
+A non-aggression pact ended by the decision of one partner. The partner who ended
+it is still bound by it for 6 months; the other one is released. If it is not
+known who ended it, both are still bound.
+_Avoid_: broken pact (a pact broken by war), dropped pact
+
+**Lapsed pact**:
+A non-aggression pact that ended without a decision of either partner. Both are
+released.
+_Avoid_: cancelled pact, expired pact
 
 **Statecraft**:
 The player-only decision category that surfaces a country's live sandbox state
@@ -157,9 +187,17 @@ The market relationship the engine creates (market access plus purchase
 contracts), which posture biases. Not a diplomatic action of our own.
 _Avoid_: trade deal, pact (that is a non-aggression pact)
 
+**Civil war**:
+A war between sides of one country over who rules the whole of it, whatever kind
+of war the script declares, or any war the game itself marks as a civil war. A
+war of secession, where a new country only wants to leave, is not one unless the
+game marks it.
+_Avoid_: uprising, rebellion, secession
+
 **Civil-war backing**:
-The rule that a major power backs one side of every ongoing civil war: the
-side whose ruling government matches the major's own.
+The rule that a major power backs at most one side of every ongoing civil war:
+the side whose ruling government matches the major's own, or the legitimate
+government when several sides match.
 _Avoid_: support (the scenario join lever), intervention
 
 **Backer**:
@@ -168,14 +206,32 @@ for AI majors and by statecraft decision for a human major.
 _Avoid_: patron, sponsor
 
 **Kin side**:
-The civil-war side whose ruling government matches the backer's. The backer
-gives it opinion, military access, equipment and AI pressure.
+The one side of a civil war a backer supports: the only side whose ruling
+government matches the backer's, or the legitimate government when several
+match. When several match and the legitimate government is not one of them
+(or the war is a pair war), the backer has no kin side in that war. The kin side gets opinion, military access,
+equipment and AI pressure, and the choice is frozen.
 _Avoid_: ally side, friendly side
 
+**Legitimate government**:
+The side of a civil war whose tag is the war's original tag; every other side is
+a breakaway with a dynamic tag. A war has none when the original government is
+gone.
+_Avoid_: loyalist side, original side, incumbent
+
 **Rival side**:
-The other side of the same civil war; the backer gives it a negative opinion
-modifier.
+A side of the same civil war that fights the kin side, one of another
+government when there is a choice (for a side of a listed pair, its partner). The
+backer gives it a negative opinion modifier.
 _Avoid_: enemy side, opposing side
+
+**Pair war**:
+A civil war made between two static tags with `add_civil_war_target` and listed
+in the mod's `sandbox_cw_pair_partner` (Rt56: PAL / ISR, EGY / SUD, VEN / VCW;
+vanilla has none). Its sides have different original tags, so it takes two slots
+and has no legitimate government; backing treats the sides as one war and a
+major that matches both sides backs neither.
+_Avoid_: two-tag war, static civil war
 
 **Major power**:
 Any country where the engine's `is_major = yes` holds, so Rt56 `set_major`
@@ -184,9 +240,17 @@ _Avoid_: great power, big country (a major is not a world power)
 
 **Civil-war cap**:
 The limit of one concurrent civil war for the AI: while one war runs, the AI
-starts no new event/mission ignition. A focus ignition is exempt, but a
-running focus ignition still occupies the slot.
+starts no new event/mission ignition. A focus ignition is exempt, and so is a
+war the live arc requires, but either one still occupies the slot until it
+becomes a protracted civil war. The Spanish Civil War is exempt and takes no
+slot.
 _Avoid_: limit, threshold
+
+**Protracted civil war**:
+A civil war that has run for 12 months or longer. It no longer occupies the
+slot of the civil-war cap, whatever started it. An arc whose aggressor fights
+one derails; an arc may allow its aggressor a longer war before that.
+_Avoid_: stalled war, long war, frozen war
 
 **Focus ignition**:
 A civil war that starts from a national-focus completion reward, directly or
@@ -196,12 +260,14 @@ _Avoid_: ignition (that is the scenario term), focus war
 
 **Event/mission ignition**:
 A civil war that starts from a non-focus script (event, mission, decision,
-on_action, balance of power). Subject to the civil-war cap.
+on_action, balance of power). Subject to the civil-war cap, unless the live arc
+requires that war.
 _Avoid_: scripted war, event war
 
 **Civil-war cooldown**:
 The random wait of 0 to 12 months after a capped civil war ends, before the
-AI may start another event/mission ignition. A focus ignition ignores it.
+AI may start another event/mission ignition. A focus ignition and a war the
+live arc requires ignore it. The end of the Spanish Civil War starts none.
 _Avoid_: delay, pause
 
 **Civil-war fuse**:

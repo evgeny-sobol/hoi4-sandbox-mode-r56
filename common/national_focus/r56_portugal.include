@@ -257,9 +257,14 @@ focus_tree[id = r56_portuguese_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_continue_the_public_works_r56)
+
 
   focus[id = POR_support_continued_educational_expansion]:
     ai_will_do:
@@ -270,6 +275,11 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_strengthen_the_colonial_administration)
+
 
   focus[id = POR_expand_overseas_recruitment]:
     +ai_will_do:
@@ -399,6 +409,8 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
 
@@ -556,6 +568,8 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:
@@ -761,16 +775,26 @@ focus_tree[id = r56_portuguese_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         $ai_civil_war_root_modifier()
     +completion_reward:
       $sandbox_log_cw_root(POR_restore_valiance_to_the_nation)
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_restore_valiance_to_the_nation)
+
 
   focus[id = POR_radicalize_salazars_allies]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_radicalize_salazars_allies)
+
 
   focus[id = POR_integrate_the_monarchist_opposition]:
     +ai_will_do:
@@ -781,6 +805,8 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = POR_mobilize_countryside_support]:
     +ai_will_do:
@@ -850,11 +876,21 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_restore_the_empire)
+
 
   focus[id = POR_avenge_our_overseas_losses]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_avenge_our_overseas_losses)
+
 
   focus[id = POR_prepare_the_african_theater]:
     ai_will_do:
@@ -865,11 +901,18 @@ focus_tree[id = r56_portuguese_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_destabilize_brazil)
+
 
   focus[id = POR_avenge_the_1821_disaster]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_civil_war_ignition_modifier()
       +modifier:
@@ -884,6 +927,9 @@ focus_tree[id = r56_portuguese_focus]:
       $PREV->can_PREV_get_wargoal_on_THIS()
     +completion_reward:
       $sandbox_log_cw_ignition(POR_avenge_the_1821_disaster)
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_avenge_the_1821_disaster)
+
 
   focus[id = POR_all_against_the_bolshevik_threat]:
     ai_will_do:
@@ -934,10 +980,15 @@ focus_tree[id = r56_portuguese_focus]:
         $ai_civil_war_ignition_modifier()
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
     completion_reward:
       $sandbox_log_cw_ignition(POR_march_on_lisbon)
 
   # portugal.45
+    +completion_reward:
+      $sandbox_log_sc_focus(POR_march_on_lisbon)
+
   focus[id = POR_storm_the_national_assembly]:
     ai_will_do:
       +modifier:

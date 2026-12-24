@@ -1,19 +1,40 @@
-# Focus completion_reward queues these with hours = 1. Discard while the
-# AI is capped; sandbox_retry_sov_civil_war_fuse re-fires after a slot opens.
+# Two fuses share these events: the ignition focuses, and the on_daily_SOV roll
+# that Rt56 opens to the AI. A completed focus marks a focus ignition, which is
+# exempt from the cap (ADR-0006). Without it the war comes from the roll and is
+# discarded while the AI is capped; sandbox_retry_sov_civil_war_fuse fires it
+# again once a slot opens. Arc 19 needs the exiles' war, so that one is also
+# exempt while the arc is live (ADR-0014).
 country_event[id = NSB_soviet_communist_civil_war.001]:
   trigger:
-    sandbox_civil_war_ai_allowed()
+    +OR:
+      sandbox_civil_war_ai_allowed()
+      has_completed_focus(SOV_left_opposition_coup)
   immediate:
     $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
 
 country_event[id = NSB_soviet_communist_civil_war.003]:
   trigger:
-    sandbox_civil_war_ai_allowed()
+    +OR:
+      sandbox_civil_war_ai_allowed()
+      has_completed_focus(SOV_coup_detat)
   immediate:
     $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
 
 country_event[id = NSB_Soviet_fascist_civil_war.001]:
   trigger:
-    sandbox_civil_war_ai_allowed()
+    +OR:
+      sandbox_civil_war_ai_allowed()
+      has_completed_focus(SOV_the_hands_do)
+      sandbox_arc_requires_soviet_war()
   immediate:
     $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = NSB_soviet_foreign_politics_events.285]:
+  option[name = NSB_soviet_foreign_politics_events.285.b]:
+    every_other_country:
+      if:
+        $lapse_guarantee(THIS, ROOT, NSB_soviet_foreign_politics_events.285)
+      if[2]:
+        $release_pact(THIS, ROOT, NSB_soviet_foreign_politics_events.285)

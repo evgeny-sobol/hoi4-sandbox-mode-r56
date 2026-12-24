@@ -302,6 +302,9 @@ focus_tree[id = czech_focus]:
     available:
       $not_rival_of_PREV($YUG)
       $not_rival_of_PREV($CZE)
+    completion_reward:
+      ROM:
+        $lapse_guarantee(THIS, $CZE, CZE_trust_in_the_west)
 
   focus[id = CZE_doctrinal_innovation]:
     ai_will_do:

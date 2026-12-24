@@ -1,6 +1,6 @@
 # 04 - Repick eligibility ignores war state and delivers a spent arc
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: 01
 
@@ -61,7 +61,7 @@ happen at all. Landing 04 before 01 would be untestable.
 
 The session lines need a game run; the code and artifacts are verified.
 
-- [ ] A repick never draws an arc whose aggressor is already at war with a
+- [x] A repick never draws an arc whose aggressor is already at war with a
       declared target of the live variant.
 - [x] The same filter applies to the initial pick at `on_startup`.
 - [x] A skipped arc stays eligible for a later repick; it is not appended to
@@ -160,3 +160,21 @@ of the pool burned.
 Still unchecked: no pick landed on an arc whose aggressor was already at war, so
 the filter was never observed rejecting anything. That needs a session where a
 major is already fighting when an arc ends.
+
+## Comments
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01). Five repicks, none on an aggressor
+at war with its targets:
+
+| Session | Repick                                        |
+|---------|-----------------------------------------------|
+| 1       | `ottoman_restoration` 1939-02-01              |
+| 1       | `communist_america` 1941-01-01, the last day  |
+| 2       | `communist_america` 1939-08-01                |
+| 3       | `fascist_italy` 1938-03-01                    |
+| 3       | `communist_america` 1939-10-01                |
+
+The filter writes no line when it rejects an arc, so a rejection itself is proven
+only by the compiled script.

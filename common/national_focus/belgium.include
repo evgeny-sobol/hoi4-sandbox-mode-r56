@@ -218,6 +218,13 @@ focus_tree[id = belgium_focus]:
         cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($BEL) + $opinion_factor($ENG)) / 3
         factor(cooperation)
         is_sandbox_mode_on()
+    completion_reward:
+      if:
+        FRA:
+          $lapse_guarantee(THIS, $BEL, BEL_repudiate_treaty_with_france)
+      if[1]:
+        ENG:
+          $lapse_guarantee(THIS, $BEL, BEL_repudiate_treaty_with_france)
 
   focus[id = BEL_dyle_plan]:
     +ai_will_do:

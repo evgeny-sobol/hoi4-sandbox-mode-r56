@@ -1,0 +1,175 @@
+# docs/gdd/Scenarios Catalog.md: arc events for gran_colombia (Rt56).
+add_namespace(sandbox_gran_colombia)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats PAN, variant B heats VEN.
+country_event:
+  id(sandbox_gran_colombia.1)
+  title(sandbox_gran_colombia_1_t)
+  desc(sandbox_gran_colombia_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(COL)
+  option:
+    name(sandbox_gran_colombia_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, gran_colombia_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(PAN, 10)
+    else:
+      $sandbox_add_rivalry_vs(VEN, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_gran_colombia_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, gran_colombia_crisis_declined)
+
+# Ultimatum 2 (PAN): primacy over the isthmus is the demand, so
+# submission is puppeting outright.
+country_event:
+  id(sandbox_gran_colombia.2)
+  title(sandbox_gran_colombia_2_t)
+  desc(sandbox_gran_colombia_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(PAN)
+  option:
+    name(sandbox_gran_colombia_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(COL)
+    $sandbox_mutual_nap(COL)
+    $sandbox_submit_record()
+    COL:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_2_submit)
+  option:
+    name(sandbox_gran_colombia_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    COL:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_2_defy)
+
+# Ultimatum 3 (ECU): primacy in the northern Andes, on the same terms.
+country_event:
+  id(sandbox_gran_colombia.3)
+  title(sandbox_gran_colombia_3_t)
+  desc(sandbox_gran_colombia_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ECU)
+  option:
+    name(sandbox_gran_colombia_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(COL)
+    $sandbox_mutual_nap(COL)
+    $sandbox_submit_record()
+    COL:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_3_submit)
+  option:
+    name(sandbox_gran_colombia_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    COL:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_3_defy)
+
+# Ultimatum 6 (VEN): the plains and the Caribbean shore, on the same
+# unification terms.
+country_event:
+  id(sandbox_gran_colombia.6)
+  title(sandbox_gran_colombia_6_t)
+  desc(sandbox_gran_colombia_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(VEN)
+  option:
+    name(sandbox_gran_colombia_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(COL)
+    $sandbox_mutual_nap(COL)
+    $sandbox_submit_record()
+    COL:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_6_submit)
+  option:
+    name(sandbox_gran_colombia_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    COL:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_6_defy)
+
+# Ultimatum 7 (PRU): primacy in the southern Andes, on the same terms.
+country_event:
+  id(sandbox_gran_colombia.7)
+  title(sandbox_gran_colombia_7_t)
+  desc(sandbox_gran_colombia_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(PRU)
+  option:
+    name(sandbox_gran_colombia_7_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(COL)
+    $sandbox_mutual_nap(COL)
+    $sandbox_submit_record()
+    COL:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_7_submit)
+  option:
+    name(sandbox_gran_colombia_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    COL:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, gran_colombia_ult_7_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in
+# the bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]`
+# with mutual access, a mutual pact and the bloc opinion (issue 09);
+# the `Ignition` call to arms reads that ledger and sends
+# `sandbox_join.1`. No faction is formed. The exit from any old faction
+# is Honor-free (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_gran_colombia.4)
+  title(sandbox_gran_colombia_4_t)
+  desc(sandbox_gran_colombia_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(COL)
+  option:
+    name(sandbox_gran_colombia_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(COL)
+    $sandbox_log_sc(sc_join, gran_colombia_joined)
+  option:
+    name(sandbox_gran_colombia_4_b)
+    ai_chance:
+      factor(10)

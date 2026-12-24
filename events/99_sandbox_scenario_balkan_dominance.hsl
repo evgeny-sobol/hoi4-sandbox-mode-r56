@@ -1,0 +1,115 @@
+# docs/gdd/Scenarios Catalog.md: arc events for balkan_dominance (Rt56).
+# Bulgaria is in both variants, so the crisis below heats BUL whichever
+# variant rolled. Variant B adds Hungary.
+add_namespace(sandbox_balkan_dominance)
+
+# Crisis: provocation lands on the aggressor's desk.
+country_event:
+  id(sandbox_balkan_dominance.1)
+  title(sandbox_balkan_dominance_1_t)
+  desc(sandbox_balkan_dominance_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(ROM)
+  option:
+    name(sandbox_balkan_dominance_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_crisis)
+    $sandbox_add_rivalry_vs(BUL, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_balkan_dominance_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_crisis_declined)
+
+# Ultimatum 2 (BUL): Bulgaria first in both variants, so submission is
+# puppeting outright.
+country_event:
+  id(sandbox_balkan_dominance.2)
+  title(sandbox_balkan_dominance_2_t)
+  desc(sandbox_balkan_dominance_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(BUL)
+  option:
+    name(sandbox_balkan_dominance_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(ROM)
+    $sandbox_mutual_nap(ROM)
+    $sandbox_submit_record()
+    ROM:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_ult_2_submit)
+  option:
+    name(sandbox_balkan_dominance_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    ROM:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_ult_2_defy)
+
+# Ultimatum 3 (HUN): the alignment Budapest is offered on Bucharest's
+# terms, so submission is puppeting outright.
+country_event:
+  id(sandbox_balkan_dominance.3)
+  title(sandbox_balkan_dominance_3_t)
+  desc(sandbox_balkan_dominance_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(HUN)
+  option:
+    name(sandbox_balkan_dominance_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(ROM)
+    $sandbox_mutual_nap(ROM)
+    $sandbox_submit_record()
+    ROM:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_ult_3_submit)
+  option:
+    name(sandbox_balkan_dominance_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    ROM:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, balkan_dominance_ult_3_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_balkan_dominance.4)
+  title(sandbox_balkan_dominance_4_t)
+  desc(sandbox_balkan_dominance_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(ROM)
+  option:
+    name(sandbox_balkan_dominance_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(ROM)
+    $sandbox_log_sc(sc_join, balkan_dominance_joined)
+  option:
+    name(sandbox_balkan_dominance_4_b)
+    ai_chance:
+      factor(10)

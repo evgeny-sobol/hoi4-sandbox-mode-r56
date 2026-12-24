@@ -1187,6 +1187,10 @@ focus_tree[id = r56_afghanistan_focus]:
       $not_rival_of_PREV($SOV)
     +completion_reward:
       $sandbox_log_cw_ignition(AFG_waaidu)
+    completion_reward:
+      hidden_effect:
+        if:
+          $release_pact($SOV, THIS, AFG_waaidu)
 
   focus[id = AFG_maududi_as_sheikhulislam]:
     ai_will_do:

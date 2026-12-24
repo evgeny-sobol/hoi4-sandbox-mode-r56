@@ -1,0 +1,70 @@
+# Arc 23: Brazil Revenge (Rt56 r56_portuguese_focus). Aggressor POR
+# restores valiance at home under Salazar's radicalized allies, marches
+# on Lisbon, restores the empire and settles the 1821 account with
+# Brazil. Single-target arc.
+
+id = "brazil_revenge_scenario"
+number = 23
+status = "ready"
+aggressor = "POR"
+key = "brazil_revenge"
+
+# `tree` names the graph and splice stem for this arc: Rt56's default
+# r56_portuguese_focus tree, not the vanilla portugal alias.
+tree = "r56_portugal"
+
+# Required per ADR-0013: with Trial of Allegiance the USA guarantee
+# pattern over Latin America changes, so BRA is not blanket-guaranteed.
+has_dlc = ["Trial of Allegiance"]
+
+targets = { a = ["BRA"] }
+
+# Direct mutually exclusive rivals of path focuses in
+# r56_portugal.txt (verified): the status-quo and anti-Salazar forks
+# against restore_valiance, and the one-revolution fork against
+# radicalize_salazars_allies. None sits in the boost closure.
+suppress = [
+  "POR_continue_salazars_policies",
+  "POR_unite_against_salazar",
+  "POR_one_revolution_to_end_them_all"
+]
+
+notes = """
+The revenge arc: Portugal restores valiance to the nation, radicalizes
+Salazar's allies, marches on Lisbon and restores the empire, then
+strengthens the colonial administration, avenges its overseas losses,
+destabilizes Brazil and avenges the 1821 disaster. A single target
+(BRA) means no variant roll. The ladder releases claims and incidents
+at the crises rung and the ultimatum plus join offers at peak. The arc
+holds its clock until the fascist government lands.
+"""
+
+[gate]
+hold_ideology = "fascism"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 32
+crises_func = "sandbox_fire_brazil_revenge_crises"
+peak_func = "sandbox_fire_brazil_revenge_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_brazil_revenge.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "POR_restore_valiance_to_the_nation",
+  "POR_radicalize_salazars_allies",
+  "POR_march_on_lisbon",
+  "POR_restore_the_empire",
+  "POR_strengthen_the_colonial_administration",
+  "POR_avenge_our_overseas_losses",
+  "POR_destabilize_brazil",
+  "POR_avenge_the_1821_disaster"
+]

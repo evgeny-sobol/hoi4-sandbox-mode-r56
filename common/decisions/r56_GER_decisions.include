@@ -11,17 +11,20 @@ GER_the_enemies_of_democracy:
       +modifier:
         $ai_civil_war_decision_cap()
 
-# Pattern D: these three queue new_ger.1.
+# Pattern D: these three queue new_ger.1, the war arc 18 needs (ADR-0014).
 GER_operation_valkyre_category:
   GER_sideline_goerdeler_decision:
     ai_will_do:
       +modifier:
         $ai_civil_war_decision_cap()
+        not sandbox_arc_requires_valkyrie_war()
   GER_unite_the_right_decision:
     ai_will_do:
       +modifier:
         $ai_civil_war_decision_cap()
+        not sandbox_arc_requires_valkyrie_war()
   GER_the_center_reforged_decision:
     ai_will_do:
       +modifier:
         $ai_civil_war_decision_cap()
+        not sandbox_arc_requires_valkyrie_war()

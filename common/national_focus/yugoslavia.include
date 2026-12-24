@@ -5,17 +5,29 @@ focus_tree[id = yugoslavian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_western_focus)
+
 
   focus[id = YUG_friendship_treaty_with_italy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_friendship_treaty_with_italy)
+
 
   focus[id = YUG_reinforce_old_alliances]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -36,20 +48,33 @@ focus_tree[id = yugoslavian_focus]:
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
       $FRA->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_reinforce_old_alliances)
+
 
   focus[id = YUG_attract_allied_capital]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_attract_allied_capital)
+
 
   focus[id = YUG_attract_axis_capital]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_attract_axis_capital)
+
 
   focus[id = YUG_local_militias]:
     ai_will_do:
@@ -66,6 +91,8 @@ focus_tree[id = yugoslavian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($SLV)
@@ -81,6 +108,8 @@ focus_tree[id = yugoslavian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($CRO)
@@ -90,12 +119,17 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($CRO)
     available:
       $CRO->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_united_autonomous_croatia)
+
 
   focus[id = YUG_devolved_croatia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($CRO)
@@ -105,11 +139,16 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($CRO)
     available:
       $CRO->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_devolved_croatia)
+
 
   focus[id = YUG_safeguard_bosnia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -120,11 +159,16 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($BOS)
     available:
       $BOS->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_safeguard_bosnia)
+
 
   focus[id = YUG_divide_bosnia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -145,11 +189,16 @@ focus_tree[id = yugoslavian_focus]:
     available:
       $HRZ->can_PREV_get_wargoal_on_THIS()
       $BOS->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_divide_bosnia)
+
 
   focus[id = YUG_dissolve_serbia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -179,36 +228,66 @@ focus_tree[id = yugoslavian_focus]:
       $MAC->can_PREV_get_wargoal_on_THIS()
       $KOS->can_PREV_get_wargoal_on_THIS()
       $MNT->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_dissolve_serbia)
+
 
   focus[id = YUG_fate_of_banat]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_fate_of_banat)
+
 
   focus[id = YUG_evolution]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_evolution)
+
 
   focus[id = YUG_crush_the_ustasa]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_crush_the_ustasa)
+
 
   focus[id = YUG_establish_the_banovina_of_croatia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_establish_the_banovina_of_croatia)
+
 
   focus[id = YUG_ban_slovene_nationalist_parties]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_ban_slovene_nationalist_parties)
+
 
   focus[id = YUG_slovenia_for_support]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -219,16 +298,29 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($ITA)
     available:
       $ITA->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_slovenia_for_support)
+
 
   focus[id = YUG_concessions_for_macedonians]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_concessions_for_macedonians)
+
 
   focus[id = YUG_surrender_macedonia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_surrender_macedonia)
+
 
   focus[id = YUG_invite_german_military_mission]:
     ai_will_do:
@@ -240,6 +332,8 @@ focus_tree[id = yugoslavian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         f = 1 + mtth:fascism_factor
         factor(f)
         is_sandbox_mode_on()
@@ -248,6 +342,8 @@ focus_tree[id = yugoslavian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         f = (mtth:fascism_factor) / (2 * mtth:fascism_factor) * 2
         factor(f)
@@ -258,6 +354,8 @@ focus_tree[id = yugoslavian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         f = (mtth:fascism_factor) / (2 * mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
@@ -266,17 +364,29 @@ focus_tree[id = yugoslavian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_irredentism_towards_italy)
+
 
   focus[id = YUG_attack_italy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_attack_italy)
+
 
   focus[id = YUG_claim_bulgaria]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PREV)
@@ -286,12 +396,17 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_claim_bulgaria)
+
 
   focus[id = YUG_subjugate_albania]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PREV)
@@ -301,6 +416,9 @@ focus_tree[id = yugoslavian_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_subjugate_albania)
+
 
   focus[id = YUG_proclaim_greater_yugoslavia]:
     ai_will_do:
@@ -331,6 +449,11 @@ focus_tree[id = yugoslavian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(YUG_end_the_regency)
+
 
   focus[id = YUG_coronation]:
     ai_will_do:
@@ -400,6 +523,8 @@ focus_tree[id = yugoslavian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:

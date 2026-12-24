@@ -418,6 +418,8 @@ focus_tree[id = polish_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       modifier:
         $root_modifier()
 
@@ -426,22 +428,39 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_complete_april_constitution)
+
 
   focus[id = POL_polish_militarism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_polish_militarism)
+
 
   focus[id = POL_consolidate_sanation_government]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_consolidate_sanation_government)
+
 
   focus[id = POL_rewrite_1935_constitution]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
 
@@ -454,6 +473,11 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_the_castle)
+
 
   focus[id = POL_Budget_Reform]:
     ai_will_do:
@@ -486,6 +510,8 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $ai_civil_war_root_modifier()
       +modifier:
@@ -522,6 +548,8 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = POL_Prepare_For_The_upcoming_conflict]:
     ai_will_do:
@@ -544,6 +572,11 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_common_organization_of_society)
+
 
   focus[id = POL_dissolve_the_bbwr]:
     ai_will_do:
@@ -564,9 +597,14 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_civil_war_root_modifier()
     completion_reward:
       $sandbox_log_cw_root(POL_the_sanation_right)
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_the_sanation_right)
+
 
   focus[id = POL_department_for_home_defence]:
     ai_will_do:
@@ -591,6 +629,11 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_second_man_of_the_state)
+
 
   focus[id = POL_Army_Modernisation]:
     ai_will_do:
@@ -609,9 +652,14 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_ozon)
+
 
   focus[id = POL_baltic_security]:
     ai_will_do:
@@ -799,6 +847,8 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
@@ -818,6 +868,9 @@ focus_tree[id = polish_focus]:
     +available:
       $ENG->can_PREV_get_wargoal_on_THIS()
       $FRA->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_align_with_the_west)
+
 
   focus[id = POL_join_allies]:
     ai_will_do:
@@ -864,6 +917,8 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($LIT)
@@ -873,11 +928,16 @@ focus_tree[id = polish_focus]:
         $ai_betrayal_modifier_vs($LIT)
     available:
       $LIT->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_lithuanian_annexation)
+
 
   focus[id = POL_baltic_ultimatums]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -900,11 +960,16 @@ focus_tree[id = polish_focus]:
     available:
       $LAT->can_PREV_get_wargoal_on_THIS()
       $EST->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_baltic_ultimatums)
+
 
   focus[id = POL_organize_the_peasants_strike]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:
@@ -1266,6 +1331,8 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
 
@@ -2047,6 +2114,8 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_cooperation_modifier($GER)
       +modifier:
         factor(0)
@@ -2054,12 +2123,20 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($GER)
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Nationalist_Rhetoric)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Nationalist_Rhetoric)
+
 
   focus[id = POL_The_National_Radical_Camp]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_cooperation_modifier($FRA)
       +modifier:
         factor(0)
@@ -2067,27 +2144,47 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($FRA)
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_The_National_Radical_Camp)
+
 
   focus[id = POL_The_Endecja_Movement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_The_Endecja_Movement)
+
 
   focus[id = POL_Consolidate_The_Nationalist_Wing]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Consolidate_The_Nationalist_Wing)
+
 
   focus[id = POL_Polish_Revanchism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Polish_Revanchism)
+
 
   focus[id = POL_Third_Europe]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_cooperation_modifier($FRA)
       +modifier:
         factor(0)
@@ -2095,6 +2192,9 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($FRA)
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Third_Europe)
+
 
   focus[id = POL_pan_slavic_revanchism]:
     ai_will_do:
@@ -2230,11 +2330,21 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Mend_Ties_With_Czechoslovakia)
+
 
   focus[id = POL_Polish_Czechoslovakian_Alliance]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(POL_Polish_Czechoslovakian_Alliance)
+
 
   focus[id = POL_Beyond_The_Proletariat]:
     ai_will_do:
@@ -2294,6 +2404,9 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($GER)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Silesia_Or_War)
 
   focus[id = POL_Invite_Nationalist_Spain]:
     ai_will_do:
@@ -2399,6 +2512,9 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($GER)
+    completion_reward:
+      POL:
+        $release_pact($GER, THIS, POL_Draw_Closer_To_France)
 
   focus[id = POL_Preemptive_Strike]:
     ai_will_do:
@@ -2551,3 +2667,6 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($SOV)
+    completion_reward:
+      POL:
+        $release_pact($SOV, THIS, POL_Minsk_Or_War)

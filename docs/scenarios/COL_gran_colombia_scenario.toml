@@ -1,0 +1,65 @@
+# Arc 14: Gran Colombia restoration (Rt56 colombian_focus). Aggressor
+# COL takes the collectivist nationalism road to the old union, then
+# presses the Panama-Ecuador pair in variant A or Venezuela-Peru in
+# variant B.
+
+id = "gran_colombia_scenario"
+number = 14
+status = "ready"
+aggressor = "COL"
+key = "gran_colombia"
+
+# Required per ADR-0013: with Trial of Allegiance the USA guarantee
+# pattern over Latin America changes, so the targets are winnable.
+has_dlc = ["Trial of Allegiance"]
+
+targets = { a = ["PAN", "ECU"], b = ["VEN", "PRU"] }
+
+# Direct mutually exclusive rivals of path focuses in colombia.txt:
+# the liberty ethos against collectivist_ethos, and internationalism
+# against nationalism_focus.
+suppress = [
+  "COL_liberty_ethos",
+  "COL_internationalism_focus"
+]
+
+notes = """
+The union arc: Colombia makes the political effort, takes the
+collectivist ethos and the nationalism focus, and restores Gran
+Colombia. The variant roll picks the isthmus-and-Andes pair (PAN, ECU)
+or the plains-and-south pair (VEN, PRU) behind the Bolivarian brother
+focus; the ladder releases claims and incidents at the crises rung and
+ultimatums plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 12
+peak_at_month = 24
+crises_func = "sandbox_fire_gran_colombia_crises"
+peak_func = "sandbox_fire_gran_colombia_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_gran_colombia.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "COL_political_effort",
+  "COL_collectivist_ethos",
+  "COL_nationalism_focus",
+  "COL_gran_colombia"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "COL_political_effort",
+  "COL_collectivist_ethos",
+  "COL_nationalism_focus",
+  "COL_gran_colombia",
+  "COL_hermano_bolivariano",
+  "COL_war_with_andeans"
+]

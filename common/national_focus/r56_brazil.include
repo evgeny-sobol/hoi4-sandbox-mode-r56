@@ -538,6 +538,11 @@ focus_tree[id = brazilian_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      hidden_effect:
+        every_other_country:
+          USA:
+            $lapse_guarantee(THIS, PREV, bra_mercosul_expansao_focus)
 
   focus[id = bra_naval_logistics]:
     +ai_will_do:

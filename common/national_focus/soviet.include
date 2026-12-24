@@ -5,8 +5,6 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
-      +modifier:
         $root_modifier()
       +modifier:
         factor(@HIGH_PRIORITY)
@@ -14,8 +12,6 @@ focus_tree[id = soviet_focus]:
         is_sandbox_mode_on()
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_infrastructure_effort_nsb)
 
 
   focus[id = SOV_heavy_industry]:
@@ -23,7 +19,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
       +modifier:
         $root_modifier()
       +modifier:
@@ -41,7 +37,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_Mass_Immunizations)
 
@@ -50,16 +46,12 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_1)
         is_sandbox_mode_on()
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_finish_the_five_year_plan)
 
 
   focus[id = SOV_improve_railway_network]:
@@ -73,24 +65,18 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_2)
         is_sandbox_mode_on()
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_third_five_year_plan)
 
 
   focus[id = SOV_reorganize_the_pc_of_heavy_industry]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_3)
@@ -99,24 +85,18 @@ focus_tree[id = soviet_focus]:
         $crossroad_modifier(2)
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_reorganize_the_pc_of_heavy_industry)
 
 
   focus[id = SOV_industrial_modernization]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_4)
         is_sandbox_mode_on()
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_industrial_modernization)
 
 
   focus[id = SOV_increase_state_reserves]:
@@ -130,8 +110,6 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_3)
@@ -140,24 +118,18 @@ focus_tree[id = soviet_focus]:
         $crossroad_modifier(2)
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_shift_to_armaments_production)
 
 
   focus[id = SOV_optimize_production_lines]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_4)
         is_sandbox_mode_on()
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_optimize_production_lines)
 
 
   focus[id = SOV_urbanization]:
@@ -192,16 +164,12 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost()
       modifier:
         factor(@HIGH_PRIORITY)
         SOV_fourth_five_year_plan_available()
         is_sandbox_mode_on()
       modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_restoration_and_development)
 
 
   focus[id = SOV_fourth_five_year_plan]:
@@ -1025,7 +993,9 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_suppress_arc(19)
+      +modifier:
+        $ai_scenario_focus_boost_arc(4)
       modifier:
         $root_modifier()
       modifier:
@@ -1045,7 +1015,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_centre)
 
@@ -1060,7 +1030,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_stalin_constitution)
 
@@ -1070,7 +1040,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_zinovyevite_terrorist_center)
 
@@ -1092,7 +1062,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_anti_soviet_trotskyist_center)
 
@@ -1102,7 +1072,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         $has_country_flag_days(SOV_second_moscow_trial_flag, 105)
@@ -1132,7 +1102,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_military_conspiracy)
 
@@ -1142,7 +1112,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_the_bloc_of_rights_and_trotskyites)
 
@@ -1269,7 +1239,9 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(4)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(19)
 
   focus[id = SOV_the_fourth_international]:
     +ai_will_do:
@@ -1467,7 +1439,9 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(4)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(19)
 
   focus[id = SOV_the_need_for_policy_changes]:
     +ai_will_do:
@@ -1859,7 +1833,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(0)
         or:
@@ -2095,7 +2069,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(4)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_baltic_security)
 
@@ -2105,7 +2079,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant_arc(4, b)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -2126,7 +2100,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(4, a)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -2174,7 +2148,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(4, a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2198,7 +2172,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(4, a)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_control_scandinavia)
 
@@ -2208,7 +2182,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant_arc(4, b)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_claims_on_poland)
 
@@ -2218,7 +2192,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant_arc(4, b)
       +modifier:
         $crossroad_modifier(2)
     +completion_reward:
@@ -2565,38 +2539,68 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(19)
+      +modifier:
         $root_modifier()
       +modifier:
         f = (mtth:democracy_factor + mtth:monarchy_factor + mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_beaten_but_not_defeated)
+
 
   focus[id = SOV_unification_of_the_exiles]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_unification_of_the_exiles)
+
 
   focus[id = SOV_womens_fascist_movement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(19)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_womens_fascist_movement)
+
 
   focus[id = SOV_the_true_tsars]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_true_tsars)
+
 
   focus[id = SOV_national_unification]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_national_unification)
+
 
   focus[id = SOV_embrace_the_black_hundreds]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_embrace_the_black_hundreds)
+
 
   focus[id = SOV_siberian_forest_soldiers_focus]:
     ai_will_do:
@@ -2607,6 +2611,11 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_muster_the_old_guard)
+
 
   focus[id = SOV_approach_semyonov]:
     ai_will_do:
@@ -2617,26 +2626,51 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_fascist_youth_union)
+
 
   focus[id = SOV_tolkachi]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_tolkachi)
+
 
   focus[id = SOV_south_manchuria_railway]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_south_manchuria_railway)
+
 
   focus[id = SOV_organize_wreckers]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_organize_wreckers)
+
 
   focus[id = SOV_the_eyes_fear]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_eyes_fear)
+
 
   focus[id = SOV_reinstitute_okhrana]:
     ai_will_do:
@@ -2652,6 +2686,8 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
       +modifier:
         factor(0)
         NOT:
@@ -2721,6 +2757,9 @@ focus_tree[id = soviet_focus]:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(SOV_the_hands_do)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_hands_do)
+
 
   focus[id = SOV_call_for_aid]:
     ai_will_do:
@@ -2766,6 +2805,11 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_consolidate_power)
+
 
   focus[id = SOV_bringing_breakaways_back_to_the_fold]:
     ai_will_do:
@@ -2803,11 +2847,21 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_article_124)
+
 
   focus[id = SOV_reopen_novodevichi]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_reopen_novodevichi)
+
 
   focus[id = SOV_rebuild_the_savior_cathedral]:
     ai_will_do:
@@ -2832,11 +2886,21 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_synod)
+
 
   focus[id = SOV_the_declaration]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_declaration)
+
 
   focus[id = SOV_return_of_the_rocor]:
     ai_will_do:
@@ -2847,11 +2911,21 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_reformalize_the_role_of_the_patriarchate)
+
 
   focus[id = SOV_reconvene_the_zemsky_sobor]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(19)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_reconvene_the_zemsky_sobor)
+
 
   focus[id = SOV_solidify_the_provisional_government]:
     ai_will_do:
@@ -3464,9 +3538,14 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(19)
+      +modifier:
         f = mtth:monarchy_factor / (mtth:monarchy_factor + mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_romanov_reconstruction)
+
 
   focus[id = SOV_capital_of_the_tsars]:
     ai_will_do:
@@ -3679,7 +3758,12 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(19, b)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_pacify_the_rim)
+
 
   focus[id = SOV_eastern_expansion]:
     ai_will_do:
@@ -3688,12 +3772,14 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_mic_modifier()
 
+
   focus[id = SOV_intervention_in_the_americas]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
+
 
   focus[id = SOV_restore_the_old_eastern_empire]:
     ai_will_do:
@@ -3719,6 +3805,7 @@ focus_tree[id = soviet_focus]:
     available:
       $CAN->can_PREV_get_wargoal_on_THIS()
       $USA->can_PREV_get_wargoal_on_THIS()
+
 
   focus[id = SOV_into_central_asia]:
     ai_will_do:
@@ -3799,7 +3886,12 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(19, b)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_rebuild_the_far_eastern_fleet)
+
 
   focus[id = SOV_modernize_the_far_eastern_fleet]:
     ai_will_do:
@@ -3813,14 +3905,21 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(19, b)
+      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_memories_of_1905)
+
 
   focus[id = SOV_the_lonely_island]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(19, b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -3831,11 +3930,19 @@ focus_tree[id = soviet_focus]:
         $ai_betrayal_modifier_vs($JAP)
     +available:
       $JAP->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_the_lonely_island)
+
 
   focus[id = SOV_an_empire_in_the_pacific]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(19, b)
+    +completion_reward:
+      $sandbox_log_sc_focus(SOV_an_empire_in_the_pacific)
+
 
   focus[id = SOV_the_berlin_moscow_axis]:
     ai_will_do:

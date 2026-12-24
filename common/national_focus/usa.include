@@ -5,12 +5,17 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         f = 2 * (mtth:democracy_factor + mtth:communism_factor) /
           (2 * mtth:democracy_factor + mtth:communism_factor + mtth:fascism_factor)
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_continue_the_new_deal)
+
 
   focus[id = USA_double_victory]:
     ai_will_do:
@@ -29,8 +34,13 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = 1 + mtth:communism_factor
         factor(f)
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_suspend_the_presecution)
+
 
   focus[id = USA_desegregate_the_armed_forces]:
     ai_will_do:
@@ -63,6 +73,15 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    # .2 called straight from a focus is a focus ignition, exempt from the cap
+    # (docs/adr/0019): the flag is what .20 reads.
+    completion_reward:
+      if[2]:
+        if:
+          set_country_flag(sandbox_usa_uprising_focus)
+          $sandbox_log_cw_ignition(USA_full_desegregation)
 
   focus[id = USA_liberty_for_the_philippines]:
     ai_will_do:
@@ -108,6 +127,9 @@ focus_tree[id = usa_focus]:
         is_sandbox_mode_on()
     completion_reward:
       $sandbox_log_cw_ignition(USA_union_representation_act)
+      # The direct .2 call, a focus ignition; the .1 branch is an event route.
+      if[1]:
+        set_country_flag(sandbox_usa_uprising_focus)
 
   focus[id = USA_old_age_pension_act]:
     ai_will_do:
@@ -150,6 +172,11 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_reach_out_to_the_ware_group)
+
 
   focus[id = USA_us_ussr_economic_cooperation]:
     ai_will_do:
@@ -205,6 +232,8 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($GER) +
@@ -244,11 +273,16 @@ focus_tree[id = usa_focus]:
       $HUN->can_PREV_get_wargoal_on_THIS()
       $JAP->can_PREV_get_wargoal_on_THIS()
       $MAN->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_end_monarchism)
+
 
   focus[id = USA_shatter_the_empires]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -259,18 +293,31 @@ focus_tree[id = usa_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_shatter_the_empires)
+
 
   focus[id = USA_wpa]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_wpa)
+
 
   focus[id = USA_agricultural_adjustment_act]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(USA_agricultural_adjustment_act)
+
 
   focus[id = USA_fair_labour_standards_act]:
     ai_will_do:
@@ -707,6 +754,8 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $root_modifier()
       +modifier:
         f = 2 * (mtth:democracy_factor + mtth:fascism_factor) /
@@ -775,6 +824,10 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    completion_reward:
+      $sandbox_log_cw_ignition(USA_voter_registration_act)
 
   focus[id = USA_ally_with_the_silver_shirts]:
     ai_will_do:

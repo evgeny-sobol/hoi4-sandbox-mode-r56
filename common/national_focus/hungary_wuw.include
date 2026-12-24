@@ -5,16 +5,23 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         f = (mtth:communism_factor) / (2 * mtth:communism_factor + mtth:democracy_factor + 2 * mtth:monarchy_factor + mtth:fascism_factor) * 3
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_end_the_regency)
+
 
   focus[id = wuw_HUN_continue_the_regency]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:
@@ -26,6 +33,8 @@ focus_tree[id = wuw_hungarian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:
@@ -41,30 +50,52 @@ focus_tree[id = wuw_hungarian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_crack_down_on_radicals)
+
 
   focus[id = wuw_HUN_subvert_gombos_troops]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_subvert_gombos_troops)
+
 
   focus[id = wuw_HUN_reach_out_to_candidates]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_reach_out_to_candidates)
+
 
   focus[id = wuw_HUN_reinstate_the_pragmatic_sanction]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor + mtth:democracy_factor + mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_reinstate_the_pragmatic_sanction)
+
 
   focus[id = wuw_HUN_abide_by_the_little_ententes_stipulations]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         f = (mtth:democracy_factor + mtth:fascism_factor + mtth:monarchy_factor) / (2 * mtth:monarchy_factor + mtth:democracy_factor + mtth:fascism_factor) * 2
         factor(f)
@@ -90,14 +121,21 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_invite_otto_to_the_throne)
+
 
   focus[id = wuw_HUN_the_old_habsburg_king]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
@@ -121,11 +159,18 @@ focus_tree[id = wuw_hungarian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_the_lands_of_the_crown_of_saint_stephen)
+
 
   focus[id = wuw_HUN_demand_austrian_restoration]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -136,11 +181,16 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier_vs($AUS)
     available:
       $AUS->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_demand_austrian_restoration)
+
 
   focus[id = wuw_HUN_protect_czechoslovakia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -151,6 +201,9 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier_vs($CZE)
     available:
       $CZE->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(wuw_HUN_protect_czechoslovakia)
+
 
   focus[id = wuw_HUN_seek_an_alliance_with_the_kaiser]:
     ai_will_do:
@@ -489,6 +542,8 @@ focus_tree[id = wuw_hungarian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         f = (mtth:fascism_factor + mtth:monarchy_factor) / (3 * mtth:monarchy_factor + mtth:democracy_factor + mtth:fascism_factor) * 3
         factor(f)

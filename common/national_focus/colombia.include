@@ -141,14 +141,24 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_political_effort)
+
 
   focus[id = COL_collectivist_ethos]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_collectivist_ethos)
+
 
   focus[id = COL_spanish_civil_war_involvement]:
     ai_will_do:
@@ -160,7 +170,12 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_nationalism_focus)
+
 
   focus[id = COL_militarism]:
     +ai_will_do:
@@ -197,6 +212,8 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = COL_political_correctness]:
@@ -225,6 +242,8 @@ focus_tree[id = colombian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $crossroad_modifier(2)
 
@@ -272,6 +291,8 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PREV)
@@ -281,11 +302,19 @@ focus_tree[id = colombian_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_gran_colombia)
+
 
   focus[id = COL_hermano_bolivariano]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_hermano_bolivariano)
+
 
   focus[id = COL_mosquitos]:
     +ai_will_do:
@@ -297,6 +326,8 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PRU)
@@ -306,6 +337,9 @@ focus_tree[id = colombian_focus]:
         $ai_betrayal_modifier_vs($PRU)
     available:
       $PRU->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(COL_war_with_andeans)
+
 
   focus[id = COL_ideological_fanaticism]:
     +ai_will_do:

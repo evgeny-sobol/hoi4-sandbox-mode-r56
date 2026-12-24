@@ -1,0 +1,77 @@
+# Arc 20: Communist France (Rt56 french_focus). Aggressor FRA
+# radicalizes the Front, proclaims the Commune and carries the
+# revolution north and east in variant A, or south to Spain and Italy
+# in variant B. Second arc for FRA (see Arc 5): splices are
+# arc-scoped by number.
+
+id = "communist_france_scenario"
+number = 20
+status = "ready"
+aggressor = "FRA"
+key = "communist_france"
+
+# No has_dlc gate: Rt56 french_focus is the DLC-free default tree.
+targets = { a = ["ENG", "GER"], b = ["SPR", "ITA"] }
+
+# Direct mutually exclusive rivals of the path root
+# FRA_radicalize_front in Rt56 france.txt (the vanilla arc's
+# FRA_revive_the_national_bloc does not exist in Rt56). The latter two
+# are also arc 5 suppresses, under arc 5's own scope.
+suppress = [
+  "FRA_action_francaise",
+  "FRA_far_right_leagues",
+  "FRA_status_quo"
+]
+
+notes = """
+The revolution arc: France radicalizes the Front, builds the PCF-SFIO
+coalition, indoctrinates, proclaims the Commune and collectivises under
+the new government, then carries the revolution abroad - north and east
+against London and Berlin in variant A, south against Madrid and Rome
+in variant B. The arc holds its clock until the regime change lands
+and tolerates a longer civil war than the standard cap while the
+revolution is fought for. The ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+"""
+
+[gate]
+hold_ideology = "communism"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+civil_war_max_months = 18
+
+[ladder]
+crises_at_month = 14
+peak_at_month = 28
+crises_func = "sandbox_fire_communist_france_crises"
+peak_func = "sandbox_fire_communist_france_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_communist_france.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "FRA_radicalize_front",
+  "FRA_pcf_sfio_coalition",
+  "FRA_ideological_indoctrination",
+  "FRA_commune_proclamation",
+  "FRA_collectivisation",
+  "FRA_humanite_unie",
+  "FRA_strike_empire"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "FRA_radicalize_front",
+  "FRA_pcf_sfio_coalition",
+  "FRA_ideological_indoctrination",
+  "FRA_commune_proclamation",
+  "FRA_collectivisation",
+  "FRA_humanite_unie",
+  "FRA_help_the_spanish_republicans"
+]

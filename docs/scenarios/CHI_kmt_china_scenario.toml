@@ -1,0 +1,62 @@
+# Arc 13: KMT China expansion on the Rt56 default china_nationalist tree
+# (KMT_* focuses, DLC-free). Aggressor CHI names the true enemy, takes
+# the communist basin in variant A, or retakes Manchuria and ends the
+# red menace in variant B.
+
+id = "kmt_china_scenario"
+number = 13
+status = "ready"
+aggressor = "CHI"
+key = "kmt_china"
+
+# `tree` names the graph and splice stem for this arc: Rt56's default
+# china_nationalist tree, not the No Compromise, No Surrender sea tree
+# the shared CHI alias points at. No has_dlc gate: china_nationalist.txt
+# loads its focus tree without any DLC condition.
+tree = "china_nationalist"
+
+targets = { a = ["PRC", "XIC"], b = ["MAN", "PRC"] }
+
+# Direct rival of KMT_the_true_enemy in china_nationalist.txt.
+suppress = ["KMT_the_foreign_imminent_threat"]
+
+notes = """
+The unification arc: Nationalist China names the true enemy at home,
+then turns on the communists in the basin with the Xi'an clique beside
+them in variant A, or plans the northern campaign, prepares for the
+civil war and ends the red menace in variant B, Manchuria first. The
+ladder releases claims and incidents at the crises rung and ultimatums
+plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 12
+peak_at_month = 24
+crises_func = "sandbox_fire_kmt_china_crises"
+peak_func = "sandbox_fire_kmt_china_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_kmt_china.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "KMT_nationalism",
+  "KMT_the_true_enemy",
+  "KMT_disband_the_bandit_suppression_headquarters",
+  "KMT_march_into_the_communist_basin"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "KMT_nationalism",
+  "KMT_the_true_enemy",
+  "KMT_military_planning_corps",
+  "KMT_retake_manchuria",
+  "KMT_prepare_for_the_civil_war",
+  "KMT_end_the_red_menace_once_and_for_all"
+]
