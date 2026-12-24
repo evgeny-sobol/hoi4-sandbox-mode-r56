@@ -39,3 +39,11 @@ AFG_internal_crisis:
   AFG_the_internal_crisis_mission:
     timeout_effect:
       $sandbox_log_cw_event(AFG_the_internal_crisis_mission)
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+AFG_tournament_of_shadows:
+  AFG_rescind_the_turkish_afghan_defense_treaty:
+    remove_effect:
+      TUR:
+        $lapse_guarantee(THIS, $AFG, AFG_rescind_the_turkish_afghan_defense_treaty)

@@ -5,7 +5,12 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_nationalism)
+
 
   focus[id = KMT_democracy]:
     ai_will_do:
@@ -26,7 +31,12 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_the_true_enemy)
+
 
   focus[id = KMT_work_towards_the_integration_of_the_cliques]:
     ai_will_do:
@@ -43,12 +53,19 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = KMT_military_planning_corps]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_military_planning_corps)
+
 
   focus[id = KMT_wittle_down_the_cliques]:
     ai_will_do:
@@ -59,6 +76,11 @@ focus_tree[id = china_nationalist_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_prepare_national_liberation)
+
 
   focus[id = KMT_ultimatum_to_tibet]:
     ai_will_do:
@@ -71,11 +93,18 @@ focus_tree[id = china_nationalist_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_disband_the_bandit_suppression_headquarters)
+
 
   focus[id = KMT_march_into_the_communist_basin]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -86,6 +115,9 @@ focus_tree[id = china_nationalist_focus]:
         $ai_betrayal_modifier_vs($PRC)
     available:
       $PRC->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_march_into_the_communist_basin)
+
 
   focus[id = KMT_deal_with_the_traitor_in_nanning]:
     ai_will_do:
@@ -144,6 +176,8 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PREV)
@@ -153,21 +187,39 @@ focus_tree[id = china_nationalist_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_retake_manchuria)
+
 
   focus[id = KMT_harsh_takeover_foc]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_harsh_takeover_foc)
+
 
   focus[id = KMT_collaborate_with_collaborators]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_collaborate_with_collaborators)
+
 
   focus[id = KMT_prepare_for_the_civil_war]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_prepare_for_the_civil_war)
+
 
   focus[id = KMT_ultimatum_to_the_warlords_after_civil_war]:
     ai_will_do:
@@ -179,6 +231,8 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PRC)
@@ -188,6 +242,9 @@ focus_tree[id = china_nationalist_focus]:
         $ai_betrayal_modifier_vs($PRC)
     available:
       $PRC->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(KMT_end_the_red_menace_once_and_for_all)
+
 
   focus[id = KMT_offer_the_yangtze_partition]:
     ai_will_do:

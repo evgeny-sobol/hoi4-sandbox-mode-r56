@@ -32,16 +32,23 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
       +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_radicalize_front)
+
 
   focus[id = FRA_status_quo]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(20)
       +modifier:
         $root_modifier()
 
@@ -50,7 +57,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(20)
       +modifier:
         $root_modifier()
       +modifier:
@@ -63,7 +72,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_suppress_arc(20)
+      +modifier:
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $root_modifier()
     +completion_reward:
@@ -287,20 +298,36 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
+
   focus[id = FRA_pcf_sfio_coalition]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_pcf_sfio_coalition)
+
 
   focus[id = FRA_ideological_indoctrination]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_ideological_indoctrination)
+
 
   focus[id = FRA_syndicalist_revolution]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_syndicalist_revolution)
+
 
   focus[id = FRA_industrial_decentralization]:
     ai_will_do:
@@ -313,13 +340,23 @@ focus_tree[id = french_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_commune_proclamation)
+
 
   focus[id = FRA_collectivisation]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(20)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_collectivisation)
+
 
   focus[id = FRA_assistance_treaty]:
     ai_will_do:
@@ -659,7 +696,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_papal_rehabilitation)
 
@@ -669,7 +706,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_repeal_the_law_of_exile)
 
@@ -679,21 +716,21 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
 
   focus[id = FRA_side_with_the_orleanists]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
 
   focus[id = FRA_brumaire_movement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_brumaire_movement)
 
@@ -895,7 +932,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_the_new_continental_system)
 
@@ -1281,6 +1318,11 @@ focus_tree[id = french_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(20)
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_humanite_unie)
+
 
   focus[id = FRA_fascist_threat]:
     ai_will_do:
@@ -1297,10 +1339,13 @@ focus_tree[id = french_focus]:
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
 
+
   focus[id = FRA_strike_empire]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(20, a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1311,11 +1356,16 @@ focus_tree[id = french_focus]:
         $ai_betrayal_modifier_vs($ENG)
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_strike_empire)
+
 
   focus[id = FRA_help_the_spanish_republicans]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(20, b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1341,6 +1391,9 @@ focus_tree[id = french_focus]:
           $PREV->is_friend_of_PREV()
           $SPB->is_friend_of_PREV()
           $SPC->is_friend_of_PREV()
+    +completion_reward:
+      $sandbox_log_sc_focus(FRA_help_the_spanish_republicans)
+
 
   focus[id = FRA_intervention_in_spain]:
     ai_will_do:
@@ -1421,7 +1474,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(5)
       +modifier:
         $root_modifier()
       +modifier:
@@ -1432,7 +1485,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -1463,7 +1516,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $root_modifier()
       +modifier:
@@ -1477,7 +1530,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -1489,7 +1542,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_the_mas38)
 
@@ -1513,7 +1566,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -1525,7 +1578,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -1542,7 +1595,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:

@@ -255,6 +255,9 @@ focus_tree[id = hon_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($ELS)
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $ELS, HON_take_elsalvador)
 
   focus[id = HON_take_nicaragua]:
     ai_will_do:
@@ -288,6 +291,9 @@ focus_tree[id = hon_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($PAN)
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $PAN, HON_take_panama)
 
   focus[id = HON_buy_canal]:
     ai_will_do:
@@ -395,6 +401,10 @@ focus_tree[id = hon_focus]:
     available:
       $ECU->can_PREV_get_wargoal_on_THIS()
       $COL->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $ECU, HON_corporate_expansion)
+        $lapse_guarantee(THIS, $COL, HON_corporate_expansion)
 
   focus[id = HON_eliminate_competition]:
     ai_will_do:
@@ -1132,6 +1142,9 @@ focus_tree[id = hon_focus]:
         is_sandbox_mode_on()
     +available:
       $not_rival_of_PREV($HON)
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $HON, HON_restoration_wars)
 
   focus[id = HON_reclaim_salvador]:
     ai_will_do:
@@ -1147,6 +1160,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($ELS)
     available:
       $ELS->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $ELS, HON_reclaim_salvador)
 
   focus[id = HON_reclaim_nicaragua]:
     ai_will_do:
@@ -1162,6 +1178,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($NIC)
     available:
       $NIC->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $NIC, HON_reclaim_nicaragua)
 
   focus[id = HON_reclaim_guatemala]:
     ai_will_do:
@@ -1177,6 +1196,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($GUA)
     available:
       $GUA->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $GUA, HON_reclaim_guatemala)
 
   focus[id = HON_reclaim_costarica]:
     ai_will_do:
@@ -1192,6 +1214,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($COS)
     available:
       $COS->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $COS, HON_reclaim_costarica)
 
   focus[id = HON_reclaim_cuba]:
     ai_will_do:
@@ -1207,6 +1232,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($CUB)
     available:
       $CUB->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $CUB, HON_reclaim_cuba)
 
   focus[id = HON_reclaim_hispanola]:
     ai_will_do:
@@ -1232,6 +1260,11 @@ focus_tree[id = hon_focus]:
     available:
       $HAI->can_PREV_get_wargoal_on_THIS()
       $DOM->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $HAI, HON_reclaim_hispanola)
+      USA[1]:
+        $lapse_guarantee(THIS, $DOM, HON_reclaim_hispanola)
 
   focus[id = HON_reclaim_mexico]:
     ai_will_do:
@@ -1247,6 +1280,9 @@ focus_tree[id = hon_focus]:
         $ai_betrayal_modifier_vs($MEX)
     available:
       $MEX->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $MEX, HON_reclaim_mexico)
 
   focus[id = HON_intendancies]:
     ai_will_do:

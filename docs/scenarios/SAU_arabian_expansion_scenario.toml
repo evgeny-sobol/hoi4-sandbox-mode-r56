@@ -1,0 +1,71 @@
+# Arc 22: Arabian Expansion (Rt56 saudi_focus). Aggressor SAU unifies
+# the peninsula under the German-aligned road, then presses Yemen and
+# Oman in variant A or Iraq and Iran in variant B.
+
+id = "arabian_expansion_scenario"
+number = 22
+status = "ready"
+aggressor = "SAU"
+key = "arabian_expansion"
+
+# No has_dlc gate: Rt56 saudi_focus loads without any DLC.
+targets = { a = ["YEM", "OMA"], b = ["IRQ", "PER"] }
+
+# The western alignment fork (verified in Rt56 saudi_arabia.txt, not in
+# the boost closure): suppressing it forces the German alignment road
+# the path runs on.
+suppress = ["SAU_western_alignment"]
+
+notes = """
+The unification arc: Saudi Arabia unifies the tribes, does its
+diplomacy in the sand, seeks German arms and shelters Fritz Grobba,
+moves toward German alignment, spreads Islam by force and destabilizes
+the east. The variant roll picks the southern pair (YEM, OMA) behind
+the war for Yemen and Oman, or attacks Iran in the north. The long
+ladder accounts for the late-summer 1937 gate on the trunk: claims and incidents at the crises rung and
+ultimatums plus join offers at peak. The arc holds its clock until the
+fascist government lands.
+"""
+
+[gate]
+hold_ideology = "fascism"
+hold_max_months = 36
+hold_reason = "no_regime_change"
+
+[ladder]
+crises_at_month = 20
+peak_at_month = 36
+crises_func = "sandbox_fire_arabian_expansion_crises"
+peak_func = "sandbox_fire_arabian_expansion_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_arabian_expansion.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "SAU_the_unifier",
+  "SAU_diplomacy_in_the_sand",
+  "SAU_seek_german_arms",
+  "SAU_provide_shelter_for_fritz_gobba",
+  "SAU_move_toward_german_alignment",
+  "SAU_spread_islam_force",
+  "SAU_destabilize_the_east",
+  "SAU_war_with_yemen_and_oman"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "SAU_the_unifier",
+  "SAU_diplomacy_in_the_sand",
+  "SAU_seek_german_arms",
+  "SAU_provide_shelter_for_fritz_gobba",
+  "SAU_move_toward_german_alignment",
+  "SAU_spread_islam_force",
+  "SAU_destabilize_the_east",
+  "SAU_attack_iran"
+]

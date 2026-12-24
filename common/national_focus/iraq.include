@@ -151,6 +151,10 @@ focus_tree[id = iraq_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($ROOT)
+    completion_reward:
+      IF:
+        ENG:
+          $lapse_guarantee(THIS, ROOT, IRQ_nationalize_the_anglo_iraqi_oil_company)
 
   focus[id = IRQ_anglo_iraqi_oil_expansion]:
     ai_will_do:
@@ -831,6 +835,9 @@ focus_tree[id = iraq_focus]:
         $ai_betrayal_modifier_vs($ENG)
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      ENG:
+        $lapse_guarantee(THIS, ROOT, IRQ_take_advantage_of_british_weakness)
 
   focus[id = IRQ_strengthen_the_golden_square]:
     ai_will_do:
@@ -1031,6 +1038,9 @@ focus_tree[id = iraq_focus]:
       $not_rival_of_PREV($ROOT)
     completion_reward:
       $sandbox_log_cw_ignition(IRQ_kurdish_revolt)
+    completion_reward:
+      ENG:
+        $lapse_guarantee(THIS, ROOT, IRQ_kurdish_revolt)
 
   focus[id = IRQ_kurdish_language]:
     ai_will_do:

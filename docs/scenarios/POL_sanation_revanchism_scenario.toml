@@ -1,0 +1,71 @@
+# Arc 8: Sanation revanchism (Rt56 default polish_focus, DLC-free).
+
+id = "sanation_revanchism_scenario"
+number = 8
+status = "ready"
+aggressor = "POL"
+key = "sanation_revanchism"
+
+# No has_dlc gate: Rt56 loads polish_focus without any DLC, so the arc is
+# playable in a base Rt56 install.
+targets = { a = ["LIT"], b = ["LIT", "LAT", "EST"] }
+
+# Rt56 root fork: rewrite_1935_constitution is the Rt56 alternative to
+# complete_april_constitution (the vanilla nationalist_constitution and
+# restore_the_sejm ids do not exist in Rt56 poland.txt).
+suppress = [
+  "POL_the_sanation_left",
+  "POL_the_left_chairman",
+  "POL_organize_the_peasants_strike",
+  "POL_rewrite_1935_constitution",
+  "POL_assemble_the_regency_council",
+  "POL_radicalize_the_front"
+]
+
+notes = """
+The Sanation arc: Poland completes the April constitution, consolidates the
+Sanation government around the colonels, and turns outward. The variant roll
+picks Lithuania alone or the Baltic trio (LIT, LAT, EST); the ladder releases
+claims and incidents at the crises rung and ultimatums plus join offers at
+peak. Rt56 keeps the capital-R POL_Polish_Revanchism id on the Baltic path.
+"""
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 30
+crises_func = "sandbox_fire_sanation_revanchism_crises"
+peak_func = "sandbox_fire_sanation_revanchism_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_sanation_revanchism.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "POL_complete_april_constitution",
+  "POL_polish_militarism",
+  "POL_consolidate_sanation_government",
+  "POL_the_sanation_right",
+  "POL_second_man_of_the_state",
+  "POL_ozon",
+  "POL_align_with_the_west",
+  "POL_lithuanian_annexation"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "POL_complete_april_constitution",
+  "POL_polish_militarism",
+  "POL_consolidate_sanation_government",
+  "POL_the_sanation_right",
+  "POL_second_man_of_the_state",
+  "POL_ozon",
+  "POL_Polish_Revanchism",
+  "POL_Third_Europe",
+  "POL_lithuanian_annexation",
+  "POL_baltic_ultimatums"
+]

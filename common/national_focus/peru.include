@@ -1260,6 +1260,9 @@ focus_tree[id = r56_peru_focus]:
         $ai_betrayal_modifier_vs($CUB)
     available:
       $CUB->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $CUB, PRU_liberate_cub)
 
   focus[id = PRU_liberate_all_cab]:
     ai_will_do:
@@ -1285,6 +1288,10 @@ focus_tree[id = r56_peru_focus]:
     available:
       $DOM->can_PREV_get_wargoal_on_THIS()
       $HAI->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $DOM, PRU_liberate_all_cab)
+        $lapse_guarantee(THIS, $HAI, PRU_liberate_all_cab)
 
   focus[id = PRU_rallying_the_peasants]:
     +ai_will_do:
@@ -1469,6 +1476,9 @@ focus_tree[id = r56_peru_focus]:
         $ai_betrayal_modifier_vs($COL)
     available:
       $COL->can_PREV_get_wargoal_on_THIS()
+    completion_reward:
+      USA:
+        $lapse_guarantee(THIS, $PRU, PRU_hit_colombia)
 
   focus[id = PRU_hit_venezuela]:
     ai_will_do:

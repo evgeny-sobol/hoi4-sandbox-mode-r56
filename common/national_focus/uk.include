@@ -420,7 +420,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(6)
       +modifier:
         $root_modifier()
       +modifier:
@@ -638,7 +638,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(6)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(21)
       +modifier:
         $root_modifier()
       +modifier:
@@ -1146,7 +1148,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(21)
+      +modifier:
+        $ai_scenario_focus_boost_arc(6)
       +modifier:
         $root_modifier()
       +modifier:
@@ -1740,7 +1744,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_suppress_arc(21)
+      +modifier:
+        $ai_scenario_focus_boost_arc(6)
       +modifier:
         f = mtth:monarchy_factor /
           (mtth:monarchy_factor + mtth:communism_factor + mtth:fascism_factor) * 3
@@ -1754,9 +1760,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(6, a)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_reassess_continental_commitments)
 
@@ -1765,9 +1771,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(6, a)
       +modifier:
         $ai_civil_war_ignition_modifier()
     +completion_reward:
@@ -1779,7 +1785,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(6, a)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -1798,9 +1804,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(6, a)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -1819,7 +1825,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant_arc(6, a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1838,7 +1844,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(6)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(21)
       +modifier:
         f = mtth:fascism_factor /
           (mtth:monarchy_factor + mtth:communism_factor + mtth:fascism_factor) * 3
@@ -1981,7 +1989,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(6)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_god_save_the_king)
 
@@ -1990,9 +1998,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(d)
+        $ai_scenario_focus_boost_variant_arc(6, d)
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -2003,9 +2011,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(d)
+        $ai_scenario_focus_boost_variant_arc(6, d)
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2024,7 +2032,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(c)
+        $ai_scenario_focus_boost_variant_arc(6, c)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2083,7 +2091,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
+        $ai_scenario_focus_boost_arc(6)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2112,7 +2120,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(d)
+        $ai_scenario_focus_boost_variant_arc(6, d)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2131,9 +2139,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(d)
+        $ai_scenario_focus_boost_variant_arc(6, d)
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant_arc(6, b)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_appeal_to_imperial_loyalists)
 
@@ -2142,9 +2150,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(d)
+        $ai_scenario_focus_boost_variant_arc(6, d)
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant_arc(6, b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2223,12 +2231,17 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_suppress()
+        $ai_scenario_focus_suppress_arc(6)
+      +modifier:
+        $ai_scenario_focus_boost_arc(21)
       +modifier:
         f = mtth:communism_factor /
           (mtth:monarchy_factor + mtth:communism_factor + mtth:fascism_factor) * 3
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_concessions_to_the_trade_unions)
+
 
   focus[id = ENG_move_to_secure_the_dominions]:
     ai_will_do:
@@ -2239,18 +2252,33 @@ focus_tree[id = british_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(21)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_the_fate_of_the_royal_family)
+
 
   focus[id = ENG_eliminate_the_upper_class]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(21)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_eliminate_the_upper_class)
+
 
   focus[id = ENG_for_the_good_of_the_revolution]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(21)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_for_the_good_of_the_revolution)
+
 
   focus[id = ENG_workers_brigades]:
     ai_will_do:
@@ -2303,14 +2331,24 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_enforce_decolonization)
+
 
   focus[id = ENG_reach_out_across_the_channel]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_reach_out_across_the_channel)
+
 
   focus[id = ENG_soviet_cooperation]:
     ai_will_do:
@@ -2341,6 +2379,8 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_war_support_modifier()
@@ -2352,11 +2392,16 @@ focus_tree[id = british_focus]:
         $ai_betrayal_modifier_vs($SOV)
     available:
       $SOV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_the_one_true_revolution)
+
 
   focus[id = ENG_follow_moscow]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_arc(21)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -2367,11 +2412,16 @@ focus_tree[id = british_focus]:
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($SOV)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_follow_moscow)
+
 
   focus[id = ENG_tackle_fascism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
       +modifier:
         f = 1 + mtth:democracy_factor - mtth:fascism_factor
         factor(f)
@@ -2386,32 +2436,52 @@ focus_tree[id = british_focus]:
         $ai_betrayal_modifier_vs($PREV)
     available:
       $PREV->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_tackle_fascism)
+
 
   focus[id = ENG_preparing_the_second_front]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_preparing_the_second_front)
+
 
   focus[id = ENG_tackle_capitalism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_arc(21)
+      +modifier:
         f = 1 + mtth:fascism_factor - mtth:democracy_factor
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_tackle_capitalism)
+
 
   focus[id = ENG_bermuda_invasion_launch_point]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, b)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_bermuda_invasion_launch_point)
+
 
   focus[id = ENG_crush_the_dream]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, b)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2422,6 +2492,9 @@ focus_tree[id = british_focus]:
         $ai_betrayal_modifier_vs($USA)
     available:
       $USA->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_crush_the_dream)
+
 
   focus[id = ENG_socialist_science_pool]:
     ai_will_do:
@@ -2433,6 +2506,8 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($GER)
@@ -2442,6 +2517,9 @@ focus_tree[id = british_focus]:
         $ai_betrayal_modifier_vs($GER)
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_liberate_the_home_of_marx)
+
 
   focus[id = ENG_spirit_of_the_industrial_revolution]:
     ai_will_do:
@@ -2493,16 +2571,31 @@ focus_tree[id = british_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_politicize_the_ministries)
+
 
   focus[id = ENG_revolution_and_devolution]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_revolution_and_devolution)
+
 
   focus[id = ENG_emphasize_centralism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant_arc(21, a)
+    +completion_reward:
+      $sandbox_log_sc_focus(ENG_emphasize_centralism)
+
 
   focus[id = ENG_revolutionary_scientific_congress]:
     ai_will_do:

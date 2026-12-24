@@ -12,6 +12,38 @@ sandbox_scenario_pin_is_napoleonic_france:
   raw has_game_rule: { rule = sandbox_scenario option = napoleonic_france }
 sandbox_scenario_pin_is_monarchical_great_britain:
   raw has_game_rule: { rule = sandbox_scenario option = monarchical_great_britain }
+sandbox_scenario_pin_is_sanation_revanchism:
+  raw has_game_rule: { rule = sandbox_scenario option = sanation_revanchism }
+sandbox_scenario_pin_is_balkan_dominance:
+  raw has_game_rule: { rule = sandbox_scenario option = balkan_dominance }
+sandbox_scenario_pin_is_habsburg_restoration:
+  raw has_game_rule: { rule = sandbox_scenario option = habsburg_restoration }
+sandbox_scenario_pin_is_pahlavi_imperium:
+  raw has_game_rule: { rule = sandbox_scenario option = pahlavi_imperium }
+sandbox_scenario_pin_is_communist_america:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_america }
+sandbox_scenario_pin_is_kmt_china:
+  raw has_game_rule: { rule = sandbox_scenario option = kmt_china }
+sandbox_scenario_pin_is_gran_colombia:
+  raw has_game_rule: { rule = sandbox_scenario option = gran_colombia }
+sandbox_scenario_pin_is_greater_yugoslavia:
+  raw has_game_rule: { rule = sandbox_scenario option = greater_yugoslavia }
+sandbox_scenario_pin_is_ottoman_restoration:
+  raw has_game_rule: { rule = sandbox_scenario option = ottoman_restoration }
+sandbox_scenario_pin_is_estado_novo:
+  raw has_game_rule: { rule = sandbox_scenario option = estado_novo }
+sandbox_scenario_pin_is_last_conspiracy:
+  raw has_game_rule: { rule = sandbox_scenario option = last_conspiracy }
+sandbox_scenario_pin_is_romanov_russia:
+  raw has_game_rule: { rule = sandbox_scenario option = romanov_russia }
+sandbox_scenario_pin_is_communist_france:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_france }
+sandbox_scenario_pin_is_communist_britain:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_britain }
+sandbox_scenario_pin_is_arabian_expansion:
+  raw has_game_rule: { rule = sandbox_scenario option = arabian_expansion }
+sandbox_scenario_pin_is_brazil_revenge:
+  raw has_game_rule: { rule = sandbox_scenario option = brazil_revenge }
 
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
@@ -23,3 +55,72 @@ sandbox_afg_bop_cw_fuse_ready:
   not has_country_flag(AFG_had_civil_war_bop)
   not has_civil_war()
   not has_war()
+
+# Sunfall (sfl.1, Rt56-only) MTTH is live enough to log a wait (the full event
+# trigger is longer).
+sandbox_jap_sfl_fuse_ready:
+  original_tag($JAP)
+  not has_civil_war()
+  not is_subject()
+  not has_global_flag(jap_civil_war_sf)
+  not has_completed_focus(JAP_the_unthinkable_option)
+  not has_completed_focus(JAP_strengthen_civilian_government)
+  not has_completed_focus(JAP_revoke_the_peace_preservation_law)
+
+# A civil war the live arc cannot advance without ignores the civil-war cap and
+# the cooldown (ADR-0014). One trigger per required war; only the fuses of that
+# war read it, so the aggressor's other fuses stay capped. THIS is the country
+# that would split. The number is the arc's `number` in docs/scenarios/.
+# Arc 18 (GER last_conspiracy): the Valkyrie war, new_ger.1.
+sandbox_arc_requires_valkyrie_war:
+  is_live_scenario_driving_aggressor()
+  global.sandbox_scenario == 18
+
+# Arc 19 (SOV romanov_russia): the exiles' war, NSB_Soviet_fascist_civil_war.001.
+# The core retry sandbox_retry_sov_civil_war_fuse calls this by name.
+sandbox_arc_requires_soviet_war:
+  is_live_scenario_driving_aggressor()
+  global.sandbox_scenario == 19
+
+# The mod's tail of the upkeep host chain (core sandbox_is_host), asked only
+# once HAI, GER, SOV, JAP, ITA, ENG and USA are gone.
+# Rt56: FRA, then HUN (docs/gdd/Scenarios.md "Monthly host chain").
+sandbox_arc_tick_hosts:
+  OR:
+    tag(FRA)
+    AND:
+      not country_exists(FRA)
+      tag(HUN)
+
+# The other side of a listed pair war (docs/adr/0018). THIS = the other side,
+# PREV = the side asked about. The shared backing code reads it in
+# sandbox_cw_kin_candidate and sandbox_cw_back_enrol. These scripts make a civil
+# war between two static tags with add_civil_war_target, so the sides have
+# different original tags and no legitimate government:
+#   PAL / ISR  MPL_trigger_collapse_PAL / _ISR at mandate_palestine.510
+#   EGY / SUD  egypt.39.c, EGY_calculate_sudanese_separatism
+#   VEN / VCW  venezuela.33, queued by the focus VEN_rebellion
+# A pair Rt56 adds later is not known here until it is added to this list. The
+# partner must read has_civil_war() and be at war with the side asked about.
+sandbox_cw_pair_partner:
+  has_civil_war()
+  has_war_with(PREV)
+  OR:
+    AND:
+      tag(PAL)
+      PREV->tag(ISR)
+    AND:
+      tag(ISR)
+      PREV->tag(PAL)
+    AND:
+      tag(EGY)
+      PREV->tag(SUD)
+    AND:
+      tag(SUD)
+      PREV->tag(EGY)
+    AND:
+      tag(VEN)
+      PREV->tag(VCW)
+    AND:
+      tag(VCW)
+      PREV->tag(VEN)

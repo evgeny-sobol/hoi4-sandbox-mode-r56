@@ -1,0 +1,86 @@
+# docs/gdd/Scenarios Catalog.md: arc events for brazil_revenge (Rt56).
+# Single-target arc: Brazil is the object in the only variant.
+add_namespace(sandbox_brazil_revenge)
+
+# Crisis: provocation lands on the aggressor's desk.
+country_event:
+  id(sandbox_brazil_revenge.1)
+  title(sandbox_brazil_revenge_1_t)
+  desc(sandbox_brazil_revenge_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(POR)
+  option:
+    name(sandbox_brazil_revenge_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, brazil_revenge_crisis)
+    $sandbox_add_rivalry_vs(BRA, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_brazil_revenge_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, brazil_revenge_crisis_declined)
+
+# Ultimatum 2 (BRA): Brazil is a major-power target across the
+# Atlantic, so the price is the power arm - concessions, transferred
+# industry and dropped guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_brazil_revenge.2)
+  title(sandbox_brazil_revenge_2_t)
+  desc(sandbox_brazil_revenge_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(BRA)
+  option:
+    name(sandbox_brazil_revenge_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(POR)
+    $sandbox_submit_drop_guarantees(POR)
+    $sandbox_mutual_nap(POR)
+    $sandbox_submit_record()
+    POR:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, brazil_revenge_ult_2_submit)
+  option:
+    name(sandbox_brazil_revenge_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    POR:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, brazil_revenge_ult_2_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in
+# the bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]`
+# with mutual access, a mutual pact and the bloc opinion (issue 09);
+# the `Ignition` call to arms reads that ledger and sends
+# `sandbox_join.1`. No faction is formed. The exit from any old faction
+# is Honor-free (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_brazil_revenge.4)
+  title(sandbox_brazil_revenge_4_t)
+  desc(sandbox_brazil_revenge_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(POR)
+  option:
+    name(sandbox_brazil_revenge_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(POR)
+    $sandbox_log_sc(sc_join, brazil_revenge_joined)
+  option:
+    name(sandbox_brazil_revenge_4_b)
+    ai_chance:
+      factor(10)

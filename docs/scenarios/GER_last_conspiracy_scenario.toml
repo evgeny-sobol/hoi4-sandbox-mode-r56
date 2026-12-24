@@ -1,0 +1,54 @@
+# Arc 18: Last Conspiracy (Rt56 default R56_TREE). Aggressor GER runs
+# the Goerdeler conspiracy branch up to the interim government. The path
+# ends there for both variants; the war comes from the peak ultimatum.
+# Second arc for GER (see Arc 1): splices are arc-scoped by number.
+
+id = "last_conspiracy_scenario"
+number = 18
+status = "ready"
+aggressor = "GER"
+key = "last_conspiracy"
+
+# No has_dlc gate: the R56_TREE branch is Rt56's default German tree.
+targets = { a = ["SOV"], b = ["ITA", "USA"] }
+
+# The Nazi root focus (verified in Rt56 germany.txt): arc 1 boosts it
+# under its own arc scope, this arc suppresses it under arc 18's.
+suppress = ["GER_remilitarize_the_rhineland"]
+
+notes = """
+The conspiracy arc: Germany's conspirators end the old regime from
+within, found an interim government, then turn outward -
+east against Moscow in variant A, or south and across the
+ocean against Rome and Washington in variant B. The peak
+ultimatum gives the war goals: the tree's war focuses wait for
+elections the arc does not control. The arc holds its
+clock until the regime change lands and tolerates a longer civil war
+than the standard cap while the conspiracy fights through. The ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak.
+"""
+
+[gate]
+hold_ideology = "neutrality"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+civil_war_max_months = 18
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 32
+crises_func = "sandbox_fire_last_conspiracy_crises"
+peak_func = "sandbox_fire_last_conspiracy_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_last_conspiracy.4"
+require = ["same_ideology"]
+
+[[paths]]
+focuses = [
+  "GER_die_letzte_verschwoerung",
+  "GER_found_the_german_interim_government"
+]
