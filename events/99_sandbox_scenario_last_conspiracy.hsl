@@ -26,6 +26,7 @@ country_event:
     name(sandbox_last_conspiracy_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, last_conspiracy_crisis_declined)
 
 # Ultimatum 2 (SOV): Moscow is a major-power target, so the price is
 # the power arm - concessions, transferred industry and dropped

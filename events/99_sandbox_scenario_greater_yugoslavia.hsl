@@ -22,6 +22,7 @@ country_event:
     name(sandbox_greater_yugoslavia_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, greater_yugoslavia_crisis_declined)
 
 # Ultimatum 2 (BUL): primacy in the Balkans is the demand, so
 # submission is puppeting outright.

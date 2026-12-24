@@ -25,6 +25,7 @@ country_event:
     name(sandbox_gran_colombia_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, gran_colombia_crisis_declined)
 
 # Ultimatum 2 (PAN): primacy over the isthmus is the demand, so
 # submission is puppeting outright.
