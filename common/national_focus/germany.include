@@ -2309,13 +2309,10 @@ focus_tree[id = german_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_the_end_to_fascist_europe()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_the_end_to_fascist_europe()
     completion_reward:
       every_other_country:
         if[2]:
@@ -2676,13 +2673,10 @@ focus_tree[id = german_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_the_end_to_fascist_europe()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_the_end_to_fascist_europe()
     completion_reward:
       every_other_country:
         if[2]:
@@ -3248,13 +3242,10 @@ focus_tree[id = german_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_end_european_communism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_end_european_communism()
     completion_reward:
       every_other_country:
         if[2]:
@@ -4116,13 +4107,14 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($SPR)
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($SPR)
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($SPR)
+        SPR->has_government(communism)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      SPR->sandbox_war_tag_gate_GER_the_iberian_problem()
 
   focus[id = GER_reestablish_free_elections]:
     ai_will_do:
@@ -4169,13 +4161,44 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BUL) + $opinion_factor($HUN) + $opinion_factor($ROM) + $opinion_factor($YUG)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BUL)
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($YUG)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BUL)
+        $rivalry_vs_into($HUN)
+        $rivalry_vs_into($ROM)
+        $rivalry_vs_into($YUG)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BUL->is_friend_of_PREV()
+            BUL->has_government(communism)
+          and:
+            $HUN->is_friend_of_PREV()
+            HUN->has_government(communism)
+          and:
+            $ROM->is_friend_of_PREV()
+            ROM->has_government(communism)
+          and:
+            $YUG->is_friend_of_PREV()
+            YUG->has_government(communism)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BUL->sandbox_war_tag_gate_GER_the_iberian_problem()
+      HUN->sandbox_war_tag_gate_GER_the_iberian_problem()
+      ROM->sandbox_war_tag_gate_GER_the_iberian_problem()
+      YUG->sandbox_war_tag_gate_GER_the_iberian_problem()
 
   focus[id = GER_low_countries_membership]:
     ai_will_do:
@@ -4189,13 +4212,44 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($FRA) + $opinion_factor($HOL) + $opinion_factor($LUX)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($LUX)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BEL)
+        $rivalry_vs_into($FRA)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($LUX)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BEL->is_friend_of_PREV()
+            BEL->has_government(communism)
+          and:
+            $FRA->is_friend_of_PREV()
+            FRA->has_government(communism)
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->has_government(communism)
+          and:
+            $LUX->is_friend_of_PREV()
+            LUX->has_government(communism)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BEL->sandbox_war_tag_gate_GER_the_iberian_problem()
+      FRA->sandbox_war_tag_gate_GER_the_iberian_problem()
+      HOL->sandbox_war_tag_gate_GER_the_iberian_problem()
+      LUX->sandbox_war_tag_gate_GER_the_iberian_problem()
 
   focus[id = GER_scandinavian_membership]:
     ai_will_do:
@@ -6572,23 +6626,13 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($PREV)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SOV)
-        $force_assessment_target_into($PREV)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
+        $ai_antagonism_modifier($SOV)
       +modifier:
-        $ai_rivalry_modifier_max($SOV, $PREV)
+        $ai_rivalry_modifier($SOV)
       +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $SOV->is_friend_of_PREV()
-          $PREV->is_friend_of_PREV()
+        $ai_betrayal_modifier_vs($SOV)
     available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      SOV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = GER_revive_brest_litovsk]:
     ai_will_do:
@@ -6784,13 +6828,9 @@ focus_tree[id = german_focus]:
       +modifier:
         $crossroad_modifier(3)
       +modifier:
-        $ai_cooperation_modifier($ROOT)
-      +modifier:
-        factor(0)
-        $ROOT in rivals[]
+        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($USA)) / 3
+        factor(cooperation)
         is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($ROOT)
 
   focus[id = GER_legacy_of_gluckliche_zwanziger_jahre]:
     ai_will_do:
@@ -6856,13 +6896,10 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_inter_communist_fighting()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_inter_communist_fighting()
 
   focus[id = GER_anti_colonialism]:
     ai_will_do:
@@ -6885,13 +6922,44 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($FRA) + $opinion_factor($HOL) + $opinion_factor($LUX)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($LUX)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BEL)
+        $rivalry_vs_into($FRA)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($LUX)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BEL->is_friend_of_PREV()
+            BEL->has_government(communism)
+          and:
+            $FRA->is_friend_of_PREV()
+            FRA->has_government(communism)
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->has_government(communism)
+          and:
+            $LUX->is_friend_of_PREV()
+            LUX->has_government(communism)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BEL->sandbox_war_tag_gate_GER_the_iberian_problem()
+      FRA->sandbox_war_tag_gate_GER_the_iberian_problem()
+      HOL->sandbox_war_tag_gate_GER_the_iberian_problem()
+      LUX->sandbox_war_tag_gate_GER_the_iberian_problem()
 
   focus[id = GER_dem_anschluss_prep]:
     ai_will_do:
@@ -7029,14 +7097,6 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_cooperation_modifier($PREV)
-      +modifier:
-        factor(0)
-        $PREV in rivals[]
-        is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($PREV)
 
   focus[id = GER_cooperate_with_nordics]:
     ai_will_do:

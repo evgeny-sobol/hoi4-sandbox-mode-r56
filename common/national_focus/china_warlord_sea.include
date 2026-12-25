@@ -91,13 +91,10 @@ focus_tree[id = china_warlord_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_sea_a_new_expedition()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_sea_a_new_expedition()
 
   focus[id = CHI_sea_power_struggle]:
     ai_will_do:
@@ -183,14 +180,6 @@ focus_tree[id = china_warlord_sea_focus]:
         $crossroad_modifier(3)
       +modifier:
         $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($ROOT)
-      +modifier:
-        $ai_rivalry_modifier($ROOT)
-      +modifier:
-        $ai_betrayal_modifier_vs($ROOT)
-    available:
-      $ROOT->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CHI_sea_institute_cross_border_raids]:
     ai_will_do:
@@ -430,13 +419,36 @@ focus_tree[id = china_warlord_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($GSM) + $opinion_factor($KHM) + $opinion_factor($NXM) + $opinion_factor($XSM)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($XSM)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($GSM)
+        $rivalry_vs_into($KHM)
+        $rivalry_vs_into($NXM)
+        $rivalry_vs_into($XSM)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          $GSM->is_friend_of_PREV()
+          $KHM->is_friend_of_PREV()
+          $NXM->is_friend_of_PREV()
+          $XSM->is_friend_of_PREV()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GSM->can_PREV_get_wargoal_on_THIS()
+      KHM->can_PREV_get_wargoal_on_THIS()
+      NXM->can_PREV_get_wargoal_on_THIS()
+      XSM->can_PREV_get_wargoal_on_THIS()
 
   focus[id = XSM_a_united_ma_state]:
     ai_will_do:

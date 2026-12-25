@@ -1013,23 +1013,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($POR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($PREV)
-        $force_assessment_target_into($POR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($PREV, $POR)
-      +modifier:
         $ai_betrayal_modifier()
         or:
-          $PREV->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
+          41->controller->is_betrayal_target_of_ROOT()
+          POR->sandbox_war_betray_MEX_focus_return_to_the_peninsula()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
-      $POR->can_PREV_get_wargoal_on_THIS()
+      41->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+      POR->sandbox_war_tag_gate_MEX_focus_return_to_the_peninsula()
 
   focus[id = MEX_focus_the_defenders_of_catholicism]:
     ai_will_do:
@@ -1038,13 +1028,17 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MEX_focus_the_defenders_of_catholicism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      2->controller->sandbox_war_gate_non_ally()
+      797->controller->sandbox_war_gate_non_ally()
+      if sandbox_war_guard_MEX_focus_the_defenders_of_catholicism():
+        454->controller->sandbox_war_gate_non_ally()
+        949->controller->sandbox_war_gate_non_ally()
+        1016->controller->sandbox_war_gate_non_ally()
+        966->controller->sandbox_war_gate_non_ally()
+        1017->controller->sandbox_war_gate_non_ally()
 
   focus[id = MEX_pan_latinism_not_pan_americanism]:
     ai_will_do:

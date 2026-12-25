@@ -117,13 +117,13 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_march_into_sik()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      759->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      760->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if sandbox_war_guard_PRC_march_into_sik():
+        SIK->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PRC_liberate_tibet]:
     +ai_will_do:
@@ -132,13 +132,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        757->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      757->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = PRC_army_reform]:
     +ai_will_do:
@@ -471,13 +468,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_aid_the_workers()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_aid_the_workers()
 
   focus[id = PRC_mongolia_issue]:
     +ai_will_do:
@@ -491,13 +485,29 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($KOR) + $opinion_factor($NKR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($KOR)
+        $force_assessment_target_into($NKR)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier_max($KOR, $NKR)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $KOR->is_friend_of_PREV()
+            KOR:
+              not is_subject_of(ROOT)
+          and:
+            $NKR->is_friend_of_PREV()
+            NKR:
+              not is_subject_of(ROOT)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      KOR->sandbox_war_tag_gate_PRC_coerce_korea()
+      NKR->sandbox_war_tag_gate_PRC_coerce_korea()
 
   focus[id = PRC_institution_reorganization]:
     +ai_will_do:
@@ -656,13 +666,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        378->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      378->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = PRC_government_reshuffle]:
     +ai_will_do:
@@ -681,13 +688,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_retake_dongbei()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_retake_dongbei()
 
   focus[id = PRC_provisional_science_department]:
     +ai_will_do:
@@ -849,13 +853,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_claim_the_central_plain()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_claim_the_central_plain()
 
   focus[id = PRC_secure_the_far_east]:
     +ai_will_do:
@@ -866,13 +867,10 @@ focus_tree[id = china_communist_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_secure_the_far_east()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_secure_the_far_east()
 
   focus[id = PRC_joint_warfare]:
     +ai_will_do:

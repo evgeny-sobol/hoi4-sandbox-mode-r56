@@ -194,10 +194,9 @@ focus_tree[id = scotland_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($NIR) + $opinion_factor($PREV) + $opinion_factor($IRE) + $opinion_factor($WLS)) / 4
+        antagonism = 1 - ($opinion_factor($NIR) + $opinion_factor($IRE) + $opinion_factor($WLS)) / 3
         $force_assessment_init()
         $force_assessment_target_into($NIR)
-        $force_assessment_target_into($PREV)
         $force_assessment_target_into($IRE)
         $force_assessment_target_into($WLS)
         $force_assessment_scale(antagonism)
@@ -206,7 +205,6 @@ focus_tree[id = scotland_focus]:
       +modifier:
         rivalry_vs = 0
         $rivalry_vs_into($NIR)
-        $rivalry_vs_into($PREV)
         $rivalry_vs_into($IRE)
         $rivalry_vs_into($WLS)
         f = 1 + rivalry_vs / 50
@@ -214,11 +212,7 @@ focus_tree[id = scotland_focus]:
         is_sandbox_mode_on()
       +modifier:
         $ai_betrayal_modifier()
-        or:
-          $NIR->is_friend_of_PREV()
-          $PREV->is_friend_of_PREV()
-          $IRE->is_friend_of_PREV()
-          $WLS->is_friend_of_PREV()
+        sandbox_war_friend_SCO_celtic_liberation()
 
   focus[id = SCO_push_for_brittany]:
     ai_will_do:
@@ -227,23 +221,12 @@ focus_tree[id = scotland_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($BRI) + $opinion_factor($PREV)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($BRI)
-        $force_assessment_target_into($PREV)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($BRI, $PREV)
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $BRI->is_friend_of_PREV()
-          $PREV->is_friend_of_PREV()
+        sandbox_war_friend_SCO_push_for_brittany()
     available:
-      $BRI->can_PREV_get_wargoal_on_THIS()
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BRI->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_SCO_push_for_brittany():
+        14->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = SCO_revolutionary_guards]:
     ai_will_do:

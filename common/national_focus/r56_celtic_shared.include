@@ -363,13 +363,10 @@ shared_focus[id = CEL_go_for_galicia]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      171->owner->is_betrayal_target_of_ROOT()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    171->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
 shared_focus[id = CEL_integrate_areas]:
   ai_will_do:

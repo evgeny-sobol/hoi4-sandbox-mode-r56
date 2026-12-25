@@ -197,14 +197,6 @@ joint_focus[id = CONGO_colonial_ambitions]:
       $ai_sandbox_modifier()
     modifier:
       $ai_war_support_modifier()
-    modifier:
-      $ai_antagonism_modifier($PREV)
-    modifier:
-      $ai_rivalry_modifier($PREV)
-    modifier:
-      $ai_betrayal_modifier_vs($PREV)
-  available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
 
 joint_focus[id = CONGO_congo_army]:
   +ai_will_do:

@@ -180,13 +180,10 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_retake_dongbei()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_retake_dongbei()
     +completion_reward:
       $sandbox_log_sc_focus(KMT_retake_manchuria)
 
@@ -620,13 +617,13 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          330->owner->is_betrayal_target_of_ROOT()
+          329->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      330->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      329->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = KMT_counter_western_imperialism]:
     ai_will_do:
@@ -853,13 +850,104 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($NXM) + $opinion_factor($PRC) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 14
+        $force_assessment_init()
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($HBC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($YUN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($GDC)
+        $rivalry_vs_into($GSM)
+        $rivalry_vs_into($GXC)
+        $rivalry_vs_into($HBC)
+        $rivalry_vs_into($KHM)
+        $rivalry_vs_into($NXM)
+        $rivalry_vs_into($PRC)
+        $rivalry_vs_into($SHX)
+        $rivalry_vs_into($SIC)
+        $rivalry_vs_into($SIK)
+        $rivalry_vs_into($SND)
+        $rivalry_vs_into($XIC)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($YUN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $GDC->is_friend_of_PREV()
+            GDC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $GSM->is_friend_of_PREV()
+            GSM->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $GXC->is_friend_of_PREV()
+            GXC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $HBC->is_friend_of_PREV()
+            HBC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $KHM->is_friend_of_PREV()
+            KHM->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $NXM->is_friend_of_PREV()
+            NXM->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $PRC->is_friend_of_PREV()
+            PRC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $SHX->is_friend_of_PREV()
+            SHX->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $SIC->is_friend_of_PREV()
+            SIC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $SIK->is_friend_of_PREV()
+            SIK->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $SND->is_friend_of_PREV()
+            SND->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $XIC->is_friend_of_PREV()
+            XIC->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $XSM->is_friend_of_PREV()
+            XSM->sandbox_war_filter_KMT_the_true_enemies_of_china()
+          and:
+            $YUN->is_friend_of_PREV()
+            YUN->sandbox_war_filter_KMT_the_true_enemies_of_china()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GDC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      GSM->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      GXC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      HBC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      KHM->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      NXM->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      PRC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      SHX->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      SIC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      SIK->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      SND->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      XIC->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      XSM->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
+      YUN->sandbox_war_tag_gate_KMT_the_true_enemies_of_china()
 
   focus[id = KMT_purge_suriviving_communists]:
     ai_will_do:
@@ -1465,13 +1553,10 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_KMT_break_the_second_island_chain()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_KMT_break_the_second_island_chain()
 
   focus[id = KMT_enforce_the_nine_dash_line]:
     ai_will_do:
@@ -1480,13 +1565,10 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_KMT_enforce_the_nine_dash_line()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_KMT_enforce_the_nine_dash_line()
 
   focus[id = KMT_reorganize_the_ROCAF]:
     ai_will_do:

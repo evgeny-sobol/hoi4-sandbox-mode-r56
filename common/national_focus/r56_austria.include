@@ -593,13 +593,10 @@ focus_tree[id = austrian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AUS_stop_the_spread()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_AUS_stop_the_spread()
 
   focus[id = AUS_realize_unity]:
     +ai_will_do:

@@ -950,14 +950,6 @@ focus_tree[id = sweden_focus]:
         is_sandbox_mode_on()
       modifier:
         $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($ROOT)
-      modifier:
-        $ai_rivalry_modifier($ROOT)
-      modifier:
-        $ai_betrayal_modifier_vs($ROOT)
-    available:
-      $ROOT->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SWE_mythologize_swedish_history]:
     +ai_will_do:
@@ -1173,13 +1165,10 @@ focus_tree[id = sweden_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SWE_preemptive_strike()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SWE_preemptive_strike()
 
   focus[id = SWE_research_slot_2]:
     ai_will_do:

@@ -295,13 +295,27 @@ focus_tree[id = colombian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($PAN) + $opinion_factor($ECU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAN)
+        $force_assessment_target_into($ECU)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier_max($PAN, $ECU)
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN->sandbox_war_filter_COL_gran_colombia()
+          and:
+            $ECU->is_friend_of_PREV()
+            ECU->sandbox_war_filter_COL_gran_colombia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      PAN->sandbox_war_tag_gate_COL_gran_colombia()
+      ECU->sandbox_war_tag_gate_COL_gran_colombia()
     +completion_reward:
       $sandbox_log_sc_focus(COL_gran_colombia)
 

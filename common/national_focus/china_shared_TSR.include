@@ -159,13 +159,122 @@ shared_focus[id = CHI_sea_one_china_policy]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
+      antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($NXM) + $opinion_factor($PRC) + $opinion_factor($RNG) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 17
+      $force_assessment_init()
+      $force_assessment_target_into($CHI)
+      $force_assessment_target_into($GDC)
+      $force_assessment_target_into($GSM)
+      $force_assessment_target_into($GXC)
+      $force_assessment_target_into($HBC)
+      $force_assessment_target_into($KHM)
+      $force_assessment_target_into($KUM)
+      $force_assessment_target_into($NXM)
+      $force_assessment_target_into($PRC)
+      $force_assessment_target_into($RNG)
+      $force_assessment_target_into($SHX)
+      $force_assessment_target_into($SIC)
+      $force_assessment_target_into($SIK)
+      $force_assessment_target_into($SND)
+      $force_assessment_target_into($XIC)
+      $force_assessment_target_into($XSM)
+      $force_assessment_target_into($YUN)
+      $force_assessment_scale(antagonism)
+      factor(antagonism)
+      is_sandbox_mode_on()
     +modifier:
-      $ai_rivalry_modifier($PREV)
+      rivalry_vs = 0
+      $rivalry_vs_into($CHI)
+      $rivalry_vs_into($GDC)
+      $rivalry_vs_into($GSM)
+      $rivalry_vs_into($GXC)
+      $rivalry_vs_into($HBC)
+      $rivalry_vs_into($KHM)
+      $rivalry_vs_into($KUM)
+      $rivalry_vs_into($NXM)
+      $rivalry_vs_into($PRC)
+      $rivalry_vs_into($RNG)
+      $rivalry_vs_into($SHX)
+      $rivalry_vs_into($SIC)
+      $rivalry_vs_into($SIK)
+      $rivalry_vs_into($SND)
+      $rivalry_vs_into($XIC)
+      $rivalry_vs_into($XSM)
+      $rivalry_vs_into($YUN)
+      f = 1 + rivalry_vs / 50
+      factor(f)
+      is_sandbox_mode_on()
     +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      or:
+        and:
+          $CHI->is_friend_of_PREV()
+          CHI->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $GDC->is_friend_of_PREV()
+          GDC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $GSM->is_friend_of_PREV()
+          GSM->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $GXC->is_friend_of_PREV()
+          GXC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $HBC->is_friend_of_PREV()
+          HBC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $KHM->is_friend_of_PREV()
+          KHM->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $KUM->is_friend_of_PREV()
+          KUM->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $NXM->is_friend_of_PREV()
+          NXM->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $PRC->is_friend_of_PREV()
+          PRC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $RNG->is_friend_of_PREV()
+          RNG->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $SHX->is_friend_of_PREV()
+          SHX->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $SIC->is_friend_of_PREV()
+          SIC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $SIK->is_friend_of_PREV()
+          SIK->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $SND->is_friend_of_PREV()
+          SND->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $XIC->is_friend_of_PREV()
+          XIC->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $XSM->is_friend_of_PREV()
+          XSM->sandbox_war_filter_CHI_one_china_policy()
+        and:
+          $YUN->is_friend_of_PREV()
+          YUN->sandbox_war_filter_CHI_one_china_policy()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    CHI->sandbox_war_tag_gate_CHI_one_china_policy()
+    GDC->sandbox_war_tag_gate_CHI_one_china_policy()
+    GSM->sandbox_war_tag_gate_CHI_one_china_policy()
+    GXC->sandbox_war_tag_gate_CHI_one_china_policy()
+    HBC->sandbox_war_tag_gate_CHI_one_china_policy()
+    KHM->sandbox_war_tag_gate_CHI_one_china_policy()
+    KUM->sandbox_war_tag_gate_CHI_one_china_policy()
+    NXM->sandbox_war_tag_gate_CHI_one_china_policy()
+    PRC->sandbox_war_tag_gate_CHI_one_china_policy()
+    RNG->sandbox_war_tag_gate_CHI_one_china_policy()
+    SHX->sandbox_war_tag_gate_CHI_one_china_policy()
+    SIC->sandbox_war_tag_gate_CHI_one_china_policy()
+    SIK->sandbox_war_tag_gate_CHI_one_china_policy()
+    SND->sandbox_war_tag_gate_CHI_one_china_policy()
+    XIC->sandbox_war_tag_gate_CHI_one_china_policy()
+    XSM->sandbox_war_tag_gate_CHI_one_china_policy()
+    YUN->sandbox_war_tag_gate_CHI_one_china_policy()
 
 shared_focus[id = CHI_ncns_request_handover_of_coastal_cities]:
   ai_will_do:
@@ -225,13 +334,10 @@ shared_focus[id = CHI_sea_annex_tuva]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      329->owner->is_betrayal_target_of_ROOT()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    329->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_sea_anti_imperialism]:
   ai_will_do:
@@ -274,13 +380,12 @@ shared_focus[id = CHI_sea_commit_to_korean_independence]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      sandbox_war_friend_CHI_commit_to_korean_independence()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    if sandbox_war_guard_CHI_commit_to_korean_independence():
+      527->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+      525->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_sea_indian_cooperation]:
   ai_will_do:
@@ -338,13 +443,13 @@ shared_focus[id = CHI_sea_secure_the_peninsula]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      or:
+        527->controller->is_betrayal_target_of_ROOT()
+        525->controller->is_betrayal_target_of_ROOT()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    527->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+    525->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_sea_push_into_manchuria]:
   ai_will_do:
@@ -353,13 +458,19 @@ shared_focus[id = CHI_sea_push_into_manchuria]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      or:
+        561->controller->is_betrayal_target_of_ROOT()
+        560->controller->is_betrayal_target_of_ROOT()
+        657->controller->is_betrayal_target_of_ROOT()
+        409->controller->is_betrayal_target_of_ROOT()
+        408->controller->is_betrayal_target_of_ROOT()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    561->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+    560->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+    657->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+    409->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+    408->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_sea_dominate_siam]:
   ai_will_do:

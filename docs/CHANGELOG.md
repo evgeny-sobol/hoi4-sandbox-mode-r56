@@ -4,7 +4,8 @@ v0.7.1:
 * fix: the Communist America scenario now waits until communist support in the USA is above 30% before it moves on, and gives way to another scenario if that does not happen within 30 months
 * feat: the Communist America scenario now puts an AI USA on the communist path with the advisor Earl Browder, so that communist support can grow; it is not chosen when the game rules set the USA to a fascist or democratic path (unless you pick the scenario yourself) or when Browder can no longer take office
 * fix: a war focus aimed at the owners of certain lands no longer stays closed because you already hold some of those lands yourself, as happened to Britain with the British Isles, to Hungary with its Balkan ambitions, to Chile with Patagonia and to the Congo
-* fix: many other war focuses in The Road to 56 that stayed closed unless your leader was Treacherous can be taken again, among them focuses of the Baltic states and the Chinese warlords
+* fix: many other war focuses in The Road to 56 that stayed closed unless your leader was Treacherous can be taken again, among them focuses of the Baltic states and the Chinese warlords; such a focus now looks at the countries it really attacks and is closed only while one of them is a friend that your Honor does not allow you to attack
+* fix: the AI now decides on these war focuses by the countries they really attack instead of judging its own country
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge

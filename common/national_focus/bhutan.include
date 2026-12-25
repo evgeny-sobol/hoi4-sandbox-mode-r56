@@ -419,13 +419,15 @@ focus_tree[id = bhutan_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          323->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
+          1091->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
+          1013->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      323->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
+      1091->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
+      1013->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
 
   focus[id = BHU_attack_the_plateau]:
     ai_will_do:
@@ -434,13 +436,10 @@ focus_tree[id = bhutan_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        757->controller->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      757->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = BHU_swallow_the_white_sun]:
     ai_will_do:

@@ -343,13 +343,17 @@ focus_tree[id = sudan_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          841->owner->sandbox_war_betray_outsider()
+          840->owner->sandbox_war_betray_outsider()
+          839->owner->sandbox_war_betray_outsider()
+          838->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      841->owner->sandbox_war_gate_outsider()
+      840->owner->sandbox_war_gate_outsider()
+      839->owner->sandbox_war_gate_outsider()
+      838->owner->sandbox_war_gate_outsider()
 
   focus[id = SUD_strike_against_the_opressors]:
     ai_will_do:

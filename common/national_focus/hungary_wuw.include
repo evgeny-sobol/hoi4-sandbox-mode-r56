@@ -1457,13 +1457,10 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_wuw_HUN_bringing_down_the_giants()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_wuw_HUN_bringing_down_the_giants()
 
   focus[id = wuw_HUN_restore_the_hungarian_red_army]:
     ai_will_do:

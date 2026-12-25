@@ -98,13 +98,21 @@ focus_tree[id = r56_indian_revolt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          267->owner->sandbox_war_betray_outsider()
+          415->owner->sandbox_war_betray_outsider()
+          1008->owner->sandbox_war_betray_outsider()
+          1009->owner->sandbox_war_betray_outsider()
+          1010->owner->sandbox_war_betray_outsider()
+          1011->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      267->owner->sandbox_war_gate_outsider()
+      415->owner->sandbox_war_gate_outsider()
+      1008->owner->sandbox_war_gate_outsider()
+      1009->owner->sandbox_war_gate_outsider()
+      1010->owner->sandbox_war_gate_outsider()
+      1011->owner->sandbox_war_gate_outsider()
 
   focus[id = r56_RAJ_the_mountain_frontier]:
     ai_will_do:
@@ -113,13 +121,15 @@ focus_tree[id = r56_indian_revolt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          323->owner->is_betrayal_target_of_ROOT()
+          1091->owner->is_betrayal_target_of_ROOT()
+          324->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      323->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1091->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      324->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = r56_RAJ_reclaim_treaty_ports]:
     ai_will_do:
@@ -128,13 +138,13 @@ focus_tree[id = r56_indian_revolt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          321->owner->is_betrayal_target_of_ROOT()
+          320->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      321->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      320->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = r56_RAJ_bring_back_burma]:
     ai_will_do:
@@ -143,13 +153,19 @@ focus_tree[id = r56_indian_revolt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          288->owner->sandbox_war_betray_outsider()
+          640->owner->sandbox_war_betray_outsider()
+          1018->owner->sandbox_war_betray_outsider()
+          1019->owner->sandbox_war_betray_outsider()
+          1020->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      288->owner->sandbox_war_gate_outsider()
+      640->owner->sandbox_war_gate_outsider()
+      1018->owner->sandbox_war_gate_outsider()
+      1019->owner->sandbox_war_gate_outsider()
+      1020->owner->sandbox_war_gate_outsider()
 
   focus[id = r56_RAJ_unify_dravidian_lands]:
     ai_will_do:
@@ -158,13 +174,13 @@ focus_tree[id = r56_indian_revolt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          422->owner->is_betrayal_target_of_ROOT()
+          281->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      422->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      281->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = r56_RAJ_aviation_effort]:
     +ai_will_do:

@@ -446,13 +446,33 @@ focus_tree[id = cuban_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          686->owner->sandbox_war_betray_non_ally()
+          972->owner->sandbox_war_betray_non_ally()
+          1081->owner->sandbox_war_betray_non_ally()
+          1079->owner->sandbox_war_betray_non_ally()
+          308->owner->sandbox_war_betray_non_ally()
+          694->owner->sandbox_war_betray_non_ally()
+          1082->owner->sandbox_war_betray_non_ally()
+          1080->owner->sandbox_war_betray_non_ally()
+          1083->owner->sandbox_war_betray_non_ally()
+          1084->owner->sandbox_war_betray_non_ally()
+          1085->owner->sandbox_war_betray_non_ally()
+          692->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      686->owner->sandbox_war_gate_non_ally()
+      972->owner->sandbox_war_gate_non_ally()
+      1081->owner->sandbox_war_gate_non_ally()
+      1079->owner->sandbox_war_gate_non_ally()
+      308->owner->sandbox_war_gate_non_ally()
+      694->owner->sandbox_war_gate_non_ally()
+      1082->owner->sandbox_war_gate_non_ally()
+      1080->owner->sandbox_war_gate_non_ally()
+      1083->owner->sandbox_war_gate_non_ally()
+      1084->owner->sandbox_war_gate_non_ally()
+      1085->owner->sandbox_war_gate_non_ally()
+      692->owner->sandbox_war_gate_non_ally()
 
   focus[id = CUB_demand_jamaica_and_the_bahamas]:
     ai_will_do:
@@ -461,13 +481,15 @@ focus_tree[id = cuban_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          689->owner->sandbox_war_betray_outsider()
+          690->owner->sandbox_war_betray_outsider()
+          693->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      689->owner->sandbox_war_gate_outsider()
+      690->owner->sandbox_war_gate_outsider()
+      693->owner->sandbox_war_gate_outsider()
 
   focus[id = CUB_lay_claim_to_curacao_and_trinidad]:
     ai_will_do:
@@ -476,13 +498,13 @@ focus_tree[id = cuban_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          695->owner->is_betrayal_target_of_ROOT()
+          691->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      695->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      691->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = CUB_island_fortification_project]:
     ai_will_do:

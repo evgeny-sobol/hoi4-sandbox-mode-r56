@@ -196,13 +196,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_restore_sicilyan_emirate()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_restore_sicilyan_emirate()
 
   focus[id = PAL_the_legacy_of_mughals]:
     ai_will_do:
@@ -211,13 +208,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_the_legacy_of_mughals()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_the_legacy_of_mughals()
 
   focus[id = PAL_panislamism]:
     ai_will_do:
@@ -246,23 +240,98 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($TUR)) / 2
+        antagonism = 1 - ($opinion_factor($AFG) + $opinion_factor($BHR) + $opinion_factor($IRQ) + $opinion_factor($KUR) + $opinion_factor($LEB) + $opinion_factor($OMA) + $opinion_factor($PER) + $opinion_factor($QAT) + $opinion_factor($SAU) + $opinion_factor($SYR) + $opinion_factor($TUR) + $opinion_factor($UAE) + $opinion_factor($YEM)) / 13
         $force_assessment_init()
-        $force_assessment_target_into($PREV)
+        $force_assessment_target_into($AFG)
+        $force_assessment_target_into($BHR)
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($KUR)
+        $force_assessment_target_into($LEB)
+        $force_assessment_target_into($OMA)
+        $force_assessment_target_into($PER)
+        $force_assessment_target_into($QAT)
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($SYR)
         $force_assessment_target_into($TUR)
+        $force_assessment_target_into($UAE)
+        $force_assessment_target_into($YEM)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($PREV, $TUR)
+        rivalry_vs = 0
+        $rivalry_vs_into($AFG)
+        $rivalry_vs_into($BHR)
+        $rivalry_vs_into($IRQ)
+        $rivalry_vs_into($KUR)
+        $rivalry_vs_into($LEB)
+        $rivalry_vs_into($OMA)
+        $rivalry_vs_into($PER)
+        $rivalry_vs_into($QAT)
+        $rivalry_vs_into($SAU)
+        $rivalry_vs_into($SYR)
+        $rivalry_vs_into($TUR)
+        $rivalry_vs_into($UAE)
+        $rivalry_vs_into($YEM)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $PREV->is_friend_of_PREV()
-          $TUR->is_friend_of_PREV()
+          and:
+            $AFG->is_friend_of_PREV()
+            AFG->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $BHR->is_friend_of_PREV()
+            BHR->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $IRQ->is_friend_of_PREV()
+            IRQ->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $KUR->is_friend_of_PREV()
+            KUR->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $LEB->is_friend_of_PREV()
+            LEB->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $OMA->is_friend_of_PREV()
+            OMA->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $PER->is_friend_of_PREV()
+            PER->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $QAT->is_friend_of_PREV()
+            QAT->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $SAU->is_friend_of_PREV()
+            SAU->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $SYR->is_friend_of_PREV()
+            SYR->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $TUR->is_friend_of_PREV()
+            TUR->sandbox_war_filter_PAL_end_the_murtadeen_reign_2()
+          and:
+            $UAE->is_friend_of_PREV()
+            UAE->sandbox_war_filter_PAL_end_the_murtadeen_reign()
+          and:
+            $YEM->is_friend_of_PREV()
+            YEM->sandbox_war_filter_PAL_end_the_murtadeen_reign()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
-      $TUR->can_PREV_get_wargoal_on_THIS()
+      AFG->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      BHR->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      IRQ->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      KUR->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      LEB->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      OMA->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      PER->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      QAT->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      SAU->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      SYR->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      TUR->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign_2()
+      UAE->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
+      YEM->sandbox_war_tag_gate_PAL_end_the_murtadeen_reign()
 
   focus[id = PAL_formalize_al_khilafa]:
     ai_will_do:
@@ -286,13 +355,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_restoring_al_andalus()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_restoring_al_andalus()
 
   focus[id = PAL_regulate_border_raids]:
     ai_will_do:
@@ -518,28 +584,18 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($JOR) + $opinion_factor($PREV)) / 3
+        antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($JOR)) / 2
         $force_assessment_init()
         $force_assessment_target_into($IRQ)
         $force_assessment_target_into($JOR)
-        $force_assessment_target_into($PREV)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($IRQ)
-        $rivalry_vs_into($JOR)
-        $rivalry_vs_into($PREV)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
+        $ai_rivalry_modifier_max($IRQ, $JOR)
       +modifier:
         $ai_betrayal_modifier()
-        or:
-          $IRQ->is_friend_of_PREV()
-          $JOR->is_friend_of_PREV()
-          $PREV->is_friend_of_PREV()
+        sandbox_war_friend_PAL_bring_back_into_fold()
 
   focus[id = PAL_pride_of_family]:
     ai_will_do:
@@ -660,13 +716,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        856->owner->sandbox_war_betray_outsider()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      856->owner->sandbox_war_gate_outsider()
 
   focus[id = PAL_pursue_irredentism]:
     ai_will_do:
@@ -877,13 +930,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_across_the_bank()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_across_the_bank()
 
   focus[id = PAL_throughout_the_tigris]:
     ai_will_do:
@@ -892,13 +942,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_throughout_the_tigris()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_throughout_the_tigris()
 
   focus[id = PAL_the_token_of_arabistan]:
     ai_will_do:
@@ -907,13 +954,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        413->owner->sandbox_war_betray_outsider()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      413->owner->sandbox_war_gate_outsider()
 
   focus[id = PAL_down_the_sands_of_arabia]:
     ai_will_do:
@@ -922,13 +966,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_down_the_sands_of_arabia()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_down_the_sands_of_arabia()
 
   focus[id = PAL_to_the_resources_of_halab]:
     ai_will_do:
@@ -937,13 +978,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_to_the_resources_of_halab()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_to_the_resources_of_halab()
 
   focus[id = PAL_from_the_nile]:
     ai_will_do:
@@ -952,13 +990,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_from_the_nile()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_from_the_nile()
 
   focus[id = PAL_with_the_desert]:
     ai_will_do:
@@ -967,13 +1002,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_with_the_desert()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_with_the_desert()
 
   focus[id = PAL_into_the_atlantic]:
     ai_will_do:
@@ -982,13 +1014,10 @@ focus_tree[id = palestine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PAL_into_the_atlantic()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_into_the_atlantic()
 
   focus[id = PAL_revolution_realized]:
     ai_will_do:
@@ -1185,13 +1214,80 @@ focus_tree[id = palestine_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($EGY) + $opinion_factor($IRQ) + $opinion_factor($JOR) + $opinion_factor($LEB) + $opinion_factor($OMA) + $opinion_factor($PER) + $opinion_factor($SAU) + $opinion_factor($SYR) + $opinion_factor($TUR) + $opinion_factor($YEM)) / 10
+        $force_assessment_init()
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($JOR)
+        $force_assessment_target_into($LEB)
+        $force_assessment_target_into($OMA)
+        $force_assessment_target_into($PER)
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($SYR)
+        $force_assessment_target_into($TUR)
+        $force_assessment_target_into($YEM)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($EGY)
+        $rivalry_vs_into($IRQ)
+        $rivalry_vs_into($JOR)
+        $rivalry_vs_into($LEB)
+        $rivalry_vs_into($OMA)
+        $rivalry_vs_into($PER)
+        $rivalry_vs_into($SAU)
+        $rivalry_vs_into($SYR)
+        $rivalry_vs_into($TUR)
+        $rivalry_vs_into($YEM)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $EGY->is_friend_of_PREV()
+            EGY->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $IRQ->is_friend_of_PREV()
+            IRQ->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $JOR->is_friend_of_PREV()
+            JOR->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $LEB->is_friend_of_PREV()
+            LEB->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $OMA->is_friend_of_PREV()
+            OMA->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $PER->is_friend_of_PREV()
+            PER->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $SAU->is_friend_of_PREV()
+            SAU->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $SYR->is_friend_of_PREV()
+            SYR->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $TUR->is_friend_of_PREV()
+            TUR->sandbox_war_filter_PAL_middle_eastern_liberty()
+          and:
+            $YEM->is_friend_of_PREV()
+            YEM->sandbox_war_filter_PAL_middle_eastern_liberty()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      EGY->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      IRQ->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      JOR->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      LEB->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      OMA->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      PER->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      SAU->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      SYR->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      TUR->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
+      YEM->sandbox_war_tag_gate_PAL_middle_eastern_liberty()
 
   focus[id = PAL_reform_the_tax_system]:
     ai_will_do:
@@ -1314,13 +1410,10 @@ focus_tree[id = palestine_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        413->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      413->owner->sandbox_war_gate_outsider()
 
   focus[id = PAL_cooperation_with_the_nasserists]:
     ai_will_do:
@@ -1383,13 +1476,27 @@ focus_tree[id = palestine_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          294->owner->sandbox_war_betray_outsider()
+          1102->owner->sandbox_war_betray_outsider()
+          1103->owner->sandbox_war_betray_outsider()
+          659->owner->sandbox_war_betray_outsider()
+          293->owner->sandbox_war_betray_outsider()
+          658->owner->sandbox_war_betray_outsider()
+          979->owner->sandbox_war_betray_outsider()
+          765->owner->sandbox_war_betray_outsider()
+          656->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      294->owner->sandbox_war_gate_outsider()
+      1102->owner->sandbox_war_gate_outsider()
+      1103->owner->sandbox_war_gate_outsider()
+      659->owner->sandbox_war_gate_outsider()
+      293->owner->sandbox_war_gate_outsider()
+      658->owner->sandbox_war_gate_outsider()
+      979->owner->sandbox_war_gate_outsider()
+      765->owner->sandbox_war_gate_outsider()
+      656->owner->sandbox_war_gate_outsider()
 
   focus[id = PAL_naval_preperations]:
     ai_will_do:

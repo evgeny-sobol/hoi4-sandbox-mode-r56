@@ -20,13 +20,80 @@ focus_tree[id = germany_shared_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($ALS) + $opinion_factor($BAD) + $opinion_factor($BAY) + $opinion_factor($HAN) + $opinion_factor($HES) + $opinion_factor($MEK) + $opinion_factor($PRE) + $opinion_factor($SAX) + $opinion_factor($SHL) + $opinion_factor($WUR)) / 10
+        $force_assessment_init()
+        $force_assessment_target_into($ALS)
+        $force_assessment_target_into($BAD)
+        $force_assessment_target_into($BAY)
+        $force_assessment_target_into($HAN)
+        $force_assessment_target_into($HES)
+        $force_assessment_target_into($MEK)
+        $force_assessment_target_into($PRE)
+        $force_assessment_target_into($SAX)
+        $force_assessment_target_into($SHL)
+        $force_assessment_target_into($WUR)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($ALS)
+        $rivalry_vs_into($BAD)
+        $rivalry_vs_into($BAY)
+        $rivalry_vs_into($HAN)
+        $rivalry_vs_into($HES)
+        $rivalry_vs_into($MEK)
+        $rivalry_vs_into($PRE)
+        $rivalry_vs_into($SAX)
+        $rivalry_vs_into($SHL)
+        $rivalry_vs_into($WUR)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $ALS->is_friend_of_PREV()
+            ALS->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $BAD->is_friend_of_PREV()
+            BAD->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $BAY->is_friend_of_PREV()
+            BAY->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $HAN->is_friend_of_PREV()
+            HAN->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $HES->is_friend_of_PREV()
+            HES->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $MEK->is_friend_of_PREV()
+            MEK->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $PRE->is_friend_of_PREV()
+            PRE->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $SAX->is_friend_of_PREV()
+            SAX->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $SHL->is_friend_of_PREV()
+            SHL->sandbox_war_filter_GERK_move_towards_german_reunification()
+          and:
+            $WUR->is_friend_of_PREV()
+            WUR->sandbox_war_filter_GERK_move_towards_german_reunification()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      ALS->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      BAD->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      BAY->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      HAN->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      HES->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      MEK->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      PRE->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      SAX->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      SHL->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
+      WUR->sandbox_war_tag_gate_GERK_move_towards_german_reunification()
 
   focus[id = GERK_revitalize_old_traditions]:
     ai_will_do:

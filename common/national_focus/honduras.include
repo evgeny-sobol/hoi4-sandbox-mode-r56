@@ -599,23 +599,13 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($MEX)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($PREV)
-        $force_assessment_target_into($MEX)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
+        $ai_antagonism_modifier($MEX)
       +modifier:
-        $ai_rivalry_modifier_max($PREV, $MEX)
+        $ai_rivalry_modifier($MEX)
       +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $PREV->is_friend_of_PREV()
-          $MEX->is_friend_of_PREV()
+        $ai_betrayal_modifier_vs($MEX)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
-      $MEX->can_PREV_get_wargoal_on_THIS()
+      MEX->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HON_caribfed]:
     ai_will_do:
@@ -759,23 +749,13 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PREV) + $opinion_factor($BRA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($PREV)
-        $force_assessment_target_into($BRA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
+        $ai_antagonism_modifier($BRA)
       +modifier:
-        $ai_rivalry_modifier_max($PREV, $BRA)
+        $ai_rivalry_modifier($BRA)
       +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $PREV->is_friend_of_PREV()
-          $BRA->is_friend_of_PREV()
+        $ai_betrayal_modifier_vs($BRA)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
-      $BRA->can_PREV_get_wargoal_on_THIS()
+      BRA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HON_soviet_guns]:
     ai_will_do:

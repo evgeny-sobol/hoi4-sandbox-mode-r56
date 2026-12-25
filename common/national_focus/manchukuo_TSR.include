@@ -369,13 +369,88 @@ focus_tree[id = manchukuo_focus_tsr]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($NXM) + $opinion_factor($PRC) + $opinion_factor($RNG) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 17
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($HBC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($RNG)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($YUN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($CHI)
+        $rivalry_vs_into($GDC)
+        $rivalry_vs_into($GSM)
+        $rivalry_vs_into($GXC)
+        $rivalry_vs_into($HBC)
+        $rivalry_vs_into($KHM)
+        $rivalry_vs_into($KUM)
+        $rivalry_vs_into($NXM)
+        $rivalry_vs_into($PRC)
+        $rivalry_vs_into($RNG)
+        $rivalry_vs_into($SHX)
+        $rivalry_vs_into($SIC)
+        $rivalry_vs_into($SIK)
+        $rivalry_vs_into($SND)
+        $rivalry_vs_into($XIC)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($YUN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          $CHI->is_friend_of_PREV()
+          $GDC->is_friend_of_PREV()
+          $GSM->is_friend_of_PREV()
+          $GXC->is_friend_of_PREV()
+          $HBC->is_friend_of_PREV()
+          $KHM->is_friend_of_PREV()
+          $KUM->is_friend_of_PREV()
+          $NXM->is_friend_of_PREV()
+          $PRC->is_friend_of_PREV()
+          $RNG->is_friend_of_PREV()
+          $SHX->is_friend_of_PREV()
+          $SIC->is_friend_of_PREV()
+          $SIK->is_friend_of_PREV()
+          $SND->is_friend_of_PREV()
+          $XIC->is_friend_of_PREV()
+          $XSM->is_friend_of_PREV()
+          $YUN->is_friend_of_PREV()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      CHI->can_PREV_get_wargoal_on_THIS()
+      GDC->can_PREV_get_wargoal_on_THIS()
+      GSM->can_PREV_get_wargoal_on_THIS()
+      GXC->can_PREV_get_wargoal_on_THIS()
+      HBC->can_PREV_get_wargoal_on_THIS()
+      KHM->can_PREV_get_wargoal_on_THIS()
+      KUM->can_PREV_get_wargoal_on_THIS()
+      NXM->can_PREV_get_wargoal_on_THIS()
+      PRC->can_PREV_get_wargoal_on_THIS()
+      RNG->can_PREV_get_wargoal_on_THIS()
+      SHX->can_PREV_get_wargoal_on_THIS()
+      SIC->can_PREV_get_wargoal_on_THIS()
+      SIK->can_PREV_get_wargoal_on_THIS()
+      SND->can_PREV_get_wargoal_on_THIS()
+      XIC->can_PREV_get_wargoal_on_THIS()
+      XSM->can_PREV_get_wargoal_on_THIS()
+      YUN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_proclaim_the_republic_of_china]:
     ai_will_do:
@@ -438,13 +513,84 @@ focus_tree[id = manchukuo_focus_tsr]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($NXM) + $opinion_factor($RNG) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 16
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($HBC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($RNG)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($YUN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($CHI)
+        $rivalry_vs_into($GDC)
+        $rivalry_vs_into($GSM)
+        $rivalry_vs_into($GXC)
+        $rivalry_vs_into($HBC)
+        $rivalry_vs_into($KHM)
+        $rivalry_vs_into($KUM)
+        $rivalry_vs_into($NXM)
+        $rivalry_vs_into($RNG)
+        $rivalry_vs_into($SHX)
+        $rivalry_vs_into($SIC)
+        $rivalry_vs_into($SIK)
+        $rivalry_vs_into($SND)
+        $rivalry_vs_into($XIC)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($YUN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          $CHI->is_friend_of_PREV()
+          $GDC->is_friend_of_PREV()
+          $GSM->is_friend_of_PREV()
+          $GXC->is_friend_of_PREV()
+          $HBC->is_friend_of_PREV()
+          $KHM->is_friend_of_PREV()
+          $KUM->is_friend_of_PREV()
+          $NXM->is_friend_of_PREV()
+          $RNG->is_friend_of_PREV()
+          $SHX->is_friend_of_PREV()
+          $SIC->is_friend_of_PREV()
+          $SIK->is_friend_of_PREV()
+          $SND->is_friend_of_PREV()
+          $XIC->is_friend_of_PREV()
+          $XSM->is_friend_of_PREV()
+          $YUN->is_friend_of_PREV()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      CHI->can_PREV_get_wargoal_on_THIS()
+      GDC->can_PREV_get_wargoal_on_THIS()
+      GSM->can_PREV_get_wargoal_on_THIS()
+      GXC->can_PREV_get_wargoal_on_THIS()
+      HBC->can_PREV_get_wargoal_on_THIS()
+      KHM->can_PREV_get_wargoal_on_THIS()
+      KUM->can_PREV_get_wargoal_on_THIS()
+      NXM->can_PREV_get_wargoal_on_THIS()
+      RNG->can_PREV_get_wargoal_on_THIS()
+      SHX->can_PREV_get_wargoal_on_THIS()
+      SIC->can_PREV_get_wargoal_on_THIS()
+      SIK->can_PREV_get_wargoal_on_THIS()
+      SND->can_PREV_get_wargoal_on_THIS()
+      XIC->can_PREV_get_wargoal_on_THIS()
+      XSM->can_PREV_get_wargoal_on_THIS()
+      YUN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_proclaim_the_peoples_republic]:
     ai_will_do:
@@ -528,13 +674,15 @@ focus_tree[id = manchukuo_focus_tsr]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          330->owner->sandbox_war_betray_MAN_tsr_reclaim_our_lost_possessions()
+          408->owner->sandbox_war_betray_MAN_tsr_reclaim_our_lost_possessions()
+          329->owner->sandbox_war_betray_MAN_tsr_reclaim_our_lost_possessions()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      330->owner->sandbox_war_gate_MAN_tsr_reclaim_our_lost_possessions()
+      408->owner->sandbox_war_gate_MAN_tsr_reclaim_our_lost_possessions()
+      329->owner->sandbox_war_gate_MAN_tsr_reclaim_our_lost_possessions()
 
   focus[id = MAN_tsr_a_new_constitution]:
     ai_will_do:
@@ -577,13 +725,86 @@ focus_tree[id = manchukuo_focus_tsr]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GDC) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($PRC) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 11
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($HBC)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($YUN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($CHI)
+        $rivalry_vs_into($GDC)
+        $rivalry_vs_into($GXC)
+        $rivalry_vs_into($HBC)
+        $rivalry_vs_into($PRC)
+        $rivalry_vs_into($SHX)
+        $rivalry_vs_into($SIC)
+        $rivalry_vs_into($SND)
+        $rivalry_vs_into($XIC)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($YUN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $CHI->is_friend_of_PREV()
+            CHI->is_subject(no)
+          and:
+            $GDC->is_friend_of_PREV()
+            GDC->is_subject(no)
+          and:
+            $GXC->is_friend_of_PREV()
+            GXC->is_subject(no)
+          and:
+            $HBC->is_friend_of_PREV()
+            HBC->is_subject(no)
+          and:
+            $PRC->is_friend_of_PREV()
+            PRC->is_subject(no)
+          and:
+            $SHX->is_friend_of_PREV()
+            SHX->is_subject(no)
+          and:
+            $SIC->is_friend_of_PREV()
+            SIC->is_subject(no)
+          and:
+            $SND->is_friend_of_PREV()
+            SND->is_subject(no)
+          and:
+            $XIC->is_friend_of_PREV()
+            XIC->is_subject(no)
+          and:
+            $XSM->is_friend_of_PREV()
+            XSM->is_subject(no)
+          and:
+            $YUN->is_friend_of_PREV()
+            YUN->is_subject(no)
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      CHI->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      GDC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      GXC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      HBC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      PRC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      SHX->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      SIC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      SND->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      XIC->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      XSM->sandbox_war_tag_gate_CHI_march_on_the_cliques()
+      YUN->sandbox_war_tag_gate_CHI_march_on_the_cliques()
 
   focus[id = MAN_tsr_offer_vassalization]:
     ai_will_do:

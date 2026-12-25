@@ -433,13 +433,10 @@ focus_tree[id = ukraine_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_UKR_unite_ukraine()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_UKR_unite_ukraine()
 
   focus[id = UKR_look_to_the_skies]:
     ai_will_do:

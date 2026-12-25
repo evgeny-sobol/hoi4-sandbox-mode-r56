@@ -1812,13 +1812,10 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PER_communist_gulf_hegemony()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PER_communist_gulf_hegemony()
 
   focus[id = PER_communist_propaganda]:
     ai_will_do:
@@ -2004,13 +2001,92 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($EGY) + $opinion_factor($IRQ) + $opinion_factor($JOR) + $opinion_factor($KUW) + $opinion_factor($LEB) + $opinion_factor($OMA) + $opinion_factor($PAL) + $opinion_factor($QAT) + $opinion_factor($SAU) + $opinion_factor($SYR) + $opinion_factor($UAE) + $opinion_factor($YEM)) / 12
+        $force_assessment_init()
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($JOR)
+        $force_assessment_target_into($KUW)
+        $force_assessment_target_into($LEB)
+        $force_assessment_target_into($OMA)
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($QAT)
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($SYR)
+        $force_assessment_target_into($UAE)
+        $force_assessment_target_into($YEM)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($EGY)
+        $rivalry_vs_into($IRQ)
+        $rivalry_vs_into($JOR)
+        $rivalry_vs_into($KUW)
+        $rivalry_vs_into($LEB)
+        $rivalry_vs_into($OMA)
+        $rivalry_vs_into($PAL)
+        $rivalry_vs_into($QAT)
+        $rivalry_vs_into($SAU)
+        $rivalry_vs_into($SYR)
+        $rivalry_vs_into($UAE)
+        $rivalry_vs_into($YEM)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $EGY->is_friend_of_PREV()
+            EGY->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $IRQ->is_friend_of_PREV()
+            IRQ->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $JOR->is_friend_of_PREV()
+            JOR->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $KUW->is_friend_of_PREV()
+            KUW->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $LEB->is_friend_of_PREV()
+            LEB->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $OMA->is_friend_of_PREV()
+            OMA->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $PAL->is_friend_of_PREV()
+            PAL->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $QAT->is_friend_of_PREV()
+            QAT->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $SAU->is_friend_of_PREV()
+            SAU->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $SYR->is_friend_of_PREV()
+            SYR->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $UAE->is_friend_of_PREV()
+            UAE->sandbox_war_filter_PER_curtail_pan_arabism()
+          and:
+            $YEM->is_friend_of_PREV()
+            YEM->sandbox_war_filter_PER_curtail_pan_arabism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      EGY->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      IRQ->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      JOR->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      KUW->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      LEB->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      OMA->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      PAL->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      QAT->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      SAU->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      SYR->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      UAE->sandbox_war_tag_gate_PER_curtail_pan_arabism()
+      YEM->sandbox_war_tag_gate_PER_curtail_pan_arabism()
 
   focus[id = PER_there_can_be_only_one]:
     ai_will_do:
@@ -2154,13 +2230,13 @@ focus_tree[id = persian_focus_tree]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($ENG)
       modifier:
         factor(0)
-        $ROOT in rivals[]
+        $ENG in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($ENG)
 
   focus[id = PER_alliance_with_the_ussr_dlc]:
     +ai_will_do:

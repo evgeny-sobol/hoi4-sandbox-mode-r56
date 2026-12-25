@@ -252,13 +252,53 @@ shared_focus[id = TRK_the_road_to_turkestan]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      $ai_antagonism_modifier($PREV)
-    +modifier:
-      $ai_rivalry_modifier($PREV)
-    +modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      or:
+        402->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        404->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        406->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        407->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        583->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        586->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        587->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        588->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        589->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        590->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        405->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        585->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        830->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        823->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        831->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        732->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        742->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        584->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        832->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        881->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        882->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
+        985->owner->sandbox_war_betray_TRK_the_road_to_turkestan()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    402->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    404->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    406->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    407->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    583->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    586->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    587->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    588->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    589->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    590->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    405->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    585->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    830->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    823->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    831->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    732->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    742->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    584->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    832->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    881->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    882->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
+    985->owner->sandbox_war_gate_TRK_the_road_to_turkestan()
 
 shared_focus[id = TRK_khanate_expansionism]:
   +ai_will_do:
@@ -272,13 +312,10 @@ shared_focus[id = TRK_invade_borderlands]:
     modifier:
       $ai_war_support_modifier()
     modifier:
-      $ai_antagonism_modifier($PREV)
-    modifier:
-      $ai_rivalry_modifier($PREV)
-    modifier:
-      $ai_betrayal_modifier_vs($PREV)
+      $ai_betrayal_modifier()
+      sandbox_war_friend_TRK_invade_borderlands()
   available:
-    $PREV->can_PREV_get_wargoal_on_THIS()
+    sandbox_war_open_TRK_invade_borderlands()
 
 shared_focus[id = TRK_war_cry]:
   +ai_will_do:

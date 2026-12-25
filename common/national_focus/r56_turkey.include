@@ -493,13 +493,15 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          184->controller->sandbox_war_betray_outsider()
+          731->controller->sandbox_war_betray_outsider()
+          187->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      184->controller->sandbox_war_gate_outsider()
+      731->controller->sandbox_war_gate_outsider()
+      187->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_free_the_bulgarian_turks]:
     ai_will_do:
@@ -523,13 +525,15 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          266->controller->sandbox_war_betray_outsider()
+          988->controller->sandbox_war_betray_outsider()
+          419->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      266->controller->sandbox_war_gate_outsider()
+      988->controller->sandbox_war_gate_outsider()
+      419->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_our_final_battle]:
     ai_will_do:
@@ -538,13 +542,25 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          229->controller->sandbox_war_betray_outsider()
+          1044->controller->sandbox_war_betray_outsider()
+          137->controller->sandbox_war_betray_outsider()
+          587->controller->sandbox_war_betray_outsider()
+          405->controller->sandbox_war_betray_outsider()
+          732->controller->sandbox_war_betray_outsider()
+          586->controller->sandbox_war_betray_outsider()
+          249->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      229->controller->sandbox_war_gate_outsider()
+      1044->controller->sandbox_war_gate_outsider()
+      137->controller->sandbox_war_gate_outsider()
+      587->controller->sandbox_war_gate_outsider()
+      405->controller->sandbox_war_gate_outsider()
+      732->controller->sandbox_war_gate_outsider()
+      586->controller->sandbox_war_gate_outsider()
+      249->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_support_the_conservative_opposition]:
     ai_will_do:
@@ -639,13 +655,15 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          266->controller->sandbox_war_betray_outsider()
+          988->controller->sandbox_war_betray_outsider()
+          419->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      266->controller->sandbox_war_gate_outsider()
+      988->controller->sandbox_war_gate_outsider()
+      419->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_amicable_ties_across_the_middle_east]:
     ai_will_do:
@@ -713,13 +731,51 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          799->controller->sandbox_war_betray_outsider()
+          677->controller->sandbox_war_betray_outsider()
+          553->controller->sandbox_war_betray_outsider()
+          554->controller->sandbox_war_betray_outsider()
+          680->controller->sandbox_war_betray_outsider()
+          676->controller->sandbox_war_betray_outsider()
+          291->controller->sandbox_war_betray_outsider()
+          1048->controller->sandbox_war_betray_outsider()
+          1047->controller->sandbox_war_betray_outsider()
+          675->controller->sandbox_war_betray_outsider()
+          1046->controller->sandbox_war_betray_outsider()
+          1045->controller->sandbox_war_betray_outsider()
+          656->controller->sandbox_war_betray_outsider()
+          1021->controller->sandbox_war_betray_outsider()
+          455->controller->sandbox_war_betray_outsider()
+          1022->controller->sandbox_war_betray_outsider()
+          966->controller->sandbox_war_betray_outsider()
+          454->controller->sandbox_war_betray_outsider()
+          1016->controller->sandbox_war_betray_outsider()
+          949->controller->sandbox_war_betray_outsider()
+          1017->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      799->controller->sandbox_war_gate_outsider()
+      677->controller->sandbox_war_gate_outsider()
+      553->controller->sandbox_war_gate_outsider()
+      554->controller->sandbox_war_gate_outsider()
+      680->controller->sandbox_war_gate_outsider()
+      676->controller->sandbox_war_gate_outsider()
+      291->controller->sandbox_war_gate_outsider()
+      1048->controller->sandbox_war_gate_outsider()
+      1047->controller->sandbox_war_gate_outsider()
+      675->controller->sandbox_war_gate_outsider()
+      1046->controller->sandbox_war_gate_outsider()
+      1045->controller->sandbox_war_gate_outsider()
+      656->controller->sandbox_war_gate_outsider()
+      1021->controller->sandbox_war_gate_outsider()
+      455->controller->sandbox_war_gate_outsider()
+      1022->controller->sandbox_war_gate_outsider()
+      966->controller->sandbox_war_gate_outsider()
+      454->controller->sandbox_war_gate_outsider()
+      1016->controller->sandbox_war_gate_outsider()
+      949->controller->sandbox_war_gate_outsider()
+      1017->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_dominate_the_arabian_peninsula]:
     ai_will_do:
@@ -753,13 +809,15 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          453->controller->sandbox_war_betray_outsider()
+          995->controller->sandbox_war_betray_outsider()
+          911->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      453->controller->sandbox_war_gate_outsider()
+      995->controller->sandbox_war_gate_outsider()
+      911->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_reincorporate_the_egyptian_lands]:
     ai_will_do:
@@ -826,13 +884,10 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        44->controller->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      44->controller->sandbox_war_gate_outsider()
 
   focus[id = TUR_avenge_the_1878_berlin_treaty]:
     ai_will_do:
@@ -1095,13 +1150,13 @@ focus_tree[id = turkish_focus_r56]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($GER)
       +modifier:
         factor(0)
-        $ROOT in rivals[]
+        $GER in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($GER)
 
   focus[id = TUR_clodius_agreement]:
     ai_will_do:

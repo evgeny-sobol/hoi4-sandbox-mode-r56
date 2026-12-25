@@ -950,13 +950,10 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        593->controller->sandbox_war_betray_ENG_conquer_guanxi()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      593->controller->sandbox_war_gate_ENG_conquer_guanxi()
 
   focus[id = ENG_war_with_china]:
     ai_will_do:
@@ -2429,13 +2426,10 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ENG_tackle_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ENG_tackle_fascism()
     +completion_reward:
       $sandbox_log_sc_focus(ENG_tackle_fascism)
 

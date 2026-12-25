@@ -1632,13 +1632,10 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SOV_the_enemies_of_the_people()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SOV_the_enemies_of_the_people()
 
   focus[id = SOV_proclaim_soviet_hegemony]:
     +ai_will_do:
@@ -2262,13 +2259,19 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          341->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          347->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          340->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          339->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          797->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      341->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      347->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      340->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      339->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      797->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = SOV_ultimatum_to_greece]:
     ai_will_do:
@@ -2380,13 +2383,23 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          322->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          758->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          757->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          601->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          324->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          323->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          1091->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      322->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      758->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      757->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      601->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      324->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      323->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      1091->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = SOV_two_red_flags]:
     ai_will_do:
@@ -2425,13 +2438,86 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GXC) + $opinion_factor($KHM) + $opinion_factor($MAN) + $opinion_factor($MEN) + $opinion_factor($PRC) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 11
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($MAN)
+        $force_assessment_target_into($MEN)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($YUN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($CHI)
+        $rivalry_vs_into($GXC)
+        $rivalry_vs_into($KHM)
+        $rivalry_vs_into($MAN)
+        $rivalry_vs_into($MEN)
+        $rivalry_vs_into($PRC)
+        $rivalry_vs_into($SHX)
+        $rivalry_vs_into($SIC)
+        $rivalry_vs_into($SIK)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($YUN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $CHI->is_friend_of_PREV()
+            CHI->sandbox_war_filter_SOV_intervention_in_china()
+          and:
+            $GXC->is_friend_of_PREV()
+            GXC->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $KHM->is_friend_of_PREV()
+            KHM->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $MAN->is_friend_of_PREV()
+            MAN->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $MEN->is_friend_of_PREV()
+            MEN->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $PRC->is_friend_of_PREV()
+            PRC->sandbox_war_filter_SOV_intervention_in_china_2()
+          and:
+            $SHX->is_friend_of_PREV()
+            SHX->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $SIC->is_friend_of_PREV()
+            SIC->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $SIK->is_friend_of_PREV()
+            SIK->sandbox_war_filter_SOV_intervention_in_china_3()
+          and:
+            $XSM->is_friend_of_PREV()
+            XSM->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $YUN->is_friend_of_PREV()
+            YUN->sandbox_war_filter_ELS_morazans_sword()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      CHI->sandbox_war_tag_gate_SOV_intervention_in_china()
+      GXC->sandbox_war_tag_gate_ELS_morazans_sword()
+      KHM->sandbox_war_tag_gate_ELS_morazans_sword()
+      MAN->sandbox_war_tag_gate_ELS_morazans_sword()
+      MEN->sandbox_war_tag_gate_ELS_morazans_sword()
+      PRC->sandbox_war_tag_gate_SOV_intervention_in_china_2()
+      SHX->sandbox_war_tag_gate_ELS_morazans_sword()
+      SIC->sandbox_war_tag_gate_ELS_morazans_sword()
+      SIK->sandbox_war_tag_gate_SOV_intervention_in_china_3()
+      XSM->sandbox_war_tag_gate_ELS_morazans_sword()
+      YUN->sandbox_war_tag_gate_ELS_morazans_sword()
 
   focus[id = SOV_prepare_a_war_with_japan]:
     ai_will_do:
@@ -2823,13 +2909,10 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SOV_bringing_breakaways_back_to_the_fold()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SOV_bringing_breakaways_back_to_the_fold()
 
   focus[id = SOV_offer_autonomy_to_former_soviet_republics]:
     ai_will_do:
@@ -3479,13 +3562,37 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          813->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          191->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          13->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          812->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          811->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          12->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          810->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          808->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          809->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          190->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          815->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          11->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          814->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          189->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      813->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      191->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      13->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      812->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      811->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      12->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      810->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      808->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      809->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      190->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      815->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      11->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      814->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      189->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = SOV_reclaim_bessarabia]:
     ai_will_do:
@@ -3494,13 +3601,15 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          78->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          80->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          766->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      78->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      80->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      766->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = SOV_solve_the_karelian_question]:
     ai_will_do:
@@ -3509,13 +3618,13 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          146->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          147->controller->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      146->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      147->controller->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = SOV_dismantle_the_zemsky_sobor]:
     ai_will_do:
@@ -3730,13 +3839,107 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          POL->sandbox_war_betray_not_at_war()
+          BUL->sandbox_war_betray_not_at_war()
+          YUG->sandbox_war_betray_not_at_war()
+          CZE->sandbox_war_betray_not_at_war()
+          9->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          69->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          1078->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          70->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          71->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          72->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          73->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          996->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          74->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          75->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          664->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          48->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          211->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          212->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          801->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          97->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          85->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          762->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          90->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          88->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          92->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          91->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          95->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          94->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          86->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          98->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          89->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          10->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          96->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          784->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          93->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          87->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          104->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          109->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          103->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          804->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          802->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          106->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          105->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          108->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          107->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          102->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          803->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          45->controller->sandbox_war_betray_SOV_panslavic_nationalism()
+          764->controller->sandbox_war_betray_SOV_panslavic_nationalism()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      POL->sandbox_war_tag_gate_not_at_war()
+      BUL->sandbox_war_tag_gate_not_at_war()
+      YUG->sandbox_war_tag_gate_not_at_war()
+      CZE->sandbox_war_tag_gate_not_at_war()
+      9->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      69->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      1078->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      70->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      71->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      72->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      73->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      996->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      74->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      75->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      664->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      48->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      211->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      212->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      801->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      97->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      85->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      762->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      90->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      88->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      92->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      91->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      95->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      94->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      86->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      98->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      89->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      10->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      96->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      784->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      93->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      87->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      104->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      109->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      103->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      804->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      802->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      106->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      105->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      108->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      107->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      102->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      803->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      45->controller->sandbox_war_gate_SOV_panslavic_nationalism()
+      764->controller->sandbox_war_gate_SOV_panslavic_nationalism()
 
   focus[id = SOV_the_fate_of_romania]:
     ai_will_do:
@@ -4085,10 +4288,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SOV_extend_the_curtain_outwards()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SOV_extend_the_curtain_outwards()

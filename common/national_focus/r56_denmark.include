@@ -489,13 +489,10 @@ focus_tree[id = denmark_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_Scandinavian_Plan()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_Scandinavian_Plan()
 
   focus[id = DEN_Defy_Russia]:
     ai_will_do:
@@ -551,13 +548,10 @@ focus_tree[id = denmark_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_Puncture_the_Heart_of_Fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_Puncture_the_Heart_of_Fascism()
 
   focus[id = DEN_Cut_off_the_Lions_Head]:
     ai_will_do:
@@ -734,13 +728,10 @@ focus_tree[id = denmark_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        100->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      100->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = DEN_Militarization_of_Society]:
     ai_will_do:
@@ -877,13 +868,56 @@ focus_tree[id = denmark_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($AHV) + $opinion_factor($FIN) + $opinion_factor($KAR) + $opinion_factor($NOR) + $opinion_factor($SMI) + $opinion_factor($SWE)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($AHV)
+        $force_assessment_target_into($FIN)
+        $force_assessment_target_into($KAR)
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($SMI)
+        $force_assessment_target_into($SWE)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($AHV)
+        $rivalry_vs_into($FIN)
+        $rivalry_vs_into($KAR)
+        $rivalry_vs_into($NOR)
+        $rivalry_vs_into($SMI)
+        $rivalry_vs_into($SWE)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $AHV->is_friend_of_PREV()
+            AHV->sandbox_war_filter_DEN_Scandinavian_Intervention()
+          and:
+            $FIN->is_friend_of_PREV()
+            FIN->sandbox_war_filter_DEN_Scandinavian_Intervention()
+          and:
+            $KAR->is_friend_of_PREV()
+            KAR->sandbox_war_filter_DEN_Scandinavian_Intervention()
+          and:
+            $NOR->is_friend_of_PREV()
+            NOR->sandbox_war_filter_DEN_Scandinavian_Intervention()
+          and:
+            $SMI->is_friend_of_PREV()
+            SMI->sandbox_war_filter_DEN_Scandinavian_Intervention()
+          and:
+            $SWE->is_friend_of_PREV()
+            SWE->sandbox_war_filter_DEN_Scandinavian_Intervention()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      AHV->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
+      FIN->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
+      KAR->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
+      NOR->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
+      SMI->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
+      SWE->sandbox_war_tag_gate_DEN_Scandinavian_Intervention()
 
   focus[id = DEN_Deregulate_Banking]:
     ai_will_do:

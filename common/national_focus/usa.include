@@ -286,13 +286,10 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_USA_shatter_the_empires()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_USA_shatter_the_empires()
     +completion_reward:
       $sandbox_log_sc_focus(USA_shatter_the_empires)
 
@@ -655,13 +652,14 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($SPR)
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($SPR)
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($SPR)
+        SPR->sandbox_war_filter_r56_USA_secure_iberia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      SPR->sandbox_war_tag_gate_r56_USA_secure_iberia()
 
   focus[id = r56_USA_ensure_greek_freedom]:
     ai_will_do:
@@ -741,13 +739,10 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_POR_the_communist_threat()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_POR_the_communist_threat()
 
   focus[id = USA_reestablish_the_gold_standard]:
     ai_will_do:
@@ -1037,13 +1032,10 @@ focus_tree[id = usa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_USA_global_hegemony()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_USA_global_hegemony()
 
   focus[id = USA_war_plans_division]:
     ai_will_do:
@@ -1171,13 +1163,13 @@ focus_tree[id = usa_focus]:
       modifier:
         $ai_mic_modifier()
       modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($ENG)
       modifier:
         factor(0)
-        $ROOT in rivals[]
+        $ENG in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($ENG)
 
   focus[id = USA_war_plan_white]:
     ai_will_do:

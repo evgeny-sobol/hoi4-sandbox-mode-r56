@@ -874,13 +874,23 @@ focus_tree[id = congo_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          769->owner->is_betrayal_target_of_ROOT()
+          768->owner->is_betrayal_target_of_ROOT()
+          546->owner->is_betrayal_target_of_ROOT()
+          890->owner->is_betrayal_target_of_ROOT()
+          548->owner->is_betrayal_target_of_ROOT()
+          904->owner->is_betrayal_target_of_ROOT()
+          771->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      769->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      768->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      546->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      890->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      548->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      904->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      771->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = COG_south_to_lake_malawi]:
     ai_will_do:
@@ -889,13 +899,13 @@ focus_tree[id = congo_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          770->owner->is_betrayal_target_of_ROOT()
+          897->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      770->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      897->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = COG_reclaim_kigali]:
     ai_will_do:
@@ -984,13 +994,10 @@ focus_tree[id = congo_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_COG_german_west_africa()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_COG_german_west_africa()
 
   focus[id = COG_german_east_africa]:
     ai_will_do:
@@ -999,13 +1006,10 @@ focus_tree[id = congo_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_COG_german_east_africa()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_COG_german_east_africa()
 
   focus[id = COG_german_south_west_africa]:
     ai_will_do:
@@ -1014,10 +1018,7 @@ focus_tree[id = congo_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_COG_german_south_west_africa()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_COG_german_south_west_africa()

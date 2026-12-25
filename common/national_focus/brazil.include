@@ -481,13 +481,10 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BRA_no_fascism_in_south_america()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_BRA_no_fascism_in_south_america()
 
   focus[id = BRA_senta_a_pua]:
     +ai_will_do:
@@ -501,13 +498,10 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_extinguish_south_american_communism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_extinguish_south_american_communism()
 
   focus[id = BRA_us_brazil_technology_exchange]:
     ai_will_do:
@@ -1070,13 +1064,10 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BRA_smash_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_BRA_smash_fascism()
 
   focus[id = BRA_the_latin_american_socialist_cooperative]:
     ai_will_do:
@@ -1110,13 +1101,10 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BRA_end_south_american_capitalism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_BRA_end_south_american_capitalism()
 
   focus[id = BRA_romanticize_the_old_empire]:
     ai_will_do:
@@ -1333,13 +1321,10 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BRA_expand_colonial_empire()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_BRA_expand_colonial_empire()
 
   focus[id = BRA_support_the_landowners]:
     ai_will_do:

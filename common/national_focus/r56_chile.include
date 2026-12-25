@@ -390,13 +390,50 @@ focus_tree[id = chile_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($ARG) + $opinion_factor($BOL) + $opinion_factor($BRA) + $opinion_factor($PAR) + $opinion_factor($PRU)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($ARG)
+        $force_assessment_target_into($BOL)
+        $force_assessment_target_into($BRA)
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($PRU)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($ARG)
+        $rivalry_vs_into($BOL)
+        $rivalry_vs_into($BRA)
+        $rivalry_vs_into($PAR)
+        $rivalry_vs_into($PRU)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $ARG->is_friend_of_PREV()
+            ARG->sandbox_war_filter_CHL_preemptive_strike()
+          and:
+            $BOL->is_friend_of_PREV()
+            BOL->sandbox_war_filter_CHL_preemptive_strike()
+          and:
+            $BRA->is_friend_of_PREV()
+            BRA->sandbox_war_filter_CHL_preemptive_strike()
+          and:
+            $PAR->is_friend_of_PREV()
+            PAR->sandbox_war_filter_CHL_preemptive_strike()
+          and:
+            $PRU->is_friend_of_PREV()
+            PRU->sandbox_war_filter_CHL_preemptive_strike()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      ARG->sandbox_war_tag_gate_CHL_preemptive_strike()
+      BOL->sandbox_war_tag_gate_CHL_preemptive_strike()
+      BRA->sandbox_war_tag_gate_CHL_preemptive_strike()
+      PAR->sandbox_war_tag_gate_CHL_preemptive_strike()
+      PRU->sandbox_war_tag_gate_CHL_preemptive_strike()
 
   focus[id = CHL_the_spread_of_fascism]:
     ai_will_do:

@@ -1395,13 +1395,10 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ITA_spreading_the_eagles_wings()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ITA_spreading_the_eagles_wings()
 
   focus[id = ITA_italian_hegemony]:
     +ai_will_do:
@@ -1865,13 +1862,10 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ITA_all_roads_lead_to_rome()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ITA_all_roads_lead_to_rome()
     +completion_reward:
       $sandbox_log_sc_focus(ITA_all_roads_lead_to_rome)
 
@@ -1960,13 +1954,188 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($ALB) + $opinion_factor($BLR) + $opinion_factor($BOS) + $opinion_factor($BUL) + $opinion_factor($CRI) + $opinion_factor($DEN) + $opinion_factor($ENG) + $opinion_factor($EST) + $opinion_factor($FIN) + $opinion_factor($GER) + $opinion_factor($GRE) + $opinion_factor($HOL) + $opinion_factor($HRZ) + $opinion_factor($KAR) + $opinion_factor($KOS) + $opinion_factor($LAT) + $opinion_factor($LIT) + $opinion_factor($MAC) + $opinion_factor($MNT) + $opinion_factor($MOL) + $opinion_factor($NOR) + $opinion_factor($ROM) + $opinion_factor($SER) + $opinion_factor($SOV) + $opinion_factor($SWE) + $opinion_factor($TRA) + $opinion_factor($UKR) + $opinion_factor($YUG)) / 28
+        $force_assessment_init()
+        $force_assessment_target_into($ALB)
+        $force_assessment_target_into($BLR)
+        $force_assessment_target_into($BOS)
+        $force_assessment_target_into($BUL)
+        $force_assessment_target_into($CRI)
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($FIN)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($GRE)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($HRZ)
+        $force_assessment_target_into($KAR)
+        $force_assessment_target_into($KOS)
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_target_into($MAC)
+        $force_assessment_target_into($MNT)
+        $force_assessment_target_into($MOL)
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($SER)
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($SWE)
+        $force_assessment_target_into($TRA)
+        $force_assessment_target_into($UKR)
+        $force_assessment_target_into($YUG)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($ALB)
+        $rivalry_vs_into($BLR)
+        $rivalry_vs_into($BOS)
+        $rivalry_vs_into($BUL)
+        $rivalry_vs_into($CRI)
+        $rivalry_vs_into($DEN)
+        $rivalry_vs_into($ENG)
+        $rivalry_vs_into($EST)
+        $rivalry_vs_into($FIN)
+        $rivalry_vs_into($GER)
+        $rivalry_vs_into($GRE)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($HRZ)
+        $rivalry_vs_into($KAR)
+        $rivalry_vs_into($KOS)
+        $rivalry_vs_into($LAT)
+        $rivalry_vs_into($LIT)
+        $rivalry_vs_into($MAC)
+        $rivalry_vs_into($MNT)
+        $rivalry_vs_into($MOL)
+        $rivalry_vs_into($NOR)
+        $rivalry_vs_into($ROM)
+        $rivalry_vs_into($SER)
+        $rivalry_vs_into($SOV)
+        $rivalry_vs_into($SWE)
+        $rivalry_vs_into($TRA)
+        $rivalry_vs_into($UKR)
+        $rivalry_vs_into($YUG)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $ALB->is_friend_of_PREV()
+            ALB->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $BLR->is_friend_of_PREV()
+            BLR->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $BOS->is_friend_of_PREV()
+            BOS->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $BUL->is_friend_of_PREV()
+            BUL->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $CRI->is_friend_of_PREV()
+            CRI->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $DEN->is_friend_of_PREV()
+            DEN->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $ENG->is_friend_of_PREV()
+            ENG->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $EST->is_friend_of_PREV()
+            EST->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $FIN->is_friend_of_PREV()
+            FIN->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $GER->is_friend_of_PREV()
+            GER->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $GRE->is_friend_of_PREV()
+            GRE->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $HRZ->is_friend_of_PREV()
+            HRZ->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $KAR->is_friend_of_PREV()
+            KAR->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $KOS->is_friend_of_PREV()
+            KOS->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $LAT->is_friend_of_PREV()
+            LAT->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $LIT->is_friend_of_PREV()
+            LIT->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $MAC->is_friend_of_PREV()
+            MAC->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $MNT->is_friend_of_PREV()
+            MNT->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $MOL->is_friend_of_PREV()
+            MOL->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $NOR->is_friend_of_PREV()
+            NOR->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $ROM->is_friend_of_PREV()
+            ROM->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $SER->is_friend_of_PREV()
+            SER->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $SOV->is_friend_of_PREV()
+            SOV->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $SWE->is_friend_of_PREV()
+            SWE->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $TRA->is_friend_of_PREV()
+            TRA->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $UKR->is_friend_of_PREV()
+            UKR->sandbox_war_filter_ITA_a_time_for_war()
+          and:
+            $YUG->is_friend_of_PREV()
+            YUG->sandbox_war_filter_ITA_a_time_for_war()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      ALB->sandbox_war_tag_gate_ITA_a_time_for_war()
+      BLR->sandbox_war_tag_gate_ITA_a_time_for_war()
+      BOS->sandbox_war_tag_gate_ITA_a_time_for_war()
+      BUL->sandbox_war_tag_gate_ITA_a_time_for_war()
+      CRI->sandbox_war_tag_gate_ITA_a_time_for_war()
+      DEN->sandbox_war_tag_gate_ITA_a_time_for_war()
+      ENG->sandbox_war_tag_gate_ITA_a_time_for_war()
+      EST->sandbox_war_tag_gate_ITA_a_time_for_war()
+      FIN->sandbox_war_tag_gate_ITA_a_time_for_war()
+      GER->sandbox_war_tag_gate_ITA_a_time_for_war()
+      GRE->sandbox_war_tag_gate_ITA_a_time_for_war()
+      HOL->sandbox_war_tag_gate_ITA_a_time_for_war()
+      HRZ->sandbox_war_tag_gate_ITA_a_time_for_war()
+      KAR->sandbox_war_tag_gate_ITA_a_time_for_war()
+      KOS->sandbox_war_tag_gate_ITA_a_time_for_war()
+      LAT->sandbox_war_tag_gate_ITA_a_time_for_war()
+      LIT->sandbox_war_tag_gate_ITA_a_time_for_war()
+      MAC->sandbox_war_tag_gate_ITA_a_time_for_war()
+      MNT->sandbox_war_tag_gate_ITA_a_time_for_war()
+      MOL->sandbox_war_tag_gate_ITA_a_time_for_war()
+      NOR->sandbox_war_tag_gate_ITA_a_time_for_war()
+      ROM->sandbox_war_tag_gate_ITA_a_time_for_war()
+      SER->sandbox_war_tag_gate_ITA_a_time_for_war()
+      SOV->sandbox_war_tag_gate_ITA_a_time_for_war()
+      SWE->sandbox_war_tag_gate_ITA_a_time_for_war()
+      TRA->sandbox_war_tag_gate_ITA_a_time_for_war()
+      UKR->sandbox_war_tag_gate_ITA_a_time_for_war()
+      YUG->sandbox_war_tag_gate_ITA_a_time_for_war()
 
   focus[id = ITA_the_holy_lands]:
     +ai_will_do:
@@ -2446,13 +2615,17 @@ focus_tree[id = italian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          102->owner->sandbox_war_betray_outsider()
+          103->owner->sandbox_war_betray_outsider()
+          958->owner->sandbox_war_betray_outsider()
+          105->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      102->owner->sandbox_war_gate_outsider()
+      103->owner->sandbox_war_gate_outsider()
+      958->owner->sandbox_war_gate_outsider()
+      105->owner->sandbox_war_gate_outsider()
 
   focus[id = ITA_war_with_the_uk]:
     ai_will_do:
@@ -2835,13 +3008,10 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ITA_pugno_alzato()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ITA_pugno_alzato()
 
   focus[id = ITA_a_leader_steps_forward]:
     +ai_will_do:
@@ -3094,13 +3264,10 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ITA_bring_down_fascist_strongholds()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ITA_bring_down_fascist_strongholds()
 
   focus[id = ITA_reestablish_old_alliances]:
     +ai_will_do:

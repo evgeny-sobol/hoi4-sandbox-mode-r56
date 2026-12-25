@@ -161,13 +161,10 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_hitler_2()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_hitler_2()
 
   focus[id = ARG_hitler_3]:
     ai_will_do:
@@ -687,13 +684,10 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_extinguish_south_american_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_extinguish_south_american_fascism()
 
   focus[id = ARG_american_allyship]:
     ai_will_do:
@@ -737,13 +731,10 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_extinguish_south_american_communism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_extinguish_south_american_communism()
 
   focus[id = ARG_a_call_to_reform]:
     ai_will_do:
@@ -913,13 +904,10 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_conquer_south_america()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_conquer_south_america()
 
   focus[id = ARG_integrate_the_motherland]:
     ai_will_do:
@@ -961,13 +949,10 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_no_gods_no_masters()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_no_gods_no_masters()
 
   focus[id = ARG_banco_central_de_la_republica_argentina]:
     ai_will_do:

@@ -843,13 +843,15 @@ focus_tree[id = afghanistan_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          445->owner->is_betrayal_target_of_ROOT()
+          444->owner->is_betrayal_target_of_ROOT()
+          1093->owner->is_betrayal_target_of_ROOT()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      445->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      444->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1093->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AFG_form_the_turkestan_legion]:
     ai_will_do:
@@ -1099,13 +1101,15 @@ focus_tree[id = afghanistan_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          856->owner->is_betrayal_target_of_ROOT()
+          454->owner->is_betrayal_target_of_ROOT()
+          554->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      856->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      454->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      554->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AFG_increase_land_and_animal_taxes]:
     ai_will_do:
@@ -1294,13 +1298,10 @@ focus_tree[id = afghanistan_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        742->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      742->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AFG_propose_confederation_with_pakistan]:
     ai_will_do:

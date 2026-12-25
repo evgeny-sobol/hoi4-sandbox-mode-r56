@@ -916,13 +916,10 @@ focus_tree[id = norwegian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        337->controller->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      337->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = NOR_eirik_raudes_land]:
     +ai_will_do:
@@ -931,13 +928,10 @@ focus_tree[id = norwegian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        101->controller->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      101->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = NOR_iceland]:
     +ai_will_do:
@@ -946,13 +940,10 @@ focus_tree[id = norwegian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        100->controller->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      100->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = NOR_claims_on_denmark]:
     +ai_will_do:
@@ -994,13 +985,13 @@ focus_tree[id = norwegian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          113->controller->is_betrayal_target_of_ROOT()
+          113->owner->sandbox_war_betray_NOR_claims_on_ireland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      113->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
+      113->owner->sandbox_war_gate_NOR_claims_on_ireland()
 
   focus[id = NOR_claims_on_scotland]:
     +ai_will_do:

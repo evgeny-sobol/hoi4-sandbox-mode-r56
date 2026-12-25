@@ -244,13 +244,19 @@ focus_tree[id = spanish_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SPA_strengthen_the_supreme_reality_of_spain()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain():
+        165->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        166->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        794->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        171->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        172->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_2():
+        173->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_3():
+        792->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = SPA_glory_and_wealth_on_the_sea_lanes]:
     +ai_will_do:
@@ -982,13 +988,19 @@ focus_tree[id = spanish_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SPA_strengthen_the_supreme_reality_of_spain()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain():
+        165->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        166->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        794->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        171->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+        172->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_2():
+        173->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_3():
+        792->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = SPA_strengthen_the_empire]:
     +ai_will_do:
@@ -1616,13 +1628,10 @@ focus_tree[id = spanish_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SPR_against_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SPR_against_fascism()
 
   focus[id = SPR_doctrinal_advancements]:
     +ai_will_do:
@@ -1743,13 +1752,10 @@ focus_tree[id = spanish_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SPR_avenge_foreign_interference()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SPR_avenge_foreign_interference()
 
   focus[id = SPR_provide_for_the_people]:
     +ai_will_do:
@@ -1912,13 +1918,18 @@ focus_tree[id = spanish_focus]:
       modifier:
         $crossroad_modifier(3)
       modifier:
-        $ai_cooperation_modifier($ROOT)
+        cooperation = 1 + ($opinion_factor($GER) + $opinion_factor($ITA)) / 2
+        factor(cooperation)
+        is_sandbox_mode_on()
       modifier:
         factor(0)
-        $ROOT in rivals[]
+        or:
+          $GER in rivals[]
+          $ITA in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($GER)
+      $not_rival_of_PREV($ITA)
 
   focus[id = SPR_deal_with_the_devil]:
     +ai_will_do:
@@ -2029,13 +2040,10 @@ focus_tree[id = spanish_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SPR_join_the_global_fight_against_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SPR_join_the_global_fight_against_fascism()
 
   focus[id = SPR_the_anti_fascist_crusade]:
     +ai_will_do:

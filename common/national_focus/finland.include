@@ -230,13 +230,38 @@ focus_tree[id = finnish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($EST)
+        $rivalry_vs_into($LAT)
+        $rivalry_vs_into($LIT)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $EST->is_friend_of_PREV()
+            EST->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $LAT->is_friend_of_PREV()
+            LAT->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $LIT->is_friend_of_PREV()
+            LIT->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      EST->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      LAT->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      LIT->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
     completion_reward:
       hidden_effect:
         else_if[1]:
@@ -756,13 +781,56 @@ focus_tree[id = finnish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($DEN) + $opinion_factor($ICE) + $opinion_factor($KAR) + $opinion_factor($NOR) + $opinion_factor($SMI) + $opinion_factor($SWE)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($ICE)
+        $force_assessment_target_into($KAR)
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($SMI)
+        $force_assessment_target_into($SWE)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($DEN)
+        $rivalry_vs_into($ICE)
+        $rivalry_vs_into($KAR)
+        $rivalry_vs_into($NOR)
+        $rivalry_vs_into($SMI)
+        $rivalry_vs_into($SWE)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $DEN->is_friend_of_PREV()
+            DEN->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $ICE->is_friend_of_PREV()
+            ICE->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $KAR->is_friend_of_PREV()
+            KAR->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $NOR->is_friend_of_PREV()
+            NOR->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $SMI->is_friend_of_PREV()
+            SMI->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
+          and:
+            $SWE->is_friend_of_PREV()
+            SWE->sandbox_war_filter_FIN_keepers_of_the_baltic_countries()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      DEN->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      ICE->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      KAR->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      NOR->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      SMI->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
+      SWE->sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries()
     completion_reward:
       hidden_effect:
         else_if[1]:

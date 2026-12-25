@@ -144,13 +144,74 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($JOR) + $opinion_factor($KUW) + $opinion_factor($LEB) + $opinion_factor($OMA) + $opinion_factor($PAL) + $opinion_factor($SAU) + $opinion_factor($SYR) + $opinion_factor($YEM)) / 9
+        $force_assessment_init()
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($JOR)
+        $force_assessment_target_into($KUW)
+        $force_assessment_target_into($LEB)
+        $force_assessment_target_into($OMA)
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($SYR)
+        $force_assessment_target_into($YEM)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($IRQ)
+        $rivalry_vs_into($JOR)
+        $rivalry_vs_into($KUW)
+        $rivalry_vs_into($LEB)
+        $rivalry_vs_into($OMA)
+        $rivalry_vs_into($PAL)
+        $rivalry_vs_into($SAU)
+        $rivalry_vs_into($SYR)
+        $rivalry_vs_into($YEM)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $IRQ->is_friend_of_PREV()
+            IRQ->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $JOR->is_friend_of_PREV()
+            JOR->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $KUW->is_friend_of_PREV()
+            KUW->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $LEB->is_friend_of_PREV()
+            LEB->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $OMA->is_friend_of_PREV()
+            OMA->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $PAL->is_friend_of_PREV()
+            PAL->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $SAU->is_friend_of_PREV()
+            SAU->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $SYR->is_friend_of_PREV()
+            SYR->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
+          and:
+            $YEM->is_friend_of_PREV()
+            YEM->sandbox_war_filter_TUR_the_pan_national_association_of_ulemas()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      IRQ->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      JOR->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      KUW->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      LEB->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      OMA->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      PAL->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      SAU->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      SYR->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
+      YEM->sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas()
 
   focus[id = TUR_restore_the_divan]:
     ai_will_do:
@@ -229,13 +290,19 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          137->owner->sandbox_war_betray_outsider()
+          826->owner->sandbox_war_betray_outsider()
+          231->owner->sandbox_war_betray_outsider()
+          230->owner->sandbox_war_betray_outsider()
+          229->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      137->owner->sandbox_war_gate_outsider()
+      826->owner->sandbox_war_gate_outsider()
+      231->owner->sandbox_war_gate_outsider()
+      230->owner->sandbox_war_gate_outsider()
+      229->owner->sandbox_war_gate_outsider()
 
   focus[id = TUR_revert_mesopotamian_campaign]:
     ai_will_do:
@@ -244,13 +311,27 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          676->owner->sandbox_war_betray_outsider()
+          675->owner->sandbox_war_betray_outsider()
+          291->owner->sandbox_war_betray_outsider()
+          656->owner->sandbox_war_betray_outsider()
+          1045->owner->sandbox_war_betray_outsider()
+          1046->owner->sandbox_war_betray_outsider()
+          1047->owner->sandbox_war_betray_outsider()
+          1048->owner->sandbox_war_betray_outsider()
+          1049->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      676->owner->sandbox_war_gate_outsider()
+      675->owner->sandbox_war_gate_outsider()
+      291->owner->sandbox_war_gate_outsider()
+      656->owner->sandbox_war_gate_outsider()
+      1045->owner->sandbox_war_gate_outsider()
+      1046->owner->sandbox_war_gate_outsider()
+      1047->owner->sandbox_war_gate_outsider()
+      1048->owner->sandbox_war_gate_outsider()
+      1049->owner->sandbox_war_gate_outsider()
 
   focus[id = TUR_seize_the_peninsula]:
     ai_will_do:
@@ -259,13 +340,10 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_IRQ_conquer_saudi()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_IRQ_conquer_saudi()
 
   focus[id = TUR_supporting_the_east]:
     ai_will_do:
@@ -381,13 +459,33 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          766->owner->sandbox_war_betray_outsider()
+          955->owner->sandbox_war_betray_outsider()
+          77->owner->sandbox_war_betray_outsider()
+          46->owner->sandbox_war_betray_outsider()
+          81->owner->sandbox_war_betray_outsider()
+          106->owner->sandbox_war_betray_outsider()
+          950->owner->sandbox_war_betray_outsider()
+          803->owner->sandbox_war_betray_outsider()
+          953->owner->sandbox_war_betray_outsider()
+          108->owner->sandbox_war_betray_outsider()
+          107->owner->sandbox_war_betray_outsider()
+          105->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      766->owner->sandbox_war_gate_outsider()
+      955->owner->sandbox_war_gate_outsider()
+      77->owner->sandbox_war_gate_outsider()
+      46->owner->sandbox_war_gate_outsider()
+      81->owner->sandbox_war_gate_outsider()
+      106->owner->sandbox_war_gate_outsider()
+      950->owner->sandbox_war_gate_outsider()
+      803->owner->sandbox_war_gate_outsider()
+      953->owner->sandbox_war_gate_outsider()
+      108->owner->sandbox_war_gate_outsider()
+      107->owner->sandbox_war_gate_outsider()
+      105->owner->sandbox_war_gate_outsider()
     +completion_reward:
       $sandbox_log_sc_focus(TUR_restore_suleinmans_heritage)
 
@@ -883,13 +981,27 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPR)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier_max($POR, $SPR)
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $POR->is_friend_of_PREV()
+            POR->has_government(communism)
+          and:
+            $SPR->is_friend_of_PREV()
+            SPR->has_government(communism)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      POR->sandbox_war_tag_gate_GER_the_iberian_problem()
+      SPR->sandbox_war_tag_gate_GER_the_iberian_problem()
 
   focus[id = TUR_engulf_the_akdeniz]:
     ai_will_do:

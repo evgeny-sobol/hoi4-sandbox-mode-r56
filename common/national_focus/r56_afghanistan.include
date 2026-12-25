@@ -1519,13 +1519,13 @@ focus_tree[id = r56_afghanistan_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($PAK)
       +modifier:
         factor(0)
-        $ROOT in rivals[]
+        $PAK in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($PAK)
 
   focus[id = AFG_the_confederation_proposal]:
     ai_will_do:

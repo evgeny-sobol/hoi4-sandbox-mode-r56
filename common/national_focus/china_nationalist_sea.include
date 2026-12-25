@@ -459,13 +459,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_liberate_the_peoples_of_asia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_liberate_the_peoples_of_asia()
 
   focus[id = CHI_punish_the_signatories]:
     ai_will_do:
@@ -474,13 +471,98 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($BEL) + $opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($GER) + $opinion_factor($HOL) + $opinion_factor($HUN) + $opinion_factor($ITA) + $opinion_factor($NOR) + $opinion_factor($POR) + $opinion_factor($SOV) + $opinion_factor($SPR) + $opinion_factor($SWE)) / 13
+        $force_assessment_init()
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($SPR)
+        $force_assessment_target_into($SWE)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($AUS)
+        $rivalry_vs_into($BEL)
+        $rivalry_vs_into($ENG)
+        $rivalry_vs_into($FRA)
+        $rivalry_vs_into($GER)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($HUN)
+        $rivalry_vs_into($ITA)
+        $rivalry_vs_into($NOR)
+        $rivalry_vs_into($POR)
+        $rivalry_vs_into($SOV)
+        $rivalry_vs_into($SPR)
+        $rivalry_vs_into($SWE)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $AUS->is_friend_of_PREV()
+            AUS->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $BEL->is_friend_of_PREV()
+            BEL->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $ENG->is_friend_of_PREV()
+            ENG->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $FRA->is_friend_of_PREV()
+            FRA->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $GER->is_friend_of_PREV()
+            GER->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $HUN->is_friend_of_PREV()
+            HUN->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $ITA->is_friend_of_PREV()
+            ITA->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $NOR->is_friend_of_PREV()
+            NOR->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $POR->is_friend_of_PREV()
+            POR->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $SOV->is_friend_of_PREV()
+            SOV->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $SPR->is_friend_of_PREV()
+            SPR->sandbox_war_filter_CHI_punish_the_signatories()
+          and:
+            $SWE->is_friend_of_PREV()
+            SWE->sandbox_war_filter_CHI_punish_the_signatories()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      AUS->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      BEL->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      ENG->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      FRA->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      GER->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      HOL->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      HUN->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      ITA->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      NOR->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      POR->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      SOV->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      SPR->sandbox_war_tag_gate_CHI_punish_the_signatories()
+      SWE->sandbox_war_tag_gate_CHI_punish_the_signatories()
 
   focus[id = CHI_bring_the_revolution_further]:
     ai_will_do:
@@ -489,13 +571,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_bring_the_revolution_further()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_bring_the_revolution_further()
 
   focus[id = CHI_end_the_humiliation]:
     ai_will_do:
@@ -903,13 +982,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_a_world_freed_from_communism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_a_world_freed_from_communism()
 
   focus[id = CHI_subjugate_korea]:
     ai_will_do:
@@ -1285,13 +1361,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_reclaim_what_was_lost()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_reclaim_what_was_lost()
 
   focus[id = CHI_bring_the_wayward_back_into_the_fold]:
     ai_will_do:
@@ -1334,13 +1407,15 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_retake_coastal_cities()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_CHI_retake_coastal_cities():
+        326->controller->sandbox_war_gate_CHI_retake_coastal_cities()
+      if sandbox_war_guard_CHI_retake_coastal_cities_2():
+        729->controller->sandbox_war_gate_CHI_retake_coastal_cities()
+      if sandbox_war_guard_CHI_retake_coastal_cities_3():
+        728->controller->sandbox_war_gate_CHI_retake_coastal_cities()
 
   focus[id = CHI_a_new_middle_kingdom]:
     ai_will_do:
@@ -1354,13 +1429,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_the_southern_mandate()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_the_southern_mandate()
 
   focus[id = CHI_the_northern_mandate]:
     ai_will_do:
@@ -1369,13 +1441,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_the_northern_mandate()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_the_northern_mandate()
 
   focus[id = CHI_the_greater_game]:
     ai_will_do:
@@ -1384,13 +1453,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_the_greater_game()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHI_the_greater_game()
 
   focus[id = CHI_cradle_of_civilization]:
     ai_will_do:

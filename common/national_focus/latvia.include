@@ -408,14 +408,6 @@ focus_tree[id = latvia_tree]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
-    available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LAT_baltic_unification]:
     ai_will_do:
@@ -424,10 +416,35 @@ focus_tree[id = latvia_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($EST)
+        $rivalry_vs_into($LAT)
+        $rivalry_vs_into($LIT)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $EST->is_friend_of_PREV()
+            EST->sandbox_war_filter_EST_baltic_unification()
+          and:
+            $LAT->is_friend_of_PREV()
+            LAT->sandbox_war_filter_EST_baltic_unification()
+          and:
+            $LIT->is_friend_of_PREV()
+            LIT->sandbox_war_filter_EST_baltic_unification()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      EST->sandbox_war_tag_gate_EST_baltic_unification()
+      LAT->sandbox_war_tag_gate_EST_baltic_unification()
+      LIT->sandbox_war_tag_gate_EST_baltic_unification()

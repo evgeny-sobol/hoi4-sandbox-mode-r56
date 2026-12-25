@@ -1,0 +1,4776 @@
+# War targets of The Road to 56 focuses (ticket scenario-engine-regressions/77).
+# Each trigger repeats the limit its focus reward picks targets with, so the
+# war goal gate and the AI weight test the same countries. A trigger shared by
+# several focuses carries the name of the first one.
+#   sandbox_war_open_*    the war goal gate over an open set
+#   sandbox_war_friend_*  a current target is a friend (AI weight)
+#   sandbox_war_target_*  THIS = candidate target of an open set
+#   sandbox_war_filter_*  THIS = the country itself, a fixed tag or state owner
+#   sandbox_war_guard_*   the condition the reward branch stands under
+#   sandbox_war_gate_*    the war goal gate, for targets the filter keeps
+#   sandbox_war_betray_*  a friend the filter keeps
+
+sandbox_war_betray_non_ally:
+  is_betrayal_target_of_ROOT()
+  not is_ally_with(ROOT)
+
+sandbox_war_gate_non_ally:
+  if not is_ally_with(ROOT):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_outsider:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+
+sandbox_war_betray_outsider:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_outsider()
+
+sandbox_war_gate_outsider:
+  if sandbox_war_filter_outsider():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_ARG_hitler_2:
+  capital_scope:
+    is_on_continent(south_america)
+  NOT:
+    has_government(fascism)
+
+sandbox_war_friend_ARG_hitler_2:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ARG_hitler_2()
+
+sandbox_war_open_ARG_hitler_2:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ARG_hitler_2()
+
+sandbox_war_target_ARG_extinguish_south_american_fascism:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(fascism)
+  NOT:
+    original_tag(ELS)
+    original_tag(MEX)
+    original_tag(DOM)
+
+sandbox_war_friend_ARG_extinguish_south_american_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ARG_extinguish_south_american_fascism()
+
+sandbox_war_open_ARG_extinguish_south_american_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ARG_extinguish_south_american_fascism()
+
+sandbox_war_target_ARG_extinguish_south_american_communism:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(communism)
+
+sandbox_war_friend_ARG_extinguish_south_american_communism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ARG_extinguish_south_american_communism()
+
+sandbox_war_open_ARG_extinguish_south_american_communism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ARG_extinguish_south_american_communism()
+
+sandbox_war_target_ARG_conquer_south_america:
+  capital_scope:
+    is_on_continent(south_america)
+  NOT:
+    original_tag(ELS)
+    original_tag(MEX)
+    original_tag(DOM)
+    has_government(communism)
+
+sandbox_war_friend_ARG_conquer_south_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ARG_conquer_south_america()
+
+sandbox_war_open_ARG_conquer_south_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ARG_conquer_south_america()
+
+sandbox_war_target_ARG_no_gods_no_masters:
+  any_controlled_state:
+    is_on_continent(south_america)
+    OR:
+      has_resistance(yes)
+      owner:
+        is_subject(yes)
+  NOT:
+    original_tag(ROOT)
+
+sandbox_war_friend_ARG_no_gods_no_masters:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ARG_no_gods_no_masters()
+
+sandbox_war_open_ARG_no_gods_no_masters:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ARG_no_gods_no_masters()
+
+sandbox_war_filter_ARM_reclaim_antiochia:
+  NOT:
+    has_war_with(ROOT)
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+
+sandbox_war_betray_ARM_reclaim_antiochia:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_ARM_reclaim_antiochia()
+
+sandbox_war_gate_ARM_reclaim_antiochia:
+  if sandbox_war_filter_ARM_reclaim_antiochia():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_AUS_end_european_fascism:
+  capital_scope:
+    is_on_continent(europe)
+  has_government(fascism)
+  NOT:
+    original_tag(GER)
+
+sandbox_war_friend_AUS_end_european_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_AUS_end_european_fascism()
+
+sandbox_war_open_AUS_end_european_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_AUS_end_european_fascism()
+
+sandbox_war_target_AUS_crusade_on_communism:
+  capital_scope:
+    is_on_continent(europe)
+  has_government(communism)
+  NOT:
+    original_tag(SOV)
+
+sandbox_war_friend_AUS_crusade_on_communism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_AUS_crusade_on_communism()
+
+sandbox_war_open_AUS_crusade_on_communism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_AUS_crusade_on_communism()
+
+sandbox_war_filter_BEL_contradictions_in_socialism:
+  NOT:
+    BEL:
+      has_wargoal_against:
+        target(PREV)
+    is_subject_of(BEL)
+
+sandbox_war_betray_BEL_contradictions_in_socialism:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_BEL_contradictions_in_socialism()
+
+sandbox_war_gate_BEL_contradictions_in_socialism:
+  if sandbox_war_filter_BEL_contradictions_in_socialism():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_BHU_reclamation_of_the_lost_lands:
+  NOT:
+    has_war_with(ROOT)
+    has_capitulated(yes)
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+
+sandbox_war_betray_BHU_reclamation_of_the_lost_lands:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_BHU_reclamation_of_the_lost_lands()
+
+sandbox_war_gate_BHU_reclamation_of_the_lost_lands:
+  if sandbox_war_filter_BHU_reclamation_of_the_lost_lands():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_BRA_no_fascism_in_south_america:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(fascism)
+  NOT:
+    original_tag(ELS)
+    original_tag(MEX)
+    original_tag(DOM)
+    original_tag(PAN)
+
+sandbox_war_friend_BRA_no_fascism_in_south_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BRA_no_fascism_in_south_america()
+
+sandbox_war_open_BRA_no_fascism_in_south_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BRA_no_fascism_in_south_america()
+
+sandbox_war_target_BRA_smash_fascism:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(fascism)
+  NOT:
+    OR:
+      original_tag(ELS)
+      original_tag(MEX)
+      original_tag(DOM)
+      original_tag(PAN)
+
+sandbox_war_friend_BRA_smash_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BRA_smash_fascism()
+
+sandbox_war_open_BRA_smash_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BRA_smash_fascism()
+
+sandbox_war_target_BRA_end_south_american_capitalism:
+  capital_scope:
+    is_on_continent(south_america)
+  OR:
+    has_government(democratic)
+    has_government(neutrality)
+  NOT:
+    OR:
+      original_tag(ELS)
+      original_tag(MEX)
+      original_tag(DOM)
+      original_tag(PAN)
+
+sandbox_war_friend_BRA_end_south_american_capitalism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BRA_end_south_american_capitalism()
+
+sandbox_war_open_BRA_end_south_american_capitalism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BRA_end_south_american_capitalism()
+
+sandbox_war_target_BRA_expand_colonial_empire:
+  capital_scope:
+    is_on_continent(africa)
+  is_subject(no)
+
+sandbox_war_friend_BRA_expand_colonial_empire:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BRA_expand_colonial_empire()
+
+sandbox_war_open_BRA_expand_colonial_empire:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BRA_expand_colonial_empire()
+
+sandbox_war_target_BUL_dominance_in_the_black_sea:
+  any_controlled_state:
+    AND:
+      custom_trigger_tooltip:
+        tooltip(BUL_state_is_in_the_black_sea_tt)
+        OR:
+          state(341)
+          state(797)
+          state(211)
+          state(77)
+          state(46)
+          state(766)
+          state(192)
+          state(197)
+          state(196)
+          state(137)
+          state(200)
+          state(227)
+          state(218)
+          state(233)
+          state(234)
+          state(231)
+          state(354)
+          state(355)
+          state(356)
+          state(347)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_dominance_in_the_black_sea:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_dominance_in_the_black_sea()
+
+sandbox_war_open_BUL_dominance_in_the_black_sea:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_dominance_in_the_black_sea()
+
+sandbox_war_target_BUL_dominance_in_the_aegean_sea:
+  any_controlled_state:
+    AND:
+      custom_trigger_tooltip:
+        tooltip(BUL_state_is_in_the_aegean_sea_tt)
+        OR:
+          state(184)
+          state(731)
+          state(47)
+          state(186)
+          state(187)
+          state(182)
+          state(342)
+          state(339)
+          state(340)
+          state(341)
+          state(164)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_dominance_in_the_aegean_sea:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_dominance_in_the_aegean_sea()
+
+sandbox_war_open_BUL_dominance_in_the_aegean_sea:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_dominance_in_the_aegean_sea()
+
+sandbox_war_target_BUL_dominance_in_the_adriatic_sea:
+  any_controlled_state:
+    AND:
+      custom_trigger_tooltip:
+        tooltip(BUL_state_is_in_the_adriatic_sea_tt)
+        OR:
+          state(185)
+          state(805)
+          state(44)
+          state(105)
+          state(103)
+          state(163)
+          state(736)
+          state(160)
+          state(161)
+          state(157)
+          state(117)
+          state(156)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_dominance_in_the_adriatic_sea:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_dominance_in_the_adriatic_sea()
+
+sandbox_war_open_BUL_dominance_in_the_adriatic_sea:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_dominance_in_the_adriatic_sea()
+
+sandbox_war_target_BUL_liberation_of_the_proletariat:
+  OR:
+    AND:
+      is_major(yes)
+      capital_scope:
+        is_on_continent(europe)
+    is_neighbor_of(ROOT)
+  OR:
+    has_government(fascism)
+    has_government(neutrality)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_liberation_of_the_proletariat:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_liberation_of_the_proletariat()
+
+sandbox_war_open_BUL_liberation_of_the_proletariat:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_liberation_of_the_proletariat()
+
+sandbox_war_target_BUL_the_anti_capitalist_fight:
+  is_major(yes)
+  has_government(democratic)
+  NOT:
+    is_in_faction_with(ROOT)
+  capital_scope:
+    is_on_continent(europe)
+
+sandbox_war_friend_BUL_the_anti_capitalist_fight:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_the_anti_capitalist_fight()
+
+sandbox_war_open_BUL_the_anti_capitalist_fight:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_the_anti_capitalist_fight()
+
+sandbox_war_target_BUL_free_balkan_states:
+  OR:
+    AND:
+      BUL_is_balkan_nation(yes)
+      is_in_faction(yes)
+      NOT:
+        is_in_faction_with(ROOT)
+    AND:
+      BUL_is_balkan_nation(no)
+      NOT:
+        is_in_faction_with(ROOT)
+      any_controlled_state:
+        BUL_is_balkan_state(yes)
+        NOT:
+          is_core_of(PREV)
+
+sandbox_war_friend_BUL_free_balkan_states:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_free_balkan_states()
+
+sandbox_war_open_BUL_free_balkan_states:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_free_balkan_states()
+
+sandbox_war_target_BUL_fight_tyranny:
+  is_major(yes)
+  has_government(fascism)
+  capital_scope:
+    is_on_continent(europe)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_fight_tyranny:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_fight_tyranny()
+
+sandbox_war_open_BUL_fight_tyranny:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_fight_tyranny()
+
+sandbox_war_target_BUL_assert_our_claims:
+  any_controlled_state:
+    BUL_is_balkan_state(yes)
+    NOT:
+      any_country:
+        is_in_faction_with(ROOT)
+        PREV:
+          is_core_of(PREV)
+  OR:
+    ROOT:
+      OR:
+        has_war_with(PREV)
+        any_allied_country:
+          has_war_with(PREV.PREV)
+    any_allied_country:
+      ROOT:
+        OR:
+          has_war_with(PREV)
+          any_allied_country:
+            has_war_with(PREV.PREV)
+
+sandbox_war_friend_BUL_assert_our_claims:
+  any_neighbor_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_assert_our_claims()
+
+sandbox_war_open_BUL_assert_our_claims:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_neighbor_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_assert_our_claims()
+
+sandbox_war_target_BUL_obliterate_the_bolshevik_threat:
+  is_major(yes)
+  has_government(communism)
+  NOT:
+    is_in_faction_with(ROOT)
+  capital_scope:
+    is_on_continent(europe)
+
+sandbox_war_friend_BUL_obliterate_the_bolshevik_threat:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_obliterate_the_bolshevik_threat()
+
+sandbox_war_open_BUL_obliterate_the_bolshevik_threat:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_obliterate_the_bolshevik_threat()
+
+sandbox_war_target_BUL_toppling_giants:
+  is_major(yes)
+  is_neighbor_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_BUL_toppling_giants:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_toppling_giants()
+
+sandbox_war_open_BUL_toppling_giants:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_toppling_giants()
+
+sandbox_war_target_BUL_guardians_of_the_balkans:
+  any_controlled_state:
+    BUL_is_balkan_state(yes)
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_guaranteed_by(ROOT)
+  NOT:
+    has_non_aggression_pact_with(ROOT)
+
+sandbox_war_friend_BUL_guardians_of_the_balkans:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BUL_guardians_of_the_balkans()
+
+sandbox_war_open_BUL_guardians_of_the_balkans:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BUL_guardians_of_the_balkans()
+
+sandbox_war_target_BRM_unite_the_burmese_people:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    is_core_of(ROOT)
+
+sandbox_war_friend_BRM_unite_the_burmese_people:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_BRM_unite_the_burmese_people()
+
+sandbox_war_open_BRM_unite_the_burmese_people:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_BRM_unite_the_burmese_people()
+
+sandbox_war_betray_r56_CAN_secure_greenland_and_iceland:
+  is_betrayal_target_of_ROOT()
+  not is_in_faction_with(ROOT)
+
+sandbox_war_gate_r56_CAN_secure_greenland_and_iceland:
+  if not is_in_faction_with(ROOT):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_CHL_reclaiming_quebec:
+  NOT:
+    original_tag(CHL)
+    is_ally_with(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_betray_CHL_reclaiming_quebec:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_CHL_reclaiming_quebec()
+
+sandbox_war_gate_CHL_reclaiming_quebec:
+  if sandbox_war_filter_CHL_reclaiming_quebec():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_non_ally:
+  if not is_ally_with(ROOT):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_CHL_strike_down_south_american_fascism:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(fascism)
+  NOT:
+    original_tag(DOM)
+
+sandbox_war_friend_CHL_strike_down_south_american_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHL_strike_down_south_american_fascism()
+
+sandbox_war_open_CHL_strike_down_south_american_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHL_strike_down_south_american_fascism()
+
+sandbox_war_guard_PRC_march_into_sik:
+  SOV:
+    is_subject(no)
+    has_government(communism)
+  SIK:
+    is_in_faction_with(SOV)
+
+sandbox_war_friend_PRC_march_into_sik:
+  OR:
+    759->owner->is_betrayal_target_of_ROOT()
+    760->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_PRC_march_into_sik()
+      SIK->is_betrayal_target_of_ROOT()
+
+sandbox_war_target_PRC_aid_the_workers:
+  has_idea(PRC_influence)
+  NOT:
+    is_subject_of(PRC)
+
+sandbox_war_friend_PRC_aid_the_workers:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_aid_the_workers()
+
+sandbox_war_open_PRC_aid_the_workers:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_aid_the_workers()
+
+sandbox_war_tag_gate_PRC_coerce_korea:
+  if not is_subject_of(ROOT):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PRC_retake_dongbei:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(155)
+      state(947)
+      state(610)
+      state(609)
+      state(745)
+      state(612)
+      state(611)
+
+sandbox_war_friend_PRC_retake_dongbei:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_retake_dongbei()
+
+sandbox_war_open_PRC_retake_dongbei:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_retake_dongbei()
+
+sandbox_war_target_PRC_claim_the_central_plain:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(165)
+      region(164)
+      region(144)
+      region(200)
+      state(615)
+      state(597)
+      state(743)
+      state(614)
+      state(608)
+
+sandbox_war_friend_PRC_claim_the_central_plain:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_claim_the_central_plain()
+
+sandbox_war_open_PRC_claim_the_central_plain:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_claim_the_central_plain()
+
+sandbox_war_target_PRC_secure_the_far_east:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    region(148)
+
+sandbox_war_friend_PRC_secure_the_far_east:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_secure_the_far_east()
+
+sandbox_war_open_PRC_secure_the_far_east:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_secure_the_far_east()
+
+sandbox_war_target_PRC_overthrow_the_ussr:
+  is_major(yes)
+  has_government(communism)
+
+sandbox_war_friend_PRC_overthrow_the_ussr:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_overthrow_the_ussr()
+
+sandbox_war_open_PRC_overthrow_the_ussr:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_overthrow_the_ussr()
+
+sandbox_war_filter_PRC_allow_autonomous_regions:
+  is_literally_china(yes)
+  OR:
+    AND:
+      NOT:
+        is_ally_with(ROOT)
+      NOT:
+        has_war_with(ROOT)
+      NOT:
+        ROOT:
+          has_wargoal_against(PREV)
+    AND:
+      is_in_faction_with(ROOT)
+      NOT:
+        is_subject_of(ROOT)
+
+sandbox_war_tag_gate_PRC_allow_autonomous_regions:
+  if sandbox_war_filter_PRC_allow_autonomous_regions():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PRC_reclaim_tibet:
+  any_controlled_state:
+    is_core_of(TIB)
+
+sandbox_war_friend_PRC_reclaim_tibet:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_reclaim_tibet()
+
+sandbox_war_open_PRC_reclaim_tibet:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_reclaim_tibet()
+
+sandbox_war_target_PRC_avenge_the_century_of_humiliation:
+  is_literally_china_tooltip(no)
+  OR:
+    AND:
+      is_subject(yes)
+      OVERLORD:
+        OR:
+          capital_scope:
+            is_on_continent(europe)
+          capital_scope:
+            is_on_continent(north_america)
+    capital_scope:
+      is_on_continent(europe)
+    capital_scope:
+      is_on_continent(north_america)
+  OR:
+    any_neighbor_country:
+      original_tag(ROOT)
+    any_controlled_state:
+      is_core_of(ROOT)
+  OR:
+    AND:
+      OR:
+        AND:
+          is_subject(no)
+          any_controlled_state:
+            is_on_continent(asia)
+            any_neighbor_state:
+              is_core_of(ROOT)
+              is_controlled_by(ROOT)
+        any_controlled_state:
+          is_core_of(ROOT)
+    is_subject(yes)
+
+sandbox_war_friend_PRC_avenge_the_century_of_humiliation:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_avenge_the_century_of_humiliation()
+
+sandbox_war_open_PRC_avenge_the_century_of_humiliation:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_avenge_the_century_of_humiliation()
+
+sandbox_war_target_PRC_the_chinese_century:
+  any_controlled_state:
+    is_on_continent(asia)
+    OR:
+      is_core_of(PHI)
+      is_core_of(VIN)
+      is_core_of(CAM)
+      is_core_of(SIA)
+      is_core_of(MAL)
+      is_core_of(INS)
+      is_core_of(TML)
+      is_core_of(BRN)
+      is_core_of(SAR)
+      is_core_of(SAB)
+
+sandbox_war_friend_PRC_the_chinese_century:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_the_chinese_century()
+
+sandbox_war_open_PRC_the_chinese_century:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_the_chinese_century()
+
+sandbox_war_target_PRC_expel_the_occupiers:
+  is_literally_china_tooltip(no)
+  OR:
+    original_tag(JAP)
+    capital_scope:
+      is_core_of(ROOT)
+  any_controlled_state:
+    is_core_of(ROOT)
+
+sandbox_war_friend_PRC_expel_the_occupiers:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRC_expel_the_occupiers()
+
+sandbox_war_open_PRC_expel_the_occupiers:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRC_expel_the_occupiers()
+
+sandbox_war_filter_KMT_the_true_enemies_of_china:
+  has_government(communism)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_KMT_the_true_enemies_of_china:
+  if sandbox_war_filter_KMT_the_true_enemies_of_china():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_KMT_break_the_second_island_chain:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(78)
+      region(94)
+      region(84)
+      region(83)
+      region(97)
+      region(178)
+      region(179)
+      region(172)
+      region(105)
+      region(176)
+
+sandbox_war_friend_KMT_break_the_second_island_chain:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_KMT_break_the_second_island_chain()
+
+sandbox_war_open_KMT_break_the_second_island_chain:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_KMT_break_the_second_island_chain()
+
+sandbox_war_target_KMT_enforce_the_nine_dash_line:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(75)
+      region(142)
+      region(188)
+      region(73)
+      region(72)
+      region(159)
+      region(160)
+      region(80)
+      region(187)
+      region(158)
+      region(93)
+
+sandbox_war_friend_KMT_enforce_the_nine_dash_line:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_KMT_enforce_the_nine_dash_line()
+
+sandbox_war_open_KMT_enforce_the_nine_dash_line:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_KMT_enforce_the_nine_dash_line()
+
+sandbox_war_target_CHI_liberate_the_peoples_of_asia:
+  OR:
+    AND:
+      capital_scope:
+        is_on_continent(asia)
+      is_subject(yes)
+    any_controlled_state:
+      is_on_continent(asia)
+      NOT:
+        is_core_of(PREV)
+  is_literally_china(no)
+  NOT:
+    is_ally_with(ROOT)
+
+sandbox_war_friend_CHI_liberate_the_peoples_of_asia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_liberate_the_peoples_of_asia()
+
+sandbox_war_open_CHI_liberate_the_peoples_of_asia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_liberate_the_peoples_of_asia()
+
+sandbox_war_filter_CHI_punish_the_signatories:
+  is_unequal_signatory(yes)
+  NOT:
+    is_ally_with(ROOT)
+
+sandbox_war_tag_gate_CHI_punish_the_signatories:
+  if sandbox_war_filter_CHI_punish_the_signatories():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_CHI_bring_the_revolution_further:
+  OR:
+    AND:
+      capital_scope:
+        is_on_continent(australia)
+      is_subject(yes)
+    any_controlled_state:
+      is_on_continent(australia)
+      NOT:
+        is_core_of(PREV)
+  NOT:
+    is_ally_with(ROOT)
+
+sandbox_war_friend_CHI_bring_the_revolution_further:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_bring_the_revolution_further()
+
+sandbox_war_open_CHI_bring_the_revolution_further:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_bring_the_revolution_further()
+
+sandbox_war_target_CHI_a_world_freed_from_communism:
+  has_government(communism)
+  NOT:
+    tag(PRC)
+    is_in_faction_with(ROOT)
+    is_guaranteed_by(ROOT)
+    has_non_aggression_pact_with(ROOT)
+    ROOT:
+      has_wargoal_against(PREV)
+
+sandbox_war_friend_CHI_a_world_freed_from_communism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_a_world_freed_from_communism()
+
+sandbox_war_open_CHI_a_world_freed_from_communism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_a_world_freed_from_communism()
+
+sandbox_war_target_CHI_reclaim_what_was_lost:
+  any_controlled_state:
+    OR:
+      region(149)
+      region(152)
+      region(256)
+      region(255)
+      region(148)
+      region(266)
+      region(260)
+      region(259)
+      region(258)
+      region(257)
+      region(147)
+
+sandbox_war_friend_CHI_reclaim_what_was_lost:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_reclaim_what_was_lost()
+
+sandbox_war_open_CHI_reclaim_what_was_lost:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_reclaim_what_was_lost()
+
+sandbox_war_filter_CHI_retake_coastal_cities:
+  OR:
+    is_literally_china_tooltip(no)
+    NOT:
+      has_war_with(ROOT)
+
+sandbox_war_betray_CHI_retake_coastal_cities:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_CHI_retake_coastal_cities()
+
+sandbox_war_guard_CHI_retake_coastal_cities:
+  326:
+    state_is_fully_controlled_by_ROOT_or_subject(no)
+
+sandbox_war_guard_CHI_retake_coastal_cities_2:
+  729:
+    state_is_fully_controlled_by_ROOT_or_subject(no)
+
+sandbox_war_guard_CHI_retake_coastal_cities_3:
+  728:
+    state_is_fully_controlled_by_ROOT_or_subject(no)
+
+sandbox_war_friend_CHI_retake_coastal_cities:
+  OR:
+    AND:
+      sandbox_war_guard_CHI_retake_coastal_cities()
+      326->controller->sandbox_war_betray_CHI_retake_coastal_cities()
+    AND:
+      sandbox_war_guard_CHI_retake_coastal_cities_2()
+      729->controller->sandbox_war_betray_CHI_retake_coastal_cities()
+    AND:
+      sandbox_war_guard_CHI_retake_coastal_cities_3()
+      728->controller->sandbox_war_betray_CHI_retake_coastal_cities()
+
+sandbox_war_gate_CHI_retake_coastal_cities:
+  if sandbox_war_filter_CHI_retake_coastal_cities():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_CHI_the_southern_mandate:
+  any_controlled_state:
+    CHI_southern_mandate_states(yes)
+
+sandbox_war_friend_CHI_the_southern_mandate:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_the_southern_mandate()
+
+sandbox_war_open_CHI_the_southern_mandate:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_the_southern_mandate()
+
+sandbox_war_target_CHI_the_northern_mandate:
+  any_controlled_state:
+    CHI_northern_mandate_states(yes)
+
+sandbox_war_friend_CHI_the_northern_mandate:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_the_northern_mandate()
+
+sandbox_war_open_CHI_the_northern_mandate:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_the_northern_mandate()
+
+sandbox_war_target_CHI_the_greater_game:
+  any_controlled_state:
+    CHI_greater_game_states(yes)
+
+sandbox_war_friend_CHI_the_greater_game:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_the_greater_game()
+
+sandbox_war_open_CHI_the_greater_game:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_the_greater_game()
+
+sandbox_war_filter_CHI_one_china_policy:
+  NOT:
+    has_war_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    ROOT:
+      has_wargoal_against(PREV)
+
+sandbox_war_tag_gate_CHI_one_china_policy:
+  if sandbox_war_filter_CHI_one_china_policy():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_guard_CHI_commit_to_korean_independence:
+  NOT:
+    OR:
+      527:
+        is_owned_and_controlled_by(ROOT)
+      525:
+        is_owned_and_controlled_by(ROOT)
+
+sandbox_war_friend_CHI_commit_to_korean_independence:
+  OR:
+    AND:
+      sandbox_war_guard_CHI_commit_to_korean_independence()
+      527->controller->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_CHI_commit_to_korean_independence()
+      525->controller->is_betrayal_target_of_ROOT()
+
+sandbox_war_friend_CHI_strike_forth:
+  OR:
+    AND:
+      has_completed_focus(CHI_the_caliphate_of_china)
+      CUG->is_betrayal_target_of_ROOT()
+    AND:
+      not has_completed_focus(CHI_the_caliphate_of_china)
+      732->controller->is_betrayal_target_of_ROOT()
+
+sandbox_war_tag_gate_CHI_march_on_the_cliques:
+  if is_subject(no):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_CHI_sea_a_new_expedition:
+  OR:
+    controls_state(1114)
+    controls_state(608)
+    tag(event_target:WTT_current_china_leader)
+
+sandbox_war_friend_CHI_sea_a_new_expedition:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CHI_sea_a_new_expedition()
+
+sandbox_war_open_CHI_sea_a_new_expedition:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CHI_sea_a_new_expedition()
+
+sandbox_war_filter_COL_gran_colombia:
+  NOT:
+    has_war_with(ROOT)
+    is_ally_with(ROOT)
+
+sandbox_war_tag_gate_COL_gran_colombia:
+  if sandbox_war_filter_COL_gran_colombia():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_COG_german_west_africa:
+  NOT:
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(272)
+      region(183)
+      region(184)
+      region(140)
+
+sandbox_war_friend_COG_german_west_africa:
+  is_subject(no)
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_COG_german_west_africa()
+
+sandbox_war_open_COG_german_west_africa:
+  if is_subject(no):
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_COG_german_west_africa()
+
+sandbox_war_target_COG_german_east_africa:
+  NOT:
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+  any_owned_state:
+    region(217)
+
+sandbox_war_friend_COG_german_east_africa:
+  is_subject(no)
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_COG_german_east_africa()
+
+sandbox_war_open_COG_german_east_africa:
+  if is_subject(no):
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_COG_german_east_africa()
+
+sandbox_war_target_COG_german_south_west_africa:
+  NOT:
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(223)
+      region(215)
+
+sandbox_war_friend_COG_german_south_west_africa:
+  is_subject(no)
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_COG_german_south_west_africa()
+
+sandbox_war_open_COG_german_south_west_africa:
+  if is_subject(no):
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_COG_german_south_west_africa()
+
+sandbox_war_filter_CZE_negotiate_sphere_of_influence:
+  NOT:
+    has_war_together_with(ROOT)
+    has_war_together_with(GER)
+
+sandbox_war_tag_gate_CZE_negotiate_sphere_of_influence:
+  if sandbox_war_filter_CZE_negotiate_sphere_of_influence():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_CZE_denounce_stalinism:
+  capital_scope:
+    is_on_continent(europe)
+  has_country_leader_ideology(stalinism)
+  NOT:
+    has_war_with(ROOT)
+    is_ally_with(ROOT)
+
+sandbox_war_friend_CZE_denounce_stalinism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_CZE_denounce_stalinism()
+
+sandbox_war_open_CZE_denounce_stalinism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_CZE_denounce_stalinism()
+
+sandbox_war_target_EGY_finalize_albanian_irredentism:
+  NOT:
+    is_ally_with(ROOT)
+  any_owned_state:
+    OR:
+      is_claimed_by(ALB)
+      state(950)
+      state(802)
+      state(953)
+
+sandbox_war_friend_EGY_finalize_albanian_irredentism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_EGY_finalize_albanian_irredentism()
+
+sandbox_war_open_EGY_finalize_albanian_irredentism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_EGY_finalize_albanian_irredentism()
+
+sandbox_war_target_EGY_reclaim_the_sehzade:
+  NOT:
+    is_ally_with(ROOT)
+  any_owned_state:
+    is_core_of(TUR)
+    OR:
+      NOT:
+        AND:
+          799:
+            NOT:
+              is_owned_by(TUR)
+      AND:
+        NOT:
+          state(799)
+
+sandbox_war_friend_EGY_reclaim_the_sehzade:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_EGY_reclaim_the_sehzade()
+
+sandbox_war_open_EGY_reclaim_the_sehzade:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_EGY_reclaim_the_sehzade()
+
+sandbox_war_target_EGY_unify_with_libya:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    is_core_of(LBA)
+
+sandbox_war_guard_EGY_unify_with_libya:
+  country_exists(LBA)
+  NOT:
+    LBA:
+      is_subject_of(ROOT)
+
+sandbox_war_target_EGY_unify_with_libya_2:
+  NOT:
+    is_ally_with(ROOT)
+  any_owned_state:
+    is_core_of(LBA)
+
+sandbox_war_guard_EGY_unify_with_libya_2:
+  country_exists(LBA)
+  LBA:
+    is_subject_of(ROOT)
+
+sandbox_war_friend_EGY_unify_with_libya:
+  OR:
+    AND:
+      not country_exists(LBA)
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_unify_with_libya()
+    AND:
+      sandbox_war_guard_EGY_unify_with_libya()
+      LBA->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_EGY_unify_with_libya_2()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_unify_with_libya_2()
+
+sandbox_war_open_EGY_unify_with_libya:
+  if not country_exists(LBA):
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_unify_with_libya()
+  if sandbox_war_guard_EGY_unify_with_libya_2():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_unify_with_libya_2()
+
+sandbox_war_target_EGY_fund_algerian_independence:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    is_core_of(ALG)
+
+sandbox_war_guard_EGY_fund_algerian_independence:
+  country_exists(ALG)
+  NOT:
+    ALG:
+      is_subject_of(ROOT)
+
+sandbox_war_target_EGY_fund_algerian_independence_2:
+  NOT:
+    is_ally_with(ROOT)
+  any_owned_state:
+    is_core_of(ALG)
+
+sandbox_war_guard_EGY_fund_algerian_independence_2:
+  country_exists(ALG)
+  ALG:
+    is_subject_of(ROOT)
+
+sandbox_war_friend_EGY_fund_algerian_independence:
+  OR:
+    AND:
+      not country_exists(ALG)
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_fund_algerian_independence()
+    AND:
+      sandbox_war_guard_EGY_fund_algerian_independence()
+      ALG->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_EGY_fund_algerian_independence_2()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_fund_algerian_independence_2()
+
+sandbox_war_open_EGY_fund_algerian_independence:
+  if not country_exists(ALG):
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_fund_algerian_independence()
+  if sandbox_war_guard_EGY_fund_algerian_independence_2():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_fund_algerian_independence_2()
+
+sandbox_war_target_EGY_unify_with_lebanon_and_syria:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    OR:
+      is_core_of(SYR)
+      is_core_of(LEB)
+
+sandbox_war_guard_EGY_unify_with_lebanon_and_syria:
+  NOT:
+    country_exists(SYR)
+    country_exists(LEB)
+
+sandbox_war_guard_EGY_unify_with_lebanon_and_syria_2:
+  country_exists(SYR)
+  SYR:
+    NOT:
+      is_subject_of(ROOT)
+
+sandbox_war_guard_EGY_unify_with_lebanon_and_syria_3:
+  country_exists(LEB)
+  LEB:
+    NOT:
+      is_subject_of(ROOT)
+
+sandbox_war_target_EGY_unify_with_lebanon_and_syria_2:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    OR:
+      is_core_of(SYR)
+      is_core_of(LEB)
+
+sandbox_war_guard_EGY_unify_with_lebanon_and_syria_4:
+  NOT:
+    AND:
+      NOT:
+        country_exists(SYR)
+        country_exists(LEB)
+  NOT:
+    AND:
+      OR:
+        AND:
+          country_exists(SYR)
+          SYR:
+            NOT:
+              is_subject_of(ROOT)
+        AND:
+          country_exists(LEB)
+          LEB:
+            NOT:
+              is_subject_of(ROOT)
+
+sandbox_war_friend_EGY_unify_with_lebanon_and_syria:
+  OR:
+    AND:
+      sandbox_war_guard_EGY_unify_with_lebanon_and_syria()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_unify_with_lebanon_and_syria()
+    AND:
+      sandbox_war_guard_EGY_unify_with_lebanon_and_syria_2()
+      SYR->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_EGY_unify_with_lebanon_and_syria_3()
+      LEB->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_EGY_unify_with_lebanon_and_syria_4()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_EGY_unify_with_lebanon_and_syria_2()
+
+sandbox_war_open_EGY_unify_with_lebanon_and_syria:
+  if sandbox_war_guard_EGY_unify_with_lebanon_and_syria():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_unify_with_lebanon_and_syria()
+  if sandbox_war_guard_EGY_unify_with_lebanon_and_syria_4():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_EGY_unify_with_lebanon_and_syria_2()
+
+sandbox_war_target_EGY_bring_the_rest_of_arabia_into_the_fold:
+  NOT:
+    tag(TUR)
+    tag(PER)
+    tag(AFG)
+    tag(SOV)
+    is_ally_with(ROOT)
+  any_owned_state:
+    is_on_continent(middle_east)
+
+sandbox_war_friend_EGY_bring_the_rest_of_arabia_into_the_fold:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_EGY_bring_the_rest_of_arabia_into_the_fold()
+
+sandbox_war_open_EGY_bring_the_rest_of_arabia_into_the_fold:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_EGY_bring_the_rest_of_arabia_into_the_fold()
+
+sandbox_war_target_EGY_topple_the_fascist_threat:
+  has_government(fascism)
+  is_major(yes)
+  NOT:
+    is_ally_with(ROOT)
+
+sandbox_war_friend_EGY_topple_the_fascist_threat:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_EGY_topple_the_fascist_threat()
+
+sandbox_war_open_EGY_topple_the_fascist_threat:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_EGY_topple_the_fascist_threat()
+
+sandbox_war_filter_ELS_defend_the_hemisphere:
+  has_government(fascism)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_ELS_defend_the_hemisphere:
+  if sandbox_war_filter_ELS_defend_the_hemisphere():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ELS_the_isthmian_new_order:
+  has_government(democratic)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_ELS_the_isthmian_new_order:
+  if sandbox_war_filter_ELS_the_isthmian_new_order():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ELS_against_the_dictators:
+  NOT:
+    has_government(democratic)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_ELS_against_the_dictators:
+  if sandbox_war_filter_ELS_against_the_dictators():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ELS_morazans_sword:
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_ELS_morazans_sword:
+  if sandbox_war_filter_ELS_morazans_sword():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ELS_smash_reaction_in_the_isthmus:
+  OR:
+    has_government(fascism)
+    has_government(neutrality)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus:
+  if sandbox_war_filter_ELS_smash_reaction_in_the_isthmus():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_ELS_the_caribbean_revolution:
+  r56_is_caribbean_country(yes)
+  NOT:
+    has_government(communism)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_ELS_the_caribbean_revolution:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ELS_the_caribbean_revolution()
+
+sandbox_war_open_ELS_the_caribbean_revolution:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ELS_the_caribbean_revolution()
+
+sandbox_war_betray_not_at_war:
+  is_betrayal_target_of_ROOT()
+  not has_war_with(ROOT)
+
+sandbox_war_gate_not_at_war:
+  if not has_war_with(ROOT):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_ELS_mastery_of_the_caribbean:
+  r56_is_caribbean_country(yes)
+  is_subject(no)
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    has_war_with(ROOT)
+
+sandbox_war_friend_ELS_mastery_of_the_caribbean:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ELS_mastery_of_the_caribbean()
+
+sandbox_war_open_ELS_mastery_of_the_caribbean:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ELS_mastery_of_the_caribbean()
+
+sandbox_war_filter_EST_baltic_unification:
+  is_baltic_country(yes)
+  is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_EST_baltic_unification:
+  if sandbox_war_filter_EST_baltic_unification():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_ETH_pan_africanism:
+  NOT:
+    capital_scope:
+      is_on_continent(africa)
+  NOT:
+    is_in_faction_with(ROOT)
+  any_owned_state:
+    is_on_continent(africa)
+    NOT:
+      is_core_of(PREV)
+
+sandbox_war_friend_ETH_pan_africanism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ETH_pan_africanism()
+
+sandbox_war_open_ETH_pan_africanism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ETH_pan_africanism()
+
+sandbox_war_filter_FIN_keepers_of_the_baltic_countries:
+  NOT:
+    FIN_is_valid_root_puppet_or_independent_ally(yes)
+  NOT:
+    FIN_is_valid_allied_puppet_ai(yes)
+  OR:
+    FIN_is_valid_neutral_or_enemy(yes)
+    has_civil_war(yes)
+
+sandbox_war_tag_gate_FIN_keepers_of_the_baltic_countries:
+  if sandbox_war_filter_FIN_keepers_of_the_baltic_countries():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_FRA_anti_communism_r56:
+  NOT:
+    is_ally_with(ROOT)
+  OR:
+    capital_scope:
+      is_on_continent(europe)
+    any_owned_state:
+      is_coastal(yes)
+  has_government(communism)
+
+sandbox_war_friend_FRA_anti_communism_r56:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_anti_communism_r56()
+
+sandbox_war_open_FRA_anti_communism_r56:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_anti_communism_r56()
+
+sandbox_war_filter_FRA_our_natural_borders:
+  NOT:
+    original_tag(GER)
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+
+sandbox_war_betray_FRA_our_natural_borders:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_FRA_our_natural_borders()
+
+sandbox_war_gate_FRA_our_natural_borders:
+  if sandbox_war_filter_FRA_our_natural_borders():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_FRA_destroy_albion:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(1)
+      region(2)
+      region(3)
+      state(119)
+
+sandbox_war_friend_FRA_destroy_albion:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_destroy_albion()
+
+sandbox_war_open_FRA_destroy_albion:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_destroy_albion()
+
+sandbox_war_target_FRA_secure_iberia:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(41)
+      region(210)
+      region(209)
+  NOT:
+    has_global_flag(FRA_GER_sphere_of_influence_agreement)
+    PREV:
+      is_in_faction_with(GER)
+
+sandbox_war_friend_FRA_secure_iberia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_secure_iberia()
+
+sandbox_war_open_FRA_secure_iberia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_secure_iberia()
+
+sandbox_war_target_FRA_take_back_north_america:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(121)
+      region(211)
+      region(122)
+      region(120)
+      region(198)
+      state(318)
+
+sandbox_war_friend_FRA_take_back_north_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_take_back_north_america()
+
+sandbox_war_open_FRA_take_back_north_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_take_back_north_america()
+
+sandbox_war_target_FRA_preventive_intervention:
+  OR:
+    has_government(communism)
+    has_government(fascism)
+  NOT:
+    is_in_faction_with(ROOT)
+  OR:
+    is_major(yes)
+    is_neighbor_of(ROOT)
+
+sandbox_war_friend_FRA_preventive_intervention:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_preventive_intervention()
+
+sandbox_war_open_FRA_preventive_intervention:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_preventive_intervention()
+
+sandbox_war_target_FRA_fascist_threat:
+  has_government(fascism)
+  NOT:
+    is_in_faction_with(ROOT)
+  OR:
+    is_major(yes)
+    is_neighbor_of(ROOT)
+
+sandbox_war_friend_FRA_fascist_threat:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_FRA_fascist_threat()
+
+sandbox_war_open_FRA_fascist_threat:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_FRA_fascist_threat()
+
+sandbox_war_target_GER_the_end_to_fascist_europe:
+  OR:
+    AND:
+      OR:
+        is_in_faction_with(ROOT)
+        is_guaranteed_by(ROOT)
+        has_non_aggression_pact_with(ROOT)
+      has_government(fascism)
+      NOT:
+        GER:
+          has_wargoal_against(PREV)
+    AND:
+      capital_scope:
+        is_on_continent(europe)
+      has_government(fascism)
+      NOT:
+        is_in_faction_with(ROOT)
+      NOT:
+        is_guaranteed_by(ROOT)
+      NOT:
+        has_non_aggression_pact_with(ROOT)
+      NOT:
+        GER:
+          has_wargoal_against(PREV)
+
+sandbox_war_friend_GER_the_end_to_fascist_europe:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_GER_the_end_to_fascist_europe()
+
+sandbox_war_open_GER_the_end_to_fascist_europe:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_GER_the_end_to_fascist_europe()
+
+sandbox_war_target_GER_end_european_communism:
+  OR:
+    AND:
+      OR:
+        is_in_faction_with(ROOT)
+        is_guaranteed_by(ROOT)
+        has_non_aggression_pact_with(ROOT)
+      has_government(communism)
+    AND:
+      capital_scope:
+        is_on_continent(europe)
+      has_government(communism)
+      NOT:
+        is_in_faction_with(ROOT)
+      NOT:
+        is_guaranteed_by(ROOT)
+      NOT:
+        has_non_aggression_pact_with(ROOT)
+
+sandbox_war_friend_GER_end_european_communism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_GER_end_european_communism()
+
+sandbox_war_open_GER_end_european_communism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_GER_end_european_communism()
+
+sandbox_war_tag_gate_GER_the_iberian_problem:
+  if has_government(communism):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_GER_inter_communist_fighting:
+  capital_scope:
+    is_on_continent(europe)
+  is_faction_leader(yes)
+  NOT:
+    is_in_faction_with(ROOT)
+  has_government(communism)
+  NOT:
+    tag(SOV)
+
+sandbox_war_friend_GER_inter_communist_fighting:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_GER_inter_communist_fighting()
+
+sandbox_war_open_GER_inter_communist_fighting:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_GER_inter_communist_fighting()
+
+sandbox_war_target_HOA_lay_claim_to_the_danakil:
+  any_owned_state:
+    region(273)
+  capital_scope:
+    region(273)
+  is_subject(no)
+  NOT:
+    tag(ROOT)
+
+sandbox_war_friend_HOA_lay_claim_to_the_danakil:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_HOA_lay_claim_to_the_danakil()
+
+sandbox_war_open_HOA_lay_claim_to_the_danakil:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_HOA_lay_claim_to_the_danakil()
+
+sandbox_war_target_HOA_push_for_the_highlands:
+  any_owned_state:
+    region(17)
+  capital_scope:
+    region(17)
+  is_subject(no)
+  NOT:
+    tag(ROOT)
+
+sandbox_war_friend_HOA_push_for_the_highlands:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_HOA_push_for_the_highlands()
+
+sandbox_war_open_HOA_push_for_the_highlands:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_HOA_push_for_the_highlands()
+
+sandbox_war_target_HOA_secure_the_ogaden:
+  any_owned_state:
+    region(274)
+  capital_scope:
+    region(274)
+  is_subject(no)
+  NOT:
+    tag(ROOT)
+
+sandbox_war_friend_HOA_secure_the_ogaden:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_HOA_secure_the_ogaden()
+
+sandbox_war_open_HOA_secure_the_ogaden:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_HOA_secure_the_ogaden()
+
+sandbox_war_target_wuw_HUN_bringing_down_the_giants:
+  NOT:
+    has_government(democratic)
+  NOT:
+    OR:
+      is_in_faction_with(ROOT)
+      is_subject_of(ROOT)
+  is_major(yes)
+  capital_scope:
+    is_on_continent(europe)
+
+sandbox_war_friend_wuw_HUN_bringing_down_the_giants:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_wuw_HUN_bringing_down_the_giants()
+
+sandbox_war_open_wuw_HUN_bringing_down_the_giants:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_wuw_HUN_bringing_down_the_giants()
+
+sandbox_war_target_RAJ_crush_the_anathema:
+  OR:
+    has_government(communism)
+    raw communism > 0.45
+
+sandbox_war_friend_RAJ_crush_the_anathema:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_RAJ_crush_the_anathema()
+
+sandbox_war_open_RAJ_crush_the_anathema:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_RAJ_crush_the_anathema()
+
+sandbox_war_target_RAJ_extend_indian_security_zone:
+  NOT:
+    original_tag(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    ROOT:
+      has_wargoal_against(PREV)
+  any_controlled_state:
+    is_core_of(TIB)
+    NOT:
+      state(601)
+
+sandbox_war_friend_RAJ_extend_indian_security_zone:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_RAJ_extend_indian_security_zone()
+
+sandbox_war_open_RAJ_extend_indian_security_zone:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_RAJ_extend_indian_security_zone()
+
+sandbox_war_target_RAJ_the_second_gorkha_war:
+  NOT:
+    original_tag(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    ROOT:
+      has_wargoal_against(PREV)
+  any_controlled_state:
+    is_core_of(NEP)
+
+sandbox_war_friend_RAJ_the_second_gorkha_war:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_RAJ_the_second_gorkha_war()
+
+sandbox_war_open_RAJ_the_second_gorkha_war:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_RAJ_the_second_gorkha_war()
+
+sandbox_war_target_RAJ_linlithgows_declaration_of_war:
+  NOT:
+    has_war_with(ROOT)
+
+sandbox_war_guard_RAJ_linlithgows_declaration_of_war:
+  ENG:
+    has_war(yes)
+
+sandbox_war_friend_RAJ_linlithgows_declaration_of_war:
+  sandbox_war_guard_RAJ_linlithgows_declaration_of_war()
+  ENG:
+    any_enemy_country:
+      is_betrayal_target_of_ROOT()
+      sandbox_war_target_RAJ_linlithgows_declaration_of_war()
+
+sandbox_war_open_RAJ_linlithgows_declaration_of_war:
+  if sandbox_war_guard_RAJ_linlithgows_declaration_of_war():
+    ENG:
+      custom_trigger_tooltip:
+        tooltip(sandbox_war_target_friend_tt)
+        all_enemy_country:
+          OR:
+            sandbox_can_ROOT_get_wargoal_on_THIS()
+            not sandbox_war_target_RAJ_linlithgows_declaration_of_war()
+
+sandbox_war_target_IRQ_liberate_levant:
+  any_owned_state:
+    NOT:
+      is_owned_by(ROOT)
+    region(232)
+
+sandbox_war_friend_IRQ_liberate_levant:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_IRQ_liberate_levant()
+
+sandbox_war_open_IRQ_liberate_levant:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_IRQ_liberate_levant()
+
+sandbox_war_target_IRQ_liberate_north_africa:
+  any_owned_state:
+    NOT:
+      is_owned_by(ROOT)
+    OR:
+      region(225)
+      region(126)
+      region(182)
+      region(128)
+
+sandbox_war_friend_IRQ_liberate_north_africa:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_IRQ_liberate_north_africa()
+
+sandbox_war_open_IRQ_liberate_north_africa:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_IRQ_liberate_north_africa()
+
+sandbox_war_target_ITA_spreading_the_eagles_wings:
+  is_neighbor_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_guaranteed_by(ROOT)
+  NOT:
+    has_non_aggression_pact_with(ROOT)
+  capital_scope:
+    is_on_continent(europe)
+
+sandbox_war_friend_ITA_spreading_the_eagles_wings:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ITA_spreading_the_eagles_wings()
+
+sandbox_war_open_ITA_spreading_the_eagles_wings:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ITA_spreading_the_eagles_wings()
+
+sandbox_war_target_ITA_all_roads_lead_to_rome:
+  capital_scope:
+    is_on_continent(europe)
+  NOT:
+    is_in_faction_with(ROOT)
+    has_guaranteed(ROOT)
+    is_guaranteed_by(ROOT)
+    has_non_aggression_pact_with(ROOT)
+
+sandbox_war_friend_ITA_all_roads_lead_to_rome:
+  any_neighbor_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ITA_all_roads_lead_to_rome()
+
+sandbox_war_open_ITA_all_roads_lead_to_rome:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_neighbor_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ITA_all_roads_lead_to_rome()
+
+sandbox_war_filter_ITA_a_time_for_war:
+  capital_scope:
+    is_on_continent(europe)
+  NOT:
+    is_in_faction_with(ROOT)
+    is_guaranteed_by(ROOT)
+    has_guaranteed(ROOT)
+    has_non_aggression_pact_with(ROOT)
+  ITA_is_protestant_or_orthodox_country_in_europe_for_pope(yes)
+
+sandbox_war_tag_gate_ITA_a_time_for_war:
+  if sandbox_war_filter_ITA_a_time_for_war():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_ITA_pugno_alzato:
+  has_government(fascism)
+  OR:
+    is_major(yes)
+    is_neighbor_of(ROOT)
+
+sandbox_war_friend_ITA_pugno_alzato:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ITA_pugno_alzato()
+
+sandbox_war_open_ITA_pugno_alzato:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ITA_pugno_alzato()
+
+sandbox_war_target_ITA_bring_down_fascist_strongholds:
+  has_government(fascism)
+  capital_scope:
+    is_on_continent(europe)
+
+sandbox_war_friend_ITA_bring_down_fascist_strongholds:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ITA_bring_down_fascist_strongholds()
+
+sandbox_war_open_ITA_bring_down_fascist_strongholds:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ITA_bring_down_fascist_strongholds()
+
+sandbox_war_target_LIE_march_north:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(7)
+      state(56)
+      state(57)
+      state(58)
+      state(998)
+      state(59)
+      state(1053)
+      state(60)
+      state(61)
+      state(62)
+      state(64)
+      state(65)
+
+sandbox_war_friend_LIE_march_north:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_LIE_march_north()
+
+sandbox_war_open_LIE_march_north:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_LIE_march_north()
+
+sandbox_war_target_LIE_into_the_benelux:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    region(5)
+
+sandbox_war_friend_LIE_into_the_benelux:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_LIE_into_the_benelux()
+
+sandbox_war_open_LIE_into_the_benelux:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_LIE_into_the_benelux()
+
+sandbox_war_target_LIE_secure_the_alps:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    region(21)
+
+sandbox_war_friend_LIE_secure_the_alps:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_LIE_secure_the_alps()
+
+sandbox_war_open_LIE_secure_the_alps:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_LIE_secure_the_alps()
+
+sandbox_war_friend_MAN_revise_imperial_treaties_2:
+  OR:
+    408->owner->is_betrayal_target_of_ROOT()
+    409->owner->is_betrayal_target_of_ROOT()
+    657->owner->is_betrayal_target_of_ROOT()
+    560->owner->is_betrayal_target_of_ROOT()
+    819->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      817->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      330->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      818->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      329->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      561->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      563->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      564->owner->is_betrayal_target_of_ROOT()
+    AND:
+      has_completed_focus(MAN_beyond_baikal_2)
+      566->owner->is_betrayal_target_of_ROOT()
+
+sandbox_war_target_MAN_restore_the_old_frontier_2:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(266)
+      region(152)
+      region(252)
+      region(145)
+      region(146)
+
+sandbox_war_friend_MAN_restore_the_old_frontier_2:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_MAN_restore_the_old_frontier_2()
+
+sandbox_war_open_MAN_restore_the_old_frontier_2:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_MAN_restore_the_old_frontier_2()
+
+sandbox_war_filter_MAN_tsr_reclaim_our_lost_possessions:
+  NOT:
+    tag(ROOT)
+    is_subject_of(ROOT)
+
+sandbox_war_betray_MAN_tsr_reclaim_our_lost_possessions:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MAN_tsr_reclaim_our_lost_possessions()
+
+sandbox_war_gate_MAN_tsr_reclaim_our_lost_possessions:
+  if sandbox_war_filter_MAN_tsr_reclaim_our_lost_possessions():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_MEN_request_suiyuan_and_ordos:
+  controls_state(621)
+  NOT:
+    has_war_with(ROOT)
+
+sandbox_war_betray_MEN_request_suiyuan_and_ordos:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MEN_request_suiyuan_and_ordos()
+
+sandbox_war_filter_MEN_request_suiyuan_and_ordos_2:
+  controls_state(746)
+  NOT:
+    has_war_with(ROOT)
+
+sandbox_war_betray_MEN_request_suiyuan_and_ordos_2:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MEN_request_suiyuan_and_ordos_2()
+
+sandbox_war_gate_MEN_request_suiyuan_and_ordos:
+  if sandbox_war_filter_MEN_request_suiyuan_and_ordos():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_gate_MEN_request_suiyuan_and_ordos_2:
+  if sandbox_war_filter_MEN_request_suiyuan_and_ordos_2():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_MEX_focus_return_to_the_peninsula:
+  OR:
+    AND:
+      NOT:
+        has_war_with(ROOT)
+      NOT:
+        controls_state(171)
+      OR:
+        has_government(fascism)
+        has_government(neutrality)
+    NOT:
+      is_ally_with(ROOT)
+
+sandbox_war_betray_MEX_focus_return_to_the_peninsula:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MEX_focus_return_to_the_peninsula()
+
+sandbox_war_tag_gate_MEX_focus_return_to_the_peninsula:
+  if sandbox_war_filter_MEX_focus_return_to_the_peninsula():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_guard_MEX_focus_the_defenders_of_catholicism:
+  1016:
+    controller:
+      NOT:
+        is_ally_with(ROOT)
+
+sandbox_war_friend_MEX_focus_the_defenders_of_catholicism:
+  OR:
+    2->controller->sandbox_war_betray_non_ally()
+    797->controller->sandbox_war_betray_non_ally()
+    AND:
+      sandbox_war_guard_MEX_focus_the_defenders_of_catholicism()
+      454->controller->sandbox_war_betray_non_ally()
+    AND:
+      sandbox_war_guard_MEX_focus_the_defenders_of_catholicism()
+      949->controller->sandbox_war_betray_non_ally()
+    AND:
+      sandbox_war_guard_MEX_focus_the_defenders_of_catholicism()
+      1016->controller->sandbox_war_betray_non_ally()
+    AND:
+      sandbox_war_guard_MEX_focus_the_defenders_of_catholicism()
+      966->controller->sandbox_war_betray_non_ally()
+    AND:
+      sandbox_war_guard_MEX_focus_the_defenders_of_catholicism()
+      1017->controller->sandbox_war_betray_non_ally()
+
+sandbox_war_filter_MON_rebuke_1932_mediation_issue:
+  NOT:
+    original_tag(SOV)
+  NOT:
+    is_subject_of(ROOT)
+
+sandbox_war_betray_MON_rebuke_1932_mediation_issue:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MON_rebuke_1932_mediation_issue()
+
+sandbox_war_gate_MON_rebuke_1932_mediation_issue:
+  if sandbox_war_filter_MON_rebuke_1932_mediation_issue():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_MON_secure_hexi_corridor:
+  NOT:
+    original_tag(PRC)
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+
+sandbox_war_betray_MON_secure_hexi_corridor:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_MON_secure_hexi_corridor()
+
+sandbox_war_gate_MON_secure_hexi_corridor:
+  if sandbox_war_filter_MON_secure_hexi_corridor():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_MON_intervene_in_sinkiang:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    region(145)
+
+sandbox_war_friend_MON_intervene_in_sinkiang:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_MON_intervene_in_sinkiang()
+
+sandbox_war_open_MON_intervene_in_sinkiang:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_MON_intervene_in_sinkiang()
+
+sandbox_war_betray_NOR_claims_on_ireland:
+  is_betrayal_target_of_ROOT()
+  not original_tag(NOR)
+
+sandbox_war_gate_NOR_claims_on_ireland:
+  if not original_tag(NOR):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_OMA_reclaim_the_northern_lands:
+  NOT:
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_betray_OMA_reclaim_the_northern_lands:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_OMA_reclaim_the_northern_lands()
+
+sandbox_war_gate_OMA_reclaim_the_northern_lands:
+  if sandbox_war_filter_OMA_reclaim_the_northern_lands():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_PAL_restore_sicilyan_emirate:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(SCI)
+
+sandbox_war_friend_PAL_restore_sicilyan_emirate:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_restore_sicilyan_emirate()
+
+sandbox_war_open_PAL_restore_sicilyan_emirate:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_restore_sicilyan_emirate()
+
+sandbox_war_target_PAL_the_legacy_of_mughals:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(RAJ)
+      is_core_of(AFG)
+      is_core_of(PAK)
+
+sandbox_war_friend_PAL_the_legacy_of_mughals:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_the_legacy_of_mughals()
+
+sandbox_war_open_PAL_the_legacy_of_mughals:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_the_legacy_of_mughals()
+
+sandbox_war_filter_PAL_end_the_murtadeen_reign:
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+  OR:
+    has_government(communism)
+    has_government(democratic)
+
+sandbox_war_filter_PAL_end_the_murtadeen_reign_2:
+  OR:
+    AND:
+      NOT:
+        is_subject_of(ROOT)
+      NOT:
+        is_in_faction_with(ROOT)
+      OR:
+        has_government(communism)
+        has_government(democratic)
+    has_country_leader:
+      character(TUR_ismet_inonu)
+      ruling_only(yes)
+    has_country_leader:
+      character(TUR_mustafa_kemal_ataturk)
+      ruling_only(yes)
+
+sandbox_war_tag_gate_PAL_end_the_murtadeen_reign:
+  if sandbox_war_filter_PAL_end_the_murtadeen_reign():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_PAL_end_the_murtadeen_reign_2:
+  if sandbox_war_filter_PAL_end_the_murtadeen_reign_2():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PAL_restoring_al_andalus:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(SPR)
+
+sandbox_war_friend_PAL_restoring_al_andalus:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_restoring_al_andalus()
+
+sandbox_war_open_PAL_restoring_al_andalus:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_restoring_al_andalus()
+
+sandbox_war_target_PAL_across_the_bank:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(JOR)
+
+sandbox_war_friend_PAL_across_the_bank:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_across_the_bank()
+
+sandbox_war_open_PAL_across_the_bank:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_across_the_bank()
+
+sandbox_war_target_PAL_throughout_the_tigris:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(IRQ)
+
+sandbox_war_friend_PAL_throughout_the_tigris:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_throughout_the_tigris()
+
+sandbox_war_open_PAL_throughout_the_tigris:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_throughout_the_tigris()
+
+sandbox_war_target_PAL_down_the_sands_of_arabia:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(SAU)
+      is_core_of(YEM)
+      is_core_of(OMA)
+      is_core_of(UAE)
+      is_core_of(BHR)
+      is_core_of(QAT)
+
+sandbox_war_friend_PAL_down_the_sands_of_arabia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_down_the_sands_of_arabia()
+
+sandbox_war_open_PAL_down_the_sands_of_arabia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_down_the_sands_of_arabia()
+
+sandbox_war_target_PAL_to_the_resources_of_halab:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(LEB)
+      is_core_of(SYR)
+
+sandbox_war_friend_PAL_to_the_resources_of_halab:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_to_the_resources_of_halab()
+
+sandbox_war_open_PAL_to_the_resources_of_halab:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_to_the_resources_of_halab()
+
+sandbox_war_target_PAL_from_the_nile:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(EGY)
+      is_core_of(SUD)
+
+sandbox_war_friend_PAL_from_the_nile:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_from_the_nile()
+
+sandbox_war_open_PAL_from_the_nile:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_from_the_nile()
+
+sandbox_war_target_PAL_with_the_desert:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(TUN)
+      is_core_of(LBA)
+
+sandbox_war_friend_PAL_with_the_desert:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_with_the_desert()
+
+sandbox_war_open_PAL_with_the_desert:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_with_the_desert()
+
+sandbox_war_target_PAL_into_the_atlantic:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      is_core_of(ALG)
+      is_core_of(MOR)
+
+sandbox_war_friend_PAL_into_the_atlantic:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PAL_into_the_atlantic()
+
+sandbox_war_open_PAL_into_the_atlantic:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PAL_into_the_atlantic()
+
+sandbox_war_filter_PAL_middle_eastern_liberty:
+  NOT:
+    has_government(democratic)
+    is_ally_with(PAL)
+
+sandbox_war_tag_gate_PAL_middle_eastern_liberty:
+  if sandbox_war_filter_PAL_middle_eastern_liberty():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PER_communist_gulf_hegemony:
+  capital_scope:
+    OR:
+      region(28)
+      region(196)
+      region(238)
+      region(236)
+      region(237)
+      region(291)
+  NOT:
+    OR:
+      is_in_faction_with(ROOT)
+      has_war_with(ROOT)
+      is_subject_of(ROOT)
+
+sandbox_war_friend_PER_communist_gulf_hegemony:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PER_communist_gulf_hegemony()
+
+sandbox_war_open_PER_communist_gulf_hegemony:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PER_communist_gulf_hegemony()
+
+sandbox_war_filter_PER_curtail_pan_arabism:
+  NOT:
+    OR:
+      is_in_faction_with(ROOT)
+      is_subject_of(ROOT)
+      has_war_with(ROOT)
+
+sandbox_war_tag_gate_PER_curtail_pan_arabism:
+  if sandbox_war_filter_PER_curtail_pan_arabism():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PRU_expel_europeans_from_south_america:
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    is_on_continent(south_america)
+  OR:
+    capital_scope:
+      NOT:
+        is_on_continent(south_america)
+    AND:
+      is_subject(yes)
+      OVERLORD:
+        capital_scope:
+          is_on_continent(europe)
+
+sandbox_war_friend_PRU_expel_europeans_from_south_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_expel_europeans_from_south_america()
+
+sandbox_war_open_PRU_expel_europeans_from_south_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_expel_europeans_from_south_america()
+
+sandbox_war_target_PRU_reclaim_ecuador:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    is_core_of(ECU)
+
+sandbox_war_friend_PRU_reclaim_ecuador:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_reclaim_ecuador()
+
+sandbox_war_open_PRU_reclaim_ecuador:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_reclaim_ecuador()
+
+sandbox_war_target_PRU_reclaim_colombia:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    is_core_of(COL)
+
+sandbox_war_friend_PRU_reclaim_colombia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_reclaim_colombia()
+
+sandbox_war_open_PRU_reclaim_colombia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_reclaim_colombia()
+
+sandbox_war_target_PRU_reclaim_venezuela:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    is_core_of(VEN)
+
+sandbox_war_friend_PRU_reclaim_venezuela:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_reclaim_venezuela()
+
+sandbox_war_open_PRU_reclaim_venezuela:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_reclaim_venezuela()
+
+sandbox_war_target_PRU_secure_the_central_america:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    OR:
+      is_core_of(PAN)
+      is_core_of(COS)
+      is_core_of(NIC)
+      is_core_of(HON)
+      is_core_of(GUA)
+
+sandbox_war_friend_PRU_secure_the_central_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_secure_the_central_america()
+
+sandbox_war_open_PRU_secure_the_central_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_secure_the_central_america()
+
+sandbox_war_target_PRU_regain_the_new_spain_heritage:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    OR:
+      is_core_of(MEX)
+
+sandbox_war_friend_PRU_regain_the_new_spain_heritage:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_regain_the_new_spain_heritage()
+
+sandbox_war_open_PRU_regain_the_new_spain_heritage:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_regain_the_new_spain_heritage()
+
+sandbox_war_target_PRU_reclaim_chile:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    is_core_of(CHL)
+
+sandbox_war_friend_PRU_reclaim_chile:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_reclaim_chile()
+
+sandbox_war_open_PRU_reclaim_chile:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_reclaim_chile()
+
+sandbox_war_target_PRU_the_only_sun:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    is_core_of(ARG)
+
+sandbox_war_friend_PRU_the_only_sun:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_the_only_sun()
+
+sandbox_war_open_PRU_the_only_sun:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_the_only_sun()
+
+sandbox_war_target_PRU_secure_plata_states:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    OR:
+      is_core_of(URG)
+      is_core_of(PAR)
+
+sandbox_war_friend_PRU_secure_plata_states:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_secure_plata_states()
+
+sandbox_war_open_PRU_secure_plata_states:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_secure_plata_states()
+
+sandbox_war_target_PRU_expel_the_reds_from_america:
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    is_on_continent(south_america)
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(communism)
+
+sandbox_war_friend_PRU_expel_the_reds_from_america:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PRU_expel_the_reds_from_america()
+
+sandbox_war_open_PRU_expel_the_reds_from_america:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PRU_expel_the_reds_from_america()
+
+sandbox_war_target_POL_dismantle_capitalist_empires:
+  has_government(democratic)
+  is_major(yes)
+
+sandbox_war_friend_POL_dismantle_capitalist_empires:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POL_dismantle_capitalist_empires()
+
+sandbox_war_open_POL_dismantle_capitalist_empires:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_POL_dismantle_capitalist_empires()
+
+sandbox_war_target_POL_dismantle_fascist_empires:
+  has_government(fascism)
+  is_major(yes)
+
+sandbox_war_friend_POL_dismantle_fascist_empires:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POL_dismantle_fascist_empires()
+
+sandbox_war_open_POL_dismantle_fascist_empires:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_POL_dismantle_fascist_empires()
+
+sandbox_war_tag_gate_POR_intervention_in_spain:
+  if not has_government(ROOT):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_POR_the_communist_threat:
+  has_government(communism)
+  NOT:
+    is_in_faction_with(ROOT)
+  OR:
+    is_major(yes)
+    is_neighbor_of(ROOT)
+
+sandbox_war_friend_POR_the_communist_threat:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POR_the_communist_threat()
+
+sandbox_war_open_POR_the_communist_threat:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_POR_the_communist_threat()
+
+sandbox_war_target_QUE_fight_against_the_ideological_enemy:
+  OR:
+    has_government(communism)
+    has_government(democratic)
+  is_major(yes)
+
+sandbox_war_friend_QUE_fight_against_the_ideological_enemy:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_QUE_fight_against_the_ideological_enemy()
+
+sandbox_war_open_QUE_fight_against_the_ideological_enemy:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_QUE_fight_against_the_ideological_enemy()
+
+sandbox_war_target_AUS_stop_the_spread:
+  has_government(fascism)
+  NOT:
+    original_tag(GER)
+    original_tag(ITA)
+
+sandbox_war_friend_AUS_stop_the_spread:
+  any_neighbor_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_AUS_stop_the_spread()
+
+sandbox_war_open_AUS_stop_the_spread:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_neighbor_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_AUS_stop_the_spread()
+
+sandbox_war_filter_BEL_claim_the_benelux:
+  NOT:
+    is_in_faction_with(ROOT)
+  is_subject(no)
+
+sandbox_war_betray_BEL_claim_the_benelux:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_BEL_claim_the_benelux()
+
+sandbox_war_gate_BEL_claim_the_benelux:
+  if sandbox_war_filter_BEL_claim_the_benelux():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_bra_mercosul_expansao_focus:
+  capital_scope:
+    is_on_continent(south_america)
+  has_government(fascism)
+
+sandbox_war_friend_bra_mercosul_expansao_focus:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_bra_mercosul_expansao_focus()
+
+sandbox_war_open_bra_mercosul_expansao_focus:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_bra_mercosul_expansao_focus()
+
+sandbox_war_filter_CHL_preemptive_strike:
+  is_owner_neighbor_of(ROOT)
+  OR:
+    has_government(fascism)
+    has_government(communism)
+  NOT:
+    is_subject_of(ROOT)
+
+sandbox_war_tag_gate_CHL_preemptive_strike:
+  if sandbox_war_filter_CHL_preemptive_strike():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_DEN_Scandinavian_Plan:
+  exists(yes)
+  NOT:
+    has_government(communism)
+    has_war_with(DEN)
+    is_in_faction_with(DEN)
+  OR:
+    NOT:
+      AND:
+        NOT:
+          has_completed_focus(DEN_Defy_Russia)
+    AND:
+      NOT:
+        is_in_faction_with(SOV)
+        has_war_with(SOV)
+  OR:
+    tag(NOR)
+    tag(SWE)
+    tag(FIN)
+    tag(KAR)
+    tag(AHV)
+    tag(SMI)
+
+sandbox_war_friend_DEN_Scandinavian_Plan:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_DEN_Scandinavian_Plan()
+
+sandbox_war_open_DEN_Scandinavian_Plan:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_DEN_Scandinavian_Plan()
+
+sandbox_war_target_DEN_Puncture_the_Heart_of_Fascism:
+  has_government(fascism)
+  OR:
+    is_faction_leader(yes)
+    is_major(yes)
+  NOT:
+    is_in_faction_with(DEN)
+    has_non_aggression_pact_with(DEN)
+
+sandbox_war_friend_DEN_Puncture_the_Heart_of_Fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_DEN_Puncture_the_Heart_of_Fascism()
+
+sandbox_war_open_DEN_Puncture_the_Heart_of_Fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_DEN_Puncture_the_Heart_of_Fascism()
+
+sandbox_war_filter_DEN_Scandinavian_Intervention:
+  NOT:
+    is_in_faction_with(DEN)
+    has_war_with(DEN)
+    has_government(democratic)
+    has_non_aggression_pact_with(DEN)
+
+sandbox_war_tag_gate_DEN_Scandinavian_Intervention:
+  if sandbox_war_filter_DEN_Scandinavian_Intervention():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_betray_ETH_reclaim_aksum:
+  is_betrayal_target_of_ROOT()
+  r56_script_target_is_sane(yes)
+
+sandbox_war_gate_ETH_reclaim_aksum:
+  if r56_script_target_is_sane(yes):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_filter_GERK_move_towards_german_reunification:
+  NOT:
+    is_subject_of(ROOT)
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_GERK_move_towards_german_reunification:
+  if sandbox_war_filter_GERK_move_towards_german_reunification():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_INS_death_to_colonialism:
+  capital_scope:
+    NOT:
+      is_on_continent(asia)
+  OR:
+    any_owned_state:
+      custom_trigger_tooltip:
+        tooltip(state_in_indochina_malaysia_indonesia_raj_tt)
+        OR:
+          region(190)
+          region(153)
+          region(31)
+          region(141)
+          region(189)
+          region(142)
+          region(188)
+          region(187)
+          region(158)
+          region(159)
+          region(93)
+          region(167)
+          region(160)
+          state(323)
+          state(1091)
+    any_subject_country:
+      any_owned_state:
+        custom_trigger_tooltip:
+          tooltip(state_in_indochina_malaysia_indonesia_raj_tt)
+          OR:
+            region(190)
+            region(153)
+            region(31)
+            region(141)
+            region(189)
+            region(142)
+            region(188)
+            region(187)
+            region(158)
+            region(159)
+            region(93)
+            region(167)
+            region(160)
+            state(323)
+            state(1091)
+
+sandbox_war_friend_INS_death_to_colonialism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_INS_death_to_colonialism()
+
+sandbox_war_open_INS_death_to_colonialism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_INS_death_to_colonialism()
+
+sandbox_war_target_IRQ_conquer_saudi:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    OR:
+      region(196)
+      region(237)
+      region(236)
+      region(238)
+
+sandbox_war_friend_IRQ_conquer_saudi:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_IRQ_conquer_saudi()
+
+sandbox_war_open_IRQ_conquer_saudi:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_IRQ_conquer_saudi()
+
+sandbox_war_target_LUX_preventive_intervention:
+  NOT:
+    is_in_faction_with(ROOT)
+  is_major(yes)
+  is_neighbor_of(ROOT)
+  OR:
+    has_government(fascism)
+    has_government(communism)
+
+sandbox_war_friend_LUX_preventive_intervention:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_LUX_preventive_intervention()
+
+sandbox_war_open_LUX_preventive_intervention:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_LUX_preventive_intervention()
+
+sandbox_war_filter_LUX_liberate_lowlands:
+  OR:
+    NOT:
+      has_government(democratic)
+    NOT:
+      is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_LUX_liberate_lowlands:
+  if sandbox_war_filter_LUX_liberate_lowlands():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_LUX_destroy_stalinism:
+  OR:
+    has_country_leader_ideology(stalinism)
+    has_country_leader_ideology(anti_revisionism)
+
+sandbox_war_friend_LUX_destroy_stalinism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_LUX_destroy_stalinism()
+
+sandbox_war_open_LUX_destroy_stalinism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_LUX_destroy_stalinism()
+
+sandbox_war_filter_LUX_invade_benelux:
+  NOT:
+    AND:
+      has_government(communism)
+      is_in_faction_with(ROOT)
+      is_subject_of(ROOT)
+
+sandbox_war_tag_gate_LUX_invade_benelux:
+  if sandbox_war_filter_LUX_invade_benelux():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PER_liberation_of_arabia:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    OR:
+      AND:
+        region(236)
+        NOT:
+          state(906)
+      region(238)
+      region(196)
+      region(237)
+      AND:
+        region(28)
+        NOT:
+          state(680)
+
+sandbox_war_friend_PER_liberation_of_arabia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PER_liberation_of_arabia()
+
+sandbox_war_open_PER_liberation_of_arabia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PER_liberation_of_arabia()
+
+sandbox_war_filter_PHI_towards_a_free_southeast_asia:
+  NOT:
+    is_ally_with(ROOT)
+    has_war_with(ROOT)
+    has_government(communism)
+
+sandbox_war_tag_gate_PHI_towards_a_free_southeast_asia:
+  if sandbox_war_filter_PHI_towards_a_free_southeast_asia():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_PHI_secure_the_east_indies:
+  any_owned_state:
+    is_core_of(INS)
+  NOT:
+    is_ally_with(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_friend_PHI_secure_the_east_indies:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PHI_secure_the_east_indies()
+
+sandbox_war_open_PHI_secure_the_east_indies:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PHI_secure_the_east_indies()
+
+sandbox_war_target_PHI_return_to_the_homeland:
+  any_owned_state:
+    OR:
+      is_core_of(SPR)
+      is_core_of(SPA)
+    OR:
+      region(209)
+      region(41)
+      region(210)
+  NOT:
+    is_ally_with(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_friend_PHI_return_to_the_homeland:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_PHI_return_to_the_homeland()
+
+sandbox_war_open_PHI_return_to_the_homeland:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_PHI_return_to_the_homeland()
+
+sandbox_war_target_POR_join_the_global_fight_against_fascism:
+  capital_scope:
+    is_on_continent(europe)
+  has_government(fascism)
+
+sandbox_war_guard_POR_join_the_global_fight_against_fascism:
+  NOT:
+    AND:
+      has_completed_focus(POR_diplomatic_pragmatism)
+      is_in_faction(no)
+      ENG:
+        is_faction_leader(yes)
+        NOT:
+          has_government(fascism)
+          has_war_with(ROOT)
+      any_country:
+        has_government(fascism)
+        has_war_with(ENG)
+  NOT:
+    AND:
+      is_in_faction(no)
+      SOV:
+        is_faction_leader(yes)
+        has_government(communism)
+        NOT:
+          has_war_with(ROOT)
+      any_country:
+        has_government(fascism)
+        has_war_with(SOV)
+
+sandbox_war_friend_POR_join_the_global_fight_against_fascism:
+  sandbox_war_guard_POR_join_the_global_fight_against_fascism()
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_open_POR_join_the_global_fight_against_fascism:
+  if sandbox_war_guard_POR_join_the_global_fight_against_fascism():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_betray_POR_avenge_the_1821_disaster:
+  is_betrayal_target_of_ROOT()
+  not is_ally_with(POR)
+
+sandbox_war_guard_POR_avenge_the_1821_disaster:
+  NOT:
+    AND:
+      has_country_flag(POR_host_a_royal_wedding_in_brazil_flag)
+      BRA:
+        exists(yes)
+        NOT:
+          is_ally_with(ROOT)
+
+sandbox_war_guard_POR_avenge_the_1821_disaster_2:
+  AND:
+    has_country_flag(POR_host_a_royal_wedding_in_brazil_flag)
+    BRA:
+      exists(yes)
+      NOT:
+        is_ally_with(ROOT)
+
+sandbox_war_friend_POR_avenge_the_1821_disaster:
+  OR:
+    AND:
+      sandbox_war_guard_POR_avenge_the_1821_disaster()
+      500->controller->sandbox_war_betray_POR_avenge_the_1821_disaster()
+    AND:
+      sandbox_war_guard_POR_avenge_the_1821_disaster_2()
+      BRA->is_betrayal_target_of_ROOT()
+
+sandbox_war_gate_POR_avenge_the_1821_disaster:
+  if not is_ally_with(POR):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_SWE_baltic_foothold:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    region(37)
+    NOT:
+      state(188)
+  has_government(communism)
+
+sandbox_war_friend_SWE_baltic_foothold:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_baltic_foothold()
+
+sandbox_war_open_SWE_baltic_foothold:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_baltic_foothold()
+
+sandbox_war_target_SWE_reclaim_the_imperial_east:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    region(132)
+
+sandbox_war_friend_SWE_reclaim_the_imperial_east:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_reclaim_the_imperial_east()
+
+sandbox_war_open_SWE_reclaim_the_imperial_east:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_reclaim_the_imperial_east()
+
+sandbox_war_target_SWE_return_to_livonia:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_controlled_state:
+    region(37)
+    NOT:
+      state(188)
+      state(814)
+      state(11)
+      state(815)
+      state(189)
+
+sandbox_war_friend_SWE_return_to_livonia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_return_to_livonia()
+
+sandbox_war_open_SWE_return_to_livonia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_return_to_livonia()
+
+sandbox_war_target_SWE_turn_the_baltic_red:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    has_government(ROOT)
+  any_controlled_state:
+    region(37)
+    NOT:
+      state(188)
+
+sandbox_war_friend_SWE_turn_the_baltic_red:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_turn_the_baltic_red()
+
+sandbox_war_open_SWE_turn_the_baltic_red:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_turn_the_baltic_red()
+
+sandbox_war_target_SWE_tackle_fascism:
+  has_government(fascism)
+  capital_scope:
+    is_core_of(PREV)
+    is_on_continent(Europe)
+
+sandbox_war_friend_SWE_tackle_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_tackle_fascism()
+
+sandbox_war_open_SWE_tackle_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_tackle_fascism()
+
+sandbox_war_filter_TRK_the_road_to_turkestan:
+  NOT:
+    tag(ROOT)
+    is_in_faction_with(ROOT)
+    is_subject_of(ROOT)
+
+sandbox_war_betray_TRK_the_road_to_turkestan:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_TRK_the_road_to_turkestan()
+
+sandbox_war_gate_TRK_the_road_to_turkestan:
+  if sandbox_war_filter_TRK_the_road_to_turkestan():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_friend_TRK_invade_borderlands:
+  any_neighbor_country:
+    is_betrayal_target_of_ROOT()
+
+sandbox_war_open_TRK_invade_borderlands:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_neighbor_country:
+      can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_WAF_continue_expansion:
+  NOT:
+    is_ally_with(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_betray_WAF_continue_expansion:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_WAF_continue_expansion()
+
+sandbox_war_guard_WAF_continue_expansion:
+  OR:
+    original_tag(MRT)
+
+sandbox_war_guard_WAF_continue_expansion_2:
+  OR:
+    original_tag(SEN)
+    original_tag(GAM)
+    original_tag(GNB)
+
+sandbox_war_guard_WAF_continue_expansion_3:
+  OR:
+    original_tag(GNA)
+    original_tag(LIB)
+    original_tag(SIE)
+
+sandbox_war_guard_WAF_continue_expansion_4:
+  original_tag(NGA)
+  original_tag(SOK)
+  original_tag(BIA)
+
+sandbox_war_guard_WAF_continue_expansion_5:
+  original_tag(NGA)
+  original_tag(SOK)
+  original_tag(BIA)
+  original_tag(SOK)
+  original_tag(BIA)
+
+sandbox_war_friend_WAF_continue_expansion:
+  OR:
+    AND:
+      sandbox_war_guard_WAF_continue_expansion()
+      782->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion()
+      699->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion()
+      898->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_2()
+      272->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_2()
+      701->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_2()
+      296->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(MLI)
+      272->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(MLI)
+      701->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(MLI)
+      557->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(MLI)
+      786->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_3()
+      780->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_3()
+      700->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_3()
+      298->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(IVO)
+      298->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(IVO)
+      700->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(IVO)
+      780->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(IVO)
+      274->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(GHA)
+      779->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(GHA)
+      777->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(TOG)
+      274->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(TOG)
+      776->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(VOL)
+      556->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(VOL)
+      779->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(VOL)
+      274->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(VOL)
+      777->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(VOL)
+      776->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(DAH)
+      558->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(DAH)
+      777->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_4()
+      776->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_4()
+      781->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_4()
+      515->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_4()
+      773->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_5()
+      900->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_5()
+      558->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_5()
+      902->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      sandbox_war_guard_WAF_continue_expansion_5()
+      901->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      901->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      902->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      898->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      782->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      556->owner->sandbox_war_betray_WAF_continue_expansion()
+    AND:
+      original_tag(NGR)
+      899->owner->sandbox_war_betray_WAF_continue_expansion()
+
+sandbox_war_gate_WAF_continue_expansion:
+  if sandbox_war_filter_WAF_continue_expansion():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_WAF_down_with_the_imperialists:
+  capital_scope:
+    NOT:
+      is_on_continent(africa)
+      is_on_continent(middle_east)
+  OR:
+    any_owned_state:
+      is_on_continent(africa)
+      NOT:
+        state(697)
+        state(178)
+        state(906)
+    any_subject_country:
+      any_owned_state:
+        is_on_continent(africa)
+
+sandbox_war_friend_WAF_down_with_the_imperialists:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_WAF_down_with_the_imperialists()
+
+sandbox_war_open_WAF_down_with_the_imperialists:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_WAF_down_with_the_imperialists()
+
+sandbox_war_target_ROM_the_holy_land:
+  NOT:
+    is_ally_with(ROOT)
+  any_controlled_state:
+    region(232)
+    NOT:
+      state(453)
+      state(995)
+      state(455)
+      state(554)
+      state(677)
+      state(553)
+      state(799)
+
+sandbox_war_friend_ROM_the_holy_land:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_ROM_the_holy_land()
+
+sandbox_war_open_ROM_the_holy_land:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_ROM_the_holy_land()
+
+sandbox_war_guard_SCO_push_for_brittany:
+  NOT:
+    BRI:
+      exists(yes)
+
+sandbox_war_friend_SCO_push_for_brittany:
+  OR:
+    BRI->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SCO_push_for_brittany()
+      14->owner->is_betrayal_target_of_ROOT()
+
+sandbox_war_target_SIA_a_new_dawn_over_asia:
+  is_on_same_continent_as(608)
+  NOT:
+    original_tag(SOU)
+  OR:
+    OR:
+      NOT:
+        is_on_same_continent_as(608)
+    OR:
+      tag(JAP)
+      is_subject_of(JAP)
+
+sandbox_war_friend_SIA_a_new_dawn_over_asia:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SIA_a_new_dawn_over_asia()
+
+sandbox_war_open_SIA_a_new_dawn_over_asia:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SIA_a_new_dawn_over_asia()
+
+sandbox_war_target_SOV_the_enemies_of_the_people:
+  is_neighbor_of(ROOT)
+  OR:
+    has_government(fascism)
+    has_government(neutrality)
+
+sandbox_war_friend_SOV_the_enemies_of_the_people:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SOV_the_enemies_of_the_people()
+
+sandbox_war_open_SOV_the_enemies_of_the_people:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SOV_the_enemies_of_the_people()
+
+sandbox_war_filter_SOV_intervention_in_china:
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+  ROOT:
+    NOT:
+      has_completed_focus(SOV_support_the_kuomintang)
+
+sandbox_war_filter_SOV_intervention_in_china_2:
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+  ROOT:
+    NOT:
+      has_completed_focus(SOV_two_red_flags)
+
+sandbox_war_filter_SOV_intervention_in_china_3:
+  NOT:
+    is_subject_of(ROOT)
+  NOT:
+    is_in_faction_with(ROOT)
+  ROOT:
+    NOT:
+      has_completed_focus(SOV_the_gobi_gambit)
+
+sandbox_war_tag_gate_SOV_intervention_in_china:
+  if sandbox_war_filter_SOV_intervention_in_china():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_SOV_intervention_in_china_2:
+  if sandbox_war_filter_SOV_intervention_in_china_2():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_SOV_intervention_in_china_3:
+  if sandbox_war_filter_SOV_intervention_in_china_3():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_SOV_bringing_breakaways_back_to_the_fold:
+  has_country_flag(SOV_breakaway_country_flag)
+
+sandbox_war_friend_SOV_bringing_breakaways_back_to_the_fold:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SOV_bringing_breakaways_back_to_the_fold()
+
+sandbox_war_open_SOV_bringing_breakaways_back_to_the_fold:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SOV_bringing_breakaways_back_to_the_fold()
+
+sandbox_war_filter_SOV_panslavic_nationalism:
+  NOT:
+    tag(POL)
+    tag(BUL)
+    tag(YUG)
+    tag(CZE)
+
+sandbox_war_betray_SOV_panslavic_nationalism:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_SOV_panslavic_nationalism()
+
+sandbox_war_tag_gate_not_at_war:
+  if not has_war_with(ROOT):
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_gate_SOV_panslavic_nationalism:
+  if sandbox_war_filter_SOV_panslavic_nationalism():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_target_SOV_extend_the_curtain_outwards:
+  OR:
+    AND:
+      is_major(yes)
+      raw num_of_factories > 100
+    is_neighbor_of(ROOT)
+  has_government(democratic)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_SOV_extend_the_curtain_outwards:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SOV_extend_the_curtain_outwards()
+
+sandbox_war_open_SOV_extend_the_curtain_outwards:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SOV_extend_the_curtain_outwards()
+
+sandbox_war_guard_SOV_claim_on_the_straits_old:
+  TUR:
+    exists(yes)
+    is_neighbor_of(SOV)
+
+sandbox_war_betray_SOV_claim_on_the_straits_old:
+  is_betrayal_target_of_ROOT()
+  not tag(TUR)
+
+sandbox_war_guard_SOV_claim_on_the_straits_old_2:
+  NOT:
+    TUR:
+      exists(yes)
+      is_neighbor_of(SOV)
+
+sandbox_war_friend_SOV_claim_on_the_straits_old:
+  OR:
+    AND:
+      sandbox_war_guard_SOV_claim_on_the_straits_old()
+      TUR->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SOV_claim_on_the_straits_old_2()
+      797->owner->sandbox_war_betray_SOV_claim_on_the_straits_old()
+
+sandbox_war_gate_SOV_claim_on_the_straits_old:
+  if not tag(TUR):
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain:
+  OR:
+    has_game_rule:
+      rule(spr_fragmentation_status)
+      option(SPR_FRAGMENTED)
+    has_game_rule:
+      rule(spr_fragmentation_status)
+      option(SPR_15TH_CENTURY_ARAGON)
+    has_game_rule:
+      rule(spr_fragmentation_status)
+      option(SPR_EU4)
+
+sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_2:
+  has_game_rule:
+    rule(spr_fragmentation_status)
+    option(SPR_EU4)
+
+sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_3:
+  OR:
+    has_game_rule:
+      rule(spr_fragmentation_status)
+      option(SPR_FRAGMENTED)
+    has_game_rule:
+      rule(spr_fragmentation_status)
+      option(SPR_15TH_CENTURY_ARAGON)
+
+sandbox_war_friend_SPA_strengthen_the_supreme_reality_of_spain:
+  OR:
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain()
+      165->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain()
+      166->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain()
+      794->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain()
+      171->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain()
+      172->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_2()
+      173->owner->is_betrayal_target_of_ROOT()
+    AND:
+      sandbox_war_guard_SPA_strengthen_the_supreme_reality_of_spain_3()
+      792->owner->is_betrayal_target_of_ROOT()
+
+sandbox_war_friend_SPR_against_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_open_SPR_against_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_target_SPR_avenge_foreign_interference:
+  has_country_flag(SPR_sent_volunteers_to_SPA_flag)
+
+sandbox_war_friend_SPR_avenge_foreign_interference:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SPR_avenge_foreign_interference()
+
+sandbox_war_open_SPR_avenge_foreign_interference:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SPR_avenge_foreign_interference()
+
+sandbox_war_target_SPR_join_the_global_fight_against_fascism:
+  has_government(fascism)
+  is_major(yes)
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_friend_SPR_join_the_global_fight_against_fascism:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SPR_join_the_global_fight_against_fascism()
+
+sandbox_war_open_SPR_join_the_global_fight_against_fascism:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SPR_join_the_global_fight_against_fascism()
+
+sandbox_war_target_SWE_preemptive_strike:
+  is_major(yes)
+  is_faction_leader(yes)
+  NOT:
+    has_government(SWE)
+
+sandbox_war_friend_SWE_preemptive_strike:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_SWE_preemptive_strike()
+
+sandbox_war_open_SWE_preemptive_strike:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_SWE_preemptive_strike()
+
+sandbox_war_guard_SWI_request_french_alps_occupation:
+  NOT:
+    AND:
+      country_exists(VIC)
+      VIC:
+        is_ai(yes)
+  NOT:
+    735:
+      controller:
+        original_tag(FRA)
+        is_ai(yes)
+
+sandbox_war_friend_SWI_request_french_alps_occupation:
+  sandbox_war_guard_SWI_request_french_alps_occupation()
+  735->controller->is_betrayal_target_of_ROOT()
+
+sandbox_war_tag_gate_TIB_crush_the_warlords:
+  if sandbox_war_filter_WAF_continue_expansion():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_TUR_the_pan_national_association_of_ulemas:
+  is_subject(no)
+  is_in_faction(no)
+
+sandbox_war_tag_gate_TUR_the_pan_national_association_of_ulemas:
+  if sandbox_war_filter_TUR_the_pan_national_association_of_ulemas():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ENG_conquer_guanxi:
+  NOT:
+    is_in_faction_with(ROOT)
+    has_war_with(ROOT)
+
+sandbox_war_betray_ENG_conquer_guanxi:
+  is_betrayal_target_of_ROOT()
+  sandbox_war_filter_ENG_conquer_guanxi()
+
+sandbox_war_gate_ENG_conquer_guanxi:
+  if sandbox_war_filter_ENG_conquer_guanxi():
+    sandbox_can_ROOT_get_wargoal_on_THIS()
+
+sandbox_war_guard_ENG_tackle_fascism:
+  NOT:
+    GER:
+      has_government(fascism)
+  NOT:
+    ITA:
+      has_government(fascism)
+
+sandbox_war_friend_ENG_tackle_fascism:
+  sandbox_war_guard_ENG_tackle_fascism()
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_open_ENG_tackle_fascism:
+  if sandbox_war_guard_ENG_tackle_fascism():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_POR_join_the_global_fight_against_fascism()
+
+sandbox_war_target_UKR_unite_ukraine:
+  NOT:
+    is_in_faction_with(ROOT)
+  NOT:
+    is_subject_of(ROOT)
+  any_owned_state:
+    is_core_of(UKR)
+
+sandbox_war_friend_UKR_unite_ukraine:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_UKR_unite_ukraine()
+
+sandbox_war_open_UKR_unite_ukraine:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_UKR_unite_ukraine()
+
+sandbox_war_target_USA_shatter_the_empires:
+  OR:
+    original_tag(ENG)
+    is_subject_of(ENG)
+
+sandbox_war_guard_USA_shatter_the_empires:
+  ENG:
+    exists(yes)
+    NOT:
+      has_war_with(ROOT)
+    NOT:
+      is_in_faction_with(ROOT)
+    NOT:
+      has_completed_focus(ENG_decolonization)
+
+sandbox_war_target_USA_shatter_the_empires_2:
+  OR:
+    original_tag(ITA)
+    is_subject_of(ITA)
+
+sandbox_war_guard_USA_shatter_the_empires_2:
+  ITA:
+    exists(yes)
+    NOT:
+      has_war_with(ROOT)
+    NOT:
+      is_in_faction_with(ROOT)
+    any_state:
+      is_controlled_by(ITA)
+      NOT:
+        is_core_of(ITA)
+
+sandbox_war_target_USA_shatter_the_empires_3:
+  OR:
+    original_tag(FRA)
+    is_subject_of(FRA)
+
+sandbox_war_guard_USA_shatter_the_empires_3:
+  FRA:
+    exists(yes)
+    NOT:
+      has_war_with(ROOT)
+    NOT:
+      is_in_faction_with(ROOT)
+    NOT:
+      has_completed_focus(FRA_vienot_agreement)
+    any_state:
+      is_controlled_by(FRA)
+      NOT:
+        is_core_of(FRA)
+
+sandbox_war_target_USA_shatter_the_empires_4:
+  OR:
+    original_tag(GER)
+    is_subject_of(GER)
+
+sandbox_war_guard_USA_shatter_the_empires_4:
+  GER:
+    exists(yes)
+    NOT:
+      has_war_with(ROOT)
+    NOT:
+      is_in_faction_with(ROOT)
+    any_state:
+      is_controlled_by(GER)
+      NOT:
+        is_core_of(GER)
+
+sandbox_war_friend_USA_shatter_the_empires:
+  OR:
+    AND:
+      sandbox_war_guard_USA_shatter_the_empires()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_USA_shatter_the_empires()
+    AND:
+      sandbox_war_guard_USA_shatter_the_empires_2()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_USA_shatter_the_empires_2()
+    AND:
+      sandbox_war_guard_USA_shatter_the_empires_3()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_USA_shatter_the_empires_3()
+    AND:
+      sandbox_war_guard_USA_shatter_the_empires_4()
+      any_other_country:
+        is_betrayal_target_of_ROOT()
+        sandbox_war_target_USA_shatter_the_empires_4()
+
+sandbox_war_open_USA_shatter_the_empires:
+  if sandbox_war_guard_USA_shatter_the_empires():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_USA_shatter_the_empires()
+  if sandbox_war_guard_USA_shatter_the_empires_2():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_USA_shatter_the_empires_2()
+  if sandbox_war_guard_USA_shatter_the_empires_3():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_USA_shatter_the_empires_3()
+  if sandbox_war_guard_USA_shatter_the_empires_4():
+    custom_trigger_tooltip:
+      tooltip(sandbox_war_target_friend_tt)
+      all_other_country:
+        OR:
+          can_PREV_get_wargoal_on_THIS()
+          not sandbox_war_target_USA_shatter_the_empires_4()
+
+sandbox_war_filter_r56_USA_secure_iberia:
+  OR:
+    has_government(fascism)
+    has_government(neutrality)
+    has_government(communism)
+
+sandbox_war_tag_gate_r56_USA_secure_iberia:
+  if sandbox_war_filter_r56_USA_secure_iberia():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_target_USA_global_hegemony:
+  is_major(yes)
+  is_subject(no)
+  NOT:
+    original_tag(USA)
+  NOT:
+    has_war_with(ROOT)
+
+sandbox_war_friend_USA_global_hegemony:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_USA_global_hegemony()
+
+sandbox_war_open_USA_global_hegemony:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_USA_global_hegemony()
+
+sandbox_war_target_VEN_latin_america_guardian:
+  OR:
+    AND:
+      capital_scope:
+        is_on_continent(south_america)
+      has_government(fascism)
+    AND:
+      capital_scope:
+        is_on_continent(south_america)
+      has_government(communism)
+    AND:
+      capital_scope:
+        is_on_continent(north_america)
+      has_government(fascism)
+    AND:
+      capital_scope:
+        is_on_continent(north_america)
+      has_government(communism)
+
+sandbox_war_friend_VEN_latin_america_guardian:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_VEN_latin_america_guardian()
+
+sandbox_war_open_VEN_latin_america_guardian:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_VEN_latin_america_guardian()
+
+sandbox_war_friend_FRA_help_the_spanish_republicans:
+  OR:
+    AND:
+      SPR->is_friend_of_PREV()
+      SPR->has_government(fascism)
+    AND:
+      country_exists(SPB)
+      SPB->is_friend_of_PREV()
+    AND:
+      country_exists(SPC)
+      SPC->is_friend_of_PREV()
+
+sandbox_war_target_PAL_bring_back_into_fold:
+  OR:
+    AND:
+      NOT:
+        is_in_faction_with(ROOT)
+      NOT:
+        is_subject_of(ROOT)
+      NOT:
+        original_tag(JOR)
+      any_owned_state:
+        is_core_of(JOR)
+    AND:
+      NOT:
+        is_in_faction_with(ROOT)
+      NOT:
+        is_subject_of(ROOT)
+      NOT:
+        original_tag(IRQ)
+      any_owned_state:
+        is_core_of(IRQ)
+
+sandbox_war_friend_PAL_bring_back_into_fold:
+  OR:
+    IRQ->is_friend_of_PREV()
+    JOR->is_friend_of_PREV()
+    any_other_country:
+      is_betrayal_target_of_ROOT()
+      sandbox_war_target_PAL_bring_back_into_fold()
+
+sandbox_war_friend_SCO_celtic_liberation:
+  OR:
+    IRE->is_friend_of_PREV()
+    NIR->is_friend_of_PREV()
+    WLS->is_friend_of_PREV()
+    AND:
+      not country_exists(NIR)
+      119->owner->is_betrayal_target_of_ROOT()
+    AND:
+      not country_exists(IRE)
+      113->owner->is_betrayal_target_of_ROOT()
+    AND:
+      not country_exists(WLS)
+      122->owner->is_betrayal_target_of_ROOT()

@@ -97,13 +97,63 @@ focus_tree[id = west_africa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_WAF_continue_expansion()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_WAF_continue_expansion():
+        782->owner->sandbox_war_gate_WAF_continue_expansion()
+        699->owner->sandbox_war_gate_WAF_continue_expansion()
+        898->owner->sandbox_war_gate_WAF_continue_expansion()
+      if sandbox_war_guard_WAF_continue_expansion_2():
+        272->owner->sandbox_war_gate_WAF_continue_expansion()
+        701->owner->sandbox_war_gate_WAF_continue_expansion()
+        296->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(MLI):
+        272->owner->sandbox_war_gate_WAF_continue_expansion()
+        701->owner->sandbox_war_gate_WAF_continue_expansion()
+        557->owner->sandbox_war_gate_WAF_continue_expansion()
+        786->owner->sandbox_war_gate_WAF_continue_expansion()
+      if sandbox_war_guard_WAF_continue_expansion_3():
+        780->owner->sandbox_war_gate_WAF_continue_expansion()
+        700->owner->sandbox_war_gate_WAF_continue_expansion()
+        298->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(IVO):
+        298->owner->sandbox_war_gate_WAF_continue_expansion()
+        700->owner->sandbox_war_gate_WAF_continue_expansion()
+        780->owner->sandbox_war_gate_WAF_continue_expansion()
+        274->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(GHA):
+        779->owner->sandbox_war_gate_WAF_continue_expansion()
+        777->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(TOG):
+        274->owner->sandbox_war_gate_WAF_continue_expansion()
+        776->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(VOL):
+        556->owner->sandbox_war_gate_WAF_continue_expansion()
+        779->owner->sandbox_war_gate_WAF_continue_expansion()
+        274->owner->sandbox_war_gate_WAF_continue_expansion()
+        777->owner->sandbox_war_gate_WAF_continue_expansion()
+        776->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(DAH):
+        558->owner->sandbox_war_gate_WAF_continue_expansion()
+        777->owner->sandbox_war_gate_WAF_continue_expansion()
+      if sandbox_war_guard_WAF_continue_expansion_4():
+        776->owner->sandbox_war_gate_WAF_continue_expansion()
+        781->owner->sandbox_war_gate_WAF_continue_expansion()
+        515->owner->sandbox_war_gate_WAF_continue_expansion()
+        773->owner->sandbox_war_gate_WAF_continue_expansion()
+      if sandbox_war_guard_WAF_continue_expansion_5():
+        900->owner->sandbox_war_gate_WAF_continue_expansion()
+        558->owner->sandbox_war_gate_WAF_continue_expansion()
+        902->owner->sandbox_war_gate_WAF_continue_expansion()
+        901->owner->sandbox_war_gate_WAF_continue_expansion()
+      if original_tag(NGR):
+        901->owner->sandbox_war_gate_WAF_continue_expansion()
+        902->owner->sandbox_war_gate_WAF_continue_expansion()
+        898->owner->sandbox_war_gate_WAF_continue_expansion()
+        782->owner->sandbox_war_gate_WAF_continue_expansion()
+        556->owner->sandbox_war_gate_WAF_continue_expansion()
+        899->owner->sandbox_war_gate_WAF_continue_expansion()
 
   focus[id = WAF_lead_the_african_communist_movements]:
     ai_will_do:
@@ -131,13 +181,10 @@ focus_tree[id = west_africa_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_WAF_down_with_the_imperialists()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_WAF_down_with_the_imperialists()
 
   focus[id = WAF_to_the_bitter_end]:
     +ai_will_do:

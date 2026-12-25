@@ -600,13 +600,21 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          466->controller->sandbox_war_betray_CHL_reclaiming_quebec()
+          861->controller->sandbox_war_betray_CHL_reclaiming_quebec()
+          860->controller->sandbox_war_betray_CHL_reclaiming_quebec()
+          863->controller->sandbox_war_betray_CHL_reclaiming_quebec()
+          862->controller->sandbox_war_betray_CHL_reclaiming_quebec()
+          468->controller->sandbox_war_betray_CHL_reclaiming_quebec()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      466->controller->sandbox_war_gate_CHL_reclaiming_quebec()
+      861->controller->sandbox_war_gate_CHL_reclaiming_quebec()
+      860->controller->sandbox_war_gate_CHL_reclaiming_quebec()
+      863->controller->sandbox_war_gate_CHL_reclaiming_quebec()
+      862->controller->sandbox_war_gate_CHL_reclaiming_quebec()
+      468->controller->sandbox_war_gate_CHL_reclaiming_quebec()
 
   focus[id = CHL_honor_the_legacy_of_caupolican]:
     ai_will_do:
@@ -805,13 +813,10 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ARG_extinguish_south_american_communism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ARG_extinguish_south_american_communism()
 
   focus[id = CHL_enforce_stricter_secularism]:
     ai_will_do:
@@ -1073,13 +1078,76 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BLZ) + $opinion_factor($COS) + $opinion_factor($ELS) + $opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($MEX) + $opinion_factor($NIC) + $opinion_factor($PAN)) / 8
+        $force_assessment_init()
+        $force_assessment_target_into($BLZ)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($ELS)
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($MEX)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($PAN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BLZ)
+        $rivalry_vs_into($COS)
+        $rivalry_vs_into($ELS)
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($MEX)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($PAN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BLZ->is_friend_of_PREV()
+            BLZ:
+              not is_ally_with(ROOT)
+          and:
+            $COS->is_friend_of_PREV()
+            COS:
+              not is_ally_with(ROOT)
+          and:
+            $ELS->is_friend_of_PREV()
+            ELS:
+              not is_ally_with(ROOT)
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA:
+              not is_ally_with(ROOT)
+          and:
+            $HON->is_friend_of_PREV()
+            HON:
+              not is_ally_with(ROOT)
+          and:
+            $MEX->is_friend_of_PREV()
+            MEX:
+              not is_ally_with(ROOT)
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC:
+              not is_ally_with(ROOT)
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN:
+              not is_ally_with(ROOT)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BLZ->sandbox_war_tag_gate_non_ally()
+      COS->sandbox_war_tag_gate_non_ally()
+      ELS->sandbox_war_tag_gate_non_ally()
+      GUA->sandbox_war_tag_gate_non_ally()
+      HON->sandbox_war_tag_gate_non_ally()
+      MEX->sandbox_war_tag_gate_non_ally()
+      NIC->sandbox_war_tag_gate_non_ally()
+      PAN->sandbox_war_tag_gate_non_ally()
 
   focus[id = CHL_the_might_to_defend_our_homes]:
     ai_will_do:
@@ -1316,13 +1384,10 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHL_strike_down_south_american_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CHL_strike_down_south_american_fascism()
 
   focus[id = CHL_hub_of_the_world_revolution]:
     ai_will_do:

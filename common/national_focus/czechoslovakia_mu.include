@@ -274,13 +274,27 @@ focus_tree[id = mu_czech_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($HUN) + $opinion_factor($ROM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($ROM)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier_max($HUN, $ROM)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $HUN->is_friend_of_PREV()
+            HUN->sandbox_war_filter_CZE_negotiate_sphere_of_influence()
+          and:
+            $ROM->is_friend_of_PREV()
+            ROM->sandbox_war_filter_CZE_negotiate_sphere_of_influence()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      HUN->sandbox_war_tag_gate_CZE_negotiate_sphere_of_influence()
+      ROM->sandbox_war_tag_gate_CZE_negotiate_sphere_of_influence()
 
   focus[id = CZE_set_up_polish_puppet_state]:
     +ai_will_do:
@@ -954,13 +968,10 @@ focus_tree[id = mu_czech_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CZE_denounce_stalinism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_CZE_denounce_stalinism()
 
   focus[id = CZE_cooperate_with_tito]:
     +ai_will_do:
@@ -1156,18 +1167,13 @@ focus_tree[id = mu_czech_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($SOV) + $opinion_factor($ROOT)) / 2
-        factor(cooperation)
-        is_sandbox_mode_on()
+        $ai_cooperation_modifier($SOV)
       modifier:
         factor(0)
-        or:
-          $SOV in rivals[]
-          $ROOT in rivals[]
+        $SOV in rivals[]
         is_sandbox_mode_on()
     available:
       $not_rival_of_PREV($SOV)
-      $not_rival_of_PREV($ROOT)
 
   focus[id = CZE_seek_french_leadership]:
     +ai_will_do:

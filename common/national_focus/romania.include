@@ -333,13 +333,10 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        797->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      797->owner->sandbox_war_gate_non_ally()
 
   focus[id = ROM_seize_the_vatican]:
     ai_will_do:
@@ -348,13 +345,10 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        2->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      2->owner->sandbox_war_gate_non_ally()
 
   focus[id = ROM_the_holy_land]:
     ai_will_do:
@@ -363,13 +357,10 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ROM_the_holy_land()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ROM_the_holy_land()
 
   focus[id = ROM_deadlock_in_election]:
     ai_will_do:

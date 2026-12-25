@@ -309,13 +309,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        302->controller->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      302->controller->sandbox_war_gate_non_ally()
 
   focus[id = PRU_retake_antofagasta]:
     ai_will_do:
@@ -324,13 +321,13 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          506->controller->sandbox_war_betray_non_ally()
+          954->controller->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      506->controller->sandbox_war_gate_non_ally()
+      954->controller->sandbox_war_gate_non_ally()
 
   focus[id = PRU_unite_with_diaguita_and_toconote]:
     ai_will_do:
@@ -339,13 +336,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        508->controller->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      508->controller->sandbox_war_gate_non_ally()
 
   focus[id = PRU_secure_the_southern_Andes]:
     ai_will_do:
@@ -469,13 +463,13 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          305->controller->sandbox_war_betray_non_ally()
+          490->controller->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      305->controller->sandbox_war_gate_non_ally()
+      490->controller->sandbox_war_gate_non_ally()
 
   focus[id = PRU_integrate_the_northern_realm]:
     ai_will_do:
@@ -501,13 +495,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_expel_europeans_from_south_america()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_expel_europeans_from_south_america()
 
   focus[id = PRU_unified_by_will]:
     ai_will_do:
@@ -601,13 +592,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_ecuador()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_ecuador()
 
   focus[id = PRU_reclaim_colombia]:
     ai_will_do:
@@ -616,13 +604,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_colombia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_colombia()
 
   focus[id = PRU_reclaim_venezuela]:
     ai_will_do:
@@ -631,13 +616,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_venezuela()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_venezuela()
 
   focus[id = PRU_hispanic_union]:
     ai_will_do:
@@ -662,13 +644,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_secure_the_central_america()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_secure_the_central_america()
 
   focus[id = PRU_regain_the_new_spain_heritage]:
     ai_will_do:
@@ -679,13 +658,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_regain_the_new_spain_heritage()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_regain_the_new_spain_heritage()
 
   focus[id = PRU_alliance_with_mexico]:
     +ai_will_do:
@@ -708,13 +684,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_chile()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_chile()
 
   focus[id = PRU_the_only_sun]:
     ai_will_do:
@@ -723,13 +696,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_the_only_sun()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_the_only_sun()
 
   focus[id = PRU_secure_plata_states]:
     ai_will_do:
@@ -738,13 +708,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_secure_plata_states()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_secure_plata_states()
 
   focus[id = PRU_incaism]:
     ai_will_do:
@@ -860,13 +827,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_expel_the_reds_from_america()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_expel_the_reds_from_america()
 
   focus[id = PRU_long_live_our_caudillo]:
     ai_will_do:
@@ -1176,13 +1140,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_ecuador()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_ecuador()
 
   focus[id = PRU_drive_out_the_banana_companies]:
     ai_will_do:
@@ -1191,13 +1152,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_colombia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_colombia()
 
   focus[id = PRU_union_with_the_pcv]:
     ai_will_do:
@@ -1206,13 +1164,10 @@ focus_tree[id = r56_peru_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRU_reclaim_venezuela()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRU_reclaim_venezuela()
 
   focus[id = PRU_create_apra]:
     ai_will_do:

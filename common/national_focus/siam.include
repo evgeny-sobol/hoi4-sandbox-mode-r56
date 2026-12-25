@@ -459,13 +459,10 @@ focus_tree[id = siam_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SIA_a_new_dawn_over_asia()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SIA_a_new_dawn_over_asia()
 
   focus[id = SIA_phibuns_premiership]:
     ai_will_do:
