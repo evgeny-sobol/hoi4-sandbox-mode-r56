@@ -46,7 +46,7 @@ country_event:
     sandbox_submit_land = 0
     $sandbox_submit_state(GER, 69)
     $sandbox_submit_state(GER, 74)
-    $sandbox_submit_state(GER, 972)
+    $sandbox_submit_state(GER, 1078)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(GER)
     $sandbox_mutual_nap(GER)

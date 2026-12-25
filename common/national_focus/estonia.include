@@ -382,7 +382,6 @@ focus_tree[id = estonia_tree]:
       var:EST_unite_karelia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:EST_unite_karelia_targets[1]->can_PREV_get_wargoal_on_THIS()
       var:EST_unite_karelia_targets[2]->can_PREV_get_wargoal_on_THIS()
-      var:EST_unite_karelia_targets[3]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = EST_unite_the_finnic_identity]:
     ai_will_do:

@@ -36,8 +36,8 @@ country_event:
     name(sandbox_napoleonic_france_2_a)
     $sandbox_submit_ai_chance()
     sandbox_submit_land = 0
-    $sandbox_submit_state(FRA, 980)
-    $sandbox_submit_state(FRA, 977)
+    $sandbox_submit_state(FRA, 1095)
+    $sandbox_submit_state(FRA, 1094)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(FRA)
     $sandbox_mutual_nap(FRA)

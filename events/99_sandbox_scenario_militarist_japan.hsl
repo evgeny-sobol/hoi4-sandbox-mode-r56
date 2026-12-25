@@ -43,7 +43,7 @@ country_event:
     # because no Japanese army can walk into Siberia to collect land.
     if tag(CHI):
       sandbox_submit_land = 0
-      $sandbox_submit_state(JAP, 1039)
+      $sandbox_submit_state(JAP, 1118)
       $sandbox_submit_state(JAP, 608)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(JAP)

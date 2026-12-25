@@ -908,6 +908,7 @@ focus_tree[id = norwegian_focus]:
     available:
       var:NOR_swedish_claims_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_swedish_claims_targets[1]->can_PREV_get_wargoal_on_THIS()
+      var:NOR_swedish_claims_targets[2]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = NOR_claims_on_faroe_islands]:
     +ai_will_do:
@@ -977,6 +978,7 @@ focus_tree[id = norwegian_focus]:
     available:
       var:NOR_bjarmeland_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_bjarmeland_targets[1]->can_PREV_get_wargoal_on_THIS()
+      var:NOR_bjarmeland_targets[2]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = NOR_claims_on_ireland]:
     +ai_will_do:

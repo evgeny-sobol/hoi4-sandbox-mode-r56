@@ -73,7 +73,7 @@ country_event:
     name(sandbox_ottoman_restoration_6_a)
     $sandbox_submit_ai_chance()
     sandbox_submit_land = 0
-    $sandbox_submit_state(TUR, 1011)
+    $sandbox_submit_state(TUR, 1045)
     $sandbox_submit_state(TUR, 676)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(TUR)

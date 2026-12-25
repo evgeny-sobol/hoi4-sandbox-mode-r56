@@ -1377,6 +1377,7 @@ focus_tree[id = polish_focus]:
       var:POL_support_monarchy_in_CZE_targets[7]->can_PREV_get_wargoal_on_THIS()
       var:POL_support_monarchy_in_CZE_targets[8]->can_PREV_get_wargoal_on_THIS()
       var:POL_support_monarchy_in_CZE_targets[9]->can_PREV_get_wargoal_on_THIS()
+      var:POL_support_monarchy_in_CZE_targets[10]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = POL_royal_hussars]:
     ai_will_do:

@@ -24,10 +24,10 @@ country_event:
       factor(15)
     $sandbox_log_sc(sc_crisis, pahlavi_imperium_crisis_declined)
 
-# Ultimatum 2 (AFG): the territory demand itself. The two claimed
-# districts move first, each guarded on ownership, so a Kabul that lost
-# them to a third party pays the concession spirit instead of losing
-# nothing.
+# Ultimatum 2 (AFG): the territory demand itself. The claimed district
+# moves first, guarded on ownership, so a Kabul that lost it to a third
+# party pays the concession spirit instead of losing nothing. In Rt56 one
+# state (415, Herat) also holds Farah, the second district of vanilla.
 country_event:
   id(sandbox_pahlavi_imperium.2)
   title(sandbox_pahlavi_imperium_2_t)
@@ -41,7 +41,6 @@ country_event:
     $sandbox_submit_ai_chance()
     sandbox_submit_land = 0
     $sandbox_submit_state(PER, 415)
-    $sandbox_submit_state(PER, 1009)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(PER)
     $sandbox_mutual_nap(PER)
@@ -75,7 +74,7 @@ country_event:
     name(sandbox_pahlavi_imperium_6_a)
     $sandbox_submit_ai_chance()
     sandbox_submit_land = 0
-    $sandbox_submit_state(PER, 1011)
+    $sandbox_submit_state(PER, 1045)
     $sandbox_submit_state(PER, 676)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(PER)

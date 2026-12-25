@@ -51,6 +51,11 @@ focus_tree[id = hungarian_focus]:
           is_friend_of_ROOT()
     available:
       var:HUN_take_austria_by_force_targets[0]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_take_austria_by_force_targets[1]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_take_austria_by_force_targets[2]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_take_austria_by_force_targets[3]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_take_austria_by_force_targets[4]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_take_austria_by_force_targets[5]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HUN_proclaim_the_restoration_of_austria_hungary]:
     ai_will_do:
@@ -523,6 +528,8 @@ focus_tree[id = hungarian_focus]:
           is_friend_of_ROOT()
     available:
       var:HUN_demand_the_vojvodina_targets[0]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_demand_the_vojvodina_targets[1]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_demand_the_vojvodina_targets[2]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HUN_claim_overlordship_over_slovakia]:
     ai_will_do:

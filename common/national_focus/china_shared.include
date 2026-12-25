@@ -417,11 +417,6 @@ shared_focus[id = CHI_overlordship_over_indochina]:
     var:CHI_overlordship_over_indochina_targets[1]->can_PREV_get_wargoal_on_THIS()
     var:CHI_overlordship_over_indochina_targets[2]->can_PREV_get_wargoal_on_THIS()
     var:CHI_overlordship_over_indochina_targets[3]->can_PREV_get_wargoal_on_THIS()
-    var:CHI_overlordship_over_indochina_targets[4]->can_PREV_get_wargoal_on_THIS()
-    var:CHI_overlordship_over_indochina_targets[5]->can_PREV_get_wargoal_on_THIS()
-    var:CHI_overlordship_over_indochina_targets[6]->can_PREV_get_wargoal_on_THIS()
-    var:CHI_overlordship_over_indochina_targets[7]->can_PREV_get_wargoal_on_THIS()
-    var:CHI_overlordship_over_indochina_targets[8]->can_PREV_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_dominate_japan]:
   ai_will_do:

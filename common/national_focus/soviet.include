@@ -3710,6 +3710,8 @@ focus_tree[id = soviet_focus]:
       var:rightful_heir_to_empire_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:rightful_heir_to_empire_targets[1]->can_PREV_get_wargoal_on_THIS()
       var:rightful_heir_to_empire_targets[2]->can_PREV_get_wargoal_on_THIS()
+      var:rightful_heir_to_empire_targets[3]->can_PREV_get_wargoal_on_THIS()
+      var:rightful_heir_to_empire_targets[4]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SOV_the_third_rome]:
     ai_will_do:

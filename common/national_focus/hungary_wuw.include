@@ -352,6 +352,7 @@ focus_tree[id = wuw_hungarian_focus]:
       var:wuw_HUN_reintigrate_slovakia_targets[2]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_reintigrate_slovakia_targets[3]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_reintigrate_slovakia_targets[4]->can_PREV_get_wargoal_on_THIS()
+      var:wuw_HUN_reintigrate_slovakia_targets[5]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_restore_the_duchy_of_teschen]:
     ai_will_do:
@@ -427,7 +428,6 @@ focus_tree[id = wuw_hungarian_focus]:
     available:
       var:wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[1]->can_PREV_get_wargoal_on_THIS()
-      var:wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[2]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_reverse_the_risorgimento]:
     ai_will_do:
@@ -1687,6 +1687,18 @@ focus_tree[id = wuw_hungarian_focus]:
       var:HUN_balkan_ambitions_targets[40]->can_PREV_get_wargoal_on_THIS()
       var:HUN_balkan_ambitions_targets[41]->can_PREV_get_wargoal_on_THIS()
       var:HUN_balkan_ambitions_targets[42]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[43]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[44]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[45]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[46]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[47]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[48]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[49]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[50]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[51]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[52]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[53]->can_PREV_get_wargoal_on_THIS()
+      var:HUN_balkan_ambitions_targets[54]->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_denounce_marxism_leninism]:
     ai_will_do:
