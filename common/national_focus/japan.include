@@ -459,44 +459,16 @@ focus_tree[id = japan_wtt_focus]:
         $ai_sandbox_modifier()
 
   focus[id = JAP_strike_down_the_enemy_of_the_people]:
+    available:
+      sandbox_war_open_JAP_strike_down_the_enemy_of_the_people()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($PRC) +
-          $opinion_factor($MON) +
-          $opinion_factor($TAN)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($PRC)
-        $force_assessment_target_into($MON)
-        $force_assessment_target_into($TAN)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($SIK)
-        $rivalry_vs_into($PRC)
-        $rivalry_vs_into($MON)
-        $rivalry_vs_into($TAN)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $SIK->is_friend_of_PREV()
-          $PRC->is_friend_of_PREV()
-          $MON->is_friend_of_PREV()
-          $TAN->is_friend_of_PREV()
-    available:
-      $SIK->can_PREV_get_wargoal_on_THIS()
-      $PRC->can_PREV_get_wargoal_on_THIS()
-      $MON->can_PREV_get_wargoal_on_THIS()
-      $TAN->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_strike_down_the_enemy_of_the_people()
     completion_reward:
       every_other_country:
         IF[2]:
@@ -2175,89 +2147,16 @@ focus_tree[id = japan_wtt_focus]:
       $MAN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = JAP_guide_the_chinese]:
+    available:
+      sandbox_war_open_JAP_guide_the_chinese()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($SHX) +
-          $opinion_factor($SND) +
-          $opinion_factor($XSM) +
-          $opinion_factor($GXC) +
-          $opinion_factor($GDC) +
-          $opinion_factor($XIC) +
-          $opinion_factor($SIC) +
-          $opinion_factor($KUM) +
-          $opinion_factor($GSM) +
-          $opinion_factor($NXM) +
-          $opinion_factor($KHM) +
-          $opinion_factor($HBC)) / 13
-        $force_assessment_init()
-        $force_assessment_target_into($CHI)
-        $force_assessment_target_into($SHX)
-        $force_assessment_target_into($SND)
-        $force_assessment_target_into($XSM)
-        $force_assessment_target_into($GXC)
-        $force_assessment_target_into($GDC)
-        $force_assessment_target_into($XIC)
-        $force_assessment_target_into($SIC)
-        $force_assessment_target_into($KUM)
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($HBC)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($CHI)
-        $rivalry_vs_into($SHX)
-        $rivalry_vs_into($SND)
-        $rivalry_vs_into($XSM)
-        $rivalry_vs_into($GXC)
-        $rivalry_vs_into($GDC)
-        $rivalry_vs_into($XIC)
-        $rivalry_vs_into($SIC)
-        $rivalry_vs_into($KUM)
-        $rivalry_vs_into($GSM)
-        $rivalry_vs_into($NXM)
-        $rivalry_vs_into($KHM)
-        $rivalry_vs_into($HBC)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $CHI->is_friend_of_PREV()
-          $SHX->is_friend_of_PREV()
-          $SND->is_friend_of_PREV()
-          $XSM->is_friend_of_PREV()
-          $GXC->is_friend_of_PREV()
-          $GDC->is_friend_of_PREV()
-          $XIC->is_friend_of_PREV()
-          $SIC->is_friend_of_PREV()
-          $KUM->is_friend_of_PREV()
-          $GSM->is_friend_of_PREV()
-          $NXM->is_friend_of_PREV()
-          $KHM->is_friend_of_PREV()
-          $HBC->is_friend_of_PREV()
-    available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
-      $SHX->can_PREV_get_wargoal_on_THIS()
-      $SND->can_PREV_get_wargoal_on_THIS()
-      $XSM->can_PREV_get_wargoal_on_THIS()
-      $GXC->can_PREV_get_wargoal_on_THIS()
-      $GDC->can_PREV_get_wargoal_on_THIS()
-      $XIC->can_PREV_get_wargoal_on_THIS()
-      $SIC->can_PREV_get_wargoal_on_THIS()
-      $KUM->can_PREV_get_wargoal_on_THIS()
-      $GSM->can_PREV_get_wargoal_on_THIS()
-      $NXM->can_PREV_get_wargoal_on_THIS()
-      $KHM->can_PREV_get_wargoal_on_THIS()
-      $HBC->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_guide_the_chinese()
 
   focus[id = JAP_guide_the_mongols]:
     ai_will_do:
@@ -2554,89 +2453,16 @@ focus_tree[id = japan_wtt_focus]:
       $MAN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = JAP_put_an_end_to_chinese_feudalism]:
+    available:
+      sandbox_war_open_JAP_put_an_end_to_chinese_feudalism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($SHX) +
-          $opinion_factor($SND) +
-          $opinion_factor($XSM) +
-          $opinion_factor($GXC) +
-          $opinion_factor($GDC) +
-          $opinion_factor($XIC) +
-          $opinion_factor($SIC) +
-          $opinion_factor($KUM) +
-          $opinion_factor($GSM) +
-          $opinion_factor($NXM) +
-          $opinion_factor($KHM) +
-          $opinion_factor($HBC)) / 13
-        $force_assessment_init()
-        $force_assessment_target_into($CHI)
-        $force_assessment_target_into($SHX)
-        $force_assessment_target_into($SND)
-        $force_assessment_target_into($XSM)
-        $force_assessment_target_into($GXC)
-        $force_assessment_target_into($GDC)
-        $force_assessment_target_into($XIC)
-        $force_assessment_target_into($SIC)
-        $force_assessment_target_into($KUM)
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($HBC)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($CHI)
-        $rivalry_vs_into($SHX)
-        $rivalry_vs_into($SND)
-        $rivalry_vs_into($XSM)
-        $rivalry_vs_into($GXC)
-        $rivalry_vs_into($GDC)
-        $rivalry_vs_into($XIC)
-        $rivalry_vs_into($SIC)
-        $rivalry_vs_into($KUM)
-        $rivalry_vs_into($GSM)
-        $rivalry_vs_into($NXM)
-        $rivalry_vs_into($KHM)
-        $rivalry_vs_into($HBC)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $CHI->is_friend_of_PREV()
-          $SHX->is_friend_of_PREV()
-          $SND->is_friend_of_PREV()
-          $XSM->is_friend_of_PREV()
-          $GXC->is_friend_of_PREV()
-          $GDC->is_friend_of_PREV()
-          $XIC->is_friend_of_PREV()
-          $SIC->is_friend_of_PREV()
-          $KUM->is_friend_of_PREV()
-          $GSM->is_friend_of_PREV()
-          $NXM->is_friend_of_PREV()
-          $KHM->is_friend_of_PREV()
-          $HBC->is_friend_of_PREV()
-    available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
-      $SHX->can_PREV_get_wargoal_on_THIS()
-      $SND->can_PREV_get_wargoal_on_THIS()
-      $XSM->can_PREV_get_wargoal_on_THIS()
-      $GXC->can_PREV_get_wargoal_on_THIS()
-      $GDC->can_PREV_get_wargoal_on_THIS()
-      $XIC->can_PREV_get_wargoal_on_THIS()
-      $SIC->can_PREV_get_wargoal_on_THIS()
-      $KUM->can_PREV_get_wargoal_on_THIS()
-      $GSM->can_PREV_get_wargoal_on_THIS()
-      $NXM->can_PREV_get_wargoal_on_THIS()
-      $KHM->can_PREV_get_wargoal_on_THIS()
-      $HBC->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_put_an_end_to_chinese_feudalism()
 
   focus[id = JAP_mobilize_the_proletariat]:
     ai_will_do:
@@ -2654,74 +2480,16 @@ focus_tree[id = japan_wtt_focus]:
         $ai_sandbox_modifier()
 
   focus[id = JAP_the_indochinese_soviet]:
+    available:
+      sandbox_war_open_JAP_the_indochinese_soviet()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) +
-          $opinion_factor($MAL) +
-          $opinion_factor($SNG) +
-          $opinion_factor($BRM) +
-          $opinion_factor($VIN) +
-          $opinion_factor($CAM) +
-          $opinion_factor($LAO) +
-          $opinion_factor($CHM) +
-          $opinion_factor($SIA)) / 10
-        $force_assessment_init()
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($MAL)
-        $force_assessment_target_into($SNG)
-        $force_assessment_target_into($BRM)
-        $force_assessment_target_into($VIN)
-        $force_assessment_target_into($CAM)
-        $force_assessment_target_into($LAO)
-        $force_assessment_target_into($CHM)
-        $force_assessment_target_into($SIA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($FRA)
-        $rivalry_vs_into($MAL)
-        $rivalry_vs_into($SNG)
-        $rivalry_vs_into($BRM)
-        $rivalry_vs_into($VIN)
-        $rivalry_vs_into($CAM)
-        $rivalry_vs_into($LAO)
-        $rivalry_vs_into($CHM)
-        $rivalry_vs_into($SIA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
-          $MAL->is_friend_of_PREV()
-          $SNG->is_friend_of_PREV()
-          $BRM->is_friend_of_PREV()
-          $VIN->is_friend_of_PREV()
-          $CAM->is_friend_of_PREV()
-          $LAO->is_friend_of_PREV()
-          $CHM->is_friend_of_PREV()
-          $SIA->is_friend_of_PREV()
-    available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $MAL->can_PREV_get_wargoal_on_THIS()
-      $SNG->can_PREV_get_wargoal_on_THIS()
-      $BRM->can_PREV_get_wargoal_on_THIS()
-      $VIN->can_PREV_get_wargoal_on_THIS()
-      $CAM->can_PREV_get_wargoal_on_THIS()
-      $LAO->can_PREV_get_wargoal_on_THIS()
-      $CHM->can_PREV_get_wargoal_on_THIS()
-      $SIA->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_the_indochinese_soviet()
 
   focus[id = JAP_transformation_of_nature]:
     ai_will_do:
@@ -2729,79 +2497,28 @@ focus_tree[id = japan_wtt_focus]:
         $ai_sandbox_modifier()
 
   focus[id = JAP_the_south_pacific_soviet]:
+    available:
+      sandbox_war_open_JAP_the_south_pacific_soviet()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PHI) + $opinion_factor($ENG) +
-          $opinion_factor($MAL) +
-          $opinion_factor($SNG) +
-          $opinion_factor($INS) +
-          $opinion_factor($HOL)) / 6
-        $force_assessment_init()
-        $force_assessment_target_into($PHI)
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($MAL)
-        $force_assessment_target_into($SNG)
-        $force_assessment_target_into($INS)
-        $force_assessment_target_into($HOL)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($PHI)
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($MAL)
-        $rivalry_vs_into($SNG)
-        $rivalry_vs_into($INS)
-        $rivalry_vs_into($HOL)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $PHI->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
-          $MAL->is_friend_of_PREV()
-          $SNG->is_friend_of_PREV()
-          $INS->is_friend_of_PREV()
-          $HOL->is_friend_of_PREV()
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $MAL->can_PREV_get_wargoal_on_THIS()
-      $SNG->can_PREV_get_wargoal_on_THIS()
-      $INS->can_PREV_get_wargoal_on_THIS()
-      $HOL->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_the_south_pacific_soviet()
 
   focus[id = JAP_the_oceanian_soviet]:
+    available:
+      sandbox_war_open_JAP_the_oceanian_soviet()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($AST) + $opinion_factor($NZL)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($AST)
-        $force_assessment_target_into($NZL)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($AST, $NZL)
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $AST->is_friend_of_PREV()
-          $NZL->is_friend_of_PREV()
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
-      $NZL->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_JAP_the_oceanian_soviet()
 
   focus[id = JAP_strike_down_the_great_pretender]:
     ai_will_do:

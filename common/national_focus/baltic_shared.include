@@ -383,9 +383,16 @@ shared_focus[id = BALTIC_focus_on_the_interior_2]:
       $ai_sandbox_modifier()
 
 shared_focus[id = BALTIC_united_baltic_ssr]:
+  +available:
+    sandbox_war_open_BALTIC_united_baltic_ssr()
   ai_will_do:
     +modifier:
       $ai_sandbox_modifier()
+    +modifier:
+      $ai_war_support_modifier()
+    +modifier:
+      $ai_betrayal_modifier()
+      sandbox_war_friend_BALTIC_united_baltic_ssr()
 
 shared_focus[id = BALTIC_western_revolution]:
   ai_will_do:

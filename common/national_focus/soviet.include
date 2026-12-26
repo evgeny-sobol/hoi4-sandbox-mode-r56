@@ -2535,6 +2535,8 @@ focus_tree[id = soviet_focus]:
       $JAP->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SOV_end_the_khalkhin_gol_conflict]:
+    available:
+      sandbox_war_open_SOV_end_the_khalkhin_gol_conflict()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -2543,13 +2545,8 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($JAP)
-      +modifier:
-        $ai_rivalry_modifier($JAP)
-      +modifier:
-        $ai_betrayal_modifier_vs($JAP)
-    available:
-      $JAP->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SOV_end_the_khalkhin_gol_conflict()
 
   focus[id = SOV_recover_the_kuril_islands]:
     ai_will_do:
@@ -2915,6 +2912,8 @@ focus_tree[id = soviet_focus]:
       sandbox_war_open_SOV_bringing_breakaways_back_to_the_fold()
 
   focus[id = SOV_offer_autonomy_to_former_soviet_republics]:
+    available:
+      sandbox_war_open_SOV_offer_autonomy_to_former_soviet_republics()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -2925,6 +2924,11 @@ focus_tree[id = soviet_focus]:
         is_sandbox_mode_on()
       +modifier:
         $ai_mic_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SOV_offer_autonomy_to_former_soviet_republics()
 
   focus[id = SOV_article_124]:
     ai_will_do:

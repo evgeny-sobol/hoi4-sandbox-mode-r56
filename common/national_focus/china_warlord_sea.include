@@ -80,9 +80,16 @@ focus_tree[id = china_warlord_sea_focus]:
         $crossroad_modifier(2)
 
   focus[id = CHI_sea_rally_the_warlords]:
+    available:
+      sandbox_war_open_CHI_sea_rally_the_warlords()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_sea_rally_the_warlords()
 
   focus[id = CHI_sea_a_new_expedition]:
     ai_will_do:

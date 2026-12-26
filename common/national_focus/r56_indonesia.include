@@ -366,9 +366,16 @@ focus_tree[id = indonesian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = INS_maphilindo]:
+    available:
+      sandbox_war_open_INS_maphilindo()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_INS_maphilindo()
 
   focus[id = INS_unity_in_diversity_r56]:
     ai_will_do:

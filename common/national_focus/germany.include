@@ -1022,6 +1022,10 @@ focus_tree[id = german_focus]:
       $sandbox_log_sc_focus(GER_first_vienna_award)
 
   focus[id = GER_fate_of_czechoslovakia]:
+    available:
+      if sandbox_war_guard_GER_fate_of_czechoslovakia():
+        CZE->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_fate_of_czechoslovakia()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -1030,13 +1034,8 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($CZE)
-      +modifier:
-        $ai_rivalry_modifier($CZE)
-      +modifier:
-        $ai_betrayal_modifier_vs($CZE)
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_fate_of_czechoslovakia()
     +completion_reward:
       $sandbox_log_sc_focus(GER_fate_of_czechoslovakia)
 
@@ -1096,49 +1095,16 @@ focus_tree[id = german_focus]:
       $sandbox_log_sc_focus(GER_reassert_eastern_claims)
 
   focus[id = GER_expand_claims_in_baltic]:
+    available:
+      sandbox_war_open_DEN_dominium_maris_baltici()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) +
-          $opinion_factor($LIT) +
-          $opinion_factor($POL) +
-          $opinion_factor($BLR)) / 5
-        $force_assessment_init()
-        $force_assessment_target_into($EST)
-        $force_assessment_target_into($LAT)
-        $force_assessment_target_into($LIT)
-        $force_assessment_target_into($POL)
-        $force_assessment_target_into($BLR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($EST)
-        $rivalry_vs_into($LAT)
-        $rivalry_vs_into($LIT)
-        $rivalry_vs_into($POL)
-        $rivalry_vs_into($BLR)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $EST->is_friend_of_PREV()
-          $LAT->is_friend_of_PREV()
-          $LIT->is_friend_of_PREV()
-          $POL->is_friend_of_PREV()
-          $BLR->is_friend_of_PREV()
-    available:
-      $EST->can_PREV_get_wargoal_on_THIS()
-      $LAT->can_PREV_get_wargoal_on_THIS()
-      $LIT->can_PREV_get_wargoal_on_THIS()
-      $POL->can_PREV_get_wargoal_on_THIS()
-      $BLR->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_DEN_dominium_maris_baltici()
 
   focus[id = GER_influence_the_baltics]:
     ai_will_do:
@@ -1718,44 +1684,16 @@ focus_tree[id = german_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GER_the_final_blow_to_communism]:
+    available:
+      sandbox_war_open_GER_the_final_blow_to_communism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($MON) +
-          $opinion_factor($TAN) +
-          $opinion_factor($SIK)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($SOV)
-        $force_assessment_target_into($MON)
-        $force_assessment_target_into($TAN)
-        $force_assessment_target_into($SIK)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($SOV)
-        $rivalry_vs_into($MON)
-        $rivalry_vs_into($TAN)
-        $rivalry_vs_into($SIK)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $SOV->is_friend_of_PREV()
-          $MON->is_friend_of_PREV()
-          $TAN->is_friend_of_PREV()
-          $SIK->is_friend_of_PREV()
-    available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
-      $MON->can_PREV_get_wargoal_on_THIS()
-      $TAN->can_PREV_get_wargoal_on_THIS()
-      $SIK->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_GER_the_final_blow_to_communism()
     completion_reward:
       hidden_effect:
         every_other_country:
@@ -2325,44 +2263,16 @@ focus_tree[id = german_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GER_hegemony_over_europe]:
+    available:
+      sandbox_war_open_GER_hegemony_over_europe()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($ENG) +
-          $opinion_factor($FRA) +
-          $opinion_factor($ITA)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($SOV)
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($ITA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($SOV)
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($FRA)
-        $rivalry_vs_into($ITA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      modifier:
         $ai_betrayal_modifier()
-        or:
-          $SOV->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
-          $ITA->is_friend_of_PREV()
-    available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $ITA->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_GER_hegemony_over_europe()
     completion_reward:
       every_other_country:
         if[2]:
@@ -2978,19 +2888,16 @@ focus_tree[id = german_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GER_german_hegemony_in_the_middle_east]:
+    available:
+      sandbox_war_open_GER_german_hegemony_in_the_middle_east()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($TUR)
-      modifier:
-        $ai_rivalry_modifier($TUR)
-      modifier:
-        $ai_betrayal_modifier_vs($TUR)
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_german_hegemony_in_the_middle_east()
 
   focus[id = GER_bring_turkey_into_the_fold]:
     +ai_will_do:
@@ -3172,19 +3079,18 @@ focus_tree[id = german_focus]:
       $POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = GER_incorporate_the_polish_rump_state]:
+    available:
+      if sandbox_war_guard_GER_incorporate_the_polish_rump_state():
+        POL->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_GER_incorporate_the_polish_rump_state()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($POL)
-      modifier:
-        $ai_rivalry_modifier($POL)
-      modifier:
-        $ai_betrayal_modifier_vs($POL)
-    available:
-      $POL->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_GER_incorporate_the_polish_rump_state()
 
   focus[id = GER_establish_eastern_grand_duchies]:
     +ai_will_do:
@@ -3192,29 +3098,16 @@ focus_tree[id = german_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GER_subduing_the_baltic_states]:
+    available:
+      sandbox_war_open_GER_subduing_the_baltic_states()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($EST)
-        $force_assessment_target_into($LAT)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($EST, $LAT)
-      modifier:
         $ai_betrayal_modifier()
-        or:
-          $EST->is_friend_of_PREV()
-          $LAT->is_friend_of_PREV()
-    available:
-      $EST->can_PREV_get_wargoal_on_THIS()
-      $LAT->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_GER_subduing_the_baltic_states()
 
   focus[id = GER_puppet_finland]:
     +ai_will_do:
@@ -3442,29 +3335,16 @@ focus_tree[id = german_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GER_unify_west_africa]:
+    available:
+      sandbox_war_open_GER_unify_west_africa()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($ANG)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($POR)
-        $force_assessment_target_into($ANG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($POR, $ANG)
-      modifier:
         $ai_betrayal_modifier()
-        or:
-          $POR->is_friend_of_PREV()
-          $ANG->is_friend_of_PREV()
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
-      $ANG->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_GER_unify_west_africa()
 
   focus[id = GER_expand_pacific_holdings]:
     +ai_will_do:

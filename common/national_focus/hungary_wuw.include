@@ -776,19 +776,16 @@ focus_tree[id = wuw_hungarian_focus]:
       $SUD->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_a_bulwark_against_communism]:
+    available:
+      sandbox_war_open_wuw_HUN_a_bulwark_against_communism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
-    available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_wuw_HUN_a_bulwark_against_communism()
 
   focus[id = wuw_HUN_a_responsible_government]:
     ai_will_do:
@@ -987,19 +984,16 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = wuw_HUN_the_war_on_atheism]:
+    available:
+      sandbox_war_open_wuw_HUN_a_bulwark_against_communism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
-    available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_wuw_HUN_a_bulwark_against_communism()
 
   focus[id = wuw_HUN_promote_hungarianism]:
     ai_will_do:
@@ -1190,6 +1184,8 @@ focus_tree[id = wuw_hungarian_focus]:
       $SLO->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_demand_the_return_of_slovakia]:
+    available:
+      sandbox_war_open_wuw_HUN_demand_the_return_of_slovakia()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -1198,23 +1194,8 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SLO) + $opinion_factor($CZE)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SLO)
-        $force_assessment_target_into($CZE)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($SLO, $CZE)
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $SLO->is_friend_of_PREV()
-          $CZE->is_friend_of_PREV()
-    available:
-      $SLO->can_PREV_get_wargoal_on_THIS()
-      $CZE->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_wuw_HUN_demand_the_return_of_slovakia()
 
   focus[id = wuw_HUN_proclaim_greater_hungary]:
     ai_will_do:

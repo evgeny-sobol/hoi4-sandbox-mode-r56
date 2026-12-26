@@ -613,19 +613,16 @@ focus_tree[id = afghanistan_tree]:
         $ai_sandbox_modifier()
 
   focus[id = AFG_reclaim_the_emperors_lost_domain]:
+    +available:
+      sandbox_war_open_AFG_reclaim_the_emperors_lost_domain()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
-    +available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AFG_reclaim_the_emperors_lost_domain()
 
   focus[id = AFG_return_to_delhi]:
     ai_will_do:
@@ -756,34 +753,30 @@ focus_tree[id = afghanistan_tree]:
         $ai_sandbox_modifier()
 
   focus[id = AFG_the_conquerors_of_persia]:
+    available:
+      if sandbox_war_guard_AFG_the_conquerors_of_persia():
+        PER->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_AFG_the_conquerors_of_persia()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PER)
-      +modifier:
-        $ai_rivalry_modifier($PER)
-      +modifier:
-        $ai_betrayal_modifier_vs($PER)
-    available:
-      $PER->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AFG_the_conquerors_of_persia()
 
   focus[id = AFG_reclaim_transoxiana]:
+    available:
+      sandbox_war_open_AFG_reclaim_transoxiana()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
-    available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AFG_reclaim_transoxiana()
 
   focus[id = AFG_rebuild_the_silk_road]:
     ai_will_do:

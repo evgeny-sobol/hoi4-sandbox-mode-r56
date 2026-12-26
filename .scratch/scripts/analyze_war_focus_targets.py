@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Read the real war target of every focus that gated or weighed on its own
-country (ticket scenario-engine-regressions/77).
+"""Read the real war targets of focus rewards from the compiled trees of a mod.
 
-The focuses are found in the .include files of a git ref (default: the state
-before the fix). Their targets are read from the compiled Rt56 trees: the
-reward, will_lead_to_war_with, the events the reward fires and the scripted
-effects it calls. Nothing is written; the output is a report.
+The targets come from the reward, will_lead_to_war_with, the events the reward
+fires and the scripted effects it calls, in the game of that mod (vanilla for
+`_sandbox`, vanilla plus The Road to 56 for `_sandbox-r56`). Nothing is
+written; the output is a report. Compile the mod first.
+
+`--open` lists the focuses whose reward attacks an open set (ticket
+scenario-engine-regressions/80) and what their gate tests;
+check_acceptance_static.py runs the same reading. The other modes serve ticket
+77: the focuses that gated or weighed on their own country, found in the
+.include files of a git ref of `_sandbox-r56`.
 
 Usage:
+    python .scratch/scripts/analyze_war_focus_targets.py --open     # open sets
+    python .scratch/scripts/analyze_war_focus_targets.py --open --mod DIR
     python .scratch/scripts/analyze_war_focus_targets.py            # summary
     python .scratch/scripts/analyze_war_focus_targets.py --dump     # per focus
     python .scratch/scripts/analyze_war_focus_targets.py --list "open set"
@@ -16,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import re
 import subprocess
 from pathlib import Path
@@ -61,11 +69,17 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig", errors="replace")
 
 
-def overlay(sub: str, pattern: str = "*.txt") -> list[Path]:
-    """Files of a directory as the game sees them: Rt56 over vanilla."""
-    replaced = f'replace_path="{sub}"' in read(RT56 / "descriptor.mod")
+def game_roots(mod: Path) -> list[Path]:
+    """The directories the game of a mod reads, lowest first."""
+    return [VANILLA] + ([RT56] if mod.name.endswith("-r56") else []) + [mod]
+
+
+def overlay(sub: str, roots: list[Path], pattern: str = "*.txt") -> list[Path]:
+    """Files of a directory as the game sees them: later roots win."""
+    if RT56 in roots and f'replace_path="{sub}"' in read(RT56 / "descriptor.mod"):
+        roots = [r for r in roots if r != VANILLA]
     files: dict[str, Path] = {}
-    for root in ([] if replaced else [VANILLA]) + [RT56, MOD]:
+    for root in roots:
         for f in (root / sub).glob(pattern):
             files[f.name.lower()] = f
     return list(files.values())
@@ -119,16 +133,19 @@ def field(body: list, name: str) -> str | None:
 
 
 class Game:
-    def __init__(self) -> None:
+    def __init__(self, mod: Path = MOD, roots: list[Path] | None = None) -> None:
+        roots = roots or game_roots(mod)
+        self.files: dict[str, str] = {}  # focus id -> tree file of the mod
         self.focuses: dict[str, list] = {}
         self.owners: dict[str, set] = {}  # focus id -> tags of the trees that hold it
         uses: list[tuple] = []
-        for f in (MOD / "common/national_focus").glob("*.txt"):
+        for f in (mod / "common/national_focus").glob("*.txt"):
             tree = parse(read(f))
             for _, body in walk_blocks(tree, ("focus", "shared_focus", "joint_focus")):
                 fid = field(body, "id")
                 if fid:
                     self.focuses[fid] = body
+                    self.files[fid] = f.stem
             for _, body in walk_blocks(tree, ("focus_tree",)):
                 tags = set(re.findall(r"\b(?:original_)?tag=(\w{3})\b",
                                       " ".join(flat(v, 100000) for k, v in body if k == "country")))
@@ -139,21 +156,21 @@ class Game:
             for fid in ids:
                 self.owners.setdefault(fid, set()).update(tags)
         self.effects: dict[str, list] = {}
-        for f in overlay("common/scripted_effects"):
+        for f in overlay("common/scripted_effects", roots):
             for key, val in parse(read(f)):
                 if isinstance(val, list):
                     self.effects[key] = val
         self.event_files: dict[str, Path] = {}
-        for f in overlay("events"):
+        for f in overlay("events", roots):
             for m in re.finditer(r"^\s*id\s*=\s*([\w.]+\.\d+)", read(f), re.M):
                 self.event_files.setdefault(m.group(1), f)
         self.triggers: dict[str, list] = {}
-        for f in overlay("common/scripted_triggers"):
+        for f in overlay("common/scripted_triggers", roots):
             for key, val in parse(read(f)):
                 if isinstance(val, list):
                     self.triggers[key] = val
         self.parsed: dict[Path, dict] = {}
-        self.aliases = {k for f in overlay("common/country_tag_aliases") for k, v in parse(read(f))
+        self.aliases = {k for f in overlay("common/country_tag_aliases", roots) for k, v in parse(read(f))
                         if isinstance(v, list)}
 
     def event(self, eid: str) -> list | None:
@@ -240,6 +257,7 @@ class Scan:
                 self.run(self.game.effects[key], stack, ctx, depth + 1)
             elif ITERATOR.match(key):
                 limit = next((v for k, v in val if k.lower() == "limit"), [])
+                limit = limit + [(k, v) for k, v in val if k == "original_tag_to_check"]
                 label = f"<{key} {flat(limit)}>"
                 self.iters.setdefault(label, (key, limit))
                 self.run(val, stack + [label], ctx, depth)
@@ -271,7 +289,7 @@ def flat(tree: list, limit: int = 90) -> str:
     return text if len(text) <= limit else text[:limit] + "..."
 
 
-SET = ("tag", "original_tag")
+SET = ("tag", "original_tag", "original_tag_to_check")
 
 
 def selector(game: Game, conds: list, any_of: bool, depth: int = 0) -> tuple:
@@ -284,7 +302,7 @@ def selector(game: Game, conds: list, any_of: bool, depth: int = 0) -> tuple:
     for key, val in conds:
         low = key.lower()
         part = ("open", set())
-        if low in SET and isinstance(val, str) and val not in ("ROOT", "PREV", "THIS", "FROM"):
+        if low in SET and isinstance(val, str) and val != "THIS":
             part = ("tags", {val.removeprefix("event_target:")})
         elif low in ("owns_state", "controls_state", "state"):
             part = ("states", {val})
@@ -369,13 +387,119 @@ def analyze(game: Game, fid: str) -> dict:
             "events": sorted({p[-1] for _, _, p in scan.wars if p})}
 
 
+GATE_TRIGGERS = ("can_PREV_get_wargoal_on_THIS", "sandbox_can_ROOT_get_wargoal_on_THIS")
+
+
+def gate_of(game: Game, body: list) -> dict[str, set]:
+    """What the war goal gate in `available` tests: tags, states, iterators."""
+    found: dict[str, set] = {"tags": set(), "states": set(), "open": set()}
+
+    def walk(tree: list, scopes: list, depth: int) -> None:
+        for key, val in tree:
+            if key in GATE_TRIGGERS:
+                iterator = next((s for s in scopes if s.startswith("all_")), None)
+                state = next((s for s in scopes if s.isdigit()), None)
+                if iterator:
+                    found["open"].add(iterator)
+                elif state:
+                    found["states"].add(state)
+                else:
+                    # The nearest country scope: `if`, `OR` and the like stand between.
+                    tag = next((s for s in reversed(scopes)
+                                if re.fullmatch(r"[A-Z][A-Z0-9]{2}", s) and s not in ("AND", "NOT")), None)
+                    found["tags"].update([tag] if tag else [])
+            elif isinstance(val, list):
+                walk(val, scopes + [key], depth)
+            elif val == "yes" and key in game.triggers and depth < 5:
+                walk(game.triggers[key], scopes, depth + 1)
+
+    for key, val in body:
+        if key == "available" and isinstance(val, list):
+            walk(val, [], 0)
+    return found
+
+
+FULL: dict[int, Game] = {}
+
+
+class OpenSet:
+    """One focus whose reward declares or justifies war on an open set."""
+
+    def __init__(self, game: Game, fid: str, scan: Scan, victims: list[str], own: set) -> None:
+        self.fid = fid
+        self.file = game.files.get(fid, "?")
+        self.own = sorted(own - {"self"})
+        self.iterators = sorted({v for v in victims if classify(game, scan, v)[0] == "open"})
+        self.fixed = sorted(set(victims) - set(self.iterators))
+        full = FULL.get(id(game.focuses), game)
+        self.gate = gate_of(full, game.focuses[fid])
+        # A category (`is_literally_china`) that expands to tags: a gate that
+        # names every one of them mirrors the set.
+        sets = [classify(full, scan, v) for v in self.iterators]
+        self.category: set = set()
+        if all(kind == "tags" for kind, _ in sets):
+            self.category = set().union(*(members for _, members in sets)) - own
+
+    def state(self) -> str:
+        if self.gate["open"]:
+            return "open gate"
+        if self.category and self.category <= self.gate["tags"]:
+            return "tags cover"
+        return "fixed gate only" if self.gate["tags"] or self.gate["states"] else "no gate"
+
+
+def war_victims(game: Game, fid: str) -> tuple:
+    """(scan, targets the focus country itself gets a war goal on or attacks, own tags)."""
+    body = game.focuses[fid]
+    scan = Scan(game)
+    for key, val in body:
+        if key in ("completion_reward", "select_effect") and isinstance(val, list):
+            scan.run(val, ["self"], {"root": "self", "from": "self", "path": []})
+    own = game.owners.get(fid, set()) | {"self"}
+    for key, val in body:
+        if key in ("available", "allow_branch") and isinstance(val, list):
+            own |= {v for k, v in val if k in ("tag", "original_tag")}
+    victims = sorted({v for v, a, _ in scan.wars if a in own and v not in own})
+    return scan, victims, own
+
+
+def literal(game: Game) -> Game:
+    """A view that does not expand scripted triggers: a set the reward names by
+    category (`is_literally_china`) is open, one it spells out tag by tag is not."""
+    view = copy.copy(game)
+    view.triggers = {}
+    FULL[id(view.focuses)] = game  # the gate still reads the triggers
+    return view
+
+
+def open_sets(game: Game) -> list[OpenSet]:
+    view, out = literal(game), []
+    for fid in sorted(game.focuses):
+        scan, victims, own = war_victims(game, fid)
+        if any(classify(view, scan, v)[0] == "open" for v in victims):
+            out.append(OpenSet(view, fid, scan, victims, own))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--open", action="store_true", help="focuses that attack an open set")
+    ap.add_argument("--mod", type=Path, default=MOD, help="mod to read, with --open")
     ap.add_argument("--ref", default="486a841", help="git ref whose includes list the affected focuses")
     ap.add_argument("--dump", action="store_true", help="one line per focus")
     ap.add_argument("--list", help="ids of one target kind")
     ap.add_argument("--focus", action="append", help="full detail of one focus")
     args = ap.parse_args()
+    if args.open:
+        found_sets = open_sets(Game(args.mod.resolve()))
+        for o in found_sets:
+            gate = "; ".join(f"{k}={' '.join(sorted(v))}" for k, v in o.gate.items() if v)
+            fixed = f" also={' '.join(o.fixed)}" if o.fixed else ""
+            print(f"{o.file} {o.fid} [{o.state()}] {gate} | {' && '.join(o.iterators)[:300]}{fixed}")
+        counts = {name: sum(o.state() == name for o in found_sets)
+                  for name in ("open gate", "tags cover", "fixed gate only", "no gate")}
+        print(f"focuses={len(found_sets)} {counts}")
+        return 0
     found = affected(args.ref)
     game = Game()
     if args.focus:

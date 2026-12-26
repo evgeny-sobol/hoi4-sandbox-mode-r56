@@ -647,19 +647,16 @@ focus_tree[id = siam_focus]:
       $can_get_wargoal_on($VIC)
 
   focus[id = SIA_demand_the_return_of_lost_territory]:
+    available:
+      sandbox_war_open_SIA_demand_the_return_of_lost_territory()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($FRA)
-      +modifier:
-        $ai_rivalry_modifier($FRA)
-      +modifier:
-        $ai_betrayal_modifier_vs($FRA)
-    available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SIA_demand_the_return_of_lost_territory()
 
   focus[id = SIA_the_greater_thai_empire]:
     ai_will_do:

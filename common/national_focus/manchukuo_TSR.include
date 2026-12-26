@@ -593,19 +593,17 @@ focus_tree[id = manchukuo_focus_tsr]:
       YUN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_proclaim_the_peoples_republic]:
+    available:
+      TIB->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_MAN_tsr_proclaim_the_peoples_republic()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($TIB)
-      +modifier:
-        $ai_rivalry_modifier($TIB)
-      +modifier:
-        $ai_betrayal_modifier_vs($TIB)
-    available:
-      $TIB->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MAN_tsr_proclaim_the_peoples_republic()
 
   focus[id = MAN_tsr_soviet_aid]:
     ai_will_do:
@@ -807,11 +805,18 @@ focus_tree[id = manchukuo_focus_tsr]:
       YUN->sandbox_war_tag_gate_CHI_march_on_the_cliques()
 
   focus[id = MAN_tsr_offer_vassalization]:
+    +available:
+      sandbox_war_open_MAN_tsr_offer_vassalization()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MAN_tsr_offer_vassalization()
 
   focus[id = MAN_tsr_move_capitals]:
     ai_will_do:

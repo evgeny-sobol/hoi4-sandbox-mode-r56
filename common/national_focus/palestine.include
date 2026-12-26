@@ -578,24 +578,20 @@ focus_tree[id = palestine_focus]:
         $ai_sandbox_modifier()
 
   focus[id = PAL_bring_back_into_fold]:
+    +available:
+      if sandbox_war_guard_PAL_bring_back_into_fold():
+        IRQ->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_PAL_bring_back_into_fold_2():
+        JOR->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PAL_bring_back_into_fold()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($JOR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($IRQ)
-        $force_assessment_target_into($JOR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($IRQ, $JOR)
-      +modifier:
         $ai_betrayal_modifier()
-        sandbox_war_friend_PAL_bring_back_into_fold()
+        sandbox_war_friend_PAL_bring_back_into_fold_2()
 
   focus[id = PAL_pride_of_family]:
     ai_will_do:

@@ -2324,6 +2324,8 @@ focus_tree[id = british_focus]:
       $SOV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ENG_enforce_decolonization]:
+    available:
+      sandbox_war_open_ENG_enforce_decolonization()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -2331,6 +2333,11 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_variant_arc(21, a)
       +modifier:
         $crossroad_modifier(2)
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ENG_enforce_decolonization()
     +completion_reward:
       $sandbox_log_sc_focus(ENG_enforce_decolonization)
 

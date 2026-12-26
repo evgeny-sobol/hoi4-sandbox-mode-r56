@@ -418,9 +418,16 @@ focus_tree[id = china_nationalist_sea_focus]:
         $ai_mic_modifier()
 
   focus[id = CHI_petition_territorial_restoration]:
+    available:
+      sandbox_war_open_PRC_restore_territorial_integrity()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_restore_territorial_integrity()
 
   focus[id = CHI_crush_the_communists]:
     ai_will_do:
@@ -988,6 +995,10 @@ focus_tree[id = china_nationalist_sea_focus]:
       sandbox_war_open_CHI_a_world_freed_from_communism()
 
   focus[id = CHI_subjugate_korea]:
+    available:
+      if sandbox_war_guard_PRC_subjugate_korea():
+        KOR->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_subjugate_korea()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -996,38 +1007,20 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($KOR)
-      +modifier:
-        $ai_rivalry_modifier($KOR)
-      +modifier:
-        $ai_betrayal_modifier_vs($KOR)
-    available:
-      $KOR->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_subjugate_korea()
 
   focus[id = CHI_reclaim_the_north]:
+    available:
+      sandbox_war_open_CHI_reclaim_the_north()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($TAN) + $opinion_factor($SOV)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($TAN)
-        $force_assessment_target_into($SOV)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($TAN, $SOV)
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $TAN->is_friend_of_PREV()
-          $SOV->is_friend_of_PREV()
-    available:
-      $TAN->can_PREV_get_wargoal_on_THIS()
-      $SOV->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_CHI_reclaim_the_north()
 
   focus[id = CHI_strengthening_our_resolve]:
     ai_will_do:
@@ -1284,19 +1277,16 @@ focus_tree[id = china_nationalist_sea_focus]:
       $HBC->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CHI_expel_the_occupiers]:
+    available:
+      sandbox_war_open_PRC_expel_the_occupiers()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($JAP)
-      +modifier:
-        $ai_rivalry_modifier($JAP)
-      +modifier:
-        $ai_betrayal_modifier_vs($JAP)
-    available:
-      $JAP->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_expel_the_occupiers()
 
   focus[id = CHI_put_an_end_to_PRC]:
     ai_will_do:

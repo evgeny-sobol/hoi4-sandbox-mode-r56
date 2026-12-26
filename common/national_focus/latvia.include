@@ -416,19 +416,24 @@ focus_tree[id = latvia_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($EST)
-        $force_assessment_target_into($LAT)
-        $force_assessment_target_into($LIT)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        if EST->sandbox_war_filter_EST_baltic_unification():
+          $limited_antagonism_into($EST)
+        if LAT->sandbox_war_filter_EST_baltic_unification():
+          $limited_antagonism_into($LAT)
+        if LIT->sandbox_war_filter_EST_baltic_unification():
+          $limited_antagonism_into($LIT)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
         rivalry_vs = 0
-        $rivalry_vs_into($EST)
-        $rivalry_vs_into($LAT)
-        $rivalry_vs_into($LIT)
+        if EST->sandbox_war_filter_EST_baltic_unification():
+          $rivalry_vs_into($EST)
+        if LAT->sandbox_war_filter_EST_baltic_unification():
+          $rivalry_vs_into($LAT)
+        if LIT->sandbox_war_filter_EST_baltic_unification():
+          $rivalry_vs_into($LIT)
         f = 1 + rivalry_vs / 50
         factor(f)
         is_sandbox_mode_on()

@@ -172,19 +172,16 @@ focus_tree[id = mu_czech_focus]:
         $crossroad_modifier(2)
 
   focus[id = CZE_usurp_the_mantle]:
+    available:
+      sandbox_war_open_CZE_usurp_the_mantle()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($GER)
-      modifier:
-        $ai_rivalry_modifier($GER)
-      modifier:
-        $ai_betrayal_modifier_vs($GER)
-    available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CZE_usurp_the_mantle()
 
   focus[id = CZE_unify_the_fascist_parties]:
     +ai_will_do:
@@ -751,19 +748,16 @@ focus_tree[id = mu_czech_focus]:
       $SOV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_destroy_the_fascist_threats]:
+    available:
+      sandbox_war_open_CZE_destroy_the_fascist_threats()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
-    available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CZE_destroy_the_fascist_threats()
 
   focus[id = CZE_peace_on_our_time]:
     ai_will_do:

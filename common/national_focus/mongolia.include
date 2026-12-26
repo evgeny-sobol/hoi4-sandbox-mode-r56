@@ -981,9 +981,16 @@ focus_tree[id = Mongolia_focus]:
         $ai_sandbox_modifier()
 
   focus[id = MON_delegation_to_tuva]:
+    available:
+      sandbox_war_open_MON_delegation_to_tuva()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MON_delegation_to_tuva()
 
   focus[id = MON_gather_ulaanbaatar_conference]:
     ai_will_do:
@@ -1110,9 +1117,16 @@ focus_tree[id = Mongolia_focus]:
         $ai_sandbox_modifier()
 
   focus[id = MON_a_unity_with_buryats]:
+    available:
+      sandbox_war_open_MON_a_unity_with_buryats()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MON_a_unity_with_buryats()
 
   focus[id = MON_incorporate_new_lands]:
     ai_will_do:

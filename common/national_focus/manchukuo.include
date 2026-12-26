@@ -885,11 +885,18 @@ focus_tree[id = manchukuo_focus_r56]:
       YUN->sandbox_war_tag_gate_CHI_march_on_the_cliques()
 
   focus[id = MAN_offer_vassalization_2]:
+    available:
+      sandbox_war_open_MAN_offer_vassalization_2()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MAN_offer_vassalization_2()
 
   focus[id = MAN_restore_the_old_frontier_2]:
     +ai_will_do:
@@ -924,9 +931,16 @@ focus_tree[id = manchukuo_focus_r56]:
       $JAP->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_restore_the_tributary_system_2]:
+    available:
+      sandbox_war_open_MAN_restore_the_tributary_system_2()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      modifier:
+        $ai_war_support_modifier()
+      modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_MAN_restore_the_tributary_system_2()
 
   focus[id = MAN_reclaim_the_entierty_of_manchuria_2]:
     ai_will_do:

@@ -271,19 +271,18 @@ focus_tree[id = china_communist_focus_sea]:
       $USA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PRC_the_end_of_capitalism]:
+    available:
+      if sandbox_war_guard_PRC_the_end_of_capitalism():
+        USA->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_the_end_of_capitalism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($USA)
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier_vs($USA)
-    available:
-      $USA->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_the_end_of_capitalism()
 
   focus[id = PRC_purge_the_world_of_fascism]:
     ai_will_do:
@@ -291,8 +290,14 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_high_tyranny_tilt()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_purge_the_world_of_fascism()
     available:
       is_liberal_leader(no)
+      sandbox_war_open_PRC_purge_the_world_of_fascism()
     completion_reward:
       $add_tyranny(20)
 
@@ -498,38 +503,16 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_sandbox_modifier()
 
   focus[id = PRC_bring_war_to_neighboring_warlords]:
+    available:
+      sandbox_war_open_PRC_bring_war_to_neighboring_warlords()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SHX) + $opinion_factor($NXM) + $opinion_factor($XIC)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($SHX)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($XIC)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($SHX)
-        $rivalry_vs_into($NXM)
-        $rivalry_vs_into($XIC)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $SHX->is_friend_of_PREV()
-          $NXM->is_friend_of_PREV()
-          $XIC->is_friend_of_PREV()
-    available:
-      $SHX->can_PREV_get_wargoal_on_THIS()
-      $NXM->can_PREV_get_wargoal_on_THIS()
-      $XIC->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_PRC_bring_war_to_neighboring_warlords()
 
   focus[id = PRC_gain_the_peoples_trust]:
     ai_will_do:
@@ -711,19 +694,18 @@ focus_tree[id = china_communist_focus_sea]:
       $HBC->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PRC_preemptive_strike]:
+    available:
+      if sandbox_war_guard_PRC_preemptive_strike():
+        CHI->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_preemptive_strike()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($CHI)
-      +modifier:
-        $ai_rivalry_modifier($CHI)
-      +modifier:
-        $ai_betrayal_modifier_vs($CHI)
-    available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_preemptive_strike()
 
   focus[id = PRC_assume_leadership]:
     ai_will_do:
@@ -906,47 +888,80 @@ focus_tree[id = china_communist_focus_sea]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($NXM) + $opinion_factor($PRC) + $opinion_factor($RNG) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 17
-        $force_assessment_init()
-        $force_assessment_target_into($CHI)
-        $force_assessment_target_into($GDC)
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($GXC)
-        $force_assessment_target_into($HBC)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($KUM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($PRC)
-        $force_assessment_target_into($RNG)
-        $force_assessment_target_into($SHX)
-        $force_assessment_target_into($SIC)
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($SND)
-        $force_assessment_target_into($XIC)
-        $force_assessment_target_into($XSM)
-        $force_assessment_target_into($YUN)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        if CHI->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($CHI)
+        if GDC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($GDC)
+        if GSM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($GSM)
+        if GXC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($GXC)
+        if HBC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($HBC)
+        if KHM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($KHM)
+        if KUM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($KUM)
+        if NXM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($NXM)
+        if PRC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($PRC)
+        if RNG->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($RNG)
+        if SHX->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($SHX)
+        if SIC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($SIC)
+        if SIK->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($SIK)
+        if SND->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($SND)
+        if XIC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($XIC)
+        if XSM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($XSM)
+        if YUN->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $limited_antagonism_into($YUN)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
         rivalry_vs = 0
-        $rivalry_vs_into($CHI)
-        $rivalry_vs_into($GDC)
-        $rivalry_vs_into($GSM)
-        $rivalry_vs_into($GXC)
-        $rivalry_vs_into($HBC)
-        $rivalry_vs_into($KHM)
-        $rivalry_vs_into($KUM)
-        $rivalry_vs_into($NXM)
-        $rivalry_vs_into($PRC)
-        $rivalry_vs_into($RNG)
-        $rivalry_vs_into($SHX)
-        $rivalry_vs_into($SIC)
-        $rivalry_vs_into($SIK)
-        $rivalry_vs_into($SND)
-        $rivalry_vs_into($XIC)
-        $rivalry_vs_into($XSM)
-        $rivalry_vs_into($YUN)
+        if CHI->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($CHI)
+        if GDC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($GDC)
+        if GSM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($GSM)
+        if GXC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($GXC)
+        if HBC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($HBC)
+        if KHM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($KHM)
+        if KUM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($KUM)
+        if NXM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($NXM)
+        if PRC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($PRC)
+        if RNG->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($RNG)
+        if SHX->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($SHX)
+        if SIC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($SIC)
+        if SIK->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($SIK)
+        if SND->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($SND)
+        if XIC->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($XIC)
+        if XSM->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($XSM)
+        if YUN->sandbox_war_filter_PRC_allow_autonomous_regions():
+          $rivalry_vs_into($YUN)
         f = 1 + rivalry_vs / 50
         factor(f)
         is_sandbox_mode_on()
@@ -1055,58 +1070,42 @@ focus_tree[id = china_communist_focus_sea]:
       sandbox_war_open_PRC_reclaim_tibet()
 
   focus[id = PRC_subjugate_korea]:
-    ai_will_do:
-      +modifier:
-        $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($KOR)
-      +modifier:
-        $ai_rivalry_modifier($KOR)
-      +modifier:
-        $ai_betrayal_modifier_vs($KOR)
     available:
-      $KOR->can_PREV_get_wargoal_on_THIS()
-
-  focus[id = PRC_dare_to_struggle]:
-    ai_will_do:
-      +modifier:
-        $ai_sandbox_modifier()
-
-  focus[id = PRC_dare_to_win]:
+      if sandbox_war_guard_PRC_subjugate_korea():
+        KOR->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_subjugate_korea()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($MON) + $opinion_factor($TAN) + $opinion_factor($SOV)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($MON)
-        $force_assessment_target_into($TAN)
-        $force_assessment_target_into($SOV)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($MON)
-        $rivalry_vs_into($TAN)
-        $rivalry_vs_into($SOV)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
       +modifier:
         $ai_betrayal_modifier()
-        or:
-          $MON->is_friend_of_PREV()
-          $TAN->is_friend_of_PREV()
-          $SOV->is_friend_of_PREV()
+        sandbox_war_friend_PRC_subjugate_korea()
+
+  focus[id = PRC_dare_to_struggle]:
     available:
-      $MON->can_PREV_get_wargoal_on_THIS()
-      $TAN->can_PREV_get_wargoal_on_THIS()
-      $SOV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_PRC_dare_to_struggle()
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_dare_to_struggle()
+
+  focus[id = PRC_dare_to_win]:
+    available:
+      sandbox_war_open_PRC_dare_to_win()
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_dare_to_win()
 
   focus[id = PRC_adopt_sun_yat_sens_principles]:
     ai_will_do:
@@ -1207,9 +1206,16 @@ focus_tree[id = china_communist_focus_sea]:
       sandbox_war_open_PRC_expel_the_occupiers()
 
   focus[id = PRC_restore_territorial_integrity]:
+    available:
+      sandbox_war_open_PRC_restore_territorial_integrity()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PRC_restore_territorial_integrity()
 
   focus[id = PRC_rally_the_industry]:
     ai_will_do:

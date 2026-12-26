@@ -362,19 +362,18 @@ focus_tree[id = danish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = DEN_secure_the_norwegian_coast]:
+    +available:
+      if sandbox_war_guard_DEN_secure_the_norwegian_coast():
+        NOR->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_secure_the_norwegian_coast()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($NOR)
-      modifier:
-        $ai_rivalry_modifier($NOR)
-      modifier:
-        $ai_betrayal_modifier_vs($NOR)
-    +available:
-      $NOR->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_secure_the_norwegian_coast()
 
   focus[id = DEN_reclaim_atlantic_islands]:
     +ai_will_do:
@@ -392,34 +391,32 @@ focus_tree[id = danish_focus]:
       $ICE->can_PREV_get_wargoal_on_THIS()
 
   focus[id = DEN_claim_sweden]:
+    +available:
+      if sandbox_war_guard_DEN_claim_sweden():
+        SWE->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_claim_sweden()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($SWE)
-      modifier:
-        $ai_rivalry_modifier($SWE)
-      modifier:
-        $ai_betrayal_modifier_vs($SWE)
-    +available:
-      $SWE->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_claim_sweden()
 
   focus[id = DEN_safeguard_the_eastern_front]:
+    available:
+      if sandbox_war_guard_DEN_safeguard_the_eastern_front():
+        FIN->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_safeguard_the_eastern_front()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($FIN)
-      modifier:
-        $ai_rivalry_modifier($FIN)
-      modifier:
-        $ai_betrayal_modifier_vs($FIN)
-    available:
-      $FIN->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_safeguard_the_eastern_front()
 
   focus[id = DEN_declare_neutrality]:
     +ai_will_do:
@@ -928,57 +925,30 @@ focus_tree[id = danish_focus]:
       $GER->can_PREV_get_wargoal_on_THIS()
 
   focus[id = DEN_dominium_maris_baltici]:
+    available:
+      sandbox_war_open_DEN_dominium_maris_baltici()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT) + $opinion_factor($POL)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($EST)
-        $force_assessment_target_into($LAT)
-        $force_assessment_target_into($LIT)
-        $force_assessment_target_into($POL)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($EST)
-        $rivalry_vs_into($LAT)
-        $rivalry_vs_into($LIT)
-        $rivalry_vs_into($POL)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
       modifier:
         $ai_betrayal_modifier()
-        or:
-          $EST->is_friend_of_PREV()
-          $LAT->is_friend_of_PREV()
-          $LIT->is_friend_of_PREV()
-          $POL->is_friend_of_PREV()
-    available:
-      $EST->can_PREV_get_wargoal_on_THIS()
-      $LAT->can_PREV_get_wargoal_on_THIS()
-      $LIT->can_PREV_get_wargoal_on_THIS()
-      $POL->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_DEN_dominium_maris_baltici()
 
   focus[id = DEN_establish_the_danelaw]:
+    available:
+      if sandbox_war_guard_DEN_establish_the_danelaw():
+        ENG->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_DEN_establish_the_danelaw()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($ENG)
-      modifier:
-        $ai_rivalry_modifier($ENG)
-      modifier:
-        $ai_betrayal_modifier_vs($ENG)
-    available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_DEN_establish_the_danelaw()
 
   focus[id = DEN_sign_forsvarsforliget]:
     +ai_will_do:

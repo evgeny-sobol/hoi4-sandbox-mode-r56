@@ -1791,19 +1791,16 @@ focus_tree[id = persian_focus_tree]:
         $ai_sandbox_modifier()
 
   focus[id = PER_hormuz_crisis]:
+    available:
+      sandbox_war_open_PER_hormuz_crisis()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($ENG)
-      +modifier:
-        $ai_rivalry_modifier($ENG)
-      +modifier:
-        $ai_betrayal_modifier_vs($ENG)
-    available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+        $ai_betrayal_modifier()
+        sandbox_war_friend_PER_hormuz_crisis()
 
   focus[id = PER_communist_gulf_hegemony]:
     ai_will_do:

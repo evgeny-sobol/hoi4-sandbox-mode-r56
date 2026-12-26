@@ -540,14 +540,32 @@ focus_tree[id = swiss_focus]:
       $AUS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SWI_demand_italian_alps]:
+    available:
+      if sandbox_war_guard_SWI_demand_italian_alps():
+        ITA->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SWI_demand_italian_alps()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SWI_demand_italian_alps()
 
   focus[id = SWI_demand_french_alps]:
+    available:
+      if sandbox_war_guard_SWI_demand_french_alps():
+        FRA->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_SWI_demand_french_alps()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_SWI_demand_french_alps()
 
   focus[id = SWI_alpine_redoubt]:
     ai_will_do:

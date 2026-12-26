@@ -2315,88 +2315,18 @@ focus_tree[id = italian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ITA_italys_destiny]:
+    available:
+      sandbox_war_open_ITA_italys_destiny()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($BUL) + $opinion_factor($GRE) +
-          $opinion_factor($YUG) + $opinion_factor($ALB) + $opinion_factor($ROM) +
-          $opinion_factor($SLV) + $opinion_factor($BOS) + $opinion_factor($HRZ) +
-          $opinion_factor($MAC) + $opinion_factor($SER) + $opinion_factor($CRO) +
-          $opinion_factor($KOS) + $opinion_factor($MNT) + $opinion_factor($TRA)) / 14
-        $force_assessment_init()
-        $force_assessment_target_into($BUL)
-        $force_assessment_target_into($GRE)
-        $force_assessment_target_into($YUG)
-        $force_assessment_target_into($ALB)
-        $force_assessment_target_into($ROM)
-        $force_assessment_target_into($SLV)
-        $force_assessment_target_into($BOS)
-        $force_assessment_target_into($HRZ)
-        $force_assessment_target_into($MAC)
-        $force_assessment_target_into($SER)
-        $force_assessment_target_into($CRO)
-        $force_assessment_target_into($KOS)
-        $force_assessment_target_into($MNT)
-        $force_assessment_target_into($TRA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($BUL)
-        $rivalry_vs_into($GRE)
-        $rivalry_vs_into($YUG)
-        $rivalry_vs_into($ALB)
-        $rivalry_vs_into($ROM)
-        $rivalry_vs_into($SLV)
-        $rivalry_vs_into($BOS)
-        $rivalry_vs_into($HRZ)
-        $rivalry_vs_into($MAC)
-        $rivalry_vs_into($SER)
-        $rivalry_vs_into($CRO)
-        $rivalry_vs_into($KOS)
-        $rivalry_vs_into($MNT)
-        $rivalry_vs_into($TRA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
+        $ai_mic_modifier()
       modifier:
         $ai_betrayal_modifier()
-        or:
-          $BUL->is_friend_of_PREV()
-          $GRE->is_friend_of_PREV()
-          $YUG->is_friend_of_PREV()
-          $ALB->is_friend_of_PREV()
-          $ROM->is_friend_of_PREV()
-          $SLV->is_friend_of_PREV()
-          $BOS->is_friend_of_PREV()
-          $HRZ->is_friend_of_PREV()
-          $MAC->is_friend_of_PREV()
-          $SER->is_friend_of_PREV()
-          $CRO->is_friend_of_PREV()
-          $KOS->is_friend_of_PREV()
-          $MNT->is_friend_of_PREV()
-          $TRA->is_friend_of_PREV()
-      modifier:
-        $ai_mic_modifier()
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
-      $GRE->can_PREV_get_wargoal_on_THIS()
-      $YUG->can_PREV_get_wargoal_on_THIS()
-      $ALB->can_PREV_get_wargoal_on_THIS()
-      $ROM->can_PREV_get_wargoal_on_THIS()
-      $SLV->can_PREV_get_wargoal_on_THIS()
-      $BOS->can_PREV_get_wargoal_on_THIS()
-      $HRZ->can_PREV_get_wargoal_on_THIS()
-      $MAC->can_PREV_get_wargoal_on_THIS()
-      $SER->can_PREV_get_wargoal_on_THIS()
-      $CRO->can_PREV_get_wargoal_on_THIS()
-      $KOS->can_PREV_get_wargoal_on_THIS()
-      $MNT->can_PREV_get_wargoal_on_THIS()
-      $TRA->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_ITA_italys_destiny()
 
   focus[id = ITA_preventive_intervention]:
     ai_will_do:
@@ -3338,9 +3268,16 @@ focus_tree[id = italian_focus]:
         $ai_mic_modifier()
 
   focus[id = ITA_condemn_colonialism]:
+    available:
+      sandbox_war_open_ITA_condemn_colonialism()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      modifier:
+        $ai_war_support_modifier()
+      modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ITA_condemn_colonialism()
 
   focus[id = ITA_new_colonial_policies]:
     +ai_will_do:
@@ -3400,45 +3337,13 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) +
-          $opinion_factor($BEL) + $opinion_factor($POR) + $opinion_factor($SPA)) / 5
-        $force_assessment_init()
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($BEL)
-        $force_assessment_target_into($POR)
-        $force_assessment_target_into($SPA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($FRA)
-        $rivalry_vs_into($BEL)
-        $rivalry_vs_into($POR)
-        $rivalry_vs_into($SPA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
+        $ai_mic_modifier()
       modifier:
         $ai_betrayal_modifier()
-        or:
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
-          $BEL->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
-          and:
-            country_exists($SPA)
-            $SPA->is_friend_of_PREV()
-      modifier:
-        $ai_mic_modifier()
+        sandbox_war_friend_ITA_liberate_the_workers_of_africa()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $BEL->can_PREV_get_wargoal_on_THIS()
-      $POR->can_PREV_get_wargoal_on_THIS()
       $can_get_wargoal_on($SPA)
+      sandbox_war_open_ITA_liberate_the_workers_of_africa()
 
   focus[id = ITA_ascari]:
     +ai_will_do:

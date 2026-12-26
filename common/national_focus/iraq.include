@@ -677,42 +677,16 @@ focus_tree[id = iraq_focus]:
       $TUN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = IRQ_restore_al_andalus]:
+    available:
+      sandbox_war_open_IRQ_restore_al_andalus()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($RIF) + $opinion_factor($MOR) + $opinion_factor($SPR) + $opinion_factor($POR)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($RIF)
-        $force_assessment_target_into($MOR)
-        $force_assessment_target_into($SPR)
-        $force_assessment_target_into($POR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($RIF)
-        $rivalry_vs_into($MOR)
-        $rivalry_vs_into($SPR)
-        $rivalry_vs_into($POR)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $RIF->is_friend_of_PREV()
-          $MOR->is_friend_of_PREV()
-          $SPR->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
-    available:
-      $RIF->can_PREV_get_wargoal_on_THIS()
-      $MOR->can_PREV_get_wargoal_on_THIS()
-      $SPR->can_PREV_get_wargoal_on_THIS()
-      $POR->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_IRQ_restore_al_andalus()
 
   focus[id = IRQ_party_of_national_brotherhood]:
     ai_will_do:

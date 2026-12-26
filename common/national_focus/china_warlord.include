@@ -349,9 +349,16 @@ focus_tree[id = new_warlord_focus]:
         $ai_sandbox_modifier()
 
   focus[id = CHI_begin_the_war]:
+    available:
+      sandbox_war_open_CHI_begin_the_war()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_begin_the_war()
 
   focus[id = CHI_preempt_corruption]:
     ai_will_do:
@@ -1502,9 +1509,16 @@ focus_tree[id = new_warlord_focus]:
         $ai_sandbox_modifier()
 
   focus[id = CHI_free_china_from_imperialism]:
+    available:
+      sandbox_war_open_CHI_free_china_from_imperialism()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_CHI_free_china_from_imperialism()
 
   focus[id = CHI_federalism_the_savior_of_china]:
     ai_will_do:

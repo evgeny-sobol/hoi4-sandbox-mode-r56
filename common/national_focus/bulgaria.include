@@ -574,9 +574,16 @@ focus_tree[id = bulgarian_focus]:
         $ai_mic_modifier()
 
   focus[id = BUL_carry_the_revolution_abroad]:
+    available:
+      sandbox_war_open_BUL_carry_the_revolution_abroad()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      modifier:
+        $ai_war_support_modifier()
+      modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BUL_carry_the_revolution_abroad()
 
   focus[id = BUL_liberation_of_the_proletariat]:
     +ai_will_do:

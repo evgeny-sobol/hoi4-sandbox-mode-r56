@@ -8214,6 +8214,7 @@ focus_tree = {
 					}
 				}
 			}
+			sandbox_war_open_ROM_fight_illegitimate_communism = yes
 		}
 		completion_reward = {
 			every_other_country = {
@@ -8270,6 +8271,7 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_fight_illegitimate_communism = yes
 			}
 		}
 	}
@@ -10131,6 +10133,7 @@ focus_tree = {
 
 		available = {
 			is_subject = no
+			sandbox_war_open_ROM_fight_balkan_extremism = yes
 		}
 		
 		ai_will_do = {
@@ -10185,6 +10188,7 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_fight_balkan_extremism = yes
 			}
 		}
 
