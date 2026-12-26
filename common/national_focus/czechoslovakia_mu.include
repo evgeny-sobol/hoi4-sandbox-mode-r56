@@ -160,16 +160,6 @@ focus_tree[id = mu_czech_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SAX)
-      +modifier:
-        $ai_rivalry_modifier($SAX)
-      +modifier:
-        $ai_betrayal_modifier_vs($SAX)
-    available:
-      $SAX->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_deepen_ties_with_puppet_kingdoms]:
     +ai_will_do:

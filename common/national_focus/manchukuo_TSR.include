@@ -193,10 +193,6 @@ focus_tree[id = manchukuo_focus_tsr]:
         $ai_antagonism_modifier($MEN)
       +modifier:
         $ai_rivalry_modifier($MEN)
-      +modifier:
-        $ai_betrayal_modifier_vs($MEN)
-    available:
-      $MEN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_national_cooperation_government]:
     ai_will_do:
@@ -341,16 +337,6 @@ focus_tree[id = manchukuo_focus_tsr]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($MEN)
-      +modifier:
-        $ai_rivalry_modifier($MEN)
-      +modifier:
-        $ai_betrayal_modifier_vs($MEN)
-    available:
-      $MEN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_beiyang_university]:
     ai_will_do:
@@ -484,17 +470,7 @@ focus_tree[id = manchukuo_focus_tsr]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($MEN)
-      +modifier:
-        $ai_rivalry_modifier($MEN)
-      +modifier:
-        $ai_betrayal_modifier_vs($MEN)
-      +modifier:
         $ai_high_tyranny_tilt()
-    available:
-      $MEN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MAN_tsr_ally_the_soviet_republic]:
     ai_will_do:

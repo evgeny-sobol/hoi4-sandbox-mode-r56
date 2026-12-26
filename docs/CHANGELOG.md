@@ -19,6 +19,8 @@ v0.7.1:
 * feat: the AI now weighs its war support and whether it would betray a friend before taking these focuses, and for focuses aimed at certain countries also its view of them, their strength and its rivalry
 * fix: The Last Break Southward stayed open as long as any one of the countries it attacks was not your friend; now each of them counts
 * fix: AI Romania no longer holds back from reclaiming its land and from the Caucasus when no friend stands in the way
+* fix: focuses that annex your own subjects or free you from your overlord are no longer closed to a leader who is not Treacherous because the game counts them as your friends; the Netherlands can absorb Indonesia again and a Polish puppet can break free, and the AI no longer treats this as betrayal
+* fix: in the Sanation revanchism scenario Poland can take Align with the West even while France or Britain is its rival, so the scenario no longer stalls there
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge

@@ -134,16 +134,21 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
       modifier:
         $ai_war_support_modifier()
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $ai_antagonism_modifier($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $ai_rivalry_modifier($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $ai_betrayal_modifier_vs($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $crossroad_modifier(2)
     available:
-      $INS->can_PREV_get_wargoal_on_THIS()
+      if $INS->sandbox_is_outside_hierarchy_of_PREV():
+        INS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HOL_a_western_capital]:
     +ai_will_do:
@@ -247,14 +252,19 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_antagonism_modifier($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_rivalry_modifier($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($INS)
+        $INS->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      $INS->can_PREV_get_wargoal_on_THIS()
+      if $INS->sandbox_is_outside_hierarchy_of_PREV():
+        INS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HOL_a_western_capital_taog]:
     +ai_will_do:

@@ -7330,3 +7330,11 @@ sandbox_war_guard_YUG_attack_italy:
         is_ally_with(AUS)
         owns_state(852)
         owns_state(736)
+
+# Ticket scenario-engine-regressions/84: the one country EST_form_scandinavia can
+# take from outside our own hierarchy.
+sandbox_war_guard_EST_form_scandinavia:
+  FIN:
+    is_in_faction_with(PREV)
+    is_ai(yes)
+    sandbox_is_outside_hierarchy_of_PREV()

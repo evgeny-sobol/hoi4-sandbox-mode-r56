@@ -196,14 +196,6 @@ focus_tree[id = australia_taog_focus]:
         is_sandbox_mode_on()
       modifier:
         $ai_rivalry_modifier_max($MAL, $BRM)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $MAL->is_friend_of_PREV()
-          $BRM->is_friend_of_PREV()
-    available:
-      $MAL->can_PREV_get_wargoal_on_THIS()
-      $BRM->can_PREV_get_wargoal_on_THIS()
 
   focus[id = AST_taking_the_helm]:
     +ai_will_do:

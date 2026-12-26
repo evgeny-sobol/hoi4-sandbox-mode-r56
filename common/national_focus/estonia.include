@@ -302,37 +302,19 @@ focus_tree[id = estonia_tree]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+        sandbox_war_guard_EST_form_scandinavia()
       +modifier:
-        antagonism = 1 - ($opinion_factor($NOR) + $opinion_factor($SWE) + $opinion_factor($DEN) + $opinion_factor($FIN)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($NOR)
-        $force_assessment_target_into($SWE)
-        $force_assessment_target_into($DEN)
-        $force_assessment_target_into($FIN)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
+        $ai_antagonism_modifier($FIN)
+        sandbox_war_guard_EST_form_scandinavia()
       +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($NOR)
-        $rivalry_vs_into($SWE)
-        $rivalry_vs_into($DEN)
-        $rivalry_vs_into($FIN)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
+        $ai_rivalry_modifier($FIN)
+        sandbox_war_guard_EST_form_scandinavia()
       +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $NOR->is_friend_of_PREV()
-          $SWE->is_friend_of_PREV()
-          $DEN->is_friend_of_PREV()
-          $FIN->is_friend_of_PREV()
+        $ai_betrayal_modifier_vs($FIN)
+        sandbox_war_guard_EST_form_scandinavia()
     available:
-      $NOR->can_PREV_get_wargoal_on_THIS()
-      $SWE->can_PREV_get_wargoal_on_THIS()
-      $DEN->can_PREV_get_wargoal_on_THIS()
-      $FIN->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EST_form_scandinavia():
+        FIN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = EST_proclaim_finno_ugra]:
     ai_will_do:

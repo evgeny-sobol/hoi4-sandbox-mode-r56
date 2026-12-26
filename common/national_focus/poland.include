@@ -857,10 +857,12 @@ focus_tree[id = polish_focus]:
         or:
           $FRA in rivals[]
           $ENG in rivals[]
+        not sandbox_is_sanation_arc_aggressor()
         is_sandbox_mode_on()
     +available:
-      $not_rival_of_PREV($FRA)
-      $not_rival_of_PREV($ENG)
+      if not sandbox_is_sanation_arc_aggressor():
+        $not_rival_of_PREV($FRA)
+        $not_rival_of_PREV($ENG)
     +completion_reward:
       $sandbox_log_sc_focus(POL_align_with_the_west)
 
@@ -1127,14 +1129,6 @@ focus_tree[id = polish_focus]:
         is_sandbox_mode_on()
       +modifier:
         $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          and:
-            country_exists($SOU)
-            $SOU->is_friend_of_PREV()
-    +available:
-      $can_get_wargoal_on($SOU)
 
   focus[id = POL_greater_polish_SSR]:
     ai_will_do:

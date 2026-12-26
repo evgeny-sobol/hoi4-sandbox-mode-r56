@@ -274,14 +274,19 @@ focus_tree[id = lithuania_tree]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_antagonism_modifier($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_rivalry_modifier($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      $POL->can_PREV_get_wargoal_on_THIS()
+      if $POL->sandbox_is_outside_hierarchy_of_PREV():
+        POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LIT_restore_greater_lithuania]:
     ai_will_do:
@@ -562,14 +567,19 @@ focus_tree[id = lithuania_tree]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_antagonism_modifier($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_rivalry_modifier($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($POL)
+        $POL->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      $POL->can_PREV_get_wargoal_on_THIS()
+      if $POL->sandbox_is_outside_hierarchy_of_PREV():
+        POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LIT_expand_lithuanian_shipyards]:
     ai_will_do:

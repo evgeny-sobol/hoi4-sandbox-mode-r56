@@ -966,16 +966,6 @@ focus_tree[id = mexico_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($USA)
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier_vs($USA)
-    available:
-      $USA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = MEX_focus_assert_control_in_manila]:
     ai_will_do:
