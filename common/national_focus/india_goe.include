@@ -1033,19 +1033,17 @@ focus_tree[id = indian_focus_goe]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($RAJ) + $opinion_factor($PAK)) / 2
+        antagonism = 1 - $opinion_factor($PAK)
         $force_assessment_init()
-        $force_assessment_target_into($RAJ)
         $force_assessment_target_into($PAK)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($RAJ, $PAK)
+        $ai_rivalry_modifier($PAK)
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $RAJ->is_friend_of_PREV()
           $PAK->is_friend_of_PREV()
     available:
       $PAK->can_PREV_get_wargoal_on_THIS()

@@ -862,11 +862,10 @@ focus_tree[id = italian_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($ITA) + $opinion_factor($SLV)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($ITA)
-        $force_assessment_target_into($SLV)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($ITA)
+        $antagonism_into_other($SLV)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

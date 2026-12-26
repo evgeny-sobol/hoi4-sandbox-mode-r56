@@ -894,7 +894,7 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        cooperation = 1 + ($opinion_factor($LIT) + $opinion_factor($POL)) / 2
+        cooperation = 1 + $opinion_factor($LIT)
         factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
@@ -1126,22 +1126,20 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SOU) + $opinion_factor($POL)) / 2
+        antagonism = 1 - $opinion_factor($SOU)
         $force_assessment_init()
         $force_assessment_target_into($SOU)
-        $force_assessment_target_into($POL)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($SOU, $POL)
+        $ai_rivalry_modifier($SOU)
       +modifier:
         $ai_betrayal_modifier()
         or:
           and:
             country_exists($SOU)
             $SOU->is_friend_of_PREV()
-          $POL->is_friend_of_PREV()
     +available:
       $can_get_wargoal_on($SOU)
 

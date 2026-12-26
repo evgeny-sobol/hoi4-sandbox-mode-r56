@@ -812,20 +812,18 @@ focus_tree[id = bulgarian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($BUL)) / 2
+        antagonism = 1 - $opinion_factor($ENG)
         $force_assessment_init()
         $force_assessment_target_into($ENG)
-        $force_assessment_target_into($BUL)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($ENG, $BUL)
+        $ai_rivalry_modifier($ENG)
       modifier:
         $ai_betrayal_modifier()
         or:
           $ENG->is_friend_of_PREV()
-          $BUL->is_friend_of_PREV()
       modifier:
         $ai_mic_modifier()
     available:
@@ -1177,20 +1175,18 @@ focus_tree[id = bulgarian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($BUL)) / 2
+        antagonism = 1 - $opinion_factor($GER)
         $force_assessment_init()
         $force_assessment_target_into($GER)
-        $force_assessment_target_into($BUL)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($GER, $BUL)
+        $ai_rivalry_modifier($GER)
       modifier:
         $ai_betrayal_modifier()
         or:
           $GER->is_friend_of_PREV()
-          $BUL->is_friend_of_PREV()
       modifier:
         $ai_mic_modifier()
     available:
@@ -1203,20 +1199,18 @@ focus_tree[id = bulgarian_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($ITA) + $opinion_factor($BUL)) / 2
+        antagonism = 1 - $opinion_factor($ITA)
         $force_assessment_init()
         $force_assessment_target_into($ITA)
-        $force_assessment_target_into($BUL)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($ITA, $BUL)
+        $ai_rivalry_modifier($ITA)
       modifier:
         $ai_betrayal_modifier()
         or:
           $ITA->is_friend_of_PREV()
-          $BUL->is_friend_of_PREV()
       modifier:
         $ai_mic_modifier()
     available:

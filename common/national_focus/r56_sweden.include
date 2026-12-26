@@ -166,8 +166,6 @@ focus_tree[id = swe_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_cooperation_modifier($SWE)
-      modifier:
         factor(0)
         $SWE in rivals[]
         is_sandbox_mode_on()
@@ -183,8 +181,6 @@ focus_tree[id = swe_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_cooperation_modifier($SWE)
       modifier:
         factor(0)
         $SWE in rivals[]
@@ -315,8 +311,6 @@ focus_tree[id = swe_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_cooperation_modifier($SWE)
-      modifier:
         factor(0)
         $SWE in rivals[]
         is_sandbox_mode_on()
@@ -347,8 +341,6 @@ focus_tree[id = swe_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_cooperation_modifier($SWE)
       modifier:
         factor(0)
         $SWE in rivals[]

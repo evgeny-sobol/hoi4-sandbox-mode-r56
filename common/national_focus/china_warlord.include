@@ -315,11 +315,10 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($KHM)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($SIK)
+        $antagonism_into_other($KHM)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1554,11 +1553,10 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($KHM)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($SIK)
+        $antagonism_into_other($KHM)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1860,15 +1858,14 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($XSM) + $opinion_factor($KHM) + $opinion_factor($SIK) + $opinion_factor($GSM) + $opinion_factor($NXM) + $opinion_factor($KUM)) / 6
-        $force_assessment_init()
-        $force_assessment_target_into($XSM)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($KUM)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($XSM)
+        $antagonism_into_other($KHM)
+        $antagonism_into_other($SIK)
+        $antagonism_into_other($GSM)
+        $antagonism_into_other($NXM)
+        $antagonism_into_other($KUM)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2073,24 +2070,23 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($GDC) + $opinion_factor($GSM) + $opinion_factor($GXC) + $opinion_factor($HBC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($NXM) + $opinion_factor($PRC) + $opinion_factor($SHX) + $opinion_factor($SIC) + $opinion_factor($SIK) + $opinion_factor($SND) + $opinion_factor($XIC) + $opinion_factor($XSM) + $opinion_factor($YUN)) / 15
-        $force_assessment_init()
-        $force_assessment_target_into($GDC)
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($GXC)
-        $force_assessment_target_into($HBC)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($KUM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($PRC)
-        $force_assessment_target_into($SHX)
-        $force_assessment_target_into($SIC)
-        $force_assessment_target_into($SIK)
-        $force_assessment_target_into($SND)
-        $force_assessment_target_into($XIC)
-        $force_assessment_target_into($XSM)
-        $force_assessment_target_into($YUN)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($GDC)
+        $antagonism_into_other($GSM)
+        $antagonism_into_other($GXC)
+        $antagonism_into_other($HBC)
+        $antagonism_into_other($KHM)
+        $antagonism_into_other($KUM)
+        $antagonism_into_other($NXM)
+        $antagonism_into_other($PRC)
+        $antagonism_into_other($SHX)
+        $antagonism_into_other($SIC)
+        $antagonism_into_other($SIK)
+        $antagonism_into_other($SND)
+        $antagonism_into_other($XIC)
+        $antagonism_into_other($XSM)
+        $antagonism_into_other($YUN)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2395,13 +2391,12 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($GSM) + $opinion_factor($KHM) + $opinion_factor($NXM) + $opinion_factor($XSM)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($GSM)
-        $force_assessment_target_into($KHM)
-        $force_assessment_target_into($NXM)
-        $force_assessment_target_into($XSM)
-        $force_assessment_scale(antagonism)
+        $limited_antagonism_init()
+        $antagonism_into_other($GSM)
+        $antagonism_into_other($KHM)
+        $antagonism_into_other($NXM)
+        $antagonism_into_other($XSM)
+        $limited_antagonism_finish(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

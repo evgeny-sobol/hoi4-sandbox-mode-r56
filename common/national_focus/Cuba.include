@@ -562,7 +562,7 @@ focus_tree[id = cuban_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        cooperation = 1 + ($opinion_factor($DOM) + $opinion_factor($CUB)) / 2
+        cooperation = 1 + $opinion_factor($DOM)
         factor(cooperation)
         is_sandbox_mode_on()
       +modifier:

@@ -617,19 +617,17 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PER) + $opinion_factor($GER)) / 2
+        antagonism = 1 - $opinion_factor($GER)
         $force_assessment_init()
-        $force_assessment_target_into($PER)
         $force_assessment_target_into($GER)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($PER, $GER)
+        $ai_rivalry_modifier($GER)
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $PER->is_friend_of_PREV()
           $GER->is_friend_of_PREV()
     available:
       $GER->can_PREV_get_wargoal_on_THIS()

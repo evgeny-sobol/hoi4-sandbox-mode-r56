@@ -343,12 +343,11 @@ shared_focus[id = BALTIC_end_bourgeouis_dictatorships]:
     +modifier:
       $ai_war_support_modifier()
     +modifier:
-      antagonism = 1 - ($opinion_factor($LIT) + $opinion_factor($LAT) + $opinion_factor($EST)) / 3
-      $force_assessment_init()
-      $force_assessment_target_into($LIT)
-      $force_assessment_target_into($LAT)
-      $force_assessment_target_into($EST)
-      $force_assessment_scale(antagonism)
+      $limited_antagonism_init()
+      $antagonism_into_other($LIT)
+      $antagonism_into_other($LAT)
+      $antagonism_into_other($EST)
+      $limited_antagonism_finish(antagonism)
       factor(antagonism)
       is_sandbox_mode_on()
     +modifier:

@@ -851,7 +851,7 @@ focus_tree[id = australia_taog_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($IRE) + $opinion_factor($AST)) / 3
+        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($IRE)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
 
@@ -921,7 +921,7 @@ focus_tree[id = australia_taog_focus]:
           $AST in rivals[]
         is_sandbox_mode_on()
       modifier:
-        cooperation = 1 + ($opinion_factor($PRC) + $opinion_factor($AST)) / 2
+        cooperation = 1 + $opinion_factor($PRC)
         factor(cooperation)
         is_sandbox_mode_on()
     available:

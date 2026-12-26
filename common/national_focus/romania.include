@@ -768,8 +768,6 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($ROM)
-      +modifier:
         factor(0)
         $ROM in rivals[]
         is_sandbox_mode_on()
@@ -953,7 +951,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_scenario_focus_boost()
       +modifier:
-        cooperation = 1 + ($opinion_factor($ROM) + $opinion_factor($YUG)) / 2
+        cooperation = 1 + $opinion_factor($YUG)
         factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
@@ -1057,7 +1055,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($ROM)) / 2
+        cooperation = 1 + $opinion_factor($ENG)
         factor(cooperation)
         is_sandbox_mode_on()
       +modifier:

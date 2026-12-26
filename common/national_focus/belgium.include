@@ -215,7 +215,7 @@ focus_tree[id = belgium_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($BEL) + $opinion_factor($ENG)) / 3
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
     completion_reward:

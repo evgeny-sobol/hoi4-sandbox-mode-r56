@@ -1115,8 +1115,6 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($HON)
-      +modifier:
         factor(0)
         $HON in rivals[]
         is_sandbox_mode_on()

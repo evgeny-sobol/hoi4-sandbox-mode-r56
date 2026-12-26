@@ -121,22 +121,20 @@ focus_tree[id = lithuania_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($SOU) + $opinion_factor($LIT)) / 2
+        antagonism = 1 - $opinion_factor($SOU)
         $force_assessment_init()
         $force_assessment_target_into($SOU)
-        $force_assessment_target_into($LIT)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($SOU, $LIT)
+        $ai_rivalry_modifier($SOU)
       +modifier:
         $ai_betrayal_modifier()
         or:
           and:
             country_exists($SOU)
             $SOU->is_friend_of_PREV()
-          $LIT->is_friend_of_PREV()
     available:
       $can_get_wargoal_on($SOU)
 
@@ -147,20 +145,18 @@ focus_tree[id = lithuania_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($LIT)) / 2
+        antagonism = 1 - $opinion_factor($GER)
         $force_assessment_init()
         $force_assessment_target_into($GER)
-        $force_assessment_target_into($LIT)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($GER, $LIT)
+        $ai_rivalry_modifier($GER)
       +modifier:
         $ai_betrayal_modifier()
         or:
           $GER->is_friend_of_PREV()
-          $LIT->is_friend_of_PREV()
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
 

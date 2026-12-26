@@ -290,7 +290,7 @@ focus_tree[id = czech_focus]:
       +modifier:
         $crossroad_modifier(3)
       +modifier:
-        cooperation = 1 + ($opinion_factor($YUG) + $opinion_factor($CZE)) / 2
+        cooperation = 1 + $opinion_factor($YUG)
         factor(cooperation)
         is_sandbox_mode_on()
       +modifier:

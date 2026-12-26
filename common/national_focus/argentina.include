@@ -519,20 +519,18 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($ARG)) / 2
+        antagonism = 1 - $opinion_factor($ENG)
         $force_assessment_init()
         $force_assessment_target_into($ENG)
-        $force_assessment_target_into($ARG)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($ENG, $ARG)
+        $ai_rivalry_modifier($ENG)
       +modifier:
         $ai_betrayal_modifier()
         or:
           $ENG->is_friend_of_PREV()
-          $ARG->is_friend_of_PREV()
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
 
@@ -547,20 +545,18 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($USA) + $opinion_factor($ARG)) / 2
+        antagonism = 1 - $opinion_factor($USA)
         $force_assessment_init()
         $force_assessment_target_into($USA)
-        $force_assessment_target_into($ARG)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($USA, $ARG)
+        $ai_rivalry_modifier($USA)
       +modifier:
         $ai_betrayal_modifier()
         or:
           $USA->is_friend_of_PREV()
-          $ARG->is_friend_of_PREV()
     available:
       $USA->can_PREV_get_wargoal_on_THIS()
 

@@ -459,7 +459,7 @@ focus_tree[id = r56_norwegian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        cooperation = 1 + ($opinion_factor($NOR) + $opinion_factor($DEN) + $opinion_factor($SWE)) / 3
+        cooperation = 1 + ($opinion_factor($DEN) + $opinion_factor($SWE)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
 
@@ -468,7 +468,7 @@ focus_tree[id = r56_norwegian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        cooperation = 1 + ($opinion_factor($NOR) + $opinion_factor($FIN) + $opinion_factor($EST)) / 3
+        cooperation = 1 + ($opinion_factor($FIN) + $opinion_factor($EST)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
 

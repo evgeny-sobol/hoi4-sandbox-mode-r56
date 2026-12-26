@@ -615,9 +615,8 @@ focus_tree[id = china_communist_focus_sea]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($PRC) + $opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 16
+        antagonism = 1 - ($opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 15
         $force_assessment_init()
-        $force_assessment_target_into($PRC)
         $force_assessment_target_into($GXC)
         $force_assessment_target_into($YUN)
         $force_assessment_target_into($SHX)
@@ -638,7 +637,6 @@ focus_tree[id = china_communist_focus_sea]:
         is_sandbox_mode_on()
       +modifier:
         rivalry_vs = 0
-        $rivalry_vs_into($PRC)
         $rivalry_vs_into($GXC)
         $rivalry_vs_into($YUN)
         $rivalry_vs_into($SHX)
@@ -660,7 +658,6 @@ focus_tree[id = china_communist_focus_sea]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $PRC->is_friend_of_PREV()
           $GXC->is_friend_of_PREV()
           $YUN->is_friend_of_PREV()
           $SHX->is_friend_of_PREV()
@@ -799,10 +796,9 @@ focus_tree[id = china_communist_focus_sea]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($PRC) + $opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 17
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 16
         $force_assessment_init()
         $force_assessment_target_into($CHI)
-        $force_assessment_target_into($PRC)
         $force_assessment_target_into($GXC)
         $force_assessment_target_into($YUN)
         $force_assessment_target_into($SHX)
@@ -824,7 +820,6 @@ focus_tree[id = china_communist_focus_sea]:
       +modifier:
         rivalry_vs = 0
         $rivalry_vs_into($CHI)
-        $rivalry_vs_into($PRC)
         $rivalry_vs_into($GXC)
         $rivalry_vs_into($YUN)
         $rivalry_vs_into($SHX)
@@ -847,7 +842,6 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_betrayal_modifier()
         or:
           $CHI->is_friend_of_PREV()
-          $PRC->is_friend_of_PREV()
           $GXC->is_friend_of_PREV()
           $YUN->is_friend_of_PREV()
           $SHX->is_friend_of_PREV()

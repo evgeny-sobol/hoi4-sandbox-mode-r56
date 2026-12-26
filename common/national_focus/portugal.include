@@ -30,11 +30,10 @@ focus_tree[id = portuguese_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($ANG) + $opinion_factor($MZB) + $opinion_factor($POR)) / 3
+        antagonism = 1 - ($opinion_factor($ANG) + $opinion_factor($MZB)) / 2
         $force_assessment_init()
         $force_assessment_target_into($ANG)
         $force_assessment_target_into($MZB)
-        $force_assessment_target_into($POR)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
@@ -42,7 +41,6 @@ focus_tree[id = portuguese_focus]:
         rivalry_vs = 0
         $rivalry_vs_into($ANG)
         $rivalry_vs_into($MZB)
-        $rivalry_vs_into($POR)
         f = 1 + rivalry_vs / 50
         factor(f)
         is_sandbox_mode_on()
@@ -51,7 +49,6 @@ focus_tree[id = portuguese_focus]:
         or:
           $ANG->is_friend_of_PREV()
           $MZB->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
     available:
       $ANG->can_PREV_get_wargoal_on_THIS()
       $MZB->can_PREV_get_wargoal_on_THIS()
@@ -485,19 +482,17 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPD)) / 2
+        antagonism = 1 - $opinion_factor($SPD)
         $force_assessment_init()
-        $force_assessment_target_into($POR)
         $force_assessment_target_into($SPD)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($POR, $SPD)
+        $ai_rivalry_modifier($SPD)
       modifier:
         $ai_betrayal_modifier()
         or:
-          $POR->is_friend_of_PREV()
           and:
             country_exists($SPD)
             $SPD->is_friend_of_PREV()
@@ -513,7 +508,7 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_civil_war_ignition_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($SPD) + $opinion_factor($POR)) / 2
+        cooperation = 1 + $opinion_factor($SPD)
         factor(cooperation)
         is_sandbox_mode_on()
       modifier:
@@ -679,19 +674,17 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPA)) / 2
+        antagonism = 1 - $opinion_factor($SPA)
         $force_assessment_init()
-        $force_assessment_target_into($POR)
         $force_assessment_target_into($SPA)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($POR, $SPA)
+        $ai_rivalry_modifier($SPA)
       modifier:
         $ai_betrayal_modifier()
         or:
-          $POR->is_friend_of_PREV()
           and:
             country_exists($SPA)
             $SPA->is_friend_of_PREV()
@@ -881,19 +874,17 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($ENG)) / 2
+        antagonism = 1 - $opinion_factor($ENG)
         $force_assessment_init()
-        $force_assessment_target_into($POR)
         $force_assessment_target_into($ENG)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($POR, $ENG)
+        $ai_rivalry_modifier($ENG)
       modifier:
         $ai_betrayal_modifier()
         or:
-          $POR->is_friend_of_PREV()
           $ENG->is_friend_of_PREV()
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
@@ -942,19 +933,17 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPB)) / 2
+        antagonism = 1 - $opinion_factor($SPB)
         $force_assessment_init()
-        $force_assessment_target_into($POR)
         $force_assessment_target_into($SPB)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($POR, $SPB)
+        $ai_rivalry_modifier($SPB)
       modifier:
         $ai_betrayal_modifier()
         or:
-          $POR->is_friend_of_PREV()
           and:
             country_exists($SPB)
             $SPB->is_friend_of_PREV()

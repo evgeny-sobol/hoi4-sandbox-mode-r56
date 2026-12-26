@@ -1504,7 +1504,7 @@ focus_tree[id = soviet_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($SPC) + $opinion_factor($SOV)) / 2
+        cooperation = 1 + $opinion_factor($SPC)
         factor(cooperation)
         is_sandbox_mode_on()
       modifier:

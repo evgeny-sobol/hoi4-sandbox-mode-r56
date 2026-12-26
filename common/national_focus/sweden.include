@@ -520,10 +520,9 @@ focus_tree[id = sweden_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($NOR) + $opinion_factor($SWE) + $opinion_factor($DEN) + $opinion_factor($FIN) + $opinion_factor($ICE)) / 5
+        antagonism = 1 - ($opinion_factor($NOR) + $opinion_factor($DEN) + $opinion_factor($FIN) + $opinion_factor($ICE)) / 4
         $force_assessment_init()
         $force_assessment_target_into($NOR)
-        $force_assessment_target_into($SWE)
         $force_assessment_target_into($DEN)
         $force_assessment_target_into($FIN)
         $force_assessment_target_into($ICE)
@@ -533,7 +532,6 @@ focus_tree[id = sweden_focus]:
       +modifier:
         rivalry_vs = 0
         $rivalry_vs_into($NOR)
-        $rivalry_vs_into($SWE)
         $rivalry_vs_into($DEN)
         $rivalry_vs_into($FIN)
         $rivalry_vs_into($ICE)
@@ -544,7 +542,6 @@ focus_tree[id = sweden_focus]:
         $ai_betrayal_modifier()
         or:
           $NOR->is_friend_of_PREV()
-          $SWE->is_friend_of_PREV()
           $DEN->is_friend_of_PREV()
           $FIN->is_friend_of_PREV()
           $ICE->is_friend_of_PREV()

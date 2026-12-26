@@ -74,20 +74,18 @@ focus_tree[id = philippines_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($JAP) + $opinion_factor($PHI)) / 2
+        antagonism = 1 - $opinion_factor($JAP)
         $force_assessment_init()
         $force_assessment_target_into($JAP)
-        $force_assessment_target_into($PHI)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($JAP, $PHI)
+        $ai_rivalry_modifier($JAP)
       modifier:
         $ai_betrayal_modifier()
         or:
           $JAP->is_friend_of_PREV()
-          $PHI->is_friend_of_PREV()
       modifier:
         $ai_mic_modifier()
     available:

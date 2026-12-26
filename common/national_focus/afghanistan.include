@@ -961,7 +961,7 @@ focus_tree[id = afghanistan_tree]:
           $GER in rivals[]
         is_sandbox_mode_on()
       +modifier:
-        cooperation = 1 + ($opinion_factor($AFG) + $opinion_factor($GER)) / 2
+        cooperation = 1 + $opinion_factor($GER)
         factor(cooperation)
         is_sandbox_mode_on()
     available:

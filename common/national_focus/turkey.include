@@ -782,8 +782,6 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($TUR)
-      +modifier:
         factor(0)
         $TUR in rivals[]
         is_sandbox_mode_on()
@@ -887,8 +885,6 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_cooperation_modifier($TUR)
       +modifier:
         factor(0)
         $TUR in rivals[]
@@ -1145,8 +1141,6 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_cooperation_modifier($TUR)
       +modifier:
         factor(0)
         $TUR in rivals[]
