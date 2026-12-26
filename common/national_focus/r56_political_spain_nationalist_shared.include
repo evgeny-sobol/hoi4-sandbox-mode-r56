@@ -43,6 +43,11 @@ shared_focus[id = SPR_crush_regional_governments_r56]:
         $CAT->is_friend_of_PREV()
         $GLC->is_friend_of_PREV()
         $NAV->is_friend_of_PREV()
+  available:
+    ADU->can_PREV_get_wargoal_on_THIS()
+    CAT->can_PREV_get_wargoal_on_THIS()
+    GLC->can_PREV_get_wargoal_on_THIS()
+    NAV->can_PREV_get_wargoal_on_THIS()
 
 shared_focus[id = SPR_pursue_autarky_policies]:
   ai_will_do:

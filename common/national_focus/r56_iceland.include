@@ -260,9 +260,23 @@ focus_tree[id = Iceland_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $NOR->is_friend_of_PREV()
-          $DEN->is_friend_of_PREV()
-          $SWE->is_friend_of_PREV()
+          and:
+            $NOR->is_friend_of_PREV()
+            or:
+              NOR->sandbox_war_filter_non_faction()
+              sandbox_war_guard_ICE_vikings()
+          and:
+            $DEN->is_friend_of_PREV()
+            DEN->sandbox_war_filter_non_faction()
+          and:
+            $SWE->is_friend_of_PREV()
+            SWE->sandbox_war_filter_non_faction()
+    available:
+      NOR->sandbox_war_tag_gate_non_faction()
+      DEN->sandbox_war_tag_gate_non_faction()
+      SWE->sandbox_war_tag_gate_non_faction()
+      if sandbox_war_guard_ICE_vikings():
+        NOR->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ICE_fas_youth]:
     ai_will_do:

@@ -534,9 +534,19 @@ focus_tree[id = hungarian_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $YUG->is_friend_of_PREV()
-          $CRO->is_friend_of_PREV()
-          $AUS->is_friend_of_PREV()
+          and:
+            $YUG->is_friend_of_PREV()
+            YUG->sandbox_war_filter_HUN_demand_the_coastline()
+          and:
+            $CRO->is_friend_of_PREV()
+            CRO->sandbox_war_filter_HUN_demand_the_coastline()
+          and:
+            $AUS->is_friend_of_PREV()
+            AUS->sandbox_war_filter_HUN_demand_the_coastline()
+    available:
+      YUG->sandbox_war_tag_gate_HUN_demand_the_coastline()
+      CRO->sandbox_war_tag_gate_HUN_demand_the_coastline()
+      AUS->sandbox_war_tag_gate_HUN_demand_the_coastline()
 
   focus[id = HUN_council_of_peoples_commissars]:
     ai_will_do:

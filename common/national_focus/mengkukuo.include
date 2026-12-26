@@ -275,6 +275,13 @@ focus_tree[id = mengkukuo_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        621->owner->is_betrayal_target_of_ROOT()
+    available:
+      621->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = MEN_the_spirit_of_genghis]:
     ai_will_do:

@@ -165,6 +165,13 @@ focus_tree[id = denmark_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        100->owner->is_betrayal_target_of_ROOT()
+    available:
+      100->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = DEN_Proclaim_the_Danish_Empire]:
     ai_will_do:
@@ -252,6 +259,13 @@ focus_tree[id = denmark_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        998->controller->is_betrayal_target_of_ROOT()
+    available:
+      998->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = DEN_The_Stolen_Kingdom]:
     available:
@@ -354,9 +368,21 @@ focus_tree[id = denmark_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $EST->is_friend_of_PREV()
-          $LAT->is_friend_of_PREV()
-          $SOV->is_friend_of_PREV()
+          and:
+            $EST->is_friend_of_PREV()
+            EST->sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions()
+          and:
+            $LAT->is_friend_of_PREV()
+            LAT->sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions()
+          and:
+            $SOV->is_friend_of_PREV()
+            sandbox_war_guard_DEN_Reclaim_our_Baltic_Possessions()
+            SOV->sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions()
+    available:
+      EST->sandbox_war_tag_gate_DEN_Reclaim_our_Baltic_Possessions()
+      LAT->sandbox_war_tag_gate_DEN_Reclaim_our_Baltic_Possessions()
+      if sandbox_war_guard_DEN_Reclaim_our_Baltic_Possessions():
+        SOV->sandbox_war_tag_gate_DEN_Reclaim_our_Baltic_Possessions()
 
   focus[id = DEN_Swedish_Economic_Developement]:
     ai_will_do:

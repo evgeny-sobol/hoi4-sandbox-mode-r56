@@ -129,6 +129,15 @@ focus_tree[id = indian_focus_goe]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        has_event_target(UK_INDIA)
+        event_target:UK_INDIA->is_betrayal_target_of_ROOT()
+    +available:
+      if has_event_target(UK_INDIA):
+        event_target:UK_INDIA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = RAJ_unite_the_subcontinent]:
     ai_will_do:

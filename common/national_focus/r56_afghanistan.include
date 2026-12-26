@@ -1140,6 +1140,13 @@ focus_tree[id = r56_afghanistan_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        619->owner->is_betrayal_target_of_ROOT()
+    available:
+      619->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AFG_soviet_menace]:
     ai_will_do:
@@ -1366,6 +1373,13 @@ focus_tree[id = r56_afghanistan_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        619->owner->is_betrayal_target_of_ROOT()
+    available:
+      619->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AFG_approach_pakistani_resistance]:
     ai_will_do:

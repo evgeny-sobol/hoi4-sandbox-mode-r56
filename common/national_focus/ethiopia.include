@@ -660,6 +660,13 @@ focus_tree[id = ethiopia_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        1016->owner->is_betrayal_target_of_ROOT()
+    available:
+      1016->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ETH_jah]:
     ai_will_do:

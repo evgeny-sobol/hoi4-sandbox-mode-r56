@@ -1886,6 +1886,14 @@ focus_tree[id = new_warlord_focus]:
           $GSM->is_friend_of_PREV()
           $NXM->is_friend_of_PREV()
           $KUM->is_friend_of_PREV()
+    available:
+      XSM->can_PREV_get_wargoal_on_THIS()
+      KHM->can_PREV_get_wargoal_on_THIS()
+      SIK->can_PREV_get_wargoal_on_THIS()
+      if has_dlc("No Compromise, No Surrender"):
+        GSM->can_PREV_get_wargoal_on_THIS()
+        NXM->can_PREV_get_wargoal_on_THIS()
+        KUM->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CHI_a_victory_for_islam]:
     ai_will_do:
@@ -2216,6 +2224,10 @@ focus_tree[id = new_warlord_focus]:
           $MAN->is_friend_of_PREV()
           $MEN->is_friend_of_PREV()
           $JAP->is_friend_of_PREV()
+    available:
+      MAN->can_PREV_get_wargoal_on_THIS()
+      MEN->can_PREV_get_wargoal_on_THIS()
+      JAP->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CHI_the_great_restoration]:
     ai_will_do:

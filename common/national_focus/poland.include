@@ -2504,6 +2504,21 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+        GER->has_war_with(FRA)
+      +modifier:
+        $ai_antagonism_modifier($GER)
+        GER->has_war_with(FRA)
+      +modifier:
+        $ai_rivalry_modifier($GER)
+        GER->has_war_with(FRA)
+      +modifier:
+        $ai_betrayal_modifier_vs($GER)
+        GER->has_war_with(FRA)
+    available:
+      if GER->has_war_with(FRA):
+        GER->can_PREV_get_wargoal_on_THIS()
 
   focus[id = POL_the_Agrarian_Reform]:
     ai_will_do:

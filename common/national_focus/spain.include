@@ -62,6 +62,12 @@ focus_tree[id = spanish_focus]:
           $CAT->is_friend_of_PREV()
           $GLC->is_friend_of_PREV()
           $NAV->is_friend_of_PREV()
+    available:
+      ADU->can_PREV_get_wargoal_on_THIS()
+      CNR->can_PREV_get_wargoal_on_THIS()
+      CAT->can_PREV_get_wargoal_on_THIS()
+      GLC->can_PREV_get_wargoal_on_THIS()
+      NAV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SPA_sin_paquito]:
     +ai_will_do:

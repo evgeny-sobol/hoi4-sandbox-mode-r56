@@ -959,6 +959,13 @@ focus_tree[id = british_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        event_target:WTT_current_china_leader->is_betrayal_target_of_ROOT()
+    available:
+      event_target:WTT_current_china_leader->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ENG_permit_plane_leasement]:
     ai_will_do:
@@ -1197,6 +1204,10 @@ focus_tree[id = british_focus]:
           $NIR->is_friend_of_PREV()
           $SCO->is_friend_of_PREV()
           $WLS->is_friend_of_PREV()
+    available:
+      NIR->can_PREV_get_wargoal_on_THIS()
+      SCO->can_PREV_get_wargoal_on_THIS()
+      WLS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ENG_cable_street]:
     ai_will_do:
@@ -1389,10 +1400,29 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $SPR->is_friend_of_PREV()
-          $D01->is_friend_of_PREV()
-          $D02->is_friend_of_PREV()
-          $D03->is_friend_of_PREV()
+          and:
+            $SPR->is_friend_of_PREV()
+            SPR->sandbox_war_filter_ENG_war_spain()
+          and:
+            country_exists($D01)
+            $D01->is_friend_of_PREV()
+            D01->sandbox_war_filter_ENG_war_spain_2()
+          and:
+            country_exists($D02)
+            $D02->is_friend_of_PREV()
+            D02->sandbox_war_filter_ENG_war_spain_2()
+          and:
+            country_exists($D03)
+            $D03->is_friend_of_PREV()
+            D03->sandbox_war_filter_ENG_war_spain_2()
+    available:
+      SPR->sandbox_war_tag_gate_ENG_war_spain()
+      if country_exists($D01):
+        D01->sandbox_war_tag_gate_ENG_war_spain_2()
+      if country_exists($D02):
+        D02->sandbox_war_tag_gate_ENG_war_spain_2()
+      if country_exists($D03):
+        D03->sandbox_war_tag_gate_ENG_war_spain_2()
 
   focus[id = ENG_ally_portugal]:
     ai_will_do:

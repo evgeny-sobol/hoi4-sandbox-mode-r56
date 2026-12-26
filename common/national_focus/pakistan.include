@@ -244,6 +244,12 @@ focus_tree[id = pakistani_focus_tree]:
           $TAJ->is_friend_of_PREV()
           $KYR->is_friend_of_PREV()
           $KAZ->is_friend_of_PREV()
+    available:
+      TMS->can_PREV_get_wargoal_on_THIS()
+      UZB->can_PREV_get_wargoal_on_THIS()
+      TAJ->can_PREV_get_wargoal_on_THIS()
+      KYR->can_PREV_get_wargoal_on_THIS()
+      KAZ->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PAK_Economic_Cooperation]:
     ai_will_do:

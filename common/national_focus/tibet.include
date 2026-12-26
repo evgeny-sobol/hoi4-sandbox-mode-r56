@@ -241,6 +241,13 @@ focus_tree[id = tibet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        604->owner->is_betrayal_target_of_ROOT()
+    available:
+      604->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = TIB_utilize_political_commisars]:
     ai_will_do:

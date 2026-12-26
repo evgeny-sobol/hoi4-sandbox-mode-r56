@@ -534,11 +534,25 @@ focus_tree[id = r56_uruguay_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      modifier:
+        $ai_war_support_modifier()
+      modifier:
+        $ai_betrayal_modifier()
+        510->owner->is_betrayal_target_of_ROOT()
+    available:
+      510->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = URG_retake_the_misiones_orientales]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      modifier:
+        $ai_war_support_modifier()
+      modifier:
+        $ai_betrayal_modifier()
+        502->owner->is_betrayal_target_of_ROOT()
+    available:
+      502->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = URG_tiranos_temblad]:
     +ai_will_do:

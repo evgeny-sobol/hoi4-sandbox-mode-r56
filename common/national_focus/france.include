@@ -577,6 +577,10 @@ focus_tree[id = french_focus]:
           $COR->is_friend_of_PREV()
           $OCC->is_friend_of_PREV()
           14->owner->is_betrayal_target_of_ROOT()
+    available:
+      COR->can_PREV_get_wargoal_on_THIS()
+      OCC->can_PREV_get_wargoal_on_THIS()
+      14->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = FRA_root_out_communism]:
     ai_will_do:
@@ -616,6 +620,29 @@ focus_tree[id = french_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+        or:
+          country_exists(FLA)
+          country_exists(WLL)
+      +modifier:
+        antagonism = 1 - ($opinion_factor($FLA) + $opinion_factor($WLL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($FLA)
+        $force_assessment_target_into($WLL)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
+      +modifier:
+        $ai_rivalry_modifier_max($FLA, $WLL)
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          $FLA->is_friend_of_PREV()
+          $WLL->is_friend_of_PREV()
+    available:
+      FLA->can_PREV_get_wargoal_on_THIS()
+      WLL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = FRA_operation_charlemagna]:
     ai_will_do:
@@ -1377,6 +1404,13 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_betrayal_modifier()
         sandbox_war_friend_FRA_help_the_spanish_republicans()
+    available:
+      if country_exists($SPA):
+        SPR->sandbox_war_tag_gate_fascist()
+        $SPA->sandbox_war_tag_gate_fascist()
+      if sandbox_war_guard_FRA_help_the_spanish_republicans():
+        $can_get_wargoal_on($SPB)
+        $can_get_wargoal_on($SPC)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_help_the_spanish_republicans)
 

@@ -12584,6 +12584,26 @@ focus_tree = {
 			}
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION }
+		available = {
+			if = {
+				limit = { sandbox_war_guard_ROM_to_reclaim_our_land = yes }
+				80 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+				78 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+				766 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { sandbox_war_guard_ROM_to_reclaim_our_land = yes }
+				}
+				SOV = { can_PREV_get_wargoal_on_THIS = yes }
+			}
+		}
 		ai_will_do = {
 			modifier = {
 				factor = 0
@@ -12612,6 +12632,7 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_to_reclaim_our_land = yes
 			}
 		}
 	}
@@ -13059,6 +13080,18 @@ focus_tree = {
 
 		available = {
 			is_subject = no
+			229 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			230 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			231 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			826 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
 		}
 
 		bypass = {
@@ -13162,6 +13195,20 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				or = {
+					229 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					230 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					231 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					826 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+				}
 			}
 		}
 	}

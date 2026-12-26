@@ -272,6 +272,21 @@ focus_tree[id = yugoslavian_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_scenario_focus_boost()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          852->owner->sandbox_war_betray_non_ally()
+          736->owner->sandbox_war_betray_non_ally()
+          and:
+            sandbox_war_guard_YUG_attack_italy()
+            163->owner->is_betrayal_target_of_ROOT()
+    available:
+      852->owner->sandbox_war_gate_non_ally()
+      736->owner->sandbox_war_gate_non_ally()
+      if sandbox_war_guard_YUG_attack_italy():
+        163->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
     +completion_reward:
       $sandbox_log_sc_focus(YUG_attack_italy)
 

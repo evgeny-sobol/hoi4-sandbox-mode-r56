@@ -592,3 +592,8 @@ focus_tree[id = saudi_focus]:
           $ENG->is_friend_of_PREV()
           $FRA->is_friend_of_PREV()
           $ITA->is_friend_of_PREV()
+    +available:
+      IRQ->can_PREV_get_wargoal_on_THIS()
+      ENG->can_PREV_get_wargoal_on_THIS()
+      FRA->can_PREV_get_wargoal_on_THIS()
+      ITA->can_PREV_get_wargoal_on_THIS()

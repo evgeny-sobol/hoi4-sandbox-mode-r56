@@ -213,6 +213,16 @@ focus_tree[id = scotland_focus]:
       +modifier:
         $ai_betrayal_modifier()
         sandbox_war_friend_SCO_celtic_liberation()
+    available:
+      NIR->can_PREV_get_wargoal_on_THIS()
+      IRE->can_PREV_get_wargoal_on_THIS()
+      WLS->can_PREV_get_wargoal_on_THIS()
+      if not country_exists(NIR):
+        119->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if not country_exists(IRE):
+        113->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      if not country_exists(WLS):
+        122->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = SCO_push_for_brittany]:
     ai_will_do:

@@ -542,9 +542,23 @@ focus_tree[id = chile_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $BOL->is_friend_of_PREV()
-          $PAR->is_friend_of_PREV()
-          $PRU->is_friend_of_PREV()
+          and:
+            $BOL->is_friend_of_PREV()
+            BOL->sandbox_war_filter_CHL_northern_expansion()
+          and:
+            $PAR->is_friend_of_PREV()
+            sandbox_war_guard_CHL_northern_expansion()
+            PAR->sandbox_war_filter_CHL_northern_expansion()
+          and:
+            $PRU->is_friend_of_PREV()
+            sandbox_war_guard_CHL_northern_expansion_2()
+            PRU->sandbox_war_filter_CHL_northern_expansion()
+    available:
+      BOL->sandbox_war_tag_gate_CHL_northern_expansion()
+      if sandbox_war_guard_CHL_northern_expansion():
+        PAR->sandbox_war_tag_gate_CHL_northern_expansion()
+      if sandbox_war_guard_CHL_northern_expansion_2():
+        PRU->sandbox_war_tag_gate_CHL_northern_expansion()
 
   focus[id = CHL_a_truly_radical_party]:
     ai_will_do:

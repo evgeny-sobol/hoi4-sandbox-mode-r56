@@ -921,6 +921,11 @@ focus_tree[id = turkish_focus_r56]:
           $YUG->is_friend_of_PREV()
           $SER->is_friend_of_PREV()
           $BOS->is_friend_of_PREV()
+    available:
+      ROM->can_PREV_get_wargoal_on_THIS()
+      YUG->can_PREV_get_wargoal_on_THIS()
+      SER->can_PREV_get_wargoal_on_THIS()
+      BOS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = TUR_call_for_protests_in_the_capital]:
     ai_will_do:
@@ -1268,8 +1273,18 @@ focus_tree[id = turkish_focus_r56]:
         $ai_betrayal_modifier()
         or:
           $SAU->is_friend_of_PREV()
-          $YEM->is_friend_of_PREV()
-          $OMA->is_friend_of_PREV()
+          and:
+            $YEM->is_friend_of_PREV()
+            YEM->is_subject_of(ENG)
+          and:
+            $OMA->is_friend_of_PREV()
+            OMA->is_subject_of(ENG)
+    available:
+      SAU->can_PREV_get_wargoal_on_THIS()
+      if YEM->is_subject_of(ENG):
+        YEM->can_PREV_get_wargoal_on_THIS()
+      if OMA->is_subject_of(ENG):
+        OMA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = TUR_regional_leadership]:
     ai_will_do:

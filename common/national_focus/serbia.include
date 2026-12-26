@@ -401,6 +401,10 @@ focus_tree[id = serbia_focus]:
           $BOS->is_friend_of_PREV()
           $CRO->is_friend_of_PREV()
           $SLV->is_friend_of_PREV()
+    available:
+      BOS->can_PREV_get_wargoal_on_THIS()
+      CRO->can_PREV_get_wargoal_on_THIS()
+      SLV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SER_join_axis]:
     ai_will_do:
@@ -456,6 +460,11 @@ focus_tree[id = serbia_focus]:
           $CRO->is_friend_of_PREV()
           $BOS->is_friend_of_PREV()
           $SLV->is_friend_of_PREV()
+    available:
+      MAC->can_PREV_get_wargoal_on_THIS()
+      CRO->can_PREV_get_wargoal_on_THIS()
+      BOS->can_PREV_get_wargoal_on_THIS()
+      SLV->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SER_local_militias]:
     ai_will_do:

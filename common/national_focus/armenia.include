@@ -235,11 +235,25 @@ focus_tree[id = armenian_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        231->owner->is_betrayal_target_of_ROOT()
+    available:
+      231->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ARM_liberate_nagorno_karabakh]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        229->owner->is_betrayal_target_of_ROOT()
+    available:
+      229->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ARM_crush_the_soviet_yoke]:
     ai_will_do:

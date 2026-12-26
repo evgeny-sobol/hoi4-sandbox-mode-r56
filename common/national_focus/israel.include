@@ -1084,16 +1084,40 @@ focus_tree[id = israel_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        675->owner->is_betrayal_target_of_ROOT()
+    available:
+      675->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ISR_into_the_desert]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          854->owner->is_betrayal_target_of_ROOT()
+          855->owner->is_betrayal_target_of_ROOT()
+    available:
+      854->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      855->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ISR_to_the_suez]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        453->owner->is_betrayal_target_of_ROOT()
+    available:
+      453->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ISR_join_fascists]:
     +ai_will_do:

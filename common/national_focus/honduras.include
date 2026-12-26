@@ -366,6 +366,63 @@ focus_tree[id = hon_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+      +modifier:
+        antagonism = 1 - ($opinion_factor($MEX) + $opinion_factor($COL) + $opinion_factor($DOM) + $opinion_factor($CUB) + $opinion_factor($HAI) + $opinion_factor($VEN) + $opinion_factor($ECU)) / 7
+        $force_assessment_init()
+        $force_assessment_target_into($MEX)
+        $force_assessment_target_into($COL)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($VEN)
+        $force_assessment_target_into($ECU)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
+      +modifier:
+        rivalry_vs = 0
+        $rivalry_vs_into($MEX)
+        $rivalry_vs_into($COL)
+        $rivalry_vs_into($DOM)
+        $rivalry_vs_into($CUB)
+        $rivalry_vs_into($HAI)
+        $rivalry_vs_into($VEN)
+        $rivalry_vs_into($ECU)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $MEX->is_friend_of_PREV()
+            MEX->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $COL->is_friend_of_PREV()
+            COL->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $DOM->is_friend_of_PREV()
+            DOM->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $CUB->is_friend_of_PREV()
+            CUB->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $HAI->is_friend_of_PREV()
+            HAI->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $VEN->is_friend_of_PREV()
+            VEN->sandbox_war_filter_HON_free_other_latin_markets()
+          and:
+            $ECU->is_friend_of_PREV()
+            ECU->sandbox_war_filter_HON_free_other_latin_markets()
+    available:
+      MEX->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      COL->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      DOM->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      CUB->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      HAI->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      VEN->sandbox_war_tag_gate_HON_free_other_latin_markets()
+      ECU->sandbox_war_tag_gate_HON_free_other_latin_markets()
 
   focus[id = HON_empower_the_consumer_council]:
     ai_will_do:
@@ -633,9 +690,19 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $CUB->is_friend_of_PREV()
-          $DOM->is_friend_of_PREV()
-          $HAI->is_friend_of_PREV()
+          and:
+            $CUB->is_friend_of_PREV()
+            CUB->sandbox_war_filter_non_communist()
+          and:
+            $DOM->is_friend_of_PREV()
+            DOM->sandbox_war_filter_non_communist()
+          and:
+            $HAI->is_friend_of_PREV()
+            HAI->sandbox_war_filter_non_communist()
+    available:
+      CUB->sandbox_war_tag_gate_non_communist()
+      DOM->sandbox_war_tag_gate_non_communist()
+      HAI->sandbox_war_tag_gate_non_communist()
 
   focus[id = HON_gran_colombia]:
     ai_will_do:
@@ -663,9 +730,19 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $COL->is_friend_of_PREV()
-          $VEN->is_friend_of_PREV()
-          $ECU->is_friend_of_PREV()
+          and:
+            $COL->is_friend_of_PREV()
+            COL->sandbox_war_filter_non_communist()
+          and:
+            $VEN->is_friend_of_PREV()
+            VEN->sandbox_war_filter_non_communist()
+          and:
+            $ECU->is_friend_of_PREV()
+            ECU->sandbox_war_filter_non_communist()
+    available:
+      COL->sandbox_war_tag_gate_non_communist()
+      VEN->sandbox_war_tag_gate_non_communist()
+      ECU->sandbox_war_tag_gate_non_communist()
 
   focus[id = HON_libperbol]:
     ai_will_do:
@@ -869,9 +946,19 @@ focus_tree[id = hon_focus]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $GER->is_friend_of_PREV()
-          $ITA->is_friend_of_PREV()
-          $JAP->is_friend_of_PREV()
+          and:
+            $GER->is_friend_of_PREV()
+            GER->sandbox_war_filter_fascist()
+          and:
+            $ITA->is_friend_of_PREV()
+            ITA->sandbox_war_filter_fascist()
+          and:
+            $JAP->is_friend_of_PREV()
+            JAP->sandbox_war_filter_fascist()
+    available:
+      GER->sandbox_war_tag_gate_fascist()
+      ITA->sandbox_war_tag_gate_fascist()
+      JAP->sandbox_war_tag_gate_fascist()
 
   focus[id = HON_status_quo]:
     ai_will_do:

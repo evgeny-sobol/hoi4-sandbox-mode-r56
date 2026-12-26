@@ -7158,3 +7158,175 @@ sandbox_war_friend_ROM_fight_illegitimate_communism:
   any_other_country:
     is_betrayal_target_of_ROOT()
     sandbox_war_target_ROM_fight_illegitimate_communism()
+
+# Ticket scenario-engine-regressions/81: focuses that name their targets.
+
+sandbox_war_guard_ROM_to_reclaim_our_land:
+  NOT:
+    AND:
+      is_ally_with(GER)
+      GER:
+        has_war_with(SOV)
+
+sandbox_war_friend_ROM_to_reclaim_our_land:
+  OR:
+    AND:
+      sandbox_war_guard_ROM_to_reclaim_our_land()
+      OR:
+        80->owner->sandbox_war_betray_outsider()
+        78->owner->sandbox_war_betray_outsider()
+        766->owner->sandbox_war_betray_outsider()
+    AND:
+      NOT:
+        sandbox_war_guard_ROM_to_reclaim_our_land()
+      SOV->is_betrayal_target_of_ROOT()
+
+sandbox_war_tag_gate_fascist:
+  if sandbox_war_filter_fascist():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_fascist:
+  has_government(fascism)
+
+sandbox_war_guard_AUS_avenge_yugoslav_humiliation:
+  102:
+    owner:
+      NOT:
+        is_ally_with(ROOT)
+        original_tag(AUS)
+        owns_state(103)
+
+sandbox_war_tag_gate_non_faction:
+  if sandbox_war_filter_non_faction():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_non_faction:
+  NOT:
+    is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_CHL_northern_expansion:
+  if sandbox_war_filter_CHL_northern_expansion():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_guard_CHL_northern_expansion:
+  is_neighbor_of(PAR)
+
+sandbox_war_guard_CHL_northern_expansion_2:
+  NOT:
+    country_exists(BOL)
+
+sandbox_war_filter_CHL_northern_expansion:
+  r56_script_target_is_sane(yes)
+
+sandbox_war_tag_gate_DEN_Reclaim_our_Baltic_Possessions:
+  if sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_guard_DEN_Reclaim_our_Baltic_Possessions:
+  NOT:
+    LAT:
+      exists(yes)
+      sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions()
+  EST:
+    OR:
+      exists(no)
+      is_in_faction_with(ROOT)
+      has_non_aggression_pact_with(ROOT)
+  SOV:
+    any_controlled_state:
+      OR:
+        is_core_of(EST)
+        is_core_of(LAT)
+
+sandbox_war_filter_DEN_Reclaim_our_Baltic_Possessions:
+  NOT:
+    is_in_faction_with(ROOT)
+    has_non_aggression_pact_with(ROOT)
+
+sandbox_war_tag_gate_ENG_war_spain:
+  if sandbox_war_filter_ENG_war_spain():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_ENG_war_spain_2:
+  if sandbox_war_filter_ENG_war_spain_2():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_ENG_war_spain:
+  has_civil_war(no)
+
+sandbox_war_filter_ENG_war_spain_2:
+  has_civil_war(no)
+  has_government(fascism)
+
+sandbox_war_guard_FRA_help_the_spanish_republicans:
+  OR:
+    has_government(fascism)
+    has_government(neutrality)
+
+sandbox_war_tag_gate_non_communist:
+  if sandbox_war_filter_non_communist():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_non_communist:
+  NOT:
+    has_government(communism)
+
+sandbox_war_tag_gate_HON_free_other_latin_markets:
+  if sandbox_war_filter_HON_free_other_latin_markets():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_HON_free_other_latin_markets:
+  OR:
+    has_government(fascism)
+    has_government(communism)
+
+sandbox_war_tag_gate_HUN_demand_the_coastline:
+  if sandbox_war_filter_HUN_demand_the_coastline():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_HUN_demand_the_coastline:
+  owns_state(109)
+  owns_state(956)
+  owns_state(958)
+  owns_state(959)
+
+sandbox_war_guard_ICE_vikings:
+  country_exists(FIN)
+  NOT:
+    FIN:
+      is_in_faction_with(ROOT)
+
+sandbox_war_tag_gate_SOV_southern_thrust:
+  if sandbox_war_filter_SOV_southern_thrust():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_SOV_southern_thrust_2:
+  if sandbox_war_filter_SOV_southern_thrust_2():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_tag_gate_SOV_southern_thrust_3:
+  if sandbox_war_filter_SOV_southern_thrust_3():
+    can_PREV_get_wargoal_on_THIS()
+
+sandbox_war_filter_SOV_southern_thrust:
+  OR:
+    owns_state(419)
+    owns_state(420)
+    owns_state(266)
+
+sandbox_war_filter_SOV_southern_thrust_2:
+  OR:
+    owns_state(676)
+    owns_state(291)
+
+sandbox_war_filter_SOV_southern_thrust_3:
+  is_neighbor_of(ROOT)
+
+sandbox_war_guard_YUG_attack_italy:
+  163:
+    owner:
+      NOT:
+        original_tag(AUS)
+        is_ally_with(AUS)
+        owns_state(852)
+        owns_state(736)

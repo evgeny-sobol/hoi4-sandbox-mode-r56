@@ -4077,18 +4077,19 @@ focus_tree[id = soviet_focus]:
         $ai_betrayal_modifier()
         or:
           $IRQ->is_friend_of_PREV()
-          $TUR->is_friend_of_PREV()
+          and:
+            $TUR->is_friend_of_PREV()
+            not has_completed_focus(SOV_the_rightful_heir_to_the_empire)
           $FRA->is_friend_of_PREV()
           $RAJ->is_friend_of_PREV()
           $PAK->is_friend_of_PREV()
     available:
-      +or:
-        $IRQ->is_friend_of_PREV(no)
-        $TUR->is_friend_of_PREV(no)
-        $FRA->is_friend_of_PREV(no)
-        if country_exists($PAK):
-          $PAK->is_friend_of_PREV(no)
-        $RAJ->is_friend_of_PREV(no)
+      IRQ->can_PREV_get_wargoal_on_THIS()
+      if not has_completed_focus(SOV_the_rightful_heir_to_the_empire):
+        TUR->can_PREV_get_wargoal_on_THIS()
+      FRA->can_PREV_get_wargoal_on_THIS()
+      PAK->can_PREV_get_wargoal_on_THIS()
+      RAJ->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SOV_rebuild_the_far_eastern_fleet]:
     ai_will_do:

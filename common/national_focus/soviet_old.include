@@ -716,9 +716,22 @@ focus_tree[id = soviet_focus_old]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $EST->is_friend_of_PREV()
-          $LAT->is_friend_of_PREV()
-          $LIT->is_friend_of_PREV()
+          and:
+            $EST->is_friend_of_PREV()
+            EST->owns_state(191)
+          and:
+            $LAT->is_friend_of_PREV()
+            LAT->owns_state(190)
+          and:
+            $LIT->is_friend_of_PREV()
+            LIT->owns_state(11)
+    available:
+      if EST->owns_state(191):
+        EST->can_PREV_get_wargoal_on_THIS()
+      if LAT->owns_state(190):
+        LAT->can_PREV_get_wargoal_on_THIS()
+      if LIT->owns_state(11):
+        LIT->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SOV_reclaim_polish_overlordship_old]:
     ai_will_do:
@@ -1124,10 +1137,23 @@ focus_tree[id = soviet_focus_old]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
-          $GER->is_friend_of_PREV()
-          $ITA->is_friend_of_PREV()
+          and:
+            $ENG->is_friend_of_PREV()
+            ENG->sandbox_war_filter_fascist()
+          and:
+            $FRA->is_friend_of_PREV()
+            FRA->sandbox_war_filter_fascist()
+          and:
+            $GER->is_friend_of_PREV()
+            GER->sandbox_war_filter_fascist()
+          and:
+            $ITA->is_friend_of_PREV()
+            ITA->sandbox_war_filter_fascist()
+    available:
+      ENG->sandbox_war_tag_gate_fascist()
+      FRA->sandbox_war_tag_gate_fascist()
+      GER->sandbox_war_tag_gate_fascist()
+      ITA->sandbox_war_tag_gate_fascist()
 
   focus[id = SOV_middle_east_diplomacy_old]:
     ai_will_do:
@@ -1162,9 +1188,19 @@ focus_tree[id = soviet_focus_old]:
       +modifier:
         $ai_betrayal_modifier()
         or:
-          $PER->is_friend_of_PREV()
-          $IRQ->is_friend_of_PREV()
-          $AFG->is_friend_of_PREV()
+          and:
+            $PER->is_friend_of_PREV()
+            PER->sandbox_war_filter_SOV_southern_thrust()
+          and:
+            $IRQ->is_friend_of_PREV()
+            IRQ->sandbox_war_filter_SOV_southern_thrust_2()
+          and:
+            $AFG->is_friend_of_PREV()
+            AFG->sandbox_war_filter_SOV_southern_thrust_3()
+    available:
+      PER->sandbox_war_tag_gate_SOV_southern_thrust()
+      IRQ->sandbox_war_tag_gate_SOV_southern_thrust_2()
+      AFG->sandbox_war_tag_gate_SOV_southern_thrust_3()
 
   focus[id = SOV_support_afghan_ideology_old]:
     ai_will_do:

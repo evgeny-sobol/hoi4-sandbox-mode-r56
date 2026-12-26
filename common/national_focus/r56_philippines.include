@@ -569,6 +569,13 @@ focus_tree[id = r56_philippines_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        916->owner->is_betrayal_target_of_ROOT()
+    available:
+      916->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = PHI_secure_the_east_indies]:
     ai_will_do:

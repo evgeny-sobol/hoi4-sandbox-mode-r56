@@ -53,6 +53,65 @@ focus_tree[id = andalusia_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+      +modifier:
+        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPR) + $opinion_factor($NAV) + $opinion_factor($CAT) + $opinion_factor($GLC) + $opinion_factor($SPA) + $opinion_factor($SPB) + $opinion_factor($SPC) + $opinion_factor($SPD)) / 9
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPR)
+        $force_assessment_target_into($NAV)
+        $force_assessment_target_into($CAT)
+        $force_assessment_target_into($GLC)
+        $force_assessment_target_into($SPA)
+        $force_assessment_target_into($SPB)
+        $force_assessment_target_into($SPC)
+        $force_assessment_target_into($SPD)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
+      +modifier:
+        rivalry_vs = 0
+        $rivalry_vs_into($POR)
+        $rivalry_vs_into($SPR)
+        $rivalry_vs_into($NAV)
+        $rivalry_vs_into($CAT)
+        $rivalry_vs_into($GLC)
+        $rivalry_vs_into($SPA)
+        $rivalry_vs_into($SPB)
+        $rivalry_vs_into($SPC)
+        $rivalry_vs_into($SPD)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          $POR->is_friend_of_PREV()
+          $SPR->is_friend_of_PREV()
+          $NAV->is_friend_of_PREV()
+          $CAT->is_friend_of_PREV()
+          $GLC->is_friend_of_PREV()
+          and:
+            country_exists($SPA)
+            $SPA->is_friend_of_PREV()
+          and:
+            country_exists($SPB)
+            $SPB->is_friend_of_PREV()
+          and:
+            country_exists($SPC)
+            $SPC->is_friend_of_PREV()
+          and:
+            country_exists($SPD)
+            $SPD->is_friend_of_PREV()
+    available:
+      POR->can_PREV_get_wargoal_on_THIS()
+      SPR->can_PREV_get_wargoal_on_THIS()
+      NAV->can_PREV_get_wargoal_on_THIS()
+      CAT->can_PREV_get_wargoal_on_THIS()
+      GLC->can_PREV_get_wargoal_on_THIS()
+      $can_get_wargoal_on($SPA)
+      $can_get_wargoal_on($SPB)
+      $can_get_wargoal_on($SPC)
+      $can_get_wargoal_on($SPD)
 
   focus[id = ADU_secure_maghreb]:
     ai_will_do:
@@ -86,6 +145,11 @@ focus_tree[id = andalusia_focus]:
           $MOR->is_friend_of_PREV()
           $ALG->is_friend_of_PREV()
           $LBA->is_friend_of_PREV()
+    available:
+      TUN->can_PREV_get_wargoal_on_THIS()
+      MOR->can_PREV_get_wargoal_on_THIS()
+      ALG->can_PREV_get_wargoal_on_THIS()
+      LBA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = ADU_war_with_france]:
     ai_will_do:
@@ -180,6 +244,65 @@ focus_tree[id = andalusia_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+      +modifier:
+        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPR) + $opinion_factor($NAV) + $opinion_factor($CAT) + $opinion_factor($GLC) + $opinion_factor($SPA) + $opinion_factor($SPB) + $opinion_factor($SPC) + $opinion_factor($SPD)) / 9
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPR)
+        $force_assessment_target_into($NAV)
+        $force_assessment_target_into($CAT)
+        $force_assessment_target_into($GLC)
+        $force_assessment_target_into($SPA)
+        $force_assessment_target_into($SPB)
+        $force_assessment_target_into($SPC)
+        $force_assessment_target_into($SPD)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
+      +modifier:
+        rivalry_vs = 0
+        $rivalry_vs_into($POR)
+        $rivalry_vs_into($SPR)
+        $rivalry_vs_into($NAV)
+        $rivalry_vs_into($CAT)
+        $rivalry_vs_into($GLC)
+        $rivalry_vs_into($SPA)
+        $rivalry_vs_into($SPB)
+        $rivalry_vs_into($SPC)
+        $rivalry_vs_into($SPD)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          $POR->is_friend_of_PREV()
+          $SPR->is_friend_of_PREV()
+          $NAV->is_friend_of_PREV()
+          $CAT->is_friend_of_PREV()
+          $GLC->is_friend_of_PREV()
+          and:
+            country_exists($SPA)
+            $SPA->is_friend_of_PREV()
+          and:
+            country_exists($SPB)
+            $SPB->is_friend_of_PREV()
+          and:
+            country_exists($SPC)
+            $SPC->is_friend_of_PREV()
+          and:
+            country_exists($SPD)
+            $SPD->is_friend_of_PREV()
+    available:
+      POR->can_PREV_get_wargoal_on_THIS()
+      SPR->can_PREV_get_wargoal_on_THIS()
+      NAV->can_PREV_get_wargoal_on_THIS()
+      CAT->can_PREV_get_wargoal_on_THIS()
+      GLC->can_PREV_get_wargoal_on_THIS()
+      $can_get_wargoal_on($SPA)
+      $can_get_wargoal_on($SPB)
+      $can_get_wargoal_on($SPC)
+      $can_get_wargoal_on($SPD)
 
   focus[id = ADU_marxist_pan_islamism]:
     ai_will_do:
