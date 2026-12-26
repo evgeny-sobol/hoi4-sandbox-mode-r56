@@ -8,6 +8,7 @@ v0.7.1:
 * fix: the AI now decides on these war focuses by the countries they really attack instead of judging its own country
 * fix: several war focuses in The Road to 56 watched the wrong lands when checking for a friend in the way and when the AI weighed the war, among them Chile's two Patagonia focuses, the Chinese focuses on Indochina, Hungary's Balkan ambitions and Norway's claims on Sweden and Scotland; they now watch the lands each focus really takes
 * fix: in several scenarios of The Road to 56 a country that gave in to an ultimatum kept part of the land demanded, such as southern Sudetenland, the Ardennes, Antwerp and Basra; Afghanistan also no longer hands Bamian to Persia, which was never part of the demand
+* fix: a scenario no longer asks the leader of a faction, or a country already at war, to join its side; before, a leader that accepted walked out of its own faction, which then fell apart, even in the middle of a war
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge

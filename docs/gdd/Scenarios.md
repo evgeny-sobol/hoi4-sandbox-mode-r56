@@ -401,15 +401,20 @@ evidence that the AI is actually walking the path.
 (`scenario_join_scorer`, filtered by optional `joiners.require` flags; see
 ADR-0005) get a bloc invitation (`joiners.invite_event`). The scored pool is
 `global.countries`; the scorer's gates (score `factor(0)`) are self, human,
-civil war, at war with the aggressor, in the aggressor's own faction, a subject
-of any country, the aggressor's overlord, enemy ideology with the aggressor, a declared target of the
-live arc (`global.sandbox_targets[]`), and the two `require`
-filters. It scores divisions, industry (`scenario_join_industry`, snapshotted by
+civil war, at war with anybody, leading a faction (a country alone in a faction
+of its own leads it), in the aggressor's own faction, a subject of any country,
+the aggressor's overlord, enemy ideology with the aggressor, a declared target
+of the live arc (`global.sandbox_targets[]`), and the two `require` filters.
+An arc may therefore find one candidate or none; it reaches its peak all the
+same and sends only the offers it has. `Align with Revisionist Camp` does not
+go through the scorer and keeps its own conditions. The scorer scores
+divisions, industry (`scenario_join_industry`, snapshotted by
 `sandbox_snapshot_join_industry()` before the sort), and the candidate's opinion
 of the aggressor in three staircases, maxima 60/60/60. Accepting the invitation
 gives mutual military access and the `scenario_ally` opinion modifier
-(+40 vanilla / +80 Rt56) and logs `sc_join`; a joiner leaves its old faction
-first with `sandbox_honor_scenario_exit` set, so the exit is Honor-free.
+(+40 vanilla / +80 Rt56) and logs `sc_join`; a joiner that is a member of
+another faction leaves it first with `sandbox_honor_scenario_exit` set, so the
+exit is Honor-free.
 No faction is formed.
 
 **Ultimatum casus belli**: a refused peak ultimatum must give the aggressor a
@@ -662,6 +667,10 @@ unable to open the `italian_irredentism` path to war.
 The invitation event's own trigger re-checks `is_ai(yes)` and
 `not is_in_faction_with(<aggressor>)`, so a candidate that joined the
 aggressor's faction between the sort and the event simply gets no invitation.
+The leader and war gates are not repeated there. The sort and both offers run in
+one effect with no delay, and the only thing in between is the other
+candidate's answer: it is not a leader, so it leaving its faction neither makes
+anybody a leader nor starts a war.
 
 **Alignment ledger** (issue 09). Accepting an invitation runs
 `$sandbox_joiner_enroll(<aggressor>)` in the joiner's scope: `THIS` is appended
