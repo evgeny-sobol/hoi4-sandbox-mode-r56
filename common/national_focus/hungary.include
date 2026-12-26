@@ -48,7 +48,7 @@ focus_tree[id = hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.HUN_take_austria_by_force_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:HUN_take_austria_by_force_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:HUN_take_austria_by_force_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -482,7 +482,7 @@ focus_tree[id = hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.HUN_demand_the_vojvodina_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:HUN_demand_the_vojvodina_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:HUN_demand_the_vojvodina_targets[1]->can_PREV_get_wargoal_on_THIS()

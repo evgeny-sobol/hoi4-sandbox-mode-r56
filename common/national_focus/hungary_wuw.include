@@ -343,7 +343,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_reintigrate_slovakia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_reintigrate_slovakia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_reintigrate_slovakia_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -404,7 +404,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_the_triple_kingdom_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_the_triple_kingdom_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_the_triple_kingdom_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -422,7 +422,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_restore_the_lombardo_venetian_kingdom_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -622,7 +622,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_undoing_the_yugoslav_mistake_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_undoing_the_yugoslav_mistake_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_undoing_the_yugoslav_mistake_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -642,7 +642,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_reclaim_the_slovak_possessions_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_reclaim_the_slovak_possessions_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_reclaim_the_slovak_possessions_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -662,7 +662,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_revenge_for_1919_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_revenge_for_1919_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_revenge_for_1919_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1113,7 +1113,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_demand_the_vojvodina_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_demand_the_vojvodina_targets[0]->can_PREV_get_wargoal_on_THIS()
 
@@ -1362,7 +1362,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_reclaim_the_pannonian_steppe_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_reclaim_the_pannonian_steppe_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_reclaim_the_pannonian_steppe_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1514,7 +1514,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_the_second_northern_campaign_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_the_second_northern_campaign_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_the_second_northern_campaign_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1534,7 +1534,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_revenge_for_the_romanian_humiliations_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_revenge_for_the_romanian_humiliations_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_revenge_for_the_romanian_humiliations_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1554,7 +1554,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.wuw_HUN_march_south_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:wuw_HUN_march_south_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:wuw_HUN_march_south_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1582,7 +1582,7 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.HUN_balkan_ambitions_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:HUN_balkan_ambitions_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:HUN_balkan_ambitions_targets[1]->can_PREV_get_wargoal_on_THIS()

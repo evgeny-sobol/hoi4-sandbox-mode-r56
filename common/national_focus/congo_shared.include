@@ -96,7 +96,7 @@ shared_focus[id = CONGO_great_war_of_africa]:
       $ai_betrayal_modifier()
       any_other_country:
         THIS in ROOT.CONGO_great_war_of_africa_targets[]
-        is_friend_of_ROOT()
+        is_foreign_friend_of_ROOT()
   available:
     var:CONGO_great_war_of_africa_targets[0]->can_PREV_get_wargoal_on_THIS()
     var:CONGO_great_war_of_africa_targets[1]->can_PREV_get_wargoal_on_THIS()

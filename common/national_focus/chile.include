@@ -414,7 +414,7 @@ focus_tree[id = chilean_focus_tree]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.CHL_taking_back_patagonia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:CHL_taking_back_patagonia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:CHL_taking_back_patagonia_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1003,7 +1003,7 @@ focus_tree[id = chilean_focus_tree]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.CHL_enter_patagonia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:CHL_enter_patagonia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:CHL_enter_patagonia_targets[1]->can_PREV_get_wargoal_on_THIS()

@@ -1495,7 +1495,7 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.GER_demand_slovenia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
       +modifier:
         $crossroad_modifier(2)
     available:
@@ -2803,7 +2803,7 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.GER_carve_up_czechoslovakia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:GER_carve_up_czechoslovakia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:GER_carve_up_czechoslovakia_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -3657,7 +3657,7 @@ focus_tree[id = german_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.GER_realize_mittelafrika_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:GER_realize_mittelafrika_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:GER_realize_mittelafrika_targets[1]->can_PREV_get_wargoal_on_THIS()

@@ -1467,7 +1467,7 @@ focus_tree[id = japan_wtt_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.JAP_occupy_indochina_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:JAP_occupy_indochina_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:JAP_occupy_indochina_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -2720,7 +2720,7 @@ focus_tree[id = japan_wtt_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.JAP_democratic_war_with_china_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:JAP_democratic_war_with_china_targets[0]->can_PREV_get_wargoal_on_THIS()
 

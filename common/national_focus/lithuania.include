@@ -283,10 +283,8 @@ focus_tree[id = lithuania_tree]:
         $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($POL)
-        $POL->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      if $POL->sandbox_is_outside_hierarchy_of_PREV():
-        POL->can_PREV_get_wargoal_on_THIS()
+      POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LIT_restore_greater_lithuania]:
     ai_will_do:
@@ -576,10 +574,8 @@ focus_tree[id = lithuania_tree]:
         $POL->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($POL)
-        $POL->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      if $POL->sandbox_is_outside_hierarchy_of_PREV():
-        POL->can_PREV_get_wargoal_on_THIS()
+      POL->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LIT_expand_lithuanian_shipyards]:
     ai_will_do:

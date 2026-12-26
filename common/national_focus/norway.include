@@ -904,7 +904,7 @@ focus_tree[id = norwegian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.NOR_swedish_claims_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:NOR_swedish_claims_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_swedish_claims_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -974,7 +974,7 @@ focus_tree[id = norwegian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.NOR_bjarmeland_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:NOR_bjarmeland_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_bjarmeland_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1008,7 +1008,7 @@ focus_tree[id = norwegian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.NOR_claims_on_scotland_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:NOR_claims_on_scotland_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_claims_on_scotland_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1026,7 +1026,7 @@ focus_tree[id = norwegian_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.NOR_old_vinland_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:NOR_old_vinland_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:NOR_old_vinland_targets[1]->can_PREV_get_wargoal_on_THIS()

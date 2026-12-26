@@ -1350,7 +1350,7 @@ focus_tree[id = polish_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.POL_support_monarchy_in_CZE_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:POL_support_monarchy_in_CZE_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:POL_support_monarchy_in_CZE_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -1456,7 +1456,7 @@ focus_tree[id = polish_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.POL_reclaim_west_slavia_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:POL_reclaim_west_slavia_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:POL_reclaim_west_slavia_targets[1]->can_PREV_get_wargoal_on_THIS()

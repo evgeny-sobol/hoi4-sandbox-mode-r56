@@ -46,6 +46,8 @@ Initial value for a fresh sandbox leader (`initialize_new_country_leader()`): `0
 
 A country is a **friend** of ours if `$is_friend_of()` holds: we are allied (same faction), guaranteed by them, or share a non-aggression pact. This is the existing macro in `common/macros.hml`.
 
+For a focus, the country's own subject, its overlord and a fellow subject are not friends (decided 2026-12-26, `docs/gdd/National Focuses.md`, "Our own hierarchy is no friend"). Every other reader of `$is_friend_of()`, the justification charge among them, still counts them. A war a focus starts on one of them costs no Honor for the relation itself: `apply_honor_on_declare_war()` charges only a pact or a guarantee we hold towards it or dropped within 6 months (below).
+
 A **betrayal focus** is any national focus that breaks a promise to a friend (removes a pact, leaves a faction, or grants a wargoal on a friend). These are the focuses currently gated by `is_honored_leader(no)` / `can_PREV_get_wargoal_on_THIS()` (see `docs/gdd/National Focuses.md`, "Antagonism").
 
 ## Honor losses (discrete events)
@@ -396,10 +398,12 @@ Shipped. Each Honor band has its own meaning, and the required band depends on t
 - **Dishonorable or worse** (`honor < -25`): may additionally attack a country it guarantees.
 - **Treacherous** (`honor < -75`): may additionally attack a faction ally it fights alongside.
 
-Implementation: `can_PREV_get_wargoal_on_THIS` in `core/common/scripted_triggers/99_sandbox_scripted_triggers.hsl` is tier-aware. It tests another country only: a country never blocks its own focus. Focuses that read the owners of a list of states put the country itself in that list when it holds one of them, and the game counts a country as its own friend. The check is an `if`, not one more `OR` branch, so a tooltip shows no unmet line about the country itself. Inside it the `OR` is ordered and evaluated as written:
+The bands hold outside our own hierarchy: a focus is never closed by our subject, our overlord or a fellow subject.
+
+Implementation: `can_PREV_get_wargoal_on_THIS` in `core/common/scripted_triggers/99_sandbox_scripted_triggers.hsl` is tier-aware. It tests another country outside the hierarchy only: a country never blocks its own focus. Focuses that read the owners of a list of states put the country itself in that list when it holds one of them, and the game counts a country as its own friend. The check is an `if`, not one more `OR` branch, so a tooltip shows no unmet line about the country itself. Inside it the `OR` is ordered and evaluated as written:
 
 ```
-if not tag(PREV):                          # a country never blocks its own focus
+if not tag(PREV) and not sandbox_is_hierarchy_of_PREV():   # never the country itself or its hierarchy
   THIS in PREV.scenario_enemies[]          # declared scenario enemies: always allowed
   is_friend_of_PREV(no)                    # a non-friend is always allowed
   AND: is_ally_with(PREV)      + PREV->is_treacherous_leader()
@@ -411,9 +415,11 @@ The triggers `is_dishonorable_leader` (Dishonorable or Treacherous) and `is_trea
 
 Note the pact branch still reads `is_honored_leader(no)`, i.e. its negation: a leader who is **not** Honorable or Righteous may break a pact. That is deliberately the Inglorious-or-worse band, but it is expressed through the inverted trigger rather than a dedicated `is_inglorious_leader`, so no extra tooltip key is needed.
 
+The casus belli decision on a rival (`sandbox_press_casus_belli`) is no focus: its gate, `sandbox_can_PREV_press_casus_on_THIS`, has the same tiers and keeps them inside our own hierarchy.
+
 ## AI weighting
 
-Every betrayal focus gets a betrayal factor next to the existing antagonism modifier: `clamp((25 - honor) / 125, 0, 1)`, applied only while at least one target is a friend. It is packaged as `$ai_betrayal_modifier()` (bare factor, caller supplies the friend trigger) and `$ai_betrayal_modifier_vs($TAG)` (single fixed target; also checks `country_exists` before entering the scope, then `is_friend_of_PREV()` and `is_scenario_enemy_of_PREV(no)`) in `common/macros.hml`; the exact focus-side patterns for single, multiple, and state-owner targets are in `docs/gdd/National Focuses.md`, "Antagonism".
+Every betrayal focus gets a betrayal factor next to the existing antagonism modifier: `clamp((25 - honor) / 125, 0, 1)`, applied only while at least one target is a friend outside our own hierarchy. It is packaged as `$ai_betrayal_modifier()` (bare factor, caller supplies the friend trigger) and `$ai_betrayal_modifier_vs($TAG)` (single fixed target; also checks `country_exists` before entering the scope, then `is_friend_of_PREV()` and `is_scenario_enemy_of_PREV(no)`) in `common/macros.hml`; the exact focus-side patterns for single, multiple, and state-owner targets are in `docs/gdd/National Focuses.md`, "Antagonism".
 
 A Treacherous AI (honor -100) betrays at full weight; an Inglorious AI at 24 almost never does. Combined with the tiered gate this keeps betrayals rare but not impossible for middling leaders. Declared scenario enemies are exempt: `$ai_betrayal_modifier_vs($TAG)` fails when the target is a scenario enemy, so an arc's war focuses are never damped by Honor.
 

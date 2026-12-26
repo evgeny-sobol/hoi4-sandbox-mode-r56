@@ -654,12 +654,10 @@ focus_tree[id = greek_focus]:
         $CYP->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($CYP)
-        $CYP->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_mic_modifier()
     +available:
-      if $CYP->sandbox_is_outside_hierarchy_of_PREV():
-        CYP->can_PREV_get_wargoal_on_THIS()
+      CYP->can_PREV_get_wargoal_on_THIS()
 
   focus[id = GRE_clear_the_slums]:
     ai_will_do:

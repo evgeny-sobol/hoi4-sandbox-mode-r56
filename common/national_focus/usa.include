@@ -109,7 +109,7 @@ focus_tree[id = usa_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.USA_pacific_decolonisation_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     +available:
       var:USA_pacific_decolonisation_targets[0]->can_PREV_get_wargoal_on_THIS()
       var:USA_pacific_decolonisation_targets[1]->can_PREV_get_wargoal_on_THIS()
@@ -934,7 +934,7 @@ focus_tree[id = usa_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.USA_seize_cuba_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
       +modifier:
         $crossroad_modifier(2)
     available:

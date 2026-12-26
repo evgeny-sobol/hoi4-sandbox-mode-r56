@@ -143,12 +143,10 @@ focus_tree[id = netherlands_focus]:
         $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $ai_betrayal_modifier_vs($INS)
-        $INS->sandbox_is_outside_hierarchy_of_PREV()
       modifier:
         $crossroad_modifier(2)
     available:
-      if $INS->sandbox_is_outside_hierarchy_of_PREV():
-        INS->can_PREV_get_wargoal_on_THIS()
+      INS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HOL_a_western_capital]:
     +ai_will_do:
@@ -261,10 +259,8 @@ focus_tree[id = netherlands_focus]:
         $INS->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($INS)
-        $INS->sandbox_is_outside_hierarchy_of_PREV()
     available:
-      if $INS->sandbox_is_outside_hierarchy_of_PREV():
-        INS->can_PREV_get_wargoal_on_THIS()
+      INS->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HOL_a_western_capital_taog]:
     +ai_will_do:
@@ -788,7 +784,7 @@ focus_tree[id = netherlands_focus]:
         $ai_betrayal_modifier()
         any_other_country:
           THIS in ROOT.HOL_taking_back_french_flanders_targets[]
-          is_friend_of_ROOT()
+          is_foreign_friend_of_ROOT()
     available:
       var:HOL_taking_back_french_flanders_targets[0]->can_PREV_get_wargoal_on_THIS()
 
