@@ -115,15 +115,13 @@ focus_tree[id = china_warlord_sea_focus]:
       +modifier:
         $crossroad_modifier(3)
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($PRC)
       +modifier:
-        $ai_antagonism_modifier($PRC)
-      +modifier:
-        $ai_rivalry_modifier($PRC)
-      +modifier:
-        $ai_betrayal_modifier_vs($PRC)
+        factor(0)
+        $PRC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $PRC->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($PRC)
 
   focus[id = CHI_sea_land_redistribution]:
     ai_will_do:
@@ -159,15 +157,13 @@ focus_tree[id = china_warlord_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOV)
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
+        factor(0)
+        $SOV in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SOV)
 
   focus[id = CHI_sea_unified_army_structure]:
     ai_will_do:

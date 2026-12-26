@@ -27,15 +27,13 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ENG)
       +modifier:
-        $ai_antagonism_modifier($ENG)
-      +modifier:
-        $ai_rivalry_modifier($ENG)
-      +modifier:
-        $ai_betrayal_modifier_vs($ENG)
+        factor(0)
+        $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ENG)
 
   focus[id = ARG_cut_ties_with_britain]:
     ai_will_do:
@@ -181,17 +179,15 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SPA)
-      +modifier:
-        $ai_rivalry_modifier($SPA)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPA)
-      +modifier:
         $ai_high_tyranny_tilt()
+      +modifier:
+        $ai_cooperation_modifier($SPA)
+      +modifier:
+        factor(0)
+        $SPA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPA)
+      $not_rival_of_PREV($SPA)
 
   focus[id = ARG_demand_spanish_compensation]:
     ai_will_do:
@@ -210,32 +206,28 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
-      +modifier:
         $ai_mic_modifier()
+      +modifier:
+        $ai_cooperation_modifier($GER)
+      +modifier:
+        factor(0)
+        $GER in rivals[]
+        is_sandbox_mode_on()
     available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($GER)
 
   focus[id = ARG_encourage_italian_argentine_diplomacy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ITA)
       +modifier:
-        $ai_antagonism_modifier($ITA)
-      +modifier:
-        $ai_rivalry_modifier($ITA)
-      +modifier:
-        $ai_betrayal_modifier_vs($ITA)
+        factor(0)
+        $ITA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $ITA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ITA)
 
   focus[id = ARG_guardia_nacional]:
     ai_will_do:
@@ -517,22 +509,13 @@ focus_tree[id = argentine_focus_tree]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ENG)
       +modifier:
-        antagonism = 1 - $opinion_factor($ENG)
-        $force_assessment_init()
-        $force_assessment_target_into($ENG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $ENG in rivals[]
         is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($ENG)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $ENG->is_friend_of_PREV()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ENG)
 
   focus[id = ARG_seek_american_support]:
     ai_will_do:
@@ -543,22 +526,13 @@ focus_tree[id = argentine_focus_tree]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($USA)
       +modifier:
-        antagonism = 1 - $opinion_factor($USA)
-        $force_assessment_init()
-        $force_assessment_target_into($USA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $USA in rivals[]
         is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $USA->is_friend_of_PREV()
     available:
-      $USA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($USA)
 
   focus[id = ARG_royal_airforce_influence]:
     ai_will_do:
@@ -753,15 +727,13 @@ focus_tree[id = argentine_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPD)
       +modifier:
-        $ai_antagonism_modifier($SPD)
-      +modifier:
-        $ai_rivalry_modifier($SPD)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPD)
+        factor(0)
+        $SPD in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
+      $not_rival_of_PREV($SPD)
 
   focus[id = ARG_legitimize_the_PCA]:
     ai_will_do:
@@ -823,15 +795,13 @@ focus_tree[id = argentine_focus_tree]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOU)
       +modifier:
-        $ai_antagonism_modifier($SOU)
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOU)
+        factor(0)
+        $SOU in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SOU)
+      $not_rival_of_PREV($SOU)
 
   focus[id = ARG_soviet_industrial_model]:
     ai_will_do:

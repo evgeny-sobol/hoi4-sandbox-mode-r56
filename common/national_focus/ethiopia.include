@@ -917,15 +917,13 @@ focus_tree[id = ethiopia_tree]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPC)
       modifier:
-        $ai_antagonism_modifier($SPC)
-      modifier:
-        $ai_rivalry_modifier($SPC)
-      modifier:
-        $ai_betrayal_modifier_vs($SPC)
+        factor(0)
+        $SPC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPC)
+      $not_rival_of_PREV($SPC)
 
   focus[id = ETH_the_rif]:
     +ai_will_do:

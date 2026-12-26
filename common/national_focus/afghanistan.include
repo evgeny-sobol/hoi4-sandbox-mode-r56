@@ -114,15 +114,13 @@ focus_tree[id = afghanistan_tree]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOU)
       +modifier:
-        $ai_antagonism_modifier($SOU)
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOU)
+        factor(0)
+        $SOU in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SOU)
+      $not_rival_of_PREV($SOU)
 
   focus[id = AFG_salang_pass]:
     ai_will_do:

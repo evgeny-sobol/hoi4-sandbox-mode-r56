@@ -1807,13 +1807,7 @@ focus_tree[id = british_focus]:
       +modifier:
         $crossroad_modifier(2)
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
+        $ai_cooperation_modifier($GER)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_noninterference_treaty_with_germany)
 

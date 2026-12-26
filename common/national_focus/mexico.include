@@ -179,15 +179,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ENG)
       +modifier:
-        $ai_antagonism_modifier($ENG)
-      +modifier:
-        $ai_rivalry_modifier($ENG)
-      +modifier:
-        $ai_betrayal_modifier_vs($ENG)
+        factor(0)
+        $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ENG)
 
   focus[id = MEX_focus_purchase_belize]:
     ai_will_do:
@@ -220,15 +218,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($GER)
       +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
+        factor(0)
+        $GER in rivals[]
+        is_sandbox_mode_on()
     available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($GER)
 
   focus[id = MEX_solidify_the_davis_deal]:
     ai_will_do:
@@ -254,15 +250,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOV)
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
+        factor(0)
+        $SOV in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SOV)
 
   focus[id = MEX_focus_interior_defence_plan]:
     ai_will_do:
@@ -286,15 +280,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($USA)
       +modifier:
-        $ai_antagonism_modifier($USA)
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier_vs($USA)
+        factor(0)
+        $USA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $USA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($USA)
 
   focus[id = MEX_invite_ibec_investors]:
     ai_will_do:
@@ -308,15 +300,13 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($USA)
       +modifier:
-        $ai_antagonism_modifier($USA)
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier_vs($USA)
+        factor(0)
+        $USA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $USA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($USA)
 
   focus[id = MEX_launch_the_bracero_program]:
     ai_will_do:
@@ -635,30 +625,26 @@ focus_tree[id = mexico_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPA)
       +modifier:
-        $ai_antagonism_modifier($SPA)
-      +modifier:
-        $ai_rivalry_modifier($SPA)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPA)
+        factor(0)
+        $SPA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPA)
+      $not_rival_of_PREV($SPA)
 
   focus[id = MEX_focus_support_spains_loyalists]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPD)
       +modifier:
-        $ai_antagonism_modifier($SPD)
-      +modifier:
-        $ai_rivalry_modifier($SPD)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPD)
+        factor(0)
+        $SPD in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
+      $not_rival_of_PREV($SPD)
 
   focus[id = MEX_focus_hispanic_alliance]:
     ai_will_do:

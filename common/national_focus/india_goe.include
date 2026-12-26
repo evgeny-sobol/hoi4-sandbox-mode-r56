@@ -1030,23 +1030,6 @@ focus_tree[id = indian_focus_goe]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - $opinion_factor($PAK)
-        $force_assessment_init()
-        $force_assessment_target_into($PAK)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($PAK)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $PAK->is_friend_of_PREV()
-    available:
-      $PAK->can_PREV_get_wargoal_on_THIS()
 
   focus[id = RAJ_accept_russian_muhajir_money]:
     ai_will_do:
@@ -1527,30 +1510,26 @@ focus_tree[id = indian_focus_goe]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOV)
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
+        factor(0)
+        $SOV in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SOV)
 
   focus[id = RAJ_appoint_german_friendly_government]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($GER)
       +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
+        factor(0)
+        $GER in rivals[]
+        is_sandbox_mode_on()
     available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($GER)
 
   focus[id = RAJ_the_second_gorkha_war]:
     ai_will_do:

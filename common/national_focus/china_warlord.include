@@ -504,15 +504,13 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($PRC)
       +modifier:
-        $ai_antagonism_modifier($SOV)
-      +modifier:
-        $ai_rivalry_modifier($SOV)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOV)
+        factor(0)
+        $PRC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SOV->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($PRC)
 
   focus[id = CHI_learn_from_the_maoists]:
     ai_will_do:
@@ -2828,30 +2826,20 @@ focus_tree[id = new_warlord_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($PRC)
-      +modifier:
-        $ai_rivalry_modifier($PRC)
-      +modifier:
-        $ai_betrayal_modifier_vs($PRC)
-    available:
-      $PRC->can_PREV_get_wargoal_on_THIS()
+        $ai_cooperation_modifier($PRC)
 
   focus[id = XIC_send_a_representative_to_sheng_shicai]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SIK)
       +modifier:
-        $ai_antagonism_modifier($SIK)
-      +modifier:
-        $ai_rivalry_modifier($SIK)
-      +modifier:
-        $ai_betrayal_modifier_vs($SIK)
+        factor(0)
+        $SIK in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SIK->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SIK)
 
   focus[id = XIC_non_agression_pact_with_the_cpc]:
     ai_will_do:

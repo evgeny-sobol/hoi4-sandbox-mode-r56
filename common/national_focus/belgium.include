@@ -231,25 +231,18 @@ focus_tree[id = belgium_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($ENG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($FRA, $ENG)
-      modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $FRA->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
+          $FRA in rivals[]
+          $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FRA)
+      $not_rival_of_PREV($ENG)
 
   focus[id = BEL_government_resigns]:
     +ai_will_do:
@@ -667,27 +660,18 @@ focus_tree[id = belgium_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SPD)
-        $force_assessment_target_into($SPR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($SPD, $SPR)
-      modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          and:
-            country_exists($SPD)
-            $SPD->is_friend_of_PREV()
-          $SPR->is_friend_of_PREV()
+          $SPD in rivals[]
+          $SPR in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
-      $SPR->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SPD)
+      $not_rival_of_PREV($SPR)
 
   focus[id = BEL_the_grand_place]:
     +ai_will_do:

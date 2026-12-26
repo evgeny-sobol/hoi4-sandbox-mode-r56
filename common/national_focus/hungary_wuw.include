@@ -106,15 +106,13 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPB)
       +modifier:
-        $ai_antagonism_modifier($SPB)
-      +modifier:
-        $ai_rivalry_modifier($SPB)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPB)
+        factor(0)
+        $SPB in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPB)
+      $not_rival_of_PREV($SPB)
 
   focus[id = wuw_HUN_invite_otto_to_the_throne]:
     ai_will_do:
@@ -523,15 +521,13 @@ focus_tree[id = wuw_hungarian_focus]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SWE)
       +modifier:
-        $ai_antagonism_modifier($SWE)
-      +modifier:
-        $ai_rivalry_modifier($SWE)
-      +modifier:
-        $ai_betrayal_modifier_vs($SWE)
+        factor(0)
+        $SWE in rivals[]
+        is_sandbox_mode_on()
     available:
-      $SWE->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SWE)
 
   focus[id = wuw_HUN_increase_economic_cooperation]:
     ai_will_do:
@@ -792,34 +788,9 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($ROM) + $opinion_factor($YUG)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($CZE)
-        $force_assessment_target_into($ROM)
-        $force_assessment_target_into($YUG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($CZE) + $opinion_factor($ROM) + $opinion_factor($YUG)) / 3
+        factor(cooperation)
         is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($CZE)
-        $rivalry_vs_into($ROM)
-        $rivalry_vs_into($YUG)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $CZE->is_friend_of_PREV()
-          $ROM->is_friend_of_PREV()
-          $YUG->is_friend_of_PREV()
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
-      $ROM->can_PREV_get_wargoal_on_THIS()
-      $YUG->can_PREV_get_wargoal_on_THIS()
 
   focus[id = wuw_HUN_guarantee_religious_liberties]:
     ai_will_do:
@@ -1002,15 +973,13 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($TUR)
       +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
+        factor(0)
+        $TUR in rivals[]
+        is_sandbox_mode_on()
     available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($TUR)
 
   focus[id = wuw_HUN_our_ancestral_lands]:
     ai_will_do:
@@ -1220,25 +1189,18 @@ focus_tree[id = wuw_hungarian_focus]:
         factor(f)
         is_sandbox_mode_on()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($AUS)
-        $force_assessment_target_into($ITA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($AUS, $ITA)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $AUS->is_friend_of_PREV()
-          $ITA->is_friend_of_PREV()
+          $AUS in rivals[]
+          $ITA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $AUS->can_PREV_get_wargoal_on_THIS()
-      $ITA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($AUS)
+      $not_rival_of_PREV($ITA)
 
   focus[id = wuw_HUN_invite_german_investors]:
     ai_will_do:
@@ -1738,25 +1700,18 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($AUS)
-        $force_assessment_target_into($CZE)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($AUS, $CZE)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $AUS->is_friend_of_PREV()
-          $CZE->is_friend_of_PREV()
+          $AUS in rivals[]
+          $CZE in rivals[]
+        is_sandbox_mode_on()
     available:
-      $AUS->can_PREV_get_wargoal_on_THIS()
-      $CZE->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($AUS)
+      $not_rival_of_PREV($CZE)
 
   focus[id = wuw_HUN_promote_increased_urbanization]:
     ai_will_do:
@@ -1794,15 +1749,13 @@ focus_tree[id = wuw_hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($FIN)
       +modifier:
-        $ai_antagonism_modifier($FIN)
-      +modifier:
-        $ai_rivalry_modifier($FIN)
-      +modifier:
-        $ai_betrayal_modifier_vs($FIN)
+        factor(0)
+        $FIN in rivals[]
+        is_sandbox_mode_on()
     available:
-      $FIN->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FIN)
 
   focus[id = wuw_HUN_undercover_air_maneuvers]:
     ai_will_do:

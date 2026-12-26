@@ -201,49 +201,18 @@ focus_tree[id = hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SWE)
       +modifier:
-        $ai_antagonism_modifier($SWE)
-      +modifier:
-        $ai_rivalry_modifier($SWE)
-      +modifier:
-        $ai_betrayal_modifier_vs($SWE)
+        factor(0)
+        $SWE in rivals[]
+        is_sandbox_mode_on()
     +available:
-      $SWE->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SWE)
 
   focus[id = HUN_responsible_government]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($ROM) + $opinion_factor($YUG)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($CZE)
-        $force_assessment_target_into($ROM)
-        $force_assessment_target_into($YUG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($CZE)
-        $rivalry_vs_into($ROM)
-        $rivalry_vs_into($YUG)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $CZE->is_friend_of_PREV()
-          $ROM->is_friend_of_PREV()
-          $YUG->is_friend_of_PREV()
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
-      $ROM->can_PREV_get_wargoal_on_THIS()
-      $YUG->can_PREV_get_wargoal_on_THIS()
 
   focus[id = HUN_rapproachement_with_little_entente]:
     ai_will_do:
@@ -381,27 +350,20 @@ focus_tree[id = hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_mic_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($AUS)
-        $force_assessment_target_into($ITA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($AUS, $ITA)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $AUS->is_friend_of_PREV()
-          $ITA->is_friend_of_PREV()
-      +modifier:
-        $ai_mic_modifier()
+          $AUS in rivals[]
+          $ITA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $AUS->can_PREV_get_wargoal_on_THIS()
-      $ITA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($AUS)
+      $not_rival_of_PREV($ITA)
 
   focus[id = HUN_protect_austria]:
     ai_will_do:
@@ -426,17 +388,15 @@ focus_tree[id = hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GER)
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier_vs($GER)
-      +modifier:
         $ai_mic_modifier()
+      +modifier:
+        $ai_cooperation_modifier($GER)
+      +modifier:
+        factor(0)
+        $GER in rivals[]
+        is_sandbox_mode_on()
     available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($GER)
 
   focus[id = HUN_joint_aluminum_mining_company]:
     ai_will_do:
@@ -724,27 +684,20 @@ focus_tree[id = hungarian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_mic_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($AUS)
-        $force_assessment_target_into($CZE)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($AUS, $CZE)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $AUS->is_friend_of_PREV()
-          $CZE->is_friend_of_PREV()
-      +modifier:
-        $ai_mic_modifier()
+          $AUS in rivals[]
+          $CZE in rivals[]
+        is_sandbox_mode_on()
     +available:
-      $AUS->can_PREV_get_wargoal_on_THIS()
-      $CZE->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($AUS)
+      $not_rival_of_PREV($CZE)
 
   focus[id = HUN_support_domestic_industry]:
     ai_will_do:

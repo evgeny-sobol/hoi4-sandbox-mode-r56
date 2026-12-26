@@ -849,25 +849,18 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_scenario_focus_boost_variant(a)
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($FRA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($ENG, $FRA)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
+          $FRA in rivals[]
+          $ENG in rivals[]
+        is_sandbox_mode_on()
     +available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $FRA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FRA)
+      $not_rival_of_PREV($ENG)
     +completion_reward:
       $sandbox_log_sc_focus(POL_align_with_the_west)
 
@@ -1827,15 +1820,13 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ENG)
       +modifier:
-        $ai_antagonism_modifier($ENG)
-      +modifier:
-        $ai_rivalry_modifier($ENG)
-      +modifier:
-        $ai_betrayal_modifier_vs($ENG)
+        factor(0)
+        $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ENG)
 
   focus[id = POL_ROM_join_allies]:
     ai_will_do:

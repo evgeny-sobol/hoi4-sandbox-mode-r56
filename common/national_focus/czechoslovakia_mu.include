@@ -572,16 +572,6 @@ focus_tree[id = mu_czech_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SLO)
-      +modifier:
-        $ai_rivalry_modifier($SLO)
-      +modifier:
-        $ai_betrayal_modifier_vs($SLO)
-    available:
-      $SLO->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_topple_the_king]:
     ai_will_do:
@@ -601,16 +591,6 @@ focus_tree[id = mu_czech_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($RUT)
-      +modifier:
-        $ai_rivalry_modifier($RUT)
-      +modifier:
-        $ai_betrayal_modifier_vs($RUT)
-    available:
-      $RUT->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_apart_but_togather]:
     ai_will_do:
@@ -682,50 +662,36 @@ focus_tree[id = mu_czech_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($FRA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($ENG, $FRA)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $ENG->is_friend_of_PREV()
-          $FRA->is_friend_of_PREV()
+          $FRA in rivals[]
+          $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $FRA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FRA)
+      $not_rival_of_PREV($ENG)
 
   focus[id = CZE_demand_guarantees]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($ENG)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($FRA, $ENG)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          $FRA->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
+          $FRA in rivals[]
+          $ENG in rivals[]
+        is_sandbox_mode_on()
     available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FRA)
+      $not_rival_of_PREV($ENG)
 
   focus[id = CZE_guardian_of_central_europe]:
     ai_will_do:
@@ -976,26 +942,6 @@ focus_tree[id = mu_czech_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($RUT) + $opinion_factor($SLO)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($RUT)
-        $force_assessment_target_into($SLO)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($RUT, $SLO)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $RUT->is_friend_of_PREV()
-          $SLO->is_friend_of_PREV()
-    available:
-      $RUT->can_PREV_get_wargoal_on_THIS()
-      $SLO->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_balkan_union]:
     +ai_will_do:
@@ -1045,16 +991,6 @@ focus_tree[id = mu_czech_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($FRA)
-      +modifier:
-        $ai_rivalry_modifier($FRA)
-      +modifier:
-        $ai_betrayal_modifier_vs($FRA)
-    available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = CZE_profit_off_the_spanish_civil_war]:
     +ai_will_do:
@@ -1063,53 +999,13 @@ focus_tree[id = mu_czech_focus]:
       modifier:
         $crossroad_modifier(2)
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPR)
       modifier:
-        antagonism = 1 - ($opinion_factor($SPR) + $opinion_factor($SPD) + $opinion_factor($SPA) + $opinion_factor($SPB) + $opinion_factor($SPC)) / 5
-        $force_assessment_init()
-        $force_assessment_target_into($SPR)
-        $force_assessment_target_into($SPD)
-        $force_assessment_target_into($SPA)
-        $force_assessment_target_into($SPB)
-        $force_assessment_target_into($SPC)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $SPR in rivals[]
         is_sandbox_mode_on()
-      modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($SPR)
-        $rivalry_vs_into($SPD)
-        $rivalry_vs_into($SPA)
-        $rivalry_vs_into($SPB)
-        $rivalry_vs_into($SPC)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $SPR->is_friend_of_PREV()
-          and:
-            country_exists($SPD)
-            $SPD->is_friend_of_PREV()
-          and:
-            country_exists($SPA)
-            $SPA->is_friend_of_PREV()
-          and:
-            country_exists($SPB)
-            $SPB->is_friend_of_PREV()
-          and:
-            country_exists($SPC)
-            $SPC->is_friend_of_PREV()
     available:
-      $SPR->can_PREV_get_wargoal_on_THIS()
-      $can_get_wargoal_on($SPD)
-      if country_exists($SPA):
-        $can_get_wargoal_on($SPA)
-      if country_exists($SPB):
-        $can_get_wargoal_on($SPB)
-      if country_exists($SPC):
-        $can_get_wargoal_on($SPC)
+      $not_rival_of_PREV($SPR)
 
   focus[id = CZE_vonapo_20]:
     +ai_will_do:
@@ -1313,15 +1209,13 @@ focus_tree[id = mu_czech_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($POL)
       modifier:
-        $ai_antagonism_modifier($POL)
-      modifier:
-        $ai_rivalry_modifier($POL)
-      modifier:
-        $ai_betrayal_modifier_vs($POL)
+        factor(0)
+        $POL in rivals[]
+        is_sandbox_mode_on()
     available:
-      $POL->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($POL)
 
   focus[id = CZE_raise_more_industrial_funds]:
     ai_will_do:

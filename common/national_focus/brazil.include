@@ -999,17 +999,15 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SOU)
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOU)
-      +modifier:
         $ai_mic_modifier()
+      +modifier:
+        $ai_cooperation_modifier($SOU)
+      +modifier:
+        factor(0)
+        $SOU in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SOU)
+      $not_rival_of_PREV($SOU)
 
   focus[id = BRA_international_brigades]:
     ai_will_do:

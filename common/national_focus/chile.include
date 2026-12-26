@@ -656,17 +656,15 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SPD)
-      +modifier:
-        $ai_rivalry_modifier($SPD)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPD)
-      +modifier:
         $ai_mic_modifier()
+      +modifier:
+        $ai_cooperation_modifier($SPD)
+      +modifier:
+        factor(0)
+        $SPD in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
+      $not_rival_of_PREV($SPD)
 
   focus[id = CHL_prop_up_gustavo_ross]:
     ai_will_do:
@@ -755,15 +753,13 @@ focus_tree[id = chilean_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($USA)
       +modifier:
-        $ai_antagonism_modifier($USA)
-      +modifier:
-        $ai_rivalry_modifier($USA)
-      +modifier:
-        $ai_betrayal_modifier_vs($USA)
+        factor(0)
+        $USA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $USA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($USA)
 
   focus[id = CHL_return_to_the_parliamentary_era]:
     ai_will_do:

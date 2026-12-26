@@ -334,35 +334,6 @@ shared_focus[id = CHI_guidance_and_support]:
   ai_will_do:
     +modifier:
       $ai_sandbox_modifier()
-    +modifier:
-      $ai_war_support_modifier()
-    +modifier:
-      antagonism = 1 - ($opinion_factor($VIN) + $opinion_factor($CAM) + $opinion_factor($LAO)) / 3
-      $force_assessment_init()
-      $force_assessment_target_into($VIN)
-      $force_assessment_target_into($CAM)
-      $force_assessment_target_into($LAO)
-      $force_assessment_scale(antagonism)
-      factor(antagonism)
-      is_sandbox_mode_on()
-    +modifier:
-      rivalry_vs = 0
-      $rivalry_vs_into($VIN)
-      $rivalry_vs_into($CAM)
-      $rivalry_vs_into($LAO)
-      f = 1 + rivalry_vs / 50
-      factor(f)
-      is_sandbox_mode_on()
-    +modifier:
-      $ai_betrayal_modifier()
-      or:
-        $VIN->is_friend_of_PREV()
-        $CAM->is_friend_of_PREV()
-        $LAO->is_friend_of_PREV()
-  available:
-    $VIN->can_PREV_get_wargoal_on_THIS()
-    $CAM->can_PREV_get_wargoal_on_THIS()
-    $LAO->can_PREV_get_wargoal_on_THIS()
 
 shared_focus[id = CHI_commit_to_korean_independence]:
   ai_will_do:

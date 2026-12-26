@@ -119,46 +119,14 @@ focus_tree[id = lithuania_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - $opinion_factor($SOU)
-        $force_assessment_init()
-        $force_assessment_target_into($SOU)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          and:
-            country_exists($SOU)
-            $SOU->is_friend_of_PREV()
-    available:
-      $can_get_wargoal_on($SOU)
+        $ai_cooperation_modifier($SOU)
 
   focus[id = LIT_appease_nazis]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - $opinion_factor($GER)
-        $force_assessment_init()
-        $force_assessment_target_into($GER)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $GER->is_friend_of_PREV()
-    available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+        $ai_cooperation_modifier($GER)
 
   focus[id = LIT_offer_military_basing]:
     ai_will_do:

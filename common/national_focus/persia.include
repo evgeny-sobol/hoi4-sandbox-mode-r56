@@ -615,22 +615,13 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($GER)
       +modifier:
-        antagonism = 1 - $opinion_factor($GER)
-        $force_assessment_init()
-        $force_assessment_target_into($GER)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $GER in rivals[]
         is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier($GER)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $GER->is_friend_of_PREV()
     available:
-      $GER->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($GER)
 
   focus[id = PER_increase_military_funding]:
     ai_will_do:
@@ -1611,15 +1602,13 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOU)
       +modifier:
-        $ai_antagonism_modifier($SOU)
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOU)
+        factor(0)
+        $SOU in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SOU)
+      $not_rival_of_PREV($SOU)
 
   focus[id = PER_industrial_aid]:
     ai_will_do:
@@ -1637,26 +1626,6 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($KUR) + $opinion_factor($AZR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($KUR)
-        $force_assessment_target_into($AZR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_rivalry_modifier_max($KUR, $AZR)
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $KUR->is_friend_of_PREV()
-          $AZR->is_friend_of_PREV()
-    available:
-      $KUR->can_PREV_get_wargoal_on_THIS()
-      $AZR->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PER_communist_education_reform]:
     ai_will_do:
