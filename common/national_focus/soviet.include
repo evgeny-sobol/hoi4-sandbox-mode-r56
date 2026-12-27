@@ -3963,6 +3963,19 @@ focus_tree[id = soviet_focus]:
       $ROM->can_PREV_get_wargoal_on_THIS()
 
   focus[id = SOV_pacify_the_rim]:
+    # Vanilla rule, held to arc 19 variant b: Vladivostok promised to JAP is not
+    # asked for, and nothing is built there unless SOV owns and controls it.
+    -available:
+    +available:
+      if not (has_country_flag(SOV_CSW_transfer_vladivostok_flag) and is_live_scenario_aggressor() and global.sandbox_scenario == 19 and global.sandbox_target_variant == 1):
+        has_full_control_of_state(408)
+      has_full_control_of_state(409)
+      has_full_control_of_state(657)
+    # A numbered state block cannot be removed or entered by an include, so the
+    # whole reward is replaced by a copy that guards the Vladivostok part.
+    -completion_reward:
+    +completion_reward:
+      sandbox_pacify_the_rim_reward()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

@@ -2785,7 +2785,7 @@ gen_estado_novo_scenario_tick():
   elif global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 28:
     if global.sandbox_target_variant == 0:
       BRA:
-        if has_completed_focus(BRA_attack_bolivia):
+        if has_completed_focus(BRA_domination_of_the_americas):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_estado_novo_peak()
@@ -2795,7 +2795,7 @@ gen_estado_novo_scenario_tick():
           sandbox_fire_estado_novo_peak()
     else:
       BRA:
-        if has_completed_focus(BRA_attack_chile):
+        if has_completed_focus(BRA_domination_of_the_americas):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_estado_novo_peak()

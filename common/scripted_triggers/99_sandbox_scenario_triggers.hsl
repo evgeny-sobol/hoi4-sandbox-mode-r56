@@ -130,3 +130,21 @@ sandbox_cw_pair_partner:
 sandbox_is_sanation_arc_aggressor:
   global.sandbox_scenario == 8
   is_live_scenario_driving_aggressor()
+
+
+# THIS = a state. The tests of the Rt56 reward of SOV_pacify_the_rim, which
+# sandbox_pacify_the_rim_reward() copies. Raw lines: HSL reads `air_base < 10`
+# as a variable check.
+sandbox_free_slots_for_arms_factories:
+  free_building_slots:
+    building(arms_factory)
+    raw size > 1
+    include_locked(yes)
+
+
+sandbox_air_base_below_10:
+  raw air_base < 10
+
+
+sandbox_air_base_below_8:
+  raw air_base < 8

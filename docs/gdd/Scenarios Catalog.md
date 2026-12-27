@@ -1211,7 +1211,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 17 | BRA | Estado novo scenario | BOL, URG | BOL, CHL | `tribunal_de_seguranca_nacional`, `ensure_continued_military_support`, `estado_novo`, `the_polaca`, `domination_of_the_americas`, `attack_bolivia`, `tribunal_de_seguranca_nacional`, `ensure_continued_military_support`, `estado_novo`, `the_polaca`, `domination_of_the_americas`, `attack_bolivia`, `attack_chile` | ready |
+| 17 | BRA | Estado novo scenario | BOL, URG | BOL, CHL | `tribunal_de_seguranca_nacional`, `ensure_continued_military_support`, `estado_novo`, `the_polaca`, `domination_of_the_americas` | ready |
 
 ### Arc 17: Estado novo scenario
 
@@ -1230,8 +1230,6 @@ democratic, and the domination focuses ask for the new government.
 flowchart TD
     subgraph arc17
         BRA_anaue(["BRA_anaue"])
-        BRA_attack_bolivia[["BRA_attack_bolivia"]]
-        BRA_attack_chile[["BRA_attack_chile"]]
         BRA_ban_political_parties["BRA_ban_political_parties"]
         BRA_brazil_integral["BRA_brazil_integral"]
         BRA_cohen_plan["BRA_cohen_plan"]
@@ -1247,10 +1245,8 @@ flowchart TD
         BRA_estado_novo[["BRA_estado_novo"]]
         BRA_ethical_internationalism["BRA_ethical_internationalism"]
         BRA_federal_employment_plan["BRA_federal_employment_plan"]
-        BRA_guyana_crisis["BRA_guyana_crisis"]
         BRA_in_vargas_we_trust["BRA_in_vargas_we_trust"]
         BRA_integrity_of_the_fatherland["BRA_integrity_of_the_fatherland"]
-        BRA_paraguay_intervention["BRA_paraguay_intervention"]
         BRA_petropolis_line["BRA_petropolis_line"]
         BRA_reclaim_territory_in_south_america["BRA_reclaim_territory_in_south_america"]
         BRA_reject_cosmopolitanism["BRA_reject_cosmopolitanism"]
@@ -1267,7 +1263,6 @@ flowchart TD
         BRA_work_with_the_integralists["BRA_work_with_the_integralists"]
         BRA_anaue --> BRA_departamento_feminino
         BRA_anaue --> BRA_reject_cosmopolitanism
-        BRA_attack_bolivia --> BRA_attack_chile
         BRA_ban_political_parties --> BRA_decree_no_37
         BRA_ban_political_parties --> BRA_federal_employment_plan
         BRA_brazil_integral --> BRA_ethical_internationalism
@@ -1278,7 +1273,6 @@ flowchart TD
         BRA_demand_portugese_territory --> BRA_restoration_of_honor
         BRA_departamento_feminino --> BRA_in_vargas_we_trust
         BRA_departamento_feminino --> BRA_integrity_of_the_fatherland
-        BRA_domination_of_the_americas --> BRA_guyana_crisis
         BRA_empire_of_brazil --> BRA_demand_portugese_submission
         BRA_empire_of_brazil --> BRA_demand_portugese_territory
         BRA_empire_of_brazil --> BRA_reclaim_territory_in_south_america
@@ -1289,11 +1283,8 @@ flowchart TD
         BRA_estado_novo --> BRA_the_polaca
         BRA_ethical_internationalism --> BRA_domination_of_the_americas
         BRA_federal_employment_plan --> BRA_reward_army_loyalty
-        BRA_guyana_crisis --> BRA_attack_bolivia
-        BRA_guyana_crisis --> BRA_paraguay_intervention
         BRA_in_vargas_we_trust --> BRA_brazil_integral
         BRA_integrity_of_the_fatherland --> BRA_brazil_integral
-        BRA_paraguay_intervention --> BRA_attack_chile
         BRA_petropolis_line --> BRA_restore_the_coffee_barons
         BRA_reclaim_territory_in_south_america --> BRA_restoration_of_honor
         BRA_reject_cosmopolitanism --> BRA_in_vargas_we_trust

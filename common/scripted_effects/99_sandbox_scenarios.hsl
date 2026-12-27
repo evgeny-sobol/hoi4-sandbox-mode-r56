@@ -2755,3 +2755,57 @@ sandbox_usa_uprising_20():
       days(3)
     if not has_completed_focus(USA_guarantee_the_american_dream):
       country_event(mtg_usa_civil_war_fascists.22)
+
+# THIS = SOV. The Rt56 reward of SOV_pacify_the_rim (soviet.include). One change,
+# the vanilla rule: nothing is built in Vladivostok unless SOV owns and controls
+# it. Compare with the workshop focus after a Rt56 update.
+sandbox_pacify_the_rim_reward():
+  408:
+    if is_owned_and_controlled_by(ROOT):
+      if sandbox_free_slots_for_arms_factories():
+        add_extra_state_shared_building_slots(2)
+        add_building_construction:
+          type(arms_factory)
+          level(2)
+          instant_build(yes)
+      add_building_construction:
+        type(anti_air_building)
+        level(2)
+        instant_build(yes)
+  409:
+    if sandbox_air_base_below_10():
+      add_building_construction:
+        type(air_base)
+        level(1)
+        instant_build(yes)
+  657:
+    if sandbox_air_base_below_8():
+      add_building_construction:
+        type(air_base)
+        level(3)
+        instant_build(yes)
+  # Krasnoyarsk-Irkutsk
+  build_railway:
+    raw path: {
+      12691
+      12621
+      1876
+      1813
+      10549
+      10661
+      12540
+      4797
+    }
+  # Chita-Belogorsk
+  build_railway:
+    raw path: {
+      4677
+      7725
+      10559
+      12543
+      7851
+      10678
+      12657
+      7763
+      4725
+    }

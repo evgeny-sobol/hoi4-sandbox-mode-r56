@@ -429,6 +429,13 @@ Focuses that would close an arc's own path are suppressed while the arc is live:
 
 `ITA_a_greater_purpose` stays open: it closes only the `ITA_divino_duce` branch, which the path of arc 2 does not use.
 
+Two paths are cut or eased so that the peak does not wait for a focus the AI cannot take (2026-12-27):
+- Arc 17 ends at `BRA_domination_of_the_americas` in both variants. `BRA_guyana_crisis` and the attacks behind it
+  weigh the targets together with their allies (ADR-0013) and can stay closed; the peak ultimatum gives the casus belli.
+- Arc 19 variant b: with Vladivostok promised to Japan (`SOV_CSW_transfer_vladivostok_flag`),
+  `SOV_pacify_the_rim` does not ask for state 408. Its reward builds in 408 only if SOV owns and controls it, at any
+  time. Without the promise, in variant a and with no arc live it asks for 408, 409 and 657 as in The Road to 56.
+
 **Join levers**: at peak the top `n` highest-scoring outsiders
 (`scenario_join_scorer`, filtered by optional `joiners.require` flags; see
 ADR-0005) get a bloc invitation (`joiners.invite_event`). The scored pool is

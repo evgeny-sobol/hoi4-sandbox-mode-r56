@@ -554,8 +554,6 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($HOL)) / 3
@@ -584,8 +582,6 @@ focus_tree[id = brazil_tree]:
       $ENG->can_PREV_get_wargoal_on_THIS()
       $FRA->can_PREV_get_wargoal_on_THIS()
       $HOL->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(BRA_guyana_crisis)
 
 
   focus[id = BRA_defense_of_the_fatherland]:
@@ -644,8 +640,6 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost()
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($BOL)
@@ -655,16 +649,12 @@ focus_tree[id = brazil_tree]:
         $ai_betrayal_modifier_vs($BOL)
     available:
       $BOL->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(BRA_attack_bolivia)
 
 
   focus[id = BRA_paraguay_intervention]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -675,8 +665,6 @@ focus_tree[id = brazil_tree]:
         $ai_betrayal_modifier_vs($PAR)
     available:
       $PAR->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(BRA_paraguay_intervention)
 
 
   focus[id = BRA_provoke_argentina]:
@@ -699,8 +687,6 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(1)
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($CHL)
@@ -710,8 +696,6 @@ focus_tree[id = brazil_tree]:
         $ai_betrayal_modifier_vs($CHL)
     available:
       $CHL->can_PREV_get_wargoal_on_THIS()
-    +completion_reward:
-      $sandbox_log_sc_focus(BRA_attack_chile)
 
 
   focus[id = BRA_panama_push]:
