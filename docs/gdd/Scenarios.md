@@ -117,6 +117,14 @@ given. With no free slot nobody is dismissed and only the line is given.
 **Afterwards.** Nothing is taken back when the arc is parked, ends in war or is
 appeased.
 
+**Government.** `USA_continue_the_new_deal` and
+`USA_agricultural_adjustment_act`, both on the arc's way, ask the game for a
+democratic government. While the arc is live its own USA takes them under a
+communist government too (`sandbox_usa_arc_government` in core); the congress
+test of the second stays. With no arc, in another arc, after the arc is parked
+or ends and outside sandbox mode they ask for a democracy. The closed-path test
+at the draw does not look at the government.
+
 **Old save.** A save where arc 12 is already running gets nothing on load: no
 line and no Browder.
 

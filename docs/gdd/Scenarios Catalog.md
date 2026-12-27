@@ -77,18 +77,20 @@ group while communist support builds past the threshold the later
 focuses demand, ends monarchism abroad and shatters the empires. The
 variant roll picks the Atlantic pair (ENG, FRA) or the Pacific pair
 (JAP, GER); the ladder releases claims and incidents at the crises rung
-and ultimatums plus join offers at peak. The trunk runs under a
-democratic government and USA_end_monarchism asks for communist support,
-not a communist government, so the hold is on support: the arc clock
-stands still until communism is above 0.3 or that focus is completed,
-and the arc is parked if that takes 30 months. Once passed, the hold
-does not come back. The pick gives an AI USA the communist line in place
-of the rolled one, and Earl Browder: at once if
-USA_suspend_the_presecution is done, else as that focus's reward. Nothing
-is taken back when the arc ends. The arc stays out of the pool when the
-player fixed another USA path in the game rules, when Browder has no free
-political advisor slot, or when USA_neutrality_act or
-USA_limited_intervention has closed the way to hire him.
+and ultimatums plus join offers at peak. The trunk asks for a
+democratic government, a communist one is let through while the
+arc is live, and USA_end_monarchism asks for communist support,
+not a communist government, so the hold is on support: the arc
+clock stands still until communism is above 0.3 or that focus is
+completed, and the arc is parked if that takes 30 months. Once
+passed, the hold does not come back. The pick gives an AI USA the
+communist line in place of the rolled one, and Earl Browder: at
+once if USA_suspend_the_presecution is done, else as that focus's
+reward. Nothing is taken back when the arc ends. The arc stays out
+of the pool when the player fixed another USA path in the game
+rules, when Browder has no free political advisor slot, or when
+USA_neutrality_act or USA_limited_intervention has closed the way
+to hire him.
 
 **Telemetry labels**: `sc_goal`: eng_on_usa, fra_on_usa, ger_on_usa, jap_on_usa, usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap; `sc_justify`: usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap.
 

@@ -1,6 +1,9 @@
 focus_tree[id = usa_focus]:
 
   focus[id = USA_continue_the_new_deal]:
+    -available:
+    +available:
+      sandbox_usa_arc_government()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -305,6 +308,10 @@ focus_tree[id = usa_focus]:
 
 
   focus[id = USA_agricultural_adjustment_act]:
+    -available:
+    +available:
+      congress_medium_support_trigger()
+      sandbox_usa_arc_government()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
