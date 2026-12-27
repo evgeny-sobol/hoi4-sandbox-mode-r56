@@ -586,10 +586,6 @@ focus_tree[id = r56_portuguese_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_civil_war_ignition_modifier()
-    +completion_reward:
-      $sandbox_log_cw_ignition(POR_ally_anti_colonial_resistance)
 
   focus[id = POR_storm_the_national_assembly]:
     ai_will_do:
@@ -819,10 +815,6 @@ focus_tree[id = r56_portuguese_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_civil_war_ignition_modifier()
-    +completion_reward:
-      $sandbox_log_cw_ignition(POR_center_stage_against_communism)
 
   focus[id = POR_reorientate_the_economy]:
     ai_will_do:

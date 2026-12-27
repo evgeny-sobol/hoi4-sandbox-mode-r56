@@ -583,10 +583,6 @@ focus_tree[id = argentine_focus_tree]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_mic_modifier()
-      +modifier:
-        $ai_civil_war_ignition_modifier()
-    completion_reward:
-      $sandbox_log_cw_ignition(ARG_joint_military_exercises)
 
   focus[id = ARG_join_the_allies]:
     ai_will_do:

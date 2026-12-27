@@ -7001,15 +7001,11 @@ focus_tree[id = german_focus]:
 
 # Pattern C: focus-queued civil-war ignition (exempt from the cap; see docs/gdd/Civil Wars.md, Focus-queued ignitions).
 focus_tree[id = german_focus]:
-  # wuw_GER_civil_war.3
+  # Not an ignition: wuw_GER_civil_war.3 only adds popularity and a spirit.
   focus[id = GER_rally_the_nation]:
     +ai_will_do:
       modifier:
-        $ai_civil_war_ignition_modifier()
-      modifier:
         $ai_sandbox_modifier()
-    completion_reward:
-      $sandbox_log_cw_ignition(GER_rally_the_nation)
 
   # wtt_germany.3 -> wtt_germany.28
   focus[id = GER_return_of_the_kaiser_ww]:

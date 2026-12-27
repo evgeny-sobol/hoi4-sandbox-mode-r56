@@ -33,6 +33,7 @@ v0.7.1:
 * fix: in the Romanov Russia scenario aimed at the Pacific, Pacify the Rim no longer asks for Vladivostok when it was promised to Japan, so the scenario no longer stalls there, and the focus no longer builds in Vladivostok while you do not own and control it
 * fix: a country that vanishes right after leaving a faction and returns later no longer loses Honor for that old exit
 * fix: during the Communist America scenario a USA that is communist already can take Continue the New Deal and the Agricultural Adjustment Act; before, they asked for a democracy, so the scenario could not follow its way
+* fix: the AI is no longer reluctant to take focuses that were wrongly counted as starting a civil war: Argentina's Joint Military Exercises, Britain's Isolate the Mediterranean Threat, Germany's Rally the Nation and Portugal's Ally Anti-Colonial Resistance and Center Stage Against Communism; for Britain this also restores the full weight of that focus in the scenario that needs it
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge
