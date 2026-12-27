@@ -137,6 +137,8 @@ gen_nazi_germany_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
     if GER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, nazi_germany)
+    elif GER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, nazi_germany)
     else:
       if GER->sandbox_nazi_germany_path_closed():
         $sandbox_log_sc(sc_skip, nazi_germany)
@@ -316,6 +318,8 @@ gen_fascist_italy_scenario_eligible():
   if country_exists(ITA) and ITA->is_ai(yes) and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
     if ITA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, fascist_italy)
+    elif ITA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, fascist_italy)
     else:
       if ITA->sandbox_fascist_italy_path_closed():
         $sandbox_log_sc(sc_skip, fascist_italy)
@@ -495,6 +499,8 @@ gen_militarist_japan_scenario_eligible():
   if country_exists(JAP) and JAP->is_ai(yes) and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
     if JAP->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, militarist_japan)
+    elif JAP->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, militarist_japan)
     else:
       if JAP->sandbox_militarist_japan_path_closed():
         $sandbox_log_sc(sc_skip, militarist_japan)
@@ -686,6 +692,8 @@ gen_soviet_west_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
     if SOV->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, soviet_west)
+    elif SOV->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, soviet_west)
     else:
       if SOV->sandbox_soviet_west_path_closed():
         $sandbox_log_sc(sc_skip, soviet_west)
@@ -831,6 +839,8 @@ gen_napoleonic_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
     if FRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, napoleonic_france)
+    elif FRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, napoleonic_france)
     else:
       if FRA->sandbox_napoleonic_france_path_closed():
         $sandbox_log_sc(sc_skip, napoleonic_france)
@@ -1106,6 +1116,8 @@ gen_monarchical_great_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
     if ENG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, monarchical_great_britain)
+    elif ENG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, monarchical_great_britain)
     else:
       if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
         $sandbox_log_sc(sc_skip, monarchical_great_britain)
@@ -1295,6 +1307,8 @@ gen_sanation_revanchism_scenario_eligible():
   if country_exists(POL) and POL->is_ai(yes) and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST):
     if POL->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, sanation_revanchism)
+    elif POL->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, sanation_revanchism)
     else:
       if POL->sandbox_sanation_revanchism_path_closed():
         $sandbox_log_sc(sc_skip, sanation_revanchism)
@@ -1462,6 +1476,8 @@ gen_balkan_dominance_scenario_eligible():
   if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN):
     if ROM->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, balkan_dominance)
+    elif ROM->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, balkan_dominance)
     else:
       if ROM->sandbox_balkan_dominance_path_closed():
         $sandbox_log_sc(sc_skip, balkan_dominance)
@@ -1628,6 +1644,8 @@ gen_habsburg_restoration_scenario_eligible():
   if country_exists(HUN) and HUN->is_ai(yes) and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE) and has_dlc("Gotterdammerung"):
     if HUN->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, habsburg_restoration)
+    elif HUN->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, habsburg_restoration)
     else:
       if HUN->sandbox_habsburg_restoration_path_closed():
         $sandbox_log_sc(sc_skip, habsburg_restoration)
@@ -1794,6 +1812,8 @@ gen_pahlavi_imperium_scenario_eligible():
   if country_exists(PER) and PER->is_ai(yes) and not PER->has_war_with(AFG) and not PER->has_war_with(IRQ) and has_dlc("Graveyard of Empires"):
     if PER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, pahlavi_imperium)
+    elif PER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, pahlavi_imperium)
     else:
       if PER->sandbox_pahlavi_imperium_path_closed():
         $sandbox_log_sc(sc_skip, pahlavi_imperium)
@@ -1984,6 +2004,8 @@ gen_communist_america_scenario_eligible():
   if country_exists(USA) and USA->is_ai(yes) and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER):
     if USA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_america)
+    elif USA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_america)
     elif USA->sandbox_usa_rule_against_communism():
       $sandbox_log_sc(sc_skip_usa_rule, communist_america)
     elif USA->sandbox_usa_no_slot_for_browder():
@@ -2167,6 +2189,8 @@ gen_kmt_china_scenario_eligible():
   if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(PRC) and not CHI->has_war_with(XIC) and not CHI->has_war_with(MAN):
     if CHI->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, kmt_china)
+    elif CHI->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, kmt_china)
     else:
       if CHI->sandbox_kmt_china_path_closed():
         $sandbox_log_sc(sc_skip, kmt_china)
@@ -2346,6 +2370,8 @@ gen_gran_colombia_scenario_eligible():
   if country_exists(COL) and COL->is_ai(yes) and not COL->has_war_with(PAN) and not COL->has_war_with(ECU) and not COL->has_war_with(VEN) and not COL->has_war_with(PRU) and has_dlc("Trial of Allegiance"):
     if COL->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, gran_colombia)
+    elif COL->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, gran_colombia)
     else:
       if COL->sandbox_gran_colombia_path_closed():
         $sandbox_log_sc(sc_skip, gran_colombia)
@@ -2513,6 +2539,8 @@ gen_greater_yugoslavia_scenario_eligible():
   if country_exists(YUG) and YUG->is_ai(yes) and not YUG->has_war_with(BUL) and not YUG->has_war_with(ALB):
     if YUG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, greater_yugoslavia)
+    elif YUG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, greater_yugoslavia)
     else:
       if YUG->sandbox_greater_yugoslavia_path_closed():
         $sandbox_log_sc(sc_skip, greater_yugoslavia)
@@ -2691,6 +2719,8 @@ gen_ottoman_restoration_scenario_eligible():
   if country_exists(TUR) and TUR->is_ai(yes) and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
     if TUR->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, ottoman_restoration)
+    elif TUR->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, ottoman_restoration)
     else:
       if TUR->sandbox_ottoman_restoration_path_closed():
         $sandbox_log_sc(sc_skip, ottoman_restoration)
@@ -2880,6 +2910,8 @@ gen_estado_novo_scenario_eligible():
   if country_exists(BRA) and BRA->is_ai(yes) and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
     if BRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, estado_novo)
+    elif BRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, estado_novo)
     else:
       if BRA->sandbox_estado_novo_path_closed():
         $sandbox_log_sc(sc_skip, estado_novo)
@@ -3057,6 +3089,8 @@ gen_last_conspiracy_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(SOV) and not GER->has_war_with(ITA) and not GER->has_war_with(USA):
     if GER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, last_conspiracy)
+    elif GER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, last_conspiracy)
     else:
       if GER->sandbox_last_conspiracy_path_closed():
         $sandbox_log_sc(sc_skip, last_conspiracy)
@@ -3245,6 +3279,8 @@ gen_romanov_russia_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
     if SOV->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, romanov_russia)
+    elif SOV->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, romanov_russia)
     else:
       if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
         $sandbox_log_sc(sc_skip, romanov_russia)
@@ -3434,6 +3470,8 @@ gen_communist_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(ENG) and not FRA->has_war_with(GER) and not FRA->has_war_with(SPR) and not FRA->has_war_with(ITA):
     if FRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_france)
+    elif FRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_france)
     else:
       if FRA->sandbox_communist_france_path_closed():
         $sandbox_log_sc(sc_skip, communist_france)
@@ -3599,6 +3637,8 @@ gen_communist_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
     if ENG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_britain)
+    elif ENG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_britain)
     else:
       if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
         $sandbox_log_sc(sc_skip, communist_britain)
@@ -3786,6 +3826,8 @@ gen_arabian_expansion_scenario_eligible():
   if country_exists(SAU) and SAU->is_ai(yes) and not SAU->has_war_with(YEM) and not SAU->has_war_with(OMA) and not SAU->has_war_with(IRQ) and not SAU->has_war_with(PER):
     if SAU->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, arabian_expansion)
+    elif SAU->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, arabian_expansion)
     else:
       if SAU->sandbox_arabian_expansion_path_closed():
         $sandbox_log_sc(sc_skip, arabian_expansion)
@@ -3916,6 +3958,8 @@ gen_brazil_revenge_scenario_eligible():
   if country_exists(POR) and POR->is_ai(yes) and not POR->has_war_with(BRA) and has_dlc("Trial of Allegiance"):
     if POR->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, brazil_revenge)
+    elif POR->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, brazil_revenge)
     else:
       if POR->sandbox_brazil_revenge_path_closed():
         $sandbox_log_sc(sc_skip, brazil_revenge)
