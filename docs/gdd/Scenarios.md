@@ -368,12 +368,28 @@ The peak counter (`sandbox_scenario_peak_months`) then runs for 12 months before
 ## Levers
 
 **Rivals and antagonism**: the director seeds each aggressor-target pair as a
-national rival at 65 (`$sandbox_seed_rival(PREV, 65)` inside
+national rival at 65 (`$sandbox_seed_arc_rival(PREV, 65)` inside
 `sandbox_seed_from_targets()`, which also writes `scenario_enemies[]` on **both**
 sides so ignition is direction-agnostic). Rivalry is then injected through the
 hand-written crisis and ultimatum events: the crisis option adds `+10` to a
 named target, and each defied ultimatum adds `+15` to the defying target
 (`$sandbox_add_rivalry_vs`). Rivalry is the main lever; no new AI code.
+
+Slot rule of the seeding (both mods):
+
+- Only a living target is written. A target in the aggressor's faction or its
+  subject, or one that no longer exists (`$sandbox_count_dead_target`), takes no
+  slot and evicts nobody; `scenario_enemies[]` is written for it all the same.
+- A target that already is a rival, the ruler's slot 0 included, keeps its slot
+  and is raised to 65 if it is below.
+- Otherwise it takes a free national slot, else it replaces the national rival
+  with the lowest `rivalry` among those that are not living targets of this arc
+  (the replaced one gets the 24-month cooldown). A rival left from an earlier
+  arc is protected only if it is a target of this one too.
+- With both national slots held by living targets it gets no slot. Slots go in
+  the order of the target list, so with three living targets and none in them
+  beforehand the first two get the slots and the third gets none; a third target
+  that already holds a slot keeps it, and only the first of the others gets one.
 
 **Focus weights**: `$ai_scenario_focus_boost()` (x5, live aggressor only) is
 spliced onto the arc's war focuses and the transitive ancestor closure of their
