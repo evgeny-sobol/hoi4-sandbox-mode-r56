@@ -28,6 +28,7 @@ v0.7.1:
 * fix: a scenario is no longer chosen for a country that is in a civil war, the American one against the CSA included; it can be chosen later, when another scenario ends after that war is over. Before, a scenario could start for a country too weakened to carry it out
 * fix: while another civil war is running, the AI already refused to start one through an election result, the Greek coup, the Baltic communists or a German coup abroad; it now keeps the same restraint during the pause after a civil war, instead of starting the next one at once
 * fix: during the Japanese scenario the AI no longer takes Okada's military purge speech, which closed the scenario's way through the focus tree for good
+* fix: a country that leaves a faction and is back in it within the hour no longer loses Honor for leaving
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge
