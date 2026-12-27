@@ -622,158 +622,6 @@ swimlane-beta TD
     n209 x--x n211
 ```
 
-# CHI_republic_of_china_navy
-
-```mermaid
-swimlane-beta TD
-    subgraph tier_0["Tier 0"]
-        n222{"CHI_republic_of_china_navy"}
-    end
-    subgraph tier_1["Tier 1"]
-        n223["CHI_deny_the_enemy"]
-        n224["CHI_develop_northern_naval_logistics"]
-        n225["CHI_develop_southern_naval_logistics"]
-        n226["CHI_dominate_the_enemy"]
-        n227["CHI_foreign_acquisition"]
-    end
-    subgraph tier_2["Tier 2"]
-        n228["CHI_concerted_push"]
-        n229["CHI_fund_the_naval_air_establishment"]
-        n230{"CHI_heavy_ship_research"}
-        n231["CHI_local_alloy_commission"]
-        n232["CHI_navy_spooks"]
-        n233["CHI_promote_admiral"]
-        n234{"CHI_strike_from_below"}
-    end
-    subgraph tier_3["Tier 3"]
-        n235["CHI_battleship_focus"]
-        n236["CHI_coastal_defence"]
-        n237["CHI_defend_our_coasts"]
-        n238["CHI_early_detections"]
-        n239["CHI_heavy_cruiser_focus"]
-        n240["CHI_long_range"]
-        n241["CHI_mobile_bases"]
-    end
-    subgraph tier_4["Tier 4"]
-        n242["CHI_long_range_screens"]
-        n243["CHI_naval_separate_defense_plan"]
-        n244["CHI_the_seas_of_tomorrow"]
-    end
-    n230 --> n235
-    n234 --> n236
-    n224 --> n228
-    n225 --> n228
-    n229 --> n237
-    n222 --> n223
-    n222 --> n224
-    n222 --> n225
-    n222 --> n226
-    n229 --> n238
-    n222 --> n227
-    n223 --> n229
-    n230 --> n239
-    n226 --> n230
-    n224 --> n231
-    n225 --> n231
-    n234 --> n240
-    n235 --> n242
-    n239 --> n242
-    n241 --> n242
-    n236 --> n242
-    n240 --> n242
-    n230 --> n241
-    n241 --> n243
-    n226 --> n232
-    n223 --> n233
-    n226 --> n233
-    n223 --> n234
-    n235 --> n244
-    n239 --> n244
-    n241 --> n244
-    n236 --> n244
-    n240 --> n244
-    n235 x--x n239
-    n236 x--x n240
-    n223 x--x n226
-```
-
-# CHI_rocaf
-
-```mermaid
-swimlane-beta TD
-    subgraph tier_0["Tier 0"]
-        n245{"CHI_rocaf"}
-    end
-    subgraph tier_1["Tier 1"]
-        n246["CHI_bring_the_war_home"]
-        n247["CHI_controlling_our_skies"]
-        n248["CHI_open_afamf_plants"]
-        n249["CHI_projecting_power"]
-        n250{"CHI_reorganise_the_central_armys_academy_aviation_corps"}
-    end
-    subgraph tier_2["Tier 2"]
-        n251["CHI_SINAW_primacy"]
-        n252["CHI_an_appropriate_design"]
-        n253["CHI_camco_primacy"]
-        n254["CHI_formalise_training_regime"]
-        n255["CHI_interception_detection"]
-        n256{"CHI_strike_at_what_is_weak"}
-    end
-    subgraph tier_3["Tier 3"]
-        n257["CHI_a_wind_that_rises_in_the_daytime_lasts_long"]
-        n258["CHI_but_a_night_breeze_soon_falls"]
-        n259["CHI_conserve_our_pilots"]
-        n260["CHI_effectivize_ground_crew_usage"]
-        n261["CHI_focus_on_positional_advantage"]
-    end
-    subgraph tier_4["Tier 4"]
-        n262["CHI_coordinate_with_the_army"]
-        n263["CHI_escort_efficiency"]
-    end
-    subgraph tier_5["Tier 5"]
-        n264["CHI_VTOL_experiments"]
-        n265["CHI_officialize_the_rocaf"]
-    end
-    subgraph tier_6["Tier 6"]
-        n266["CHI_focus_on_the_Tianlong_project"]
-        n267["CHI_hongxiang_force"]
-        n268["CHI_initiate_the_sky_projects"]
-    end
-    n250 --> n251
-    n253 --> n264
-    n251 --> n264
-    n262 --> n264
-    n256 --> n257
-    n249 --> n252
-    n247 --> n252
-    n245 --> n246
-    n256 --> n258
-    n250 --> n253
-    n254 --> n259
-    n247 --> n259
-    n245 --> n247
-    n261 --> n262
-    n260 --> n262
-    n255 --> n260
-    n258 --> n263
-    n257 --> n263
-    n255 --> n261
-    n265 --> n266
-    n250 --> n254
-    n265 --> n267
-    n265 --> n268
-    n247 --> n255
-    n262 --> n265
-    n263 --> n265
-    n245 --> n248
-    n245 --> n249
-    n245 --> n250
-    n249 --> n256
-    n251 x--x n253
-    n257 x--x n258
-    n247 x--x n249
-```
-
 # CHI_strengthening_our_resolve
 
 ```mermaid
@@ -794,13 +642,13 @@ swimlane-beta TD
         n5["CHI_outlaw_opposition_parties"]
     end
     subgraph tier_3["Tier 3"]
-        n269["CHI_a_party_unified"]
+        n222["CHI_a_party_unified"]
         n20["CHI_empower_the_bureau_of_investigation_and_statistics"]
         n26{"CHI_reform_the_blue_shirts"}
         n28["CHI_revise_the_national_curriculum"]
-        n270["CHI_second_father_of_the_nation"]
-        n271["CHI_secure_the_northern_front"]
-        n272["CHI_seek_out_western_fascist_cooperation"]
+        n223["CHI_second_father_of_the_nation"]
+        n224["CHI_secure_the_northern_front"]
+        n225["CHI_seek_out_western_fascist_cooperation"]
         n29{"CHI_target_upper_society"}
     end
     subgraph tier_4["Tier 4"]
@@ -809,10 +657,10 @@ swimlane-beta TD
         n34["CHI_a_popular_movement"]
         n35["CHI_ban_immoral_entertainment"]
         n36["CHI_develop_counterinsurgency_tactics"]
-        n273["CHI_expel_the_occupiers"]
+        n226["CHI_expel_the_occupiers"]
         n40["CHI_integrate_the_hongmen"]
-        n274["CHI_postpone_the_tutelage"]
-        n275["CHI_put_an_end_to_PRC"]
+        n227["CHI_postpone_the_tutelage"]
+        n228["CHI_put_an_end_to_PRC"]
     end
     subgraph tier_5["Tier 5"]
         n54["CHI_enforce__virtues"]
@@ -852,7 +700,7 @@ swimlane-beta TD
     n91 --> n101
     n94 --> n101
     n95 --> n101
-    n5 --> n269
+    n5 --> n222
     n26 --> n34
     n59 --> n72
     n60 --> n72
@@ -872,7 +720,7 @@ swimlane-beta TD
     n35 --> n54
     n6 --> n86
     n72 --> n86
-    n269 --> n273
+    n222 --> n226
     n26 --> n40
     n8 --> n4
     n33 --> n59
@@ -881,21 +729,21 @@ swimlane-beta TD
     n7 --> n5
     n1 --> n5
     n70 --> n80
-    n269 --> n274
+    n222 --> n227
     n33 --> n62
-    n269 --> n275
+    n222 --> n228
     n86 --> n94
     n12 --> n26
     n5 --> n26
-    n274 --> n6
-    n273 --> n6
-    n275 --> n6
+    n227 --> n6
+    n226 --> n6
+    n228 --> n6
     n86 --> n95
     n12 --> n28
     n8 --> n7
-    n5 --> n270
-    n5 --> n271
-    n5 --> n272
+    n5 --> n223
+    n5 --> n224
+    n5 --> n225
     n84 --> n89
     n80 --> n89
     n12 --> n29
