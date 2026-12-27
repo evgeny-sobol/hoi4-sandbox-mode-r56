@@ -340,6 +340,8 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $root_modifier()
       +modifier:
         $ai_high_tyranny_tilt()

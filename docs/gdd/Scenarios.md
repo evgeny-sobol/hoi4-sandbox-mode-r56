@@ -416,6 +416,9 @@ keep the unscoped forms). Every boosted focus also gets
 `$sandbox_log_sc_focus(FOCUS_ID)` in its completion reward, which is the only
 evidence that the AI is actually walking the path.
 
+Arc 3 suppresses `JAP_okadas_military_purge_speech`: it is mutually exclusive with both roots of the arc's path
+(`JAP_sea_purge_the_kodoha_faction`, `JAP_revere_the_emperor_destroy_the_traitors`), so once taken the path is closed.
+
 **Join levers**: at peak the top `n` highest-scoring outsiders
 (`scenario_join_scorer`, filtered by optional `joiners.require` flags; see
 ADR-0005) get a bloc invitation (`joiners.invite_event`). The scored pool is

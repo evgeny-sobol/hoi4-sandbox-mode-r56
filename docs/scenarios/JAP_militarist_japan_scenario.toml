@@ -8,6 +8,9 @@ key = "militarist_japan"
 
 targets = { a = ["CHI", "AST"], b = ["SOV", "MON"] }
 
+# Mutually exclusive with both roots of the path: once taken, the path is closed.
+suppress = ["JAP_okadas_military_purge_speech"]
+
 notes = """
 The historical arc: Japan tightens its hold on Manchuria and northern China,
 then turns on its rivals across the continent and the Pacific. The variant roll
