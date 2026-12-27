@@ -1,11 +1,11 @@
-# Pattern B: 207.a stays; AI will not queue bftb_greece.218 while capped.
+# Pattern B: 207.a stays; AI will not queue bftb_greece.218 while capped or cooling down.
 # Skip is silent; log the war option when taken. .218 logs on delivery.
 country_event[id = bftb_greece.207]:
   option[name = bftb_greece.207.b]:
     ai_chance:
       +modifier:
         factor(0)
-        sandbox_civil_war_cap_reached()
+        sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(bftb_greece.207.b)
 
 # Hidden dispatcher. When the four plot flags are set, this queues .105.
