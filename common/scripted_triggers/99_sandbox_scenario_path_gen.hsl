@@ -377,26 +377,49 @@ sandbox_sanation_revanchism_path_closed():
 
 sandbox_balkan_dominance_path_closed():
   OR:
-    has_completed_focus(ROM_axis_membership)
+    has_completed_focus(ROM_align_with_germany)
     raw focus_progress: {
-      focus = ROM_axis_membership
+      focus = ROM_align_with_germany
       progress > 0
     }
-    has_completed_focus(ROM_hold_emergency_election)
+    has_completed_focus(ROM_maintain_regional_stability)
     raw focus_progress: {
-      focus = ROM_hold_emergency_election
+      focus = ROM_maintain_regional_stability
       progress > 0
     }
-    has_completed_focus(ROM_invite_bulgaria_to_the_pact)
+    has_completed_focus(ROM_protest_royal_meddling)
     raw focus_progress: {
-      focus = ROM_invite_bulgaria_to_the_pact
+      focus = ROM_protest_royal_meddling
       progress > 0
     }
-    has_completed_focus(ROM_the_tilea_affair)
+    has_completed_focus(ROM_repair_relations_with_hungary)
     raw focus_progress: {
-      focus = ROM_the_tilea_affair
+      focus = ROM_repair_relations_with_hungary
       progress > 0
     }
+    has_completed_focus(ROM_strengthen_german_relations)
+    raw focus_progress: {
+      focus = ROM_strengthen_german_relations
+      progress > 0
+    }
+    has_completed_focus(ROM_undermine_the_monarchy)
+    raw focus_progress: {
+      focus = ROM_undermine_the_monarchy
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(ROM_alleviate_the_rural_communities)
+        raw focus_progress: {
+          focus = ROM_alleviate_the_rural_communities
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ROM_rile_up_the_farmers)
+        raw focus_progress: {
+          focus = ROM_rile_up_the_farmers
+          progress > 0
+        }
 
 sandbox_habsburg_restoration_path_closed():
   OR:

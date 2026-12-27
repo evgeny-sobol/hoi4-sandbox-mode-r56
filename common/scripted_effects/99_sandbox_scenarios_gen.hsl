@@ -140,7 +140,9 @@ gen_nazi_germany_scenario_eligible():
     elif GER->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, nazi_germany)
     else:
-      if GER->sandbox_nazi_germany_path_closed():
+      if not GER->has_focus_tree(german_focus):
+        $sandbox_log_sc(sc_skip_tree, nazi_germany)
+      elif GER->sandbox_nazi_germany_path_closed():
         $sandbox_log_sc(sc_skip, nazi_germany)
       else:
         sandbox_variant_dead = 0
@@ -321,7 +323,9 @@ gen_fascist_italy_scenario_eligible():
     elif ITA->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, fascist_italy)
     else:
-      if ITA->sandbox_fascist_italy_path_closed():
+      if not ITA->has_focus_tree(italian_focus):
+        $sandbox_log_sc(sc_skip_tree, fascist_italy)
+      elif ITA->sandbox_fascist_italy_path_closed():
         $sandbox_log_sc(sc_skip, fascist_italy)
       else:
         sandbox_variant_dead = 0
@@ -502,7 +506,9 @@ gen_militarist_japan_scenario_eligible():
     elif JAP->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, militarist_japan)
     else:
-      if JAP->sandbox_militarist_japan_path_closed():
+      if not JAP->has_focus_tree(japan_wtt_focus):
+        $sandbox_log_sc(sc_skip_tree, militarist_japan)
+      elif JAP->sandbox_militarist_japan_path_closed():
         $sandbox_log_sc(sc_skip, militarist_japan)
       else:
         sandbox_variant_dead = 0
@@ -695,7 +701,9 @@ gen_soviet_west_scenario_eligible():
     elif SOV->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, soviet_west)
     else:
-      if SOV->sandbox_soviet_west_path_closed():
+      if not SOV->has_focus_tree(soviet_focus):
+        $sandbox_log_sc(sc_skip_tree, soviet_west)
+      elif SOV->sandbox_soviet_west_path_closed():
         $sandbox_log_sc(sc_skip, soviet_west)
       else:
         sandbox_variant_dead = 0
@@ -842,7 +850,9 @@ gen_napoleonic_france_scenario_eligible():
     elif FRA->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, napoleonic_france)
     else:
-      if FRA->sandbox_napoleonic_france_path_closed():
+      if not FRA->has_focus_tree(french_focus):
+        $sandbox_log_sc(sc_skip_tree, napoleonic_france)
+      elif FRA->sandbox_napoleonic_france_path_closed():
         $sandbox_log_sc(sc_skip, napoleonic_france)
       else:
         sandbox_variant_dead = 0
@@ -1119,7 +1129,9 @@ gen_monarchical_great_britain_scenario_eligible():
     elif ENG->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, monarchical_great_britain)
     else:
-      if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
+      if not ENG->has_focus_tree(british_focus):
+        $sandbox_log_sc(sc_skip_tree, monarchical_great_britain)
+      elif ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
         $sandbox_log_sc(sc_skip, monarchical_great_britain)
       else:
         sandbox_variant_dead = 0
@@ -1310,7 +1322,9 @@ gen_sanation_revanchism_scenario_eligible():
     elif POL->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, sanation_revanchism)
     else:
-      if POL->sandbox_sanation_revanchism_path_closed():
+      if not POL->has_focus_tree(polish_focus):
+        $sandbox_log_sc(sc_skip_tree, sanation_revanchism)
+      elif POL->sandbox_sanation_revanchism_path_closed():
         $sandbox_log_sc(sc_skip, sanation_revanchism)
       else:
         sandbox_variant_dead = 0
@@ -1372,7 +1386,7 @@ gen_balkan_dominance_scenario_tick():
   elif global.sandbox_scenario == 9 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 40:
     if global.sandbox_target_variant == 0:
       ROM:
-        if has_completed_focus(ROM_preempt_the_bulgarian_threat):
+        if has_completed_focus(ROM_neutralize_the_bulgarian_threat):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_balkan_dominance_peak()
@@ -1382,7 +1396,7 @@ gen_balkan_dominance_scenario_tick():
           sandbox_fire_balkan_dominance_peak()
     else:
       ROM:
-        if has_completed_focus(ROM_deal_with_the_hungarians):
+        if has_completed_focus(ROM_prevent_a_resurgent_hungary):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_balkan_dominance_peak()
@@ -1473,13 +1487,15 @@ gen_balkan_dominance_scenario_pin():
     global.&sandbox_scenario = 9
 
 gen_balkan_dominance_scenario_eligible():
-  if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN):
+  if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN) and has_dlc("To The Bitter End"):
     if ROM->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, balkan_dominance)
     elif ROM->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, balkan_dominance)
     else:
-      if ROM->sandbox_balkan_dominance_path_closed():
+      if not ROM->has_focus_tree(ba_romanian_focus):
+        $sandbox_log_sc(sc_skip_tree, balkan_dominance)
+      elif ROM->sandbox_balkan_dominance_path_closed():
         $sandbox_log_sc(sc_skip, balkan_dominance)
       else:
         sandbox_variant_dead = 0
@@ -1647,7 +1663,9 @@ gen_habsburg_restoration_scenario_eligible():
     elif HUN->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, habsburg_restoration)
     else:
-      if HUN->sandbox_habsburg_restoration_path_closed():
+      if not HUN->has_focus_tree(wuw_hungarian_focus):
+        $sandbox_log_sc(sc_skip_tree, habsburg_restoration)
+      elif HUN->sandbox_habsburg_restoration_path_closed():
         $sandbox_log_sc(sc_skip, habsburg_restoration)
       else:
         sandbox_variant_dead = 0
@@ -1815,7 +1833,9 @@ gen_pahlavi_imperium_scenario_eligible():
     elif PER->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, pahlavi_imperium)
     else:
-      if PER->sandbox_pahlavi_imperium_path_closed():
+      if not PER->has_focus_tree(persian_focus_tree):
+        $sandbox_log_sc(sc_skip_tree, pahlavi_imperium)
+      elif PER->sandbox_pahlavi_imperium_path_closed():
         $sandbox_log_sc(sc_skip, pahlavi_imperium)
       else:
         sandbox_variant_dead = 0
@@ -2011,7 +2031,9 @@ gen_communist_america_scenario_eligible():
     elif USA->sandbox_usa_no_slot_for_browder():
       $sandbox_log_sc(sc_skip_advisor_slots, communist_america)
     else:
-      if USA->sandbox_communist_america_path_closed() or USA->sandbox_usa_browder_way_closed():
+      if not USA->has_focus_tree(usa_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_america)
+      elif USA->sandbox_communist_america_path_closed() or USA->sandbox_usa_browder_way_closed():
         $sandbox_log_sc(sc_skip, communist_america)
       else:
         sandbox_variant_dead = 0
@@ -2192,7 +2214,9 @@ gen_kmt_china_scenario_eligible():
     elif CHI->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, kmt_china)
     else:
-      if CHI->sandbox_kmt_china_path_closed():
+      if not CHI->has_focus_tree(china_nationalist_focus):
+        $sandbox_log_sc(sc_skip_tree, kmt_china)
+      elif CHI->sandbox_kmt_china_path_closed():
         $sandbox_log_sc(sc_skip, kmt_china)
       else:
         sandbox_variant_dead = 0
@@ -2373,7 +2397,9 @@ gen_gran_colombia_scenario_eligible():
     elif COL->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, gran_colombia)
     else:
-      if COL->sandbox_gran_colombia_path_closed():
+      if not COL->has_focus_tree(colombian_focus):
+        $sandbox_log_sc(sc_skip_tree, gran_colombia)
+      elif COL->sandbox_gran_colombia_path_closed():
         $sandbox_log_sc(sc_skip, gran_colombia)
       else:
         sandbox_variant_dead = 0
@@ -2542,7 +2568,9 @@ gen_greater_yugoslavia_scenario_eligible():
     elif YUG->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, greater_yugoslavia)
     else:
-      if YUG->sandbox_greater_yugoslavia_path_closed():
+      if not YUG->has_focus_tree(yugoslavian_focus):
+        $sandbox_log_sc(sc_skip_tree, greater_yugoslavia)
+      elif YUG->sandbox_greater_yugoslavia_path_closed():
         $sandbox_log_sc(sc_skip, greater_yugoslavia)
       else:
         sandbox_variant_dead = 0
@@ -2722,7 +2750,9 @@ gen_ottoman_restoration_scenario_eligible():
     elif TUR->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, ottoman_restoration)
     else:
-      if TUR->sandbox_ottoman_restoration_path_closed():
+      if not TUR->has_focus_tree(turkish_focus):
+        $sandbox_log_sc(sc_skip_tree, ottoman_restoration)
+      elif TUR->sandbox_ottoman_restoration_path_closed():
         $sandbox_log_sc(sc_skip, ottoman_restoration)
       else:
         sandbox_variant_dead = 0
@@ -2913,7 +2943,9 @@ gen_estado_novo_scenario_eligible():
     elif BRA->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, estado_novo)
     else:
-      if BRA->sandbox_estado_novo_path_closed():
+      if not BRA->has_focus_tree(brazil_tree):
+        $sandbox_log_sc(sc_skip_tree, estado_novo)
+      elif BRA->sandbox_estado_novo_path_closed():
         $sandbox_log_sc(sc_skip, estado_novo)
       else:
         sandbox_variant_dead = 0
@@ -3092,7 +3124,9 @@ gen_last_conspiracy_scenario_eligible():
     elif GER->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, last_conspiracy)
     else:
-      if GER->sandbox_last_conspiracy_path_closed():
+      if not GER->has_focus_tree(german_focus):
+        $sandbox_log_sc(sc_skip_tree, last_conspiracy)
+      elif GER->sandbox_last_conspiracy_path_closed():
         $sandbox_log_sc(sc_skip, last_conspiracy)
       else:
         sandbox_variant_dead = 0
@@ -3282,7 +3316,9 @@ gen_romanov_russia_scenario_eligible():
     elif SOV->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, romanov_russia)
     else:
-      if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
+      if not SOV->has_focus_tree(soviet_focus):
+        $sandbox_log_sc(sc_skip_tree, romanov_russia)
+      elif SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
         $sandbox_log_sc(sc_skip, romanov_russia)
       else:
         sandbox_variant_dead = 0
@@ -3473,7 +3509,9 @@ gen_communist_france_scenario_eligible():
     elif FRA->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, communist_france)
     else:
-      if FRA->sandbox_communist_france_path_closed():
+      if not FRA->has_focus_tree(french_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_france)
+      elif FRA->sandbox_communist_france_path_closed():
         $sandbox_log_sc(sc_skip, communist_france)
       else:
         sandbox_variant_dead = 0
@@ -3640,7 +3678,9 @@ gen_communist_britain_scenario_eligible():
     elif ENG->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, communist_britain)
     else:
-      if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
+      if not ENG->has_focus_tree(british_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_britain)
+      elif ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
         $sandbox_log_sc(sc_skip, communist_britain)
       else:
         sandbox_variant_dead = 0
@@ -3829,7 +3869,9 @@ gen_arabian_expansion_scenario_eligible():
     elif SAU->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, arabian_expansion)
     else:
-      if SAU->sandbox_arabian_expansion_path_closed():
+      if not SAU->has_focus_tree(saudi_focus):
+        $sandbox_log_sc(sc_skip_tree, arabian_expansion)
+      elif SAU->sandbox_arabian_expansion_path_closed():
         $sandbox_log_sc(sc_skip, arabian_expansion)
       else:
         sandbox_variant_dead = 0
@@ -3961,7 +4003,9 @@ gen_brazil_revenge_scenario_eligible():
     elif POR->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, brazil_revenge)
     else:
-      if POR->sandbox_brazil_revenge_path_closed():
+      if not POR->has_focus_tree(r56_portuguese_focus):
+        $sandbox_log_sc(sc_skip_tree, brazil_revenge)
+      elif POR->sandbox_brazil_revenge_path_closed():
         $sandbox_log_sc(sc_skip, brazil_revenge)
       else:
         sandbox_variant_dead = 0

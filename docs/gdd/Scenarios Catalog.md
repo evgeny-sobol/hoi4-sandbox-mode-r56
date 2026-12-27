@@ -808,69 +808,96 @@ flowchart TD
     end
 ```
 
-## Romania
+## Romania_ttbe
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 9 | ROM | Balkan dominance scenario | BUL | BUL, HUN | `a_flawed_democracy`, `tatarescus_regime`, `the_general_election_r56`, `dissolve_the_parliament`, `enforce_royal_dictatorship`, `preservation_of_greater_romania`, `strengthen_the_balkan_pact`, `preempt_the_bulgarian_threat`, `a_flawed_democracy`, `tatarescus_regime`, `the_general_election_r56`, `dissolve_the_parliament`, `enforce_royal_dictatorship`, `preservation_of_greater_romania`, `strengthen_the_balkan_pact`, `formalize_the_balkan_entente`, `deal_with_the_hungarians` | ready |
+| 9 | ROM | Balkan dominance scenario | BUL | BUL, HUN | `the_new_kingdom`, `the_general_election`, `institute_a_royal_dictatorship`, `cordon_sanitaire_ba`, `dominance_over_the_balkans`, `neutralize_the_bulgarian_threat`, `the_new_kingdom`, `the_general_election`, `institute_a_royal_dictatorship`, `cordon_sanitaire_ba`, `dominance_over_the_balkans`, `neutralize_the_bulgarian_threat`, `prevent_a_resurgent_hungary` | ready |
 
 ### Arc 9: Balkan dominance scenario
 
-The Balkan arc: Romania works through the flawed democracy to the royal
-dictatorship, secures the greater Romania settlement and the Balkan pact,
-then moves on Bulgaria first. The variant roll then turns west: variant A
-ends with preempting the Bulgarian threat alone, variant B formalizes the
-Balkan Entente and deals with the Hungarians. The deep Rt56 tree stretches
-the ladder: claims and incidents at the crises rung (month 20) and
-ultimatums plus join offers at peak (month 40).
+The Balkan arc: Romania holds the general election, turns to the royal
+dictatorship, leads the Cordon Sanitaire and takes the dominance over the
+Balkans, then moves on Bulgaria. Variant B also deals with Hungary. The
+ladder releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak.
 
 **Telemetry labels**: `sc_goal`: bul_on_rom, hun_on_rom, rom_on_bul, rom_on_hun; `sc_justify`: rom_on_bul, rom_on_hun.
 
 ```mermaid
 flowchart TD
     subgraph arc9
-        ROM_a_flawed_democracy(["ROM_a_flawed_democracy"])
-        ROM_anti_communist_measures["ROM_anti_communist_measures"]
-        ROM_clamp_down_on_extremism["ROM_clamp_down_on_extremism"]
-        ROM_constitutional_reform_r56["ROM_constitutional_reform_r56"]
-        ROM_deal_with_the_hungarians[["ROM_deal_with_the_hungarians"]]
-        ROM_dissolve_the_parliament[["ROM_dissolve_the_parliament"]]
-        ROM_enforce_royal_dictatorship[["ROM_enforce_royal_dictatorship"]]
-        ROM_formalize_the_balkan_entente[["ROM_formalize_the_balkan_entente"]]
-        ROM_preempt_the_bulgarian_threat[["ROM_preempt_the_bulgarian_threat"]]
-        ROM_preservation_of_greater_romania[["ROM_preservation_of_greater_romania"]]
-        ROM_public_department_buildings["ROM_public_department_buildings"]
-        ROM_r56_german_romanian_trade_agreement["ROM_r56_german_romanian_trade_agreement"]
-        ROM_restrict_freedom_of_press["ROM_restrict_freedom_of_press"]
-        ROM_strengthen_the_balkan_pact[["ROM_strengthen_the_balkan_pact"]]
-        ROM_strengthen_the_sentinels_r56["ROM_strengthen_the_sentinels_r56"]
-        ROM_subvert_fascism_in_romania["ROM_subvert_fascism_in_romania"]
-        ROM_tatarescus_regime[["ROM_tatarescus_regime"]]
-        ROM_the_general_election_r56[["ROM_the_general_election_r56"]]
-        ROM_the_german_four_year_plan["ROM_the_german_four_year_plan"]
-        ROM_the_royal_guard["ROM_the_royal_guard"]
-        ROM_a_flawed_democracy --> ROM_tatarescus_regime
-        ROM_anti_communist_measures --> ROM_strengthen_the_sentinels_r56
-        ROM_clamp_down_on_extremism --> ROM_the_general_election_r56
-        ROM_constitutional_reform_r56 --> ROM_r56_german_romanian_trade_agreement
-        ROM_dissolve_the_parliament --> ROM_enforce_royal_dictatorship
-        ROM_enforce_royal_dictatorship --> ROM_constitutional_reform_r56
-        ROM_enforce_royal_dictatorship --> ROM_preservation_of_greater_romania
-        ROM_formalize_the_balkan_entente --> ROM_deal_with_the_hungarians
-        ROM_preempt_the_bulgarian_threat --> ROM_formalize_the_balkan_entente
-        ROM_preservation_of_greater_romania --> ROM_r56_german_romanian_trade_agreement
-        ROM_public_department_buildings --> ROM_clamp_down_on_extremism
-        ROM_public_department_buildings --> ROM_restrict_freedom_of_press
-        ROM_r56_german_romanian_trade_agreement --> ROM_the_german_four_year_plan
-        ROM_restrict_freedom_of_press --> ROM_the_general_election_r56
-        ROM_strengthen_the_balkan_pact --> ROM_preempt_the_bulgarian_threat
-        ROM_strengthen_the_sentinels_r56 --> ROM_strengthen_the_balkan_pact
-        ROM_subvert_fascism_in_romania --> ROM_the_royal_guard
-        ROM_tatarescus_regime --> ROM_public_department_buildings
-        ROM_the_general_election_r56 --> ROM_dissolve_the_parliament
-        ROM_the_german_four_year_plan --> ROM_anti_communist_measures
-        ROM_the_german_four_year_plan --> ROM_subvert_fascism_in_romania
-        ROM_the_royal_guard --> ROM_strengthen_the_balkan_pact
+        ROM_aggressive_diplomacy["ROM_aggressive_diplomacy"]
+        ROM_align_the_military["ROM_align_the_military"]
+        ROM_align_with_the_allies["ROM_align_with_the_allies"]
+        ROM_alleviate_the_rural_communities["ROM_alleviate_the_rural_communities"]
+        ROM_allied_oil_exploration["ROM_allied_oil_exploration"]
+        ROM_anti_extremist_laws["ROM_anti_extremist_laws"]
+        ROM_back_czechoslovakia["ROM_back_czechoslovakia"]
+        ROM_constitutional_reform["ROM_constitutional_reform"]
+        ROM_cordon_sanitaire_ba[["ROM_cordon_sanitaire_ba"]]
+        ROM_depose_the_king["ROM_depose_the_king"]
+        ROM_dominance_over_the_balkans[["ROM_dominance_over_the_balkans"]]
+        ROM_embargo_germany["ROM_embargo_germany"]
+        ROM_form_an_unofficial_coalition(["ROM_form_an_unofficial_coalition"])
+        ROM_increase_cooperation_with_france["ROM_increase_cooperation_with_france"]
+        ROM_industrial_cooperation_with_czechoslovakia["ROM_industrial_cooperation_with_czechoslovakia"]
+        ROM_institute_a_royal_dictatorship[["ROM_institute_a_royal_dictatorship"]]
+        ROM_limit_carols_reckless_spending["ROM_limit_carols_reckless_spending"]
+        ROM_limited_intervention["ROM_limited_intervention"]
+        ROM_neutralize_the_bulgarian_threat[["ROM_neutralize_the_bulgarian_threat"]]
+        ROM_pass_a_new_constitution["ROM_pass_a_new_constitution"]
+        ROM_prevent_a_resurgent_hungary[["ROM_prevent_a_resurgent_hungary"]]
+        ROM_public_work_programmes["ROM_public_work_programmes"]
+        ROM_reaffirm_the_little_entente["ROM_reaffirm_the_little_entente"]
+        ROM_reform_the_liberal_party["ROM_reform_the_liberal_party"]
+        ROM_reign_in_press_freedom["ROM_reign_in_press_freedom"]
+        ROM_relax_the_royal_dictatorship["ROM_relax_the_royal_dictatorship"]
+        ROM_rile_up_the_farmers["ROM_rile_up_the_farmers"]
+        ROM_strengthen_the_sentinels["ROM_strengthen_the_sentinels"]
+        ROM_the_general_election[["ROM_the_general_election"]]
+        ROM_the_new_kingdom(["ROM_the_new_kingdom"])
+        ROM_unify_the_agrarian_parties["ROM_unify_the_agrarian_parties"]
+        ROM_aggressive_diplomacy --> ROM_dominance_over_the_balkans
+        ROM_align_the_military --> ROM_depose_the_king
+        ROM_align_with_the_allies --> ROM_limited_intervention
+        ROM_alleviate_the_rural_communities --> ROM_the_general_election
+        ROM_allied_oil_exploration --> ROM_back_czechoslovakia
+        ROM_allied_oil_exploration --> ROM_embargo_germany
+        ROM_anti_extremist_laws --> ROM_strengthen_the_sentinels
+        ROM_back_czechoslovakia --> ROM_align_with_the_allies
+        ROM_back_czechoslovakia --> ROM_reaffirm_the_little_entente
+        ROM_constitutional_reform --> ROM_strengthen_the_sentinels
+        ROM_cordon_sanitaire_ba --> ROM_aggressive_diplomacy
+        ROM_depose_the_king --> ROM_pass_a_new_constitution
+        ROM_dominance_over_the_balkans --> ROM_neutralize_the_bulgarian_threat
+        ROM_dominance_over_the_balkans --> ROM_prevent_a_resurgent_hungary
+        ROM_embargo_germany --> ROM_align_with_the_allies
+        ROM_form_an_unofficial_coalition --> ROM_reform_the_liberal_party
+        ROM_form_an_unofficial_coalition --> ROM_unify_the_agrarian_parties
+        ROM_increase_cooperation_with_france --> ROM_back_czechoslovakia
+        ROM_increase_cooperation_with_france --> ROM_industrial_cooperation_with_czechoslovakia
+        ROM_industrial_cooperation_with_czechoslovakia --> ROM_reaffirm_the_little_entente
+        ROM_institute_a_royal_dictatorship --> ROM_anti_extremist_laws
+        ROM_institute_a_royal_dictatorship --> ROM_constitutional_reform
+        ROM_limit_carols_reckless_spending --> ROM_cordon_sanitaire_ba
+        ROM_limited_intervention --> ROM_dominance_over_the_balkans
+        ROM_pass_a_new_constitution --> ROM_allied_oil_exploration
+        ROM_pass_a_new_constitution --> ROM_increase_cooperation_with_france
+        ROM_public_work_programmes --> ROM_institute_a_royal_dictatorship
+        ROM_reaffirm_the_little_entente --> ROM_limited_intervention
+        ROM_reform_the_liberal_party --> ROM_align_the_military
+        ROM_reign_in_press_freedom --> ROM_institute_a_royal_dictatorship
+        ROM_relax_the_royal_dictatorship --> ROM_limit_carols_reckless_spending
+        ROM_rile_up_the_farmers --> ROM_the_general_election
+        ROM_strengthen_the_sentinels --> ROM_relax_the_royal_dictatorship
+        ROM_the_general_election --> ROM_public_work_programmes
+        ROM_the_general_election --> ROM_reign_in_press_freedom
+        ROM_the_new_kingdom --> ROM_alleviate_the_rural_communities
+        ROM_the_new_kingdom --> ROM_rile_up_the_farmers
+        ROM_unify_the_agrarian_parties --> ROM_align_the_military
+        ROM_align_with_the_allies x--x ROM_reaffirm_the_little_entente
+        ROM_alleviate_the_rural_communities x--x ROM_rile_up_the_farmers
     end
 ```
 
