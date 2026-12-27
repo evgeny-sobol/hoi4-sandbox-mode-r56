@@ -992,7 +992,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_cooperation_modifier($BUL)
       +modifier:
@@ -1015,7 +1015,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_formalize_the_balkan_entente)
 
@@ -1030,7 +1030,7 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

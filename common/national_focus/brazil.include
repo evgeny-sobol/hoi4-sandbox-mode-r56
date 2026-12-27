@@ -664,7 +664,7 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -699,7 +699,7 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

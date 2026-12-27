@@ -400,7 +400,9 @@ closure and drops a mutually exclusive sibling when exactly one side of a fork
 is a key focus. Which focuses each arc boosts is drawn per arc in
 `docs/gdd/Scenarios Catalog.md`. Three more forms ride beside it:
 `$ai_scenario_focus_boost_variant(N)` when a focus belongs only to specific
-target variants, `$ai_scenario_focus_gate_after(FOCUS_ID)` with `factor(5)` when
+target variants (one modifier per such variant; `N` is its index among the
+sorted keys of `targets`, the number the engine code stores, never the key
+itself, because a variable reads a bare letter as 0), `$ai_scenario_focus_gate_after(FOCUS_ID)` with `factor(5)` when
 the spec's path entry declares `after`, and `$ai_scenario_focus_suppress()`
 (factor 0) for the spec's `suppress` list, so a wrong fork cannot win the AI's
 pick even before the boost applies. When one aggressor carries more than

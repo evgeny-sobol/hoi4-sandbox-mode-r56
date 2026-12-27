@@ -1144,7 +1144,7 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(PER_war_plan_darius)
 
@@ -1159,7 +1159,7 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1244,7 +1244,7 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(PER_war_plan_cambyses)
 
@@ -1254,7 +1254,7 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

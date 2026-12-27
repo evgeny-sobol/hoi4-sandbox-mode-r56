@@ -22,7 +22,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $root_modifier()
     +completion_reward:
@@ -34,7 +34,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_civil_war_root_modifier()
       +modifier:
@@ -445,7 +445,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_aligning_bulgaria)
 
@@ -455,7 +455,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -556,7 +556,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_the_montreux_convention)
 
@@ -576,7 +576,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_assess_our_future)
 
@@ -741,7 +741,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_peace_in_the_world)
 
@@ -921,7 +921,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_the_german_turkish_friendship_treaty)
     completion_reward:
@@ -935,7 +935,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_the_clodius_agreement)
 
@@ -945,7 +945,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_approve_the_funkplan)
 
@@ -955,7 +955,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_invite_german_officers_to_izmir)
 
@@ -1046,7 +1046,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(TUR_join_the_axis)
 
@@ -1073,7 +1073,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $crossroad_modifier(2)
     +completion_reward:
@@ -1107,7 +1107,7 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

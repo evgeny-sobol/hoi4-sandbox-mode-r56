@@ -62,7 +62,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_military_planning_corps)
 
@@ -77,7 +77,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_prepare_national_liberation)
 
@@ -94,7 +94,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_disband_the_bandit_suppression_headquarters)
 
@@ -104,7 +104,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -176,7 +176,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -193,7 +193,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_harsh_takeover_foc)
 
@@ -203,7 +203,7 @@ focus_tree[id = china_nationalist_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_collaborate_with_collaborators)
 
@@ -213,7 +213,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(KMT_prepare_for_the_civil_war)
 
@@ -228,7 +228,7 @@ focus_tree[id = china_nationalist_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

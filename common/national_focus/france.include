@@ -1361,7 +1361,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(20, a)
+        $ai_scenario_focus_boost_variant_arc(20, 0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1381,7 +1381,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(20, b)
+        $ai_scenario_focus_boost_variant_arc(20, 1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

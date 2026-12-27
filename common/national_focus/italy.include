@@ -1161,7 +1161,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       modifier:
         $crossroad_modifier(2)
       modifier:
@@ -1213,7 +1213,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -1243,7 +1243,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -1821,7 +1821,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       modifier:
         $crossroad_modifier(2)
       modifier:
@@ -1840,7 +1840,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
     +completion_reward:
       $sandbox_log_sc_focus(ITA_the_italian_legions)
 
@@ -1855,7 +1855,7 @@ focus_tree[id = italian_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       modifier:
         $ai_mic_modifier()
       modifier:

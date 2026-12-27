@@ -2076,7 +2076,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, b)
+        $ai_scenario_focus_boost_variant_arc(4, 1)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -2097,7 +2097,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, a)
+        $ai_scenario_focus_boost_variant_arc(4, 0)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -2145,7 +2145,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, a)
+        $ai_scenario_focus_boost_variant_arc(4, 0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2169,7 +2169,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, a)
+        $ai_scenario_focus_boost_variant_arc(4, 0)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_control_scandinavia)
 
@@ -2179,7 +2179,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, b)
+        $ai_scenario_focus_boost_variant_arc(4, 1)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_claims_on_poland)
 
@@ -2189,7 +2189,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(4, b)
+        $ai_scenario_focus_boost_variant_arc(4, 1)
       +modifier:
         $crossroad_modifier(2)
     +completion_reward:
@@ -3967,7 +3967,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
+        $ai_scenario_focus_boost_variant_arc(19, 1)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -4096,7 +4096,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
+        $ai_scenario_focus_boost_variant_arc(19, 1)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -4115,7 +4115,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
+        $ai_scenario_focus_boost_variant_arc(19, 1)
       +modifier:
         $crossroad_modifier(2)
       +modifier:
@@ -4129,7 +4129,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
+        $ai_scenario_focus_boost_variant_arc(19, 1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -4149,7 +4149,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
+        $ai_scenario_focus_boost_variant_arc(19, 1)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_an_empire_in_the_pacific)
 
