@@ -618,6 +618,22 @@ Offensive coalition):
   by `peak` month 12), the target carries `sandbox_scenario_hold` and the
   strategy applies `declare_war = -2000` and `conquer = -200` (cancelling Rivals
   Feud `conquer = 100`) while leaving `prepare_for_war = 100` intact.
+- **War-goal hold**: the live AI aggressor also declares war on no other country
+  on which it holds a war goal, whatever gave the goal, while it is weaker than
+  that country's coalition (same arithmetic and `thr` as for a target). There are
+  no country lists, so state owners, open sets, breakaways and dynamic tags are
+  covered. The builder emits one reversed block per aggressor
+  (`sandbox_war_goal_hold_<TAG>`): `enable` runs in the held country and the
+  `declare_war` and `conquer` values land on the aggressor. The hold is the
+  default, so it needs no monthly pass to start; the monthly assessment lifts it
+  with `sandbox_scenario_war_allowed` on a country the aggressor is strong enough
+  for, so a strong aggressor may wait up to a month. A war already being fought,
+  a defensive war, a call to arms and a human aggressor are not affected. These
+  countries are no targets: they count for neither the draw, the derails, the
+  success, the rivalry seeding, the buildup nor `deterred`. A war goal that
+  expires while held is lost. Poland in arc 1 with the targets FRA and ENG is
+  held too: a weak Germany no longer reaches that war through the guarantees for
+  Poland, and the arc may end without a war.
 - **Deterred derail**: if the arc reaches `peak_timeout` while every live
   declared target is restrained (`global.sandbox_scenario_all_restrained == 1`),
   `sandbox_log_peak_timeout_actor()` logs `sc_derail deterred` and `sc_end deterred`
@@ -631,7 +647,7 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Monthly host chain: `on_weekly` and `on_monthly` run per country, so the global upkeep runs in exactly one host country (`sandbox_is_host`). HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts` (the per-mod trigger, never true in vanilla, FRA-then-HUN in Rt56). The host runs the weekly civil-war recount, backing sweep and `cw_pulse`; monthly it advances `global.sandbox_host_months` and runs `sandbox_civil_war_cooldown_tick()`, `sandbox_cw_backing_monthly()` and the scenario tick. After the host changes, the new one stays idle until 7 days (weekly steps) or 31 days (monthly steps) have passed since the last run, so no step runs twice; one period may pass without a run.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_civil_war`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_war_hold`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_civil_war`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
@@ -647,6 +663,7 @@ happens. The s7 diagnostic package follows this rule:
 | ------------- | ------------------------------------------------------------------------ |
 | `sc_power`    | monthly per live actor                                                   |
 | `sc_balance`  | monthly per live declared target (off, def, ratio, thr, buildup, hold)   |
+| `sc_war_hold` | monthly per non-target war goal (off, def, ratio, thr, hold)             |
 | `sc_goal`     | monthly per declared pair with a held wargoal or an active justification |
 | `sc_justify`  | monthly per declared pair with an active justification                   |
 | `sc_goal_end` | on wargoal expiry (transition)                                           |

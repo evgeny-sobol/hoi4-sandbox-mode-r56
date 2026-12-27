@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: during a scenario the AI that drives it no longer attacks a country on which it has a war goal while that country and its allies are stronger, also when the country is not one of the scenario's targets; before, its own focuses could send it into a war it had no chance to win. This includes Germany and Poland when the scenario aims at France and Britain: a weak Germany now builds up first, and the scenario may end without a war
 * fix: Honor, Tyranny and the personal rival are now rerolled only when the ruling party really changes; before, a country could get new ones while the same party stayed in power
 * feat: leaving a faction whose leader is only fighting wars it started itself now costs 10 Honor, as in peace, instead of 30; it still costs 30 when the leader was attacked, joined somebody else's war or is in a civil war
 * fix: the Communist America scenario now waits until communist support in the USA is above 30% before it moves on, and gives way to another scenario if that does not happen within 30 months

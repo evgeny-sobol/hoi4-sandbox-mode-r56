@@ -828,3 +828,381 @@ sandbox_restraint_YUG:
     type(conquer)
     id(YUG)
     value(-200)
+
+sandbox_war_goal_hold_BRA:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(BRA)
+    BRA->is_live_scenario_driving_aggressor()
+    BRA->has_wargoal_against(PREV)
+    not has_war_with(BRA)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(BRA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(BRA)
+    value(-200)
+
+sandbox_war_goal_hold_CHI:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(CHI)
+    CHI->is_live_scenario_driving_aggressor()
+    CHI->has_wargoal_against(PREV)
+    not has_war_with(CHI)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(CHI)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(CHI)
+    value(-200)
+
+sandbox_war_goal_hold_COL:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(COL)
+    COL->is_live_scenario_driving_aggressor()
+    COL->has_wargoal_against(PREV)
+    not has_war_with(COL)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(COL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(COL)
+    value(-200)
+
+sandbox_war_goal_hold_ENG:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(ENG)
+    ENG->is_live_scenario_driving_aggressor()
+    ENG->has_wargoal_against(PREV)
+    not has_war_with(ENG)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ENG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ENG)
+    value(-200)
+
+sandbox_war_goal_hold_FRA:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(FRA)
+    FRA->is_live_scenario_driving_aggressor()
+    FRA->has_wargoal_against(PREV)
+    not has_war_with(FRA)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(FRA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(FRA)
+    value(-200)
+
+sandbox_war_goal_hold_GER:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(GER)
+    GER->is_live_scenario_driving_aggressor()
+    GER->has_wargoal_against(PREV)
+    not has_war_with(GER)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(GER)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(GER)
+    value(-200)
+
+sandbox_war_goal_hold_HUN:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(HUN)
+    HUN->is_live_scenario_driving_aggressor()
+    HUN->has_wargoal_against(PREV)
+    not has_war_with(HUN)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(HUN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(HUN)
+    value(-200)
+
+sandbox_war_goal_hold_ITA:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(ITA)
+    ITA->is_live_scenario_driving_aggressor()
+    ITA->has_wargoal_against(PREV)
+    not has_war_with(ITA)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ITA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ITA)
+    value(-200)
+
+sandbox_war_goal_hold_JAP:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(JAP)
+    JAP->is_live_scenario_driving_aggressor()
+    JAP->has_wargoal_against(PREV)
+    not has_war_with(JAP)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(JAP)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(JAP)
+    value(-200)
+
+sandbox_war_goal_hold_PER:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(PER)
+    PER->is_live_scenario_driving_aggressor()
+    PER->has_wargoal_against(PREV)
+    not has_war_with(PER)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(PER)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(PER)
+    value(-200)
+
+sandbox_war_goal_hold_POL:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(POL)
+    POL->is_live_scenario_driving_aggressor()
+    POL->has_wargoal_against(PREV)
+    not has_war_with(POL)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(POL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(POL)
+    value(-200)
+
+sandbox_war_goal_hold_POR:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(POR)
+    POR->is_live_scenario_driving_aggressor()
+    POR->has_wargoal_against(PREV)
+    not has_war_with(POR)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(POR)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(POR)
+    value(-200)
+
+sandbox_war_goal_hold_ROM:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(ROM)
+    ROM->is_live_scenario_driving_aggressor()
+    ROM->has_wargoal_against(PREV)
+    not has_war_with(ROM)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ROM)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ROM)
+    value(-200)
+
+sandbox_war_goal_hold_SAU:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(SAU)
+    SAU->is_live_scenario_driving_aggressor()
+    SAU->has_wargoal_against(PREV)
+    not has_war_with(SAU)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(SAU)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(SAU)
+    value(-200)
+
+sandbox_war_goal_hold_SOV:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(SOV)
+    SOV->is_live_scenario_driving_aggressor()
+    SOV->has_wargoal_against(PREV)
+    not has_war_with(SOV)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(SOV)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(SOV)
+    value(-200)
+
+sandbox_war_goal_hold_TUR:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(TUR)
+    TUR->is_live_scenario_driving_aggressor()
+    TUR->has_wargoal_against(PREV)
+    not has_war_with(TUR)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(TUR)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(TUR)
+    value(-200)
+
+sandbox_war_goal_hold_USA:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(USA)
+    USA->is_live_scenario_driving_aggressor()
+    USA->has_wargoal_against(PREV)
+    not has_war_with(USA)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(USA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(USA)
+    value(-200)
+
+sandbox_war_goal_hold_YUG:
+  reversed()
+  allowed:
+    always()
+  enable:
+    country_exists(YUG)
+    YUG->is_live_scenario_driving_aggressor()
+    YUG->has_wargoal_against(PREV)
+    not has_war_with(YUG)
+    not THIS in global.sandbox_targets[]
+    not has_country_flag(sandbox_scenario_war_allowed)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(YUG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(YUG)
+    value(-200)
