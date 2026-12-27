@@ -162,11 +162,13 @@ has no generated rung branch); `sandbox_select_<id>_joiners` only when a
 missing `number` removes the arc from the dispatcher as well.
 
 The catalog regenerates together with the splices; `--check` compares the
-committed catalog and the `.include` splices against the specs. It also
-compares each spec's mtime against its aggressor's focus-graph snapshot
-(`docs/gdd/National Focuses/<stem>.md`), so running it without first
-re-exporting the graphs via `.scratch/scripts/export_focus_graphs.py` fails
-with `stale focus graph` rather than reading a stale prerequisite map.
+committed catalog and the `.include` splices against the specs.
+Both `build` and `--check` compare each aggressor's focus-graph snapshot
+(`docs/gdd/National Focuses/<stem>.md`) with its compiled tree: focus ids,
+prerequisite pairs and mutually exclusive pairs, tree keywords read without
+regard to case. A difference fails that aggressor with `stale focus graph`, so
+a stale prerequisite map is never read; re-export the graphs with
+`.scratch/scripts/export_focus_graphs.py`. File times play no part.
 Both `build` and `--check` also fail when the hand catalog offers an id
 (`eligible[].add(N)`) that no spec with a `number` declares.
 
