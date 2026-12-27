@@ -31,6 +31,7 @@ v0.7.1:
 * fix: a country that leaves a faction and is back in it within the hour no longer loses Honor for leaving
 * fix: the Estado Novo scenario no longer waits for Brazil to take its attack focuses on Bolivia and Chile, which the AI avoids while their allies are strong; after the domination of the Americas it goes straight to its ultimatums
 * fix: in the Romanov Russia scenario aimed at the Pacific, Pacify the Rim no longer asks for Vladivostok when it was promised to Japan, so the scenario no longer stalls there, and the focus no longer builds in Vladivostok while you do not own and control it
+* fix: a country that vanishes right after leaving a faction and returns later no longer loses Honor for that old exit
 
 v0.7.0:
 * feat: sixteen new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, KMT China, Germany's Last Conspiracy, Romanov Russia, Communist America, Communist France, Communist Britain, Gran Colombia, Greater Yugoslavia, Saudi Arabia's Arabian Expansion and Portugal's Brazil Revenge

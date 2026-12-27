@@ -109,6 +109,7 @@ At the event, a booked charge is settled, again first match first:
 
 | Case                                         | How the event tells it                                                                    | Charge and line                            |
 |----------------------------------------------|-------------------------------------------------------------------------------------------|--------------------------------------------|
+| The booking is more than a day old           | `global.num_days` minus the stored `sandbox_exit_day` is above 1 (below)                  | none, `honor_leave_skip_expired`           |
 | The leader has disbanded the faction         | ROOT has `sandbox_exit_disbanded`, set by the leader's own call (below)                   | none, `honor_leave_skip_dissolved`         |
 | The country is back in the faction           | it is in the faction of the leader stored at the call (below)                             | none, `honor_leave_skip_returned`          |
 | The country was set free                     | ROOT has `sandbox_honor_freed` (`on_subject_free`, lives 1 day)                           | none, `honor_leave_skip_freed`             |
@@ -134,6 +135,8 @@ A subject that leaves a faction its overlord stays in is charged, including a sc
 A country has at most one booked charge. The data is stored on the leaver, so two countries never share it, and a second exit that finds a charge still booked settles it at once, before anything is overwritten (or drops it, if it has expired). The first booked event then settles the second one, less than an hour after it.
 
 **A booked charge expires.** The booking also sets `sandbox_honor_exit_fresh`, a one-day flag, and the settle clears it. A charge still booked without the flag is one whose event did not run. It is dropped, not charged, and logs `honor_leave_skip_expired`. The per-country `on_weekly` pass does this (one flag test per country), and so does the hook before it books a new exit, so for a country that exists the line comes within about 8 days of the exit, and otherwise at its first pass or exit after it returns. Within the day a new exit settles the old charge by the tests above. The hour at which the engine drops a day flag is not established.
+
+The flag alone does not cover a country that stops existing within the hour: its event waits until the country is back, and it is not known whether a day flag runs out meanwhile (seen once: SLO, booked 1938-07-21, settled 1940-01-28). So the booking also stores `global.num_days` in `sandbox_exit_day`, and `sandbox_honor_settle_exit()`, which both the event and a second exit call, drops a charge whose day is more than one behind and logs `honor_leave_skip_expired`. The calendar runs on while a country does not exist; the month counter of the country stops. A charge booked before the day was stored reads day 0 and is dropped.
 
 It is dropped rather than charged because the tests that tell a forced exit from a walk-out read marks that live a day (`sandbox_honor_freed`, `sandbox_honor_left_faction`), so a late charge would be decided without them, and because the unsettled charges seen so far were no walk-outs. In the Rt56 session of 2026-12-21, 3 of 13 booked exits have no settle line: XSM, GSM and NXM, all booked when PRC disbanded its faction on 23 December 1939. XSM and NXM were annexed in the same hour. GSM logged a line on the first of every month up to 1 December 1939 and none after the booking, although the run goes to January 1941, so it most likely ceased to exist too (an inference).
 
@@ -194,7 +197,7 @@ Not established:
 | `honor_leave_skip_former_subject`    | no charge, an hour after the exit: the remembered-subject test matched                                     |
 | `honor_leave_skip_overlord`          | no charge, an hour after the exit: a subject followed its overlord                                         |
 | `honor_leave_skip_government_change` | no charge, an hour after the exit: a subject's government changed in the hour of the exit                  |
-| `honor_leave_skip_expired`           | no charge: the event of a booked charge did not run within a day (weekly pass or next exit)                |
+| `honor_leave_skip_expired`           | no charge: the event of a booked charge did not run within a day (weekly pass, next exit, late event)      |
 | `honor_leave_probe`                  | diagnostic, every call of the hook (below)                                                                 |
 | `honor_autonomy_probe`               | diagnostic, every `on_subject_autonomy_level_change` (below)                                               |
 
@@ -491,6 +494,7 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [ ] A faction disbanded by its leader's own exit charges no member: each logs `honor_leave_skip_dissolved` within an hour.
 - [ ] A member that is back in the same faction an hour after its exit logs `honor_leave_skip_returned` and loses nothing.
 - [ ] A booked charge whose event does not run logs `honor_leave_skip_expired` and costs nothing.
+- [ ] No `honor_leave_*` settlement line comes more than a day after its `honor_leave_probe`, except `honor_leave_skip_expired`.
 - [ ] A member that walks out on a leader that attacked somebody logs `branch=booked_own_war` and `honor_leave_faction_own_war` (-10); on a leader under attack it logs `booked_war` and -30.
 - [ ] A subject that follows its overlord out of a faction, and a country set free and taken out of its faction, log `honor_leave_skip_overlord` / `honor_leave_skip_freed` / `honor_leave_skip_former_subject` an hour later and no charge; a member that walks out on its own logs `honor_leave_faction_*` an hour later.
 
