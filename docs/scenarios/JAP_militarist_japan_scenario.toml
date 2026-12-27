@@ -8,8 +8,13 @@ key = "militarist_japan"
 
 targets = { a = ["CHI", "AST"], b = ["SOV", "MON"] }
 
-# Mutually exclusive with both roots of the path: once taken, the path is closed.
-suppress = ["JAP_okadas_military_purge_speech"]
+# Each of these closes a root of the path for good.
+suppress = [
+  "JAP_okadas_military_purge_speech",
+  "JAP_the_unthinkable_option",
+  "JAP_strengthen_civilian_government",
+  "JAP_support_the_kodoha_faction"
+]
 
 notes = """
 The historical arc: Japan tightens its hold on Manchuria and northern China,

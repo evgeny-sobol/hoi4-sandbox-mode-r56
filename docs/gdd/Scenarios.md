@@ -416,8 +416,18 @@ keep the unscoped forms). Every boosted focus also gets
 `$sandbox_log_sc_focus(FOCUS_ID)` in its completion reward, which is the only
 evidence that the AI is actually walking the path.
 
-Arc 3 suppresses `JAP_okadas_military_purge_speech`: it is mutually exclusive with both roots of the arc's path
-(`JAP_sea_purge_the_kodoha_faction`, `JAP_revere_the_emperor_destroy_the_traitors`), so once taken the path is closed.
+Focuses that would close an arc's own path are suppressed while the arc is live:
+
+| Arc                | Suppressed focus                     | Why                                                   |
+|--------------------|--------------------------------------|-------------------------------------------------------|
+| 3 militarist_japan | `JAP_okadas_military_purge_speech`   | each closes a root of the path                        |
+| 3 militarist_japan | `JAP_the_unthinkable_option`         | each closes a root of the path                        |
+| 3 militarist_japan | `JAP_strengthen_civilian_government` | each closes a root of the path                        |
+| 3 militarist_japan | `JAP_support_the_kodoha_faction`     | each closes a root of the path                        |
+| 2 fascist_italy    | `ITA_defy_the_duce`                  | closes `ITA_culto_del_duce` and what stands behind it |
+| 2 fascist_italy    | `ITA_royal_intervention`             | closes `ITA_culto_del_duce` and what stands behind it |
+
+`ITA_a_greater_purpose` stays open: it closes only the `ITA_divino_duce` branch, which the path of arc 2 does not use.
 
 **Join levers**: at peak the top `n` highest-scoring outsiders
 (`scenario_join_scorer`, filtered by optional `joiners.require` flags; see

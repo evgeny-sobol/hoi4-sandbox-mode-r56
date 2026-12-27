@@ -5,6 +5,8 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $root_modifier()
       +modifier:
         $ai_civil_war_root_modifier()
@@ -124,6 +126,8 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $root_modifier()
       +modifier:
         $ai_civil_war_root_modifier()
@@ -141,15 +145,13 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(1)
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
       +modifier:
         f = (mtth:monarchy_factor + mtth:fascism_factor) * 4
         factor(f)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(JAP_support_the_kodoha_faction)
 
 
   focus[id = JAP_challenge_the_zaibatsus]:

@@ -27,7 +27,7 @@ v0.7.1:
 * fix: when a scenario starts, its second or third target no longer pushes an earlier one out of the aggressor's rivals, and a target that is already in the aggressor's faction or is its subject no longer takes a rival slot; before, the aggressor could go on with no rivalry against its main target, or against any of its targets
 * fix: a scenario is no longer chosen for a country that is in a civil war, the American one against the CSA included; it can be chosen later, when another scenario ends after that war is over. Before, a scenario could start for a country too weakened to carry it out
 * fix: while another civil war is running, the AI already refused to start one through an election result, the Greek coup, the Baltic communists or a German coup abroad; it now keeps the same restraint during the pause after a civil war, instead of starting the next one at once
-* fix: during the Japanese scenario the AI no longer takes Okada's military purge speech, which closed the scenario's way through the focus tree for good
+* fix: during the Japanese and Italian scenarios the AI no longer takes focuses that close the scenario's way through the focus tree for good, such as Okada's military purge speech in Japan or Italy's turn against the Duce
 * fix: a country that leaves a faction and is back in it within the hour no longer loses Honor for leaving
 
 v0.7.0:
