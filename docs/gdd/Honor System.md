@@ -242,6 +242,8 @@ Who decides: a focus is picked by the owner of its tree, a decision by the count
 
 A war declared by a script can be marked the same way. `bftb_greece.48` (ticket 101) has one option, so the war on GRE is no decision of YUG, which receives it. Before the declaration the overlay releases YUG's pact with GRE and its guarantee of GRE, and forgets the 6-month windows YUG holds towards GRE, so `on_declare_war` charges nothing. GRE started the chain and stays bound. The mark is not a `diplomatic_relation` block, so `check_obligation_sites.py` does not list it. In sandbox mode the same overlay also sends the communist side, not YUG, into the faction of GRE.
 
+`peru.w` (ticket 103) fires by date for PRU and has one option, so the war on ECU is no decision of PRU, and nothing that ECU did starts it. Both sides are released from their pact and their guarantees of each other before the declaration (ADR-0020: neither side decided, both are released). The marks leave the windows of a treaty that no snapshot holds, so `$forget_windows` also removes every 6-month window PRU holds towards ECU. An older window ECU holds towards PRU stays: it comes from a drop of its own.
+
 Known limits:
 
 - An obligation made and ended within one week is in no snapshot: no line, and an older window entry for the same country stays.

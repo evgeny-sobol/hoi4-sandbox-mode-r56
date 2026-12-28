@@ -19,3 +19,21 @@ country_event[id = peru.55]:
     sandbox_civil_war_ai_allowed()
   +immediate:
     $sandbox_log_cw_event(peru.55)
+
+# peru.w fires by date and has one option, so the war on ECU is no decision of
+# PRU, and nobody else decided it either (ADR-0020). Both sides are released from
+# their pact and guarantees before the declaration, and PRU also forgets its open
+# windows towards ECU (ticket 103). The first PRU block of the option declares
+# the war.
+country_event[id = peru.w]:
+  option[name = peru.w.a]:
+    PRU[0]:
+      -declare_war_on:
+      -country_event:
+      $release_pact(ROOT, $ECU, peru.w)
+      $lapse_guarantee(ROOT, $ECU, peru.w)
+      $forget_windows(ROOT, $ECU)
+      $release_pact($ECU, ROOT, peru.w)
+      $lapse_guarantee($ECU, ROOT, peru.w)
+      raw declare_war_on: { type = take_state_focus target = ECU }
+      raw country_event: { id = peru.13 hours = 4 }
