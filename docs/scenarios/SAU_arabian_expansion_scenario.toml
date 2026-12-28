@@ -16,6 +16,9 @@ targets = { a = ["YEM", "OMA"], b = ["IRQ", "PER"] }
 # the path runs on.
 suppress = ["SAU_western_alignment"]
 
+# A SAU in a faction cannot found its own (SAU_destabilize_the_east).
+skip_if = "sandbox_sau_faction_way_closed"
+
 notes = """
 The unification arc: Saudi Arabia unifies the tribes, does its
 diplomacy in the sand, seeks German arms and shelters Fritz Grobba,

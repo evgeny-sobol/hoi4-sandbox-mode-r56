@@ -148,3 +148,10 @@ sandbox_air_base_below_10:
 
 sandbox_air_base_below_8:
   raw air_base < 8
+
+
+# arabian_expansion: SAU is already in a faction, so it cannot take
+# SAU_destabilize_the_east, which founds its own.
+sandbox_sau_faction_way_closed:
+  is_in_faction()
+  not has_completed_focus(SAU_destabilize_the_east)

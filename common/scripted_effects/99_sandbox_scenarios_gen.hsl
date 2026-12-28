@@ -3871,7 +3871,7 @@ gen_arabian_expansion_scenario_eligible():
     else:
       if not SAU->has_focus_tree(saudi_focus):
         $sandbox_log_sc(sc_skip_tree, arabian_expansion)
-      elif SAU->sandbox_arabian_expansion_path_closed():
+      elif SAU->sandbox_arabian_expansion_path_closed() or SAU->sandbox_sau_faction_way_closed():
         $sandbox_log_sc(sc_skip, arabian_expansion)
       else:
         sandbox_variant_dead = 0

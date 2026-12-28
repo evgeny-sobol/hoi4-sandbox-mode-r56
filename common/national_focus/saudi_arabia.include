@@ -238,7 +238,13 @@ focus_tree[id = saudi_focus]:
       $sandbox_log_sc_focus(SAU_provide_shelter_for_fritz_gobba)
 
 
+  # The path goes on to found a faction of its own, which a member of GER's
+  # cannot: while SAU is the live aggressor it makes no offer (ticket 97).
   focus[id = SAU_move_toward_german_alignment]:
+    completion_reward:
+      -GER:
+      if not is_live_scenario_aggressor():
+        GER->country_event(generic.2)
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -417,8 +423,12 @@ focus_tree[id = saudi_focus]:
       modifier:
         $ai_sandbox_modifier()
 
+  # Rt56 gives this focus an unconditional zero (its first modifier), and the
+  # game honours it over our weights (ticket 97).
   focus[id = SAU_spread_islam_force]:
     ai_will_do:
+      modifier:
+        is_sandbox_mode_on(no)
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
