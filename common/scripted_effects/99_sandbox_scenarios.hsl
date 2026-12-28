@@ -337,6 +337,7 @@ sandbox_pick_scenario():
   global.&sandbox_scenario_arc_months = 0
   global.&sandbox_scenario_hold_months = 0
   global.&sandbox_scenario_hold_passed = 0
+  global.&sandbox_scenario_had_government = 0
   global.&sandbox_scenario_repick_pending = 0
   # Issue 08 / 09: both ledgers belong to one arc.
   sandbox_clear_arc_ledgers()
@@ -504,6 +505,7 @@ sandbox_scenario_maybe_repick():
       global.&sandbox_scenario_arc_months = 0
       global.&sandbox_scenario_hold_months = 0
       global.&sandbox_scenario_hold_passed = 0
+      global.&sandbox_scenario_had_government = 0
       global.&sandbox_scenario_repick_pending = 0
       # Issue 08 / 09: both ledgers belong to one arc.
       sandbox_clear_arc_ledgers()
@@ -685,6 +687,8 @@ sandbox_scenario_tick():
     # earlier and left the pending flag behind. A pinned session is handled by
     # maybe_repick itself, which goes quiet and keeps the phase at 3.
     if global.sandbox_scenario_phase == 3:
+      # A held arc reads it to tell a lost government from one still to come.
+      global.&sandbox_scenario_had_government = 0
       if phase_at_tick_start < 3:
         global.&sandbox_scenario_repick_pending = 0
         sandbox_scenario_maybe_repick()

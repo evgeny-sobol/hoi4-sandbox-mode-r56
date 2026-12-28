@@ -37,6 +37,7 @@ the crises rung and ultimatums plus join offers at peak.
 
 [gate]
 hold_ideology = "communism"
+hold_focus = "FRA_commune_proclamation"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 civil_war_max_months = 18

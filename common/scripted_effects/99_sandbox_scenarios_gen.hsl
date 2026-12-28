@@ -2910,12 +2910,26 @@ gen_estado_novo_scenario_derail():
   if country_exists(BRA) and not BRA->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and BRA->sandbox_estado_novo_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and BRA->sandbox_estado_novo_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and BRA->sandbox_estado_novo_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(BRA):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(BRA):
       global.&sandbox_scenario_phase = 3
@@ -3091,12 +3105,26 @@ gen_last_conspiracy_scenario_derail():
   if country_exists(GER) and not GER->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and GER->sandbox_last_conspiracy_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and GER->sandbox_last_conspiracy_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and GER->sandbox_last_conspiracy_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(GER):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(GER):
       global.&sandbox_scenario_phase = 3
@@ -3283,12 +3311,26 @@ gen_romanov_russia_scenario_derail():
   if country_exists(SOV) and not SOV->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 36:
+    if global.sandbox_scenario_had_government == 0 and SOV->sandbox_romanov_russia_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and SOV->sandbox_romanov_russia_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and SOV->sandbox_romanov_russia_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 36:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(SOV):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(SOV):
       global.&sandbox_scenario_phase = 3
@@ -3476,12 +3518,26 @@ gen_communist_france_scenario_derail():
   if country_exists(FRA) and not FRA->has_government(communism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and FRA->sandbox_communist_france_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and FRA->sandbox_communist_france_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and FRA->sandbox_communist_france_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(FRA):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(FRA):
       global.&sandbox_scenario_phase = 3
@@ -3645,12 +3701,26 @@ gen_communist_britain_scenario_derail():
   if country_exists(ENG) and not ENG->has_government(communism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and ENG->sandbox_communist_britain_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and ENG->sandbox_communist_britain_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and ENG->sandbox_communist_britain_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(ENG):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(ENG):
       global.&sandbox_scenario_phase = 3
@@ -3836,12 +3906,26 @@ gen_arabian_expansion_scenario_derail():
   if country_exists(SAU) and not SAU->has_government(fascism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 36:
+    if global.sandbox_scenario_had_government == 0 and SAU->sandbox_arabian_expansion_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and SAU->sandbox_arabian_expansion_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and SAU->sandbox_arabian_expansion_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 36:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(SAU):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(SAU):
       global.&sandbox_scenario_phase = 3
@@ -3972,12 +4056,22 @@ gen_brazil_revenge_scenario_derail():
   if country_exists(POR) and not POR->has_government(fascism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and POR->sandbox_brazil_revenge_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and POR->sandbox_brazil_revenge_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
   else:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(POR):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
     if not country_exists(POR):
       global.&sandbox_scenario_phase = 3

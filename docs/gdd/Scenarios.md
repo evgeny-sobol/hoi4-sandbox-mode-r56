@@ -54,7 +54,7 @@ single-variant arc uses `a`, and the index - not the letter - is what
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
 - A derail repicks the same way over the never-derailed arcs (`sandbox_scenario_maybe_repick()`); a derailed arc never re-enters the pool in the same session.
 - Target variants are rolled evenly at pick (`randi(0, key_count - 1)` in the generated `roll_variant`) and remain fixed for the session. Every arc's roll function runs, so a repick re-rolls the variant.
-- After the roll the pick clears the four counters (`arc_months`, `peak_months`, `civil_war_months`, `hold_months`), drops the support-hold latch (`hold_passed`), sets the targets, seeds the actors, logs `sc_pick` and `sc_variant`, and logs `sc_phase smolder`.
+- After the roll the pick clears the four counters (`arc_months`, `peak_months`, `civil_war_months`, `hold_months`), drops the support-hold latch (`hold_passed`) and `had_government`, sets the targets, seeds the actors, logs `sc_pick` and `sc_variant`, and logs `sc_phase smolder`.
 
 ### Parked arc 7
 
@@ -211,6 +211,13 @@ at_phase = "crises"
 hold_ideology = "neutrality"
 hold_max_months = 30
 hold_reason = "no_regime_change"
+# The focus that brings the government (it, its event or the decision it
+# unlocks). Required for a numbered arc with hold_ideology; it must be on the
+# path of every variant or among its prerequisites.
+hold_focus = "GER_oppose_hitler_ww"
+# Optional: a scripted trigger for another way the government is lost before it
+# comes. It must not be true through the arc's own civil war or grants.
+# hold_lost = "sandbox_romanov_purged"
 # Support form of the hold (instead of hold_ideology, never both; all five
 # together): the clock stands still until the aggressor's support for
 # hold_support (democratic, communism, fascism or neutrality) is above
@@ -323,6 +330,35 @@ gate `civil_war_max_months` (integer `>= 12`) replaces the default
 stamps it into `global.sandbox_scenario_civil_war_max_months` on every
 pick and repick, and the shared civil-war check in `common/macros.hml`
 reads that global (values below the floor fall back to 12).
+
+A held arc does not wait `hold_max_months` for a government that cannot come
+any more: it ends at the next monthly tick with `path_closed` (user,
+2026-12-28; ticket `scenario-engine-regressions/102`). Only the ideology form
+has this, and only while the aggressor is off `hold_ideology`; with the right
+government the arc goes on whatever is closed. What is tested depends on whether
+this arc has had the government (`global.sandbox_scenario_had_government`, set
+by the monthly tick, cleared at every draw and at every end of an arc):
+
+- Not yet: `hold_focus` is closed, or the `hold_lost` trigger is true
+  (`sandbox_<key>_government_closed()`). A fork behind `hold_focus` ends
+  nothing, the government can still come.
+- Had it and lost it: the path of the live variant is closed anywhere
+  (`sandbox_<key>_variant_<v>_closed()`). A fork of the other variant ends
+  nothing.
+
+Only completed focuses count, a focus being taken can still be cancelled, and a
+completed focus is never closed. The civil war of the path ends nothing: the
+tests do not read it. `skip_if` is not part of them; it speaks for the draw, and
+`sandbox_romanov_path_lost` is true as soon as the arc's own civil war starts.
+In a save from before this rule the flag is unset, so the arc falls back to the
+first, narrower test. A pinned arc ends like any other. The support form has no
+such end: support can grow outside the path.
+
+`hold_focus` per arc: `BRA_estado_novo`, `ENG_concessions_to_the_trade_unions`
+(communism comes from the trade union referendum decision it unlocks; a union
+chain that fails still waits `hold_max_months`), `FRA_commune_proclamation`,
+`GER_die_letzte_verschwoerung`, `POR_march_on_lisbon`, `SAU_spread_islam_force`
+and `SOV_the_hands_do` (the exile civil war).
 
 The optional `grant` table is for a path focus that waits on story flags the
 aggressor may never get on its own. The generated seed sets every one of

@@ -35,6 +35,7 @@ join offers at peak.
 
 [gate]
 hold_ideology = "neutrality"
+hold_focus = "GER_die_letzte_verschwoerung"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 civil_war_max_months = 18

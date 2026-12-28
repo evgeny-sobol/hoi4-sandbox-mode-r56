@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: a scenario that waits for its country to change government now ends at once when that government can no longer come, or was lost and the way through the focus tree is closed; before, no scenario did anything for up to three years
 * fix: in sandbox mode, when Greece backs Tito, the Yugoslav communist rebels now join the faction of Greece instead of Yugoslavia, and Yugoslavia loses no Honor for the war on Greece
 * fix: during a scenario the AI that drives it no longer takes focuses that close the scenario's way through the focus tree, such as a rival political choice or a competing alliance, so scenarios no longer stall halfway
 * fix: in the Ottoman Restoration scenario aimed at Greece and Iraq, Turkey no longer waits for Secure the Iraqi Oil, which it could never take; the war goal against Iraq comes from the ultimatum

@@ -783,6 +783,106 @@ sandbox_ottoman_restoration_path_closed():
         }
       not has_completed_focus(TUR_traditionalize_the_ataturk_legacy)
 
+sandbox_estado_novo_government_closed():
+  OR:
+    AND:
+      has_completed_focus(BRA_end_the_state_of_emergency)
+      not has_completed_focus(BRA_estado_novo)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      not has_completed_focus(BRA_estado_novo)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      not has_completed_focus(BRA_estado_novo)
+    AND:
+      has_completed_focus(BRA_estado_novo)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      not has_completed_focus(BRA_estado_novo)
+    AND:
+      has_completed_focus(BRA_prepare_for_second_intentona)
+      not has_completed_focus(BRA_estado_novo)
+
+sandbox_estado_novo_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(BRA_cooperation_in_the_americas)
+      not has_completed_focus(BRA_domination_of_the_americas)
+    AND:
+      has_completed_focus(BRA_end_the_state_of_emergency)
+      OR:
+        not has_completed_focus(BRA_tribunal_de_seguranca_nacional)
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      OR:
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      OR:
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_novo)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      OR:
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_prepare_for_second_intentona)
+      OR:
+        not has_completed_focus(BRA_tribunal_de_seguranca_nacional)
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+        not has_completed_focus(BRA_domination_of_the_americas)
+
+sandbox_estado_novo_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(BRA_cooperation_in_the_americas)
+      not has_completed_focus(BRA_domination_of_the_americas)
+    AND:
+      has_completed_focus(BRA_end_the_state_of_emergency)
+      OR:
+        not has_completed_focus(BRA_tribunal_de_seguranca_nacional)
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      OR:
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_moderno)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      OR:
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_estado_novo)
+      not has_completed_focus(BRA_ensure_continued_military_support)
+      OR:
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+    AND:
+      has_completed_focus(BRA_prepare_for_second_intentona)
+      OR:
+        not has_completed_focus(BRA_tribunal_de_seguranca_nacional)
+        not has_completed_focus(BRA_ensure_continued_military_support)
+        not has_completed_focus(BRA_estado_novo)
+        not has_completed_focus(BRA_the_polaca)
+        not has_completed_focus(BRA_domination_of_the_americas)
+
 sandbox_estado_novo_path_closed():
   OR:
     has_completed_focus(BRA_cooperation_in_the_americas)
@@ -822,6 +922,40 @@ sandbox_estado_novo_path_closed():
       progress > 0
     }
 
+sandbox_last_conspiracy_government_closed():
+  OR:
+    AND:
+      has_completed_focus(GER_remilitarize_the_rhineland)
+      not has_completed_focus(GER_die_letzte_verschwoerung)
+
+sandbox_last_conspiracy_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(GER_found_the_new_german_state)
+      not has_completed_focus(GER_found_the_german_interim_government)
+    AND:
+      has_completed_focus(GER_remilitarize_the_rhineland)
+      OR:
+        not has_completed_focus(GER_die_letzte_verschwoerung)
+        not has_completed_focus(GER_found_the_german_interim_government)
+    AND:
+      has_completed_focus(GER_shake_off_the_fascist_yoke)
+      not has_completed_focus(GER_found_the_german_interim_government)
+
+sandbox_last_conspiracy_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(GER_found_the_new_german_state)
+      not has_completed_focus(GER_found_the_german_interim_government)
+    AND:
+      has_completed_focus(GER_remilitarize_the_rhineland)
+      OR:
+        not has_completed_focus(GER_die_letzte_verschwoerung)
+        not has_completed_focus(GER_found_the_german_interim_government)
+    AND:
+      has_completed_focus(GER_shake_off_the_fascist_yoke)
+      not has_completed_focus(GER_found_the_german_interim_government)
+
 sandbox_last_conspiracy_path_closed():
   OR:
     has_completed_focus(GER_found_the_new_german_state)
@@ -842,6 +976,58 @@ sandbox_last_conspiracy_path_closed():
           progress > 0
         }
       not has_completed_focus(GER_found_the_german_interim_government)
+
+sandbox_romanov_russia_government_closed():
+  OR:
+    sandbox_romanov_purged()
+    AND:
+      has_completed_focus(SOV_the_path_of_marxism_leninism)
+      not has_completed_focus(SOV_the_hands_do)
+
+sandbox_romanov_russia_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(SOV_dismantle_the_zemsky_sobor)
+      not has_completed_focus(SOV_romanov_reconstruction)
+    AND:
+      has_completed_focus(SOV_solidify_the_provisional_government)
+      OR:
+        not has_completed_focus(SOV_reconvene_the_zemsky_sobor)
+        not has_completed_focus(SOV_romanov_reconstruction)
+    AND:
+      has_completed_focus(SOV_the_path_of_marxism_leninism)
+      OR:
+        not has_completed_focus(SOV_beaten_but_not_defeated)
+        not has_completed_focus(SOV_unification_of_the_exiles)
+        not has_completed_focus(SOV_the_true_tsars)
+        not has_completed_focus(SOV_embrace_the_black_hundreds)
+        not has_completed_focus(SOV_reconvene_the_zemsky_sobor)
+        not has_completed_focus(SOV_romanov_reconstruction)
+
+sandbox_romanov_russia_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(SOV_dismantle_the_zemsky_sobor)
+      not has_completed_focus(SOV_romanov_reconstruction)
+    AND:
+      has_completed_focus(SOV_japanese_overtures)
+      not has_completed_focus(SOV_an_empire_in_the_pacific)
+    AND:
+      has_completed_focus(SOV_solidify_the_provisional_government)
+      OR:
+        not has_completed_focus(SOV_reconvene_the_zemsky_sobor)
+        not has_completed_focus(SOV_romanov_reconstruction)
+        not has_completed_focus(SOV_an_empire_in_the_pacific)
+    AND:
+      has_completed_focus(SOV_the_path_of_marxism_leninism)
+      OR:
+        not has_completed_focus(SOV_beaten_but_not_defeated)
+        not has_completed_focus(SOV_unification_of_the_exiles)
+        not has_completed_focus(SOV_the_true_tsars)
+        not has_completed_focus(SOV_embrace_the_black_hundreds)
+        not has_completed_focus(SOV_reconvene_the_zemsky_sobor)
+        not has_completed_focus(SOV_romanov_reconstruction)
+        not has_completed_focus(SOV_an_empire_in_the_pacific)
 
 sandbox_romanov_russia_path_closed():
   OR:
@@ -865,6 +1051,105 @@ sandbox_romanov_russia_path_closed():
       focus = SOV_the_path_of_marxism_leninism
       progress > 0
     }
+
+sandbox_communist_france_government_closed():
+  OR:
+    AND:
+      has_completed_focus(FRA_action_francaise)
+      not has_completed_focus(FRA_commune_proclamation)
+    AND:
+      has_completed_focus(FRA_far_right_leagues)
+      not has_completed_focus(FRA_commune_proclamation)
+    AND:
+      has_completed_focus(FRA_status_quo)
+      not has_completed_focus(FRA_commune_proclamation)
+    AND:
+      has_completed_focus(FRA_work_with_the_cgt)
+      not has_completed_focus(FRA_commune_proclamation)
+
+sandbox_communist_france_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(FRA_action_francaise)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_strike_empire)
+    AND:
+      has_completed_focus(FRA_assistance_treaty)
+      not has_completed_focus(FRA_humanite_unie)
+    AND:
+      has_completed_focus(FRA_far_right_leagues)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_strike_empire)
+    AND:
+      has_completed_focus(FRA_status_quo)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_strike_empire)
+    AND:
+      has_completed_focus(FRA_work_with_the_cgt)
+      OR:
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_commune_proclamation)
+
+sandbox_communist_france_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(FRA_action_francaise)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_help_the_spanish_republicans)
+    AND:
+      has_completed_focus(FRA_assistance_treaty)
+      OR:
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_help_the_spanish_republicans)
+    AND:
+      has_completed_focus(FRA_far_right_leagues)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_help_the_spanish_republicans)
+    AND:
+      has_completed_focus(FRA_status_quo)
+      OR:
+        not has_completed_focus(FRA_radicalize_front)
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_ideological_indoctrination)
+        not has_completed_focus(FRA_commune_proclamation)
+        not has_completed_focus(FRA_collectivisation)
+        not has_completed_focus(FRA_humanite_unie)
+        not has_completed_focus(FRA_help_the_spanish_republicans)
+    AND:
+      has_completed_focus(FRA_work_with_the_cgt)
+      OR:
+        not has_completed_focus(FRA_pcf_sfio_coalition)
+        not has_completed_focus(FRA_commune_proclamation)
 
 sandbox_communist_france_path_closed():
   OR:
@@ -894,6 +1179,87 @@ sandbox_communist_france_path_closed():
       progress > 0
     }
 
+sandbox_communist_britain_government_closed():
+  OR:
+    sandbox_eng_refused_to_abdicate()
+    AND:
+      has_completed_focus(ENG_organize_the_blackshirts)
+      not has_completed_focus(ENG_concessions_to_the_trade_unions)
+    AND:
+      has_completed_focus(ENG_steady_as_she_goes)
+      not has_completed_focus(ENG_concessions_to_the_trade_unions)
+    AND:
+      has_completed_focus(ENG_the_kings_party)
+      not has_completed_focus(ENG_concessions_to_the_trade_unions)
+
+sandbox_communist_britain_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(ENG_organize_the_blackshirts)
+      OR:
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_liberate_the_home_of_marx)
+    AND:
+      has_completed_focus(ENG_steady_as_she_goes)
+      OR:
+        not has_completed_focus(ENG_a_change_in_course)
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_liberate_the_home_of_marx)
+    AND:
+      has_completed_focus(ENG_the_british_communist_alternative)
+      not has_completed_focus(ENG_follow_moscow)
+    AND:
+      has_completed_focus(ENG_the_kings_party)
+      OR:
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_liberate_the_home_of_marx)
+
+sandbox_communist_britain_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(ENG_organize_the_blackshirts)
+      OR:
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_crush_the_dream)
+    AND:
+      has_completed_focus(ENG_steady_as_she_goes)
+      OR:
+        not has_completed_focus(ENG_a_change_in_course)
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_crush_the_dream)
+    AND:
+      has_completed_focus(ENG_the_british_communist_alternative)
+      not has_completed_focus(ENG_follow_moscow)
+    AND:
+      has_completed_focus(ENG_the_kings_party)
+      OR:
+        not has_completed_focus(ENG_concessions_to_the_trade_unions)
+        not has_completed_focus(ENG_the_fate_of_the_royal_family)
+        not has_completed_focus(ENG_eliminate_the_upper_class)
+        not has_completed_focus(ENG_for_the_good_of_the_revolution)
+        not has_completed_focus(ENG_follow_moscow)
+        not has_completed_focus(ENG_crush_the_dream)
+
 sandbox_communist_britain_path_closed():
   OR:
     has_completed_focus(ENG_organize_the_blackshirts)
@@ -916,6 +1282,366 @@ sandbox_communist_britain_path_closed():
       focus = ENG_the_kings_party
       progress > 0
     }
+
+sandbox_arabian_expansion_government_closed():
+  OR:
+    AND:
+      has_completed_focus(SAU_continue_hakimovs_legacy)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_introduce_the_constitution)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_join_the_comintern)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_maintain_international_neutrality)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_western_alignment)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_deal_with_bp)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_invite_brabag)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_deal_with_bp)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_invite_brabag)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_invite_brabag)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_invite_brabag)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      not has_completed_focus(SAU_spread_islam_force)
+
+sandbox_arabian_expansion_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(SAU_ask_british_colonies)
+      not has_completed_focus(SAU_destabilize_the_east)
+    AND:
+      has_completed_focus(SAU_continue_hakimovs_legacy)
+      OR:
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_introduce_the_constitution)
+      OR:
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+    AND:
+      has_completed_focus(SAU_join_the_comintern)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_maintain_international_neutrality)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_western_alignment)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_deal_with_bp)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_deal_with_bp)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_invite_brabag)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+    AND:
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_war_with_yemen_and_oman)
+
+sandbox_arabian_expansion_variant_b_closed():
+  OR:
+    AND:
+      has_completed_focus(SAU_ask_british_colonies)
+      OR:
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_continue_hakimovs_legacy)
+      OR:
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_introduce_the_constitution)
+      OR:
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_join_the_comintern)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+    AND:
+      has_completed_focus(SAU_maintain_international_neutrality)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_western_alignment)
+      OR:
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_deal_with_bp)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_2_Invite_the_Soviet_oil_barons)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_deal_with_bp)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_concessions_to_standard_oil)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_invite_brabag)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_deal_with_bp)
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_invite_brabag)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
+    AND:
+      has_completed_focus(SAU_reject_the_riyadh_line)
+      has_completed_focus(SAU_solve_the_jafurah_dispute)
+      OR:
+        not has_completed_focus(SAU_diplomacy_in_the_sand)
+        not has_completed_focus(SAU_seek_german_arms)
+        not has_completed_focus(SAU_provide_shelter_for_fritz_gobba)
+        not has_completed_focus(SAU_move_toward_german_alignment)
+        not has_completed_focus(SAU_spread_islam_force)
+        not has_completed_focus(SAU_destabilize_the_east)
+        not has_completed_focus(SAU_attack_iran)
 
 sandbox_arabian_expansion_path_closed():
   OR:
@@ -1079,6 +1805,45 @@ sandbox_arabian_expansion_path_closed():
           focus = SAU_solve_the_jafurah_dispute
           progress > 0
         }
+
+sandbox_brazil_revenge_government_closed():
+  OR:
+    AND:
+      has_completed_focus(POR_continue_salazars_policies)
+      not has_completed_focus(POR_march_on_lisbon)
+    AND:
+      has_completed_focus(POR_unite_against_salazar)
+      not has_completed_focus(POR_march_on_lisbon)
+    AND:
+      has_completed_focus(POR_one_revolution_to_end_them_all)
+      has_completed_focus(POR_radicalize_salazars_allies)
+      not has_completed_focus(POR_march_on_lisbon)
+
+sandbox_brazil_revenge_variant_a_closed():
+  OR:
+    AND:
+      has_completed_focus(POR_continue_salazars_policies)
+      OR:
+        not has_completed_focus(POR_restore_valiance_to_the_nation)
+        not has_completed_focus(POR_radicalize_salazars_allies)
+        not has_completed_focus(POR_march_on_lisbon)
+        not has_completed_focus(POR_restore_the_empire)
+        not has_completed_focus(POR_avenge_our_overseas_losses)
+        not has_completed_focus(POR_destabilize_brazil)
+        not has_completed_focus(POR_avenge_the_1821_disaster)
+    AND:
+      has_completed_focus(POR_one_revolution_to_end_them_all)
+      not has_completed_focus(POR_radicalize_salazars_allies)
+    AND:
+      has_completed_focus(POR_unite_against_salazar)
+      OR:
+        not has_completed_focus(POR_restore_valiance_to_the_nation)
+        not has_completed_focus(POR_radicalize_salazars_allies)
+        not has_completed_focus(POR_march_on_lisbon)
+        not has_completed_focus(POR_restore_the_empire)
+        not has_completed_focus(POR_avenge_our_overseas_losses)
+        not has_completed_focus(POR_destabilize_brazil)
+        not has_completed_focus(POR_avenge_the_1821_disaster)
 
 sandbox_brazil_revenge_path_closed():
   OR:

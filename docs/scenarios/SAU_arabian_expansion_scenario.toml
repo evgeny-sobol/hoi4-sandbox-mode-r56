@@ -37,6 +37,7 @@ fascist government lands.
 
 [gate]
 hold_ideology = "fascism"
+hold_focus = "SAU_spread_islam_force"
 hold_max_months = 36
 hold_reason = "no_regime_change"
 

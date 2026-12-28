@@ -36,6 +36,7 @@ democratic, and the domination focuses ask for the new government.
 
 [gate]
 hold_ideology = "neutrality"
+hold_focus = "BRA_estado_novo"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 
