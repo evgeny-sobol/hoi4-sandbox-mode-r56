@@ -612,6 +612,7 @@ sandbox_seed_actors():
     gen_fascist_italy_scenario_seed()
   if global.sandbox_scenario == 3:
     gen_militarist_japan_scenario_seed()
+    sandbox_militarist_japan_seed_line()
   if global.sandbox_scenario == 4:
     gen_soviet_west_scenario_seed()
   if global.sandbox_scenario == 5:

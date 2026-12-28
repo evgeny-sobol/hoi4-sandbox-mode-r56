@@ -45,7 +45,7 @@ single-variant arc uses `a`, and the index - not the letter - is what
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then `roll = randi(0, eligible[].size() - 1)`. An empty pool sets `sandbox_scenario = 0` (no arc). Majors and regional powers draw from the one pool with equal weights (ADR-0013/ADR-0014); a DLC-gated arc appends only when every `has_dlc` name is owned and at least one `has_dlc_any` name is owned, so it is simply absent from the roll without its DLCs.
 - An arc already at war is kept out of the pool (issue 04). Strict: the aggressor must not be at war with **any** declared target of **any** variant, so a half-spent arc is skipped rather than handed a war the director did not ignite. The target variant is rolled after the arc is drawn, so this is the only form the filter can take; with it, every variant of a drawable arc is unpressed by construction and the variant roll needs no war test of its own. A skipped arc is not marked derailed, so it returns to the pool on a later repick.
 - An arc with a closed path is kept out of the pool. A path is closed when at least one key focus can no longer be completed because of a focus the aggressor has already taken or is taking now: a mutually exclusive focus, on the key focus itself or higher up its prerequisite tree (every `prerequisite` block must stay satisfiable; one focus inside a block is enough), or a focus that the `available` block of an uncompleted focus rules out with `NOT = { has_completed_focus }`. Flags, government and conditional parts of `available` (under `OR` or `if`) are not part of the test. The builder derives it from the compiled focus tree into `sandbox_<arc>_path_closed()` (`common/scripted_triggers/99_sandbox_scenario_path_gen.hsl`); if the path of any target variant is closed, the whole arc is not eligible. The test runs at the startup pick and at every repick. A skip logs one `sc_skip <arc>` line and stores no state, so the arc is tested again next time. A pinned session is unaffected.
-- A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way. A condition that needs its own log line goes into the spec's `[skip_reasons]` table as `label = "trigger"`: it is logged as `sc_skip_<label> <arc>` and tested after the capitulation and the civil war and before everything else. A pinned session ignores both. Arc 12 uses both ("Arc 12 communist line").
+- A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way. A condition that needs its own log line goes into the spec's `[skip_reasons]` table as `label = "trigger"`: it is logged as `sc_skip_<label> <arc>` and tested after the capitulation and the civil war and before everything else. A pinned session ignores both. Arc 12 uses both ("Arc 12 communist line"), arc 3 a reason of its own ("Arc 3 militarist line").
 - Arc 22 needs SAU outside a faction for `SAU_destabilize_the_east`, which founds its own. GER would mostly accept the offer of `SAU_move_toward_german_alignment` (`generic.2`) while it is at war, so a live SAU sends none, and `skip_if` keeps the arc out while SAU is in a faction and has not taken that focus.
 - An arc whose targets are already gone is kept out of the pool. A target is **dead** when it no longer exists, is a subject of the aggressor, or is in the aggressor's faction. The arc is skipped when every target of **any** variant is dead: the target derail of that variant would fire on the next tick and spend the arc for the session. Every variant is tested because the variant is rolled after the draw; one living target per variant is enough. The derail arms and the generated gate count with the same `sandbox_count_dead_target()` (core `common/macros.hml`). The test runs at the startup pick and at every repick. A skip logs one `sc_skip_targets <arc>` line, apart from the `sc_skip <arc>` of a closed path or `skip_if`, and stores no state, so the arc is tested again next time. An arc already out for another reason logs no such line. A pinned session is unaffected.
 - An arc whose aggressor has capitulated is kept out of the pool (issue 52): the capitulated derail would fire on the next tick and spend the arc for the session. The builder writes the gate and the `<agg>_capitulated` derail arm from one test (`_capitulated()` in `core/tools/build_scenario_catalog.py`, `has_capitulated()`). The test runs at the startup pick and at every repick, before the closed-path and dead-target tests, so only this reason is logged: one `sc_skip_capitulated <arc>` line. It stores no state, so the arc is tested again next time. An arc already out because of its aggressor's existence, human control, a declared war or a missing DLC logs nothing. A pinned session is unaffected.
@@ -138,6 +138,38 @@ line and no Browder.
 - `browder_not_added` - the pick tried to add him and the game did not.
 
 A human USA gets nothing and writes no line.
+
+### Arc 3 militarist line
+
+The AI does not take the February 26 focuses by weight: the event `SEA_japan.1`
+completes one of them, chosen by the political line of Japan. The democratic,
+communist and neutral options close the path of arc 3 (`militarist_japan`) for
+good or in part, so a suppressed focus cannot keep it open.
+
+**What the pick does** (`sandbox_militarist_japan_seed_line()` in core; the first
+pick, a repick and a pin), for an AI JAP only: of the five line flags
+(`JAP_AI_RANDOM_FASCIST`, `_NEUTRALITY`, `_DEMOCRATIC`, `_COMMUNIST`,
+`_COMMUNIST_2`) only the fascist one stays, and `SEA_japan.1` then leaves option
+a, `JAP_sea_purge_the_kodoha_faction`, with and without "No Compromise, No
+Surrender" and with historical focuses on or off. The first pick runs an hour
+after every `on_startup`, so after the game's roll. In sandbox mode the flag
+selects no AI strategy plan. Nothing is taken back when the arc ends.
+
+**What keeps the arc out of the pool** (the startup pick and a repick, never a
+pin): the JAP AI game rule set to COMMUNIST, COMMUNIST_2, DEMOCRATIC or
+NEUTRALITY, logged as `sc_skip_japan_rule militarist_japan`. FASCIST, DEFAULT
+and RANDOM do not. A repick after the February event finds the choice made, and
+the closed-path test decides as for any arc.
+
+A pinned arc 3 wins over such a rule. The rule stays on and would give its own
+option the same weight as option a, so while JAP is the live aggressor of arc 3
+`events/SEA_Japan.include` zeroes options b, c, d and e of `SEA_japan.1`. Without
+arc 3 the chances are the game's. The later events that read the rule cannot
+lead JAP off the path: `SEA_japan_popup_events.16` comes only after
+`JAP_okadas_military_purge_speech`, which excludes the focus of option a, and
+`.30` only from a focus of a communist government.
+
+**Log.** An AI JAP gets one `sc_japan_line fascist` line per pick of the arc.
 
 ## Arc schema
 

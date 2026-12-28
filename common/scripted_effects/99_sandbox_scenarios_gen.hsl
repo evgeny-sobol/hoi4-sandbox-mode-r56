@@ -505,6 +505,8 @@ gen_militarist_japan_scenario_eligible():
       $sandbox_log_sc(sc_skip_capitulated, militarist_japan)
     elif JAP->sandbox_in_civil_war():
       $sandbox_log_sc(sc_skip_civil_war, militarist_japan)
+    elif JAP->sandbox_japan_rule_against_militarism():
+      $sandbox_log_sc(sc_skip_japan_rule, militarist_japan)
     else:
       if not JAP->has_focus_tree(japan_wtt_focus):
         $sandbox_log_sc(sc_skip_tree, militarist_japan)

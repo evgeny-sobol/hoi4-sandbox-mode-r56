@@ -329,7 +329,9 @@ The historical arc: Japan tightens its hold on Manchuria and northern China,
 then turns on its rivals across the continent and the Pacific. The variant roll
 picks the southward pair (CHI, AST) or the strike-north pair (SOV, MON); the
 ladder releases claims and incidents at the crises rung and ultimatums plus
-join offers at peak.
+join offers at peak. The pick gives an AI JAP the fascist line in place of the rolled one,
+so the February 26 event puts the mutiny down. The arc stays out of the pool
+when the player fixed another JAP line in the game rules.
 
 **Telemetry labels**: `sc_goal`: ast_on_jap, chi_on_jap, jap_on_ast, jap_on_chi, jap_on_mon, jap_on_sov, mon_on_jap, sov_on_jap; `sc_justify`: jap_on_ast, jap_on_chi, jap_on_mon, jap_on_sov.
 
