@@ -77,3 +77,40 @@ country_event[id = bftb_greece.66]:
       add_to_faction(GRE)
       if TUR->sandbox_free_to_join_PREV():
         add_to_faction(TUR)
+
+# bftb_greece.48 starts a civil war in YUG, makes YUG declare war on GRE and
+# invites a side into the faction of GRE. Its single option is no decision of
+# YUG (ADR-0020), so in sandbox mode YUG pays nothing for that war: its pact,
+# guarantee and 6-month windows towards GRE go before the declaration. GRE
+# started the chain and stays bound. The script invites ROOT, which is YUG
+# itself; in sandbox mode the communist side is invited (ticket 101). The whole
+# hidden_effect is written anew: an include cannot reach into an
+# `event_target:` block.
+country_event[id = bftb_greece.48]:
+  option[name = bftb_greece.48.a]:
+    -hidden_effect:
+    +hidden_effect:
+      +start_civil_war:
+        ruling_party(neutrality)
+        ideology(communism)
+        size(0.2)
+        capital(108)
+        raw states: { 108 106 802 803 }
+      +YUG:
+        $release_pact(ROOT, $GRE, bftb_greece.48)
+        $lapse_guarantee(ROOT, $GRE, bftb_greece.48)
+        forget_dropped_pact_with_FROM()
+        forget_dropped_guarantee_of_FROM()
+        raw declare_war_on: { target = GRE type = topple_government }
+      +random_other_country:
+        +limit:
+          original_tag(YUG)
+          has_government(communism)
+        save_event_target_as(YUG_titoist_revolters)
+      event_target:YUG_titoist_revolters:
+        set_stability(0.5)
+        set_war_support(0.8)
+        if is_sandbox_mode_on():
+          raw GRE: { add_to_faction = PREV }
+        else:
+          raw GRE: { add_to_faction = ROOT }

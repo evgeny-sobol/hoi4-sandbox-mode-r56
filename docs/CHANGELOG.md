@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: in sandbox mode, when Greece backs Tito, the Yugoslav communist rebels now join the faction of Greece instead of Yugoslavia, and Yugoslavia loses no Honor for the war on Greece
 * fix: during a scenario the AI that drives it no longer takes focuses that close the scenario's way through the focus tree, such as a rival political choice or a competing alliance, so scenarios no longer stall halfway
 * fix: in the Ottoman Restoration scenario aimed at Greece and Iraq, Turkey no longer waits for Secure the Iraqi Oil, which it could never take; the war goal against Iraq comes from the ultimatum
 * fix: an AI that drives a scenario with more than one possible set of targets now favours the focuses that belong to the set chosen for this game; before, with the first set it favoured the focuses of every set, and with any other set none of the focuses that belong only to it, so it could walk the wrong way and close its own path

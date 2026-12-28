@@ -240,6 +240,8 @@ Who decides: a focus is picked by the owner of its tree, a decision by the count
 - Every site, its deciding country and its mark, or why it has none, is listed in `_sandbox/.scratch/scenario-engine-regressions/57-guarantee-drop-sites.md`. Not marked: blocks that run at game start before the first snapshot (the 1939 history blocks, Rt56 `on_startup`), events no script fires, the Rt56 blocks that sign the same pact again on the next line (`new_ger.171`, `KMT_event.20` to `KMT_event.25`), a starter's own guarantee, and the `BUL_defy_moscow` / `FIN_*_threat` blocks that target their own scope (what the engine does with them is inferred: nothing).
 - `.scratch/scripts/check_obligation_sites.py` fails when a game or Rt56 update adds or moves a site. The overlays address blocks by position, so run it after every update before trusting a compile.
 
+A war declared by a script can be marked the same way. `bftb_greece.48` (ticket 101) has one option, so the war on GRE is no decision of YUG, which receives it. Before the declaration the overlay releases YUG's pact with GRE and its guarantee of GRE, and forgets the 6-month windows YUG holds towards GRE, so `on_declare_war` charges nothing. GRE started the chain and stays bound. The mark is not a `diplomatic_relation` block, so `check_obligation_sites.py` does not list it. In sandbox mode the same overlay also sends the communist side, not YUG, into the faction of GRE.
+
 Known limits:
 
 - An obligation made and ended within one week is in no snapshot: no line, and an older window entry for the same country stays.
