@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: a lifted embargo is now lifted only once; before, the same embargo could be lifted again month after month, another one could be forgotten and never lifted, and some lifts gave no pause before a new embargo; an embargo ended by a war no longer takes one of the two places a country has for embargoes
 * fix: in sandbox mode, Peru loses no Honor for the war on Ecuador that breaks out by itself in 1941, and the two countries are released from their pact and guarantees
 * fix: a scenario that waits for its country to change government now ends at once when that government can no longer come, or was lost and the way through the focus tree is closed; before, no scenario did anything for up to three years
 * fix: in sandbox mode, when Greece backs Tito, the Yugoslav communist rebels now join the faction of Greece instead of Yugoslavia, and Yugoslavia loses no Honor for the war on Greece

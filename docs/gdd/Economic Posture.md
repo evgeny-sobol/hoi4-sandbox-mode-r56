@@ -139,6 +139,18 @@ order and lifts at most one slot per test; every lift frees the slot, zeroes
 `embargo_since[]` and records the re-embargo cooldown through
 `sandbox_economic_embargo_cooldown_add()`, which takes the first free cooldown
 slot. Cooldown entries older than six months are expired in the same pass.
+The helper walks the cooldown slots with a variable of its own, never the
+review's `i`: temp variables are shared along the effect chain (ticket 104,
+`.scratch/scripts/check_loop_temps.py` in `_sandbox`).
+
+A held slot whose target the game no longer shows as embargoed by us is cleared
+by the review without a lift and without a cooldown, ahead of the alliance and
+detente tests. It writes `ec_embargo_ledger_cleared`. The usual reason is a war
+between the two countries: its start ends the embargo in the engine, and without
+this the slot would stay taken and count against the limit of two. A save made
+before ticket 104 can also hold stale slots. The engine accepts `send_embargo`
+during a war, so a cleared pair that is still at Feud can be sent again once and
+then stays; watch a run for the same pair repeating.
 
 Licences: the grant side only, because no lever exists for the asking side. At
 most one granted licence per country per 12 months (`last_license_month`), only
@@ -250,6 +262,8 @@ duration, but no free text, so what has no field travels in the event name:
 - `ec_embargo_lifted_detente` / `ec_embargo_lifted_alliance` /
   `ec_embargo_lifted_gone` - the reason is the name's suffix; `age` and `old`
   are the months held, `delta` is their negation, `slot` is the ledger slot.
+- `ec_embargo_ledger_cleared` - same fields; the slot was dropped because the
+  game no longer shows that embargo, usually after a war. Not a lift.
 - `ec_license_granted_infantry_equipment_3` (and `_2`, `_1`) - receiver is
   `other`, the equipment is the name's suffix, `new` is the tier code,
   `age` is the months since the previous grant.
