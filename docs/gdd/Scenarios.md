@@ -48,8 +48,9 @@ single-variant arc uses `a`, and the index - not the letter - is what
 - A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way. A condition that needs its own log line goes into the spec's `[skip_reasons]` table as `label = "trigger"`: it is logged as `sc_skip_<label> <arc>` and tested after the capitulation and the civil war and before everything else. A pinned session ignores both. Arc 12 uses both ("Arc 12 communist line"), arc 3 a reason of its own ("Arc 3 militarist line").
 - Arc 22 needs SAU outside a faction for `SAU_destabilize_the_east`, which founds its own. GER would mostly accept the offer of `SAU_move_toward_german_alignment` (`generic.2`) while it is at war, so a live SAU sends none, and `skip_if` keeps the arc out while SAU is in a faction and has not taken that focus.
 - An arc whose targets are already gone is kept out of the pool. A target is **dead** when it no longer exists, is a subject of the aggressor, or is in the aggressor's faction. The arc is skipped when every target of **any** variant is dead: the target derail of that variant would fire on the next tick and spend the arc for the session. Every variant is tested because the variant is rolled after the draw; one living target per variant is enough. The derail arms and the generated gate count with the same `sandbox_count_dead_target()` (core `common/macros.hml`). The test runs at the startup pick and at every repick. A skip logs one `sc_skip_targets <arc>` line, apart from the `sc_skip <arc>` of a closed path or `skip_if`, and stores no state, so the arc is tested again next time. An arc already out for another reason logs no such line. A pinned session is unaffected.
-- An arc whose aggressor has capitulated is kept out of the pool (issue 52): the capitulated derail would fire on the next tick and spend the arc for the session. The builder writes the gate and the `<agg>_capitulated` derail arm from one test (`_capitulated()` in `core/tools/build_scenario_catalog.py`, `has_capitulated()`). The test runs at the startup pick and at every repick, before the closed-path and dead-target tests, so only this reason is logged: one `sc_skip_capitulated <arc>` line. It stores no state, so the arc is tested again next time. An arc already out because of its aggressor's existence, human control, a declared war or a missing DLC logs nothing. A pinned session is unaffected.
-- An arc whose aggressor is in a civil war is kept out of the pool (issue 88). The test is `sandbox_in_civil_war()` in the aggressor's scope: a fought engine civil war, a protracted one included (`docs/adr/0016-protracted-civil-war-frees-the-slot.md`), and the American war the mod marks (`docs/adr/0019-the-mod-marks-a-civil-war-the-game-does-not.md`). The test runs at the startup pick and at every repick, after the capitulation test and before every other skip, so only one reason is logged: one `sc_skip_civil_war <arc>` line. It stores no state, so a later repick can draw the arc once the war is over. It runs at the draw only: a civil war the arc's own path leads to is not touched, and the `civil_war_max_months` derail stays. A pinned session is unaffected.
+- An arc whose aggressor has capitulated is kept out of the pool (issue 52): the capitulated derail would fire on the next tick and spend the arc for the session. The builder writes the gate and the `<agg>_capitulated` derail arm from one test (`_capitulated()` in `core/tools/build_scenario_catalog.py`, `has_capitulated()`); the derail arm also reads the memory of a defeat ("Defeat of the aggressor"). The test runs at the startup pick and at every repick, before the closed-path and dead-target tests, so only this reason is logged: one `sc_skip_capitulated <arc>` line. It stores no state, so the arc is tested again next time. An arc already out because of its aggressor's existence, human control, a declared war or a missing DLC logs nothing. A pinned session is unaffected.
+- An arc whose aggressor is a subject of another country is kept out of the pool (issue 108): a subject does not choose its own wars. The test runs at the startup pick and at every repick, after the capitulation test and before the civil war, and logs one `sc_skip_subject <arc>` line. It stores no state. A pinned session is unaffected, but its arc ends at the first tick ("Defeat of the aggressor").
+- An arc whose aggressor is in a civil war is kept out of the pool (issue 88). The test is `sandbox_in_civil_war()` in the aggressor's scope: a fought engine civil war, a protracted one included (`docs/adr/0016-protracted-civil-war-frees-the-slot.md`), and the American war the mod marks (`docs/adr/0019-the-mod-marks-a-civil-war-the-game-does-not.md`). The test runs at the startup pick and at every repick, after the capitulation and subject tests and before every other skip, so only one reason is logged: one `sc_skip_civil_war <arc>` line. It stores no state, so a later repick can draw the arc once the war is over. It runs at the draw only: a civil war the arc's own path leads to is not touched, and the `civil_war_max_months` derail stays. A pinned session is unaffected.
 - An arc is kept out of the pool while its aggressor has a focus tree loaded other than the one the arc's paths are written for (`has_focus_tree`; the builder reads the tree id from the compiled tree, so a spec has no field for it): a boost in a tree that is not loaded moves nothing. A skip logs one `sc_skip_tree <arc>` line. The test runs at the draw and at every repick, after the capitulation and the civil war and before the closed path and `skip_if`, and stores no state. It runs at the draw only: a tree swapped while the arc is live does not derail it, and its boosts then match no focus. A pinned session is unaffected: the pinned arc is drawn under any tree.
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
 - A derail repicks the same way over the never-derailed arcs (`sandbox_scenario_maybe_repick()`); a derailed arc never re-enters the pool in the same session.
@@ -379,12 +380,19 @@ by the monthly tick, cleared at every draw and at every end of an arc):
   nothing.
 
 Only completed focuses count, a focus being taken can still be cancelled, and a
-completed focus is never closed. The civil war of the path ends nothing: the
+completed focus is never closed. The civil war of the path ends nothing: these
 tests do not read it. `skip_if` is not part of them; it speaks for the draw, and
 `sandbox_romanov_path_lost` is true as soon as the arc's own civil war starts.
 In a save from before this rule the flag is unset, so the arc falls back to the
 first, narrower test. A pinned arc ends like any other. The support form has no
 such end: support can grow outside the path.
+
+A third end needs no closed fork (issue 108): the arc has had the government,
+lost it, and `hold_focus` is completed, so the focus cannot bring it a second
+time. It logs `path_closed` as well. It waits while the aggressor is in a civil
+war (`sandbox_in_civil_war()`), which may still bring the government back, and is
+tested again at every monthly tick, so it ends the arc at the first tick after
+that war if the government is still missing. No arc is exempted.
 
 `hold_focus` per arc: `BRA_estado_novo`, `ENG_concessions_to_the_trade_unions`
 (communism comes from the trade union referendum decision it unlocks; a union
@@ -688,7 +696,8 @@ runs `sandbox_scenario_check_civil_war_derail()` (12 consecutive months of
 `deterred` when `global.sandbox_scenario_all_restrained == 1` across every live
 declared target, otherwise `peak_timeout`), then the per-arc generated derail arm. The generated arms cover
 the aggressor no longer existing (`<agg>_gone`), the aggressor having capitulated
-(`<agg>_capitulated`), and two target arms per variant:
+(`<agg>_capitulated`), the aggressor being a subject (`<agg>_subject`, see
+"Defeat of the aggressor" below), and two target arms per variant:
 `targets_gone` when no declared target exists, and `targets_neutralized` when
 every target is gone, a subject of the aggressor, or in its faction. A spec's
 `gate` table adds one more: the hold parks the arc with `hold_reason` after
@@ -722,6 +731,30 @@ arc becomes eligible later (for example once its aggressor's war with a target
 is over). A vanilla session run to mid-1950 hit `none_eligible` in April 1943
 and ran no arc after it; this was reviewed and kept. Do not add a periodic retry
 without revisiting this decision.
+
+### Defeat of the aggressor
+
+An arc that has not reached its war ends at the next monthly tick when its
+aggressor lost (issue 108). The three arms run before the hold, so a beaten
+aggressor that also lost its government logs the defeat.
+
+- It capitulated at any time since the draw. `has_capitulated()` is false again
+  after a peace, so `on_capitulation` sets
+  `global.sandbox_scenario_capitulated` for the live aggressor
+  (`sandbox_scenario_note_capitulation()` in core). A target's capitulation does
+  not count: the hook tests `is_live_scenario_driving_aggressor()`. Every draw
+  and every end of an arc clears the flag. The reason is `<agg>_capitulated`.
+- It is a subject of another country: `<agg>_subject`.
+- It lost the government of the hold with `hold_focus` completed (above).
+
+A civil war of the aggressor is not a defeat. The hook records nothing while the
+aggressor is in an engine civil war, nor when the winner is another side of one,
+because it cannot tell which war was lost. The monthly `has_capitulated()`,
+`_gone` and civil-war-cap arms still apply. One gap is left: a defeat by a
+foreign country during the aggressor's own civil war, with a peace before the
+tick and without the aggressor becoming a subject, ends nothing.
+
+A country that capitulated before the draw and is free again can still be drawn.
 
 ### Force assessment, buildup, and restraint
 
@@ -775,8 +808,8 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Tick: selection one hour after `on_startup` (`sandbox_scenario_start.1`, queued on HAI, so `months_elapsed` and `tyranny_home` are set before `sc_pick`) plus `on_monthly`.
 - Monthly host chain: `on_weekly` and `on_monthly` run per country, so the global upkeep runs in exactly one host country (`sandbox_is_host`). HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts` (the per-mod trigger, never true in vanilla, FRA-then-HUN in Rt56). The host runs the weekly civil-war recount, backing sweep and `cw_pulse`; monthly it advances `global.sandbox_host_months` and runs `sandbox_civil_war_cooldown_tick()`, `sandbox_cw_backing_monthly()` and the scenario tick. After the host changes, the new one stays idle until 7 days (weekly steps) or 31 days (monthly steps) have passed since the last run, so no step runs twice; one period may pass without a run.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
-- Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_war_hold`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_civil_war`, `sc_skip_tree`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`); `on_capitulation` only records the defeat that pass reads, and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_war_hold`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_subject`, `sc_skip_civil_war`, `sc_skip_tree`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.

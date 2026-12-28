@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: a scenario whose driving country capitulates, becomes a subject, or loses the government the scenario needs after spending the focus for it now ends within a month, and a subject is no longer chosen to drive one; before, such a scenario could go on for years with nothing to do. A civil war of the scenario's own path does not end it
 * fix: an AI embargo that ends without a war now gets the same six-month pause as one the AI lifts itself; before, the same embargo could be sent again at once, month after month
 * fix: the AI no longer embargoes a country it is at war with; an embargo it holds against a new war enemy is withdrawn at the start of the next month, so the place is free for a rival it is at peace with
 * fix: in the militarist Japan scenario the AI Japan now puts down the February 26 mutiny and stays on the militarist path; before, the event could turn it democratic, communist or neutral and close the scenario's way. With another Japan path set in the game rules the scenario is not drawn; if you pick the scenario yourself in the game rules, it wins over that path and Japan still puts the mutiny down
