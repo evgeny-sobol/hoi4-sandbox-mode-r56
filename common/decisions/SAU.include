@@ -8,3 +8,27 @@ SAU_east_destabilized:
     ai_will_do:
       +modifier:
         $ai_civil_war_decision_cap()
+
+# These two rebellions take a released rebel country into the Saudi faction
+# without asking. In sandbox mode they are closed, and a running one is
+# cancelled, while such a country is in another faction (ticket 99). A guard on
+# `add_to_faction` alone would have to move it past the declarations of war.
+SAU_east_destabilized:
+  SAU_rebellion_in_syria:
+    +available:
+      SYR->sandbox_free_to_join_PREV()
+      LEB->sandbox_free_to_join_PREV()
+    +cancel_trigger:
+      OR:
+        not SYR->sandbox_free_to_join_PREV()
+        not LEB->sandbox_free_to_join_PREV()
+  SAU_rebellion_in_trucial_states:
+    +available:
+      BHR->sandbox_free_to_join_PREV()
+      UAE->sandbox_free_to_join_PREV()
+      QAT->sandbox_free_to_join_PREV()
+    +cancel_trigger:
+      OR:
+        not BHR->sandbox_free_to_join_PREV()
+        not UAE->sandbox_free_to_join_PREV()
+        not QAT->sandbox_free_to_join_PREV()

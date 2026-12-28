@@ -1,0 +1,9 @@
+# The intervention takes the Spanish side in without asking it. In sandbox mode
+# a side that is in another faction stays there and the rest goes on
+# (ticket 99).
+FRA_spanish_intervention_category:
+  FRA_intervene_on_side_of_FROM:
+    complete_effect:
+      if:
+        limit:
+          FROM->sandbox_free_to_join_PREV()

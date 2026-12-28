@@ -43,3 +43,37 @@ country_event[id = bftb_greece.69]:
         set_country_flag:
           flag(sandbox_smyrna_pact_member)
           days(30)
+
+# bftb_greece.65 and .66 take TUR in on a Greek request. In sandbox mode a TUR
+# in another faction stays there, the rest goes on and GRE still joins
+# (ticket 99). The effects are written anew inside ROOT, because an include
+# cannot remove the `add_to_faction` lines of an option.
+country_event[id = bftb_greece.65]:
+  option[name = bftb_greece.65.a]:
+    -if:
+    -else_if:
+    -else:
+    +ROOT:
+      if is_in_faction(no):
+        raw create_faction_from_template: { template = faction_template_generic name = spazio_vitale }
+      elif not is_faction_leader():
+        remove_from_faction(ROOT)
+        raw create_faction_from_template: { template = faction_template_generic name = spazio_vitale }
+      add_to_faction(GRE)
+      if TUR->sandbox_free_to_join_PREV():
+        add_to_faction(TUR)
+
+country_event[id = bftb_greece.66]:
+  option[name = bftb_greece.66.a]:
+    -if:
+    -else:
+    +ROOT:
+      +hidden_effect:
+        if is_in_faction():
+          raw add_ai_strategy: { type = alliance id = FROM value = 200 }
+          raw add_ai_strategy: { type = alliance id = TUR value = 200 }
+      if is_in_faction(no):
+        raw create_faction_from_template: { template = faction_template_generic_dominance name = FACTION_NAME_GER_fascism }
+      add_to_faction(GRE)
+      if TUR->sandbox_free_to_join_PREV():
+        add_to_faction(TUR)

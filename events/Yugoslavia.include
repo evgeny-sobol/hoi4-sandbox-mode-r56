@@ -15,3 +15,22 @@ country_event[id = yugoslavia.27]:
       flag(sandbox_ends_pact_group)
       raw days = 40
       raw value = 1
+
+# yugoslavia.25 and .27: a pact member that honours the alliance takes the
+# attacked country into its own faction. In sandbox mode an attacked country in
+# another faction stays there and the rest goes on (ticket 99).
+country_event[id = yugoslavia.25]:
+  option[name = yugoslavia.25.a]:
+    -ROOT:
+    +ROOT:
+      if FROM.FROM->sandbox_free_to_join_PREV():
+        add_to_faction(FROM.FROM)
+      raw add_to_war: { targeted_alliance = FROM.FROM enemy = FROM hostility_reason = asked_to_join }
+
+country_event[id = yugoslavia.27]:
+  option[name = yugoslavia.27.a]:
+    -ROOT:
+    +ROOT:
+      if FROM.FROM->sandbox_free_to_join_PREV():
+        add_to_faction(FROM.FROM)
+      raw add_to_war: { targeted_alliance = FROM.FROM enemy = FROM hostility_reason = asked_to_join }
