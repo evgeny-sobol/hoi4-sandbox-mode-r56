@@ -40,8 +40,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        sandbox_sau_drives_arabian_arc(no)
       +modifier:
         $ai_mic_modifier()
+        sandbox_sau_drives_arabian_arc(no)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_deal_with_bp)
 
@@ -54,8 +56,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        sandbox_sau_drives_arabian_arc(no)
       +modifier:
         $ai_mic_modifier()
+        sandbox_sau_drives_arabian_arc(no)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_invite_brabag)
 
@@ -68,8 +72,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        sandbox_sau_drives_arabian_arc(no)
       +modifier:
         $ai_mic_modifier()
+        sandbox_sau_drives_arabian_arc(no)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_2_Invite_the_Soviet_oil_barons)
 
@@ -82,8 +88,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        sandbox_sau_drives_arabian_arc(no)
       +modifier:
         $ai_mic_modifier()
+        sandbox_sau_drives_arabian_arc(no)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_concessions_to_standard_oil)
 
@@ -468,6 +476,7 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        sandbox_sau_drives_arabian_arc(no)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_destabilize_the_east)
 
