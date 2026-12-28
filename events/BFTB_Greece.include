@@ -24,3 +24,22 @@ country_event[id = bftb_greece.105]:
 country_event[id = bftb_greece.218]:
   +immediate:
     $sandbox_log_cw_event(bftb_greece.218)
+
+# bftb_greece.69 takes TUR into the Smyrna Pact without asking. In sandbox
+# mode a TUR in a faction stays there (ticket 98). The flag lets the second
+# copy of the event (TUR and GRE each get one) through after the first has
+# taken TUR in.
+country_event[id = bftb_greece.69]:
+  option:
+    if:
+      limit:
+        +OR:
+          is_sandbox_mode_on(no)
+          TUR:
+            OR:
+              is_in_faction(no)
+              has_country_flag(sandbox_smyrna_pact_member)
+      +TUR:
+        set_country_flag:
+          flag(sandbox_smyrna_pact_member)
+          days(30)
