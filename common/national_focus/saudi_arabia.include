@@ -161,6 +161,8 @@ focus_tree[id = saudi_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = SAU_democraticize_the_administration]:
     ai_will_do:
@@ -258,6 +260,8 @@ focus_tree[id = saudi_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = SAU_join_the_comintern]:
     ai_will_do:
@@ -451,6 +455,8 @@ focus_tree[id = saudi_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       modifier:
         $crossroad_modifier(2)
 

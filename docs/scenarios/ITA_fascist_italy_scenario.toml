@@ -39,6 +39,7 @@ focuses = [
   "ITA_italian_highways_bba",
   "ITA_culto_del_duce",
   "ITA_strengthen_the_regime",
+  "ITA_towards_a_greater_italy",
   "ITA_subdue_the_sentinels"
 ]
 
@@ -49,5 +50,6 @@ focuses = [
   "ITA_italian_highways_bba",
   "ITA_culto_del_duce",
   "ITA_strengthen_the_regime",
+  "ITA_mare_nostrum_bba",
   "ITA_all_roads_lead_to_rome"
 ]

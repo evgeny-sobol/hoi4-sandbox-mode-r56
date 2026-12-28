@@ -20,7 +20,8 @@ targets = { a = ["ENG", "GER"], b = ["SPR", "ITA"] }
 suppress = [
   "FRA_action_francaise",
   "FRA_far_right_leagues",
-  "FRA_status_quo"
+  "FRA_status_quo",
+  "FRA_assistance_treaty"
 ]
 
 notes = """

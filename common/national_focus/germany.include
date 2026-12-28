@@ -857,6 +857,8 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(1)
 
 
   focus[id = GER_reorganize_the_wehrmacht]:
@@ -2049,6 +2051,8 @@ focus_tree[id = german_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(1)
       modifier:
         $root_modifier()
       modifier:
@@ -4249,6 +4253,8 @@ focus_tree[id = german_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress_arc(18)
+      +modifier:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(GER_shake_off_the_fascist_yoke)
@@ -5817,6 +5823,8 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(18)
 
 
   focus[id = GER_the_abwehrs_germany]:
@@ -6270,6 +6278,8 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(1)
       +modifier:
         $root_modifier()
 

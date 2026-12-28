@@ -18,7 +18,10 @@ join offers at peak.
 
 suppress = [
   "SOV_the_left_opposition",
-  "SOV_the_right_opposition"
+  "SOV_the_right_opposition",
+  "SOV_beaten_but_not_defeated",
+  "SOV_offer_poland_protection",
+  "SOV_form_a_fifth_column"
 ]
 
 [ladder]

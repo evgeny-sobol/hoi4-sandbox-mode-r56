@@ -2201,6 +2201,8 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress_arc(4)
+      +modifier:
         $crossroad_modifier(2)
 
   focus[id = SOV_claim_on_bessarabia]:
@@ -2622,6 +2624,8 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress_arc(4)
+      +modifier:
         $ai_scenario_focus_boost_arc(19)
       +modifier:
         $root_modifier()
@@ -3018,6 +3022,8 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(19)
 
   focus[id = SOV_hold_emergency_elections]:
     ai_will_do:
@@ -3189,6 +3195,8 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(4)
       +modifier:
         $root_modifier()
 
@@ -3634,6 +3642,8 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(19)
       +modifier:
         f = mtth:fascism_factor / (mtth:monarchy_factor + mtth:fascism_factor) * 2
         factor(f)
@@ -4178,6 +4188,8 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(19)
       +modifier:
         $crossroad_modifier(2)
     available:

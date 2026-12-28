@@ -19,7 +19,10 @@ suppress = [
   "POL_organize_the_peasants_strike",
   "POL_rewrite_1935_constitution",
   "POL_assemble_the_regency_council",
-  "POL_radicalize_the_front"
+  "POL_radicalize_the_front",
+  "POL_baltic_security",
+  "POL_lithuanian_ultimatum",
+  "POL_The_Baltic_Alliance"
 ]
 
 notes = """

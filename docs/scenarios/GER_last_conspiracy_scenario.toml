@@ -14,7 +14,11 @@ targets = { a = ["SOV"], b = ["ITA", "USA"] }
 
 # The Nazi root focus (verified in Rt56 germany.txt): arc 1 boosts it
 # under its own arc scope, this arc suppresses it under arc 18's.
-suppress = ["GER_remilitarize_the_rhineland"]
+suppress = [
+  "GER_remilitarize_the_rhineland",
+  "GER_found_the_new_german_state",
+  "GER_shake_off_the_fascist_yoke"
+]
 
 notes = """
 The conspiracy arc: Germany's conspirators end the old regime from

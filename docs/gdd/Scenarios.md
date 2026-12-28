@@ -429,18 +429,46 @@ evidence that the AI is actually walking the path.
 
 Focuses that would close an arc's own path are suppressed while the arc is live:
 
-| Arc                | Suppressed focus                     | Why                                                   |
-|--------------------|--------------------------------------|-------------------------------------------------------|
-| 3 militarist_japan | `JAP_okadas_military_purge_speech`   | each closes a root of the path                        |
-| 3 militarist_japan | `JAP_the_unthinkable_option`         | each closes a root of the path                        |
-| 3 militarist_japan | `JAP_strengthen_civilian_government` | each closes a root of the path                        |
-| 3 militarist_japan | `JAP_support_the_kodoha_faction`     | each closes a root of the path                        |
-| 2 fascist_italy    | `ITA_defy_the_duce`                  | closes `ITA_culto_del_duce` and what stands behind it |
-| 2 fascist_italy    | `ITA_royal_intervention`             | closes `ITA_culto_del_duce` and what stands behind it |
+| Arc                    | Suppressed focus                          | Why                                                          |
+|------------------------|-------------------------------------------|--------------------------------------------------------------|
+| 3 militarist_japan     | `JAP_okadas_military_purge_speech`        | each closes a root of the path                               |
+| 3 militarist_japan     | `JAP_the_unthinkable_option`              | each closes a root of the path                               |
+| 3 militarist_japan     | `JAP_strengthen_civilian_government`      | each closes a root of the path                               |
+| 3 militarist_japan     | `JAP_support_the_kodoha_faction`          | each closes a root of the path                               |
+| 2 fascist_italy        | `ITA_defy_the_duce`                       | closes `ITA_culto_del_duce` and what stands behind it        |
+| 2 fascist_italy        | `ITA_royal_intervention`                  | closes `ITA_culto_del_duce` and what stands behind it        |
+| 19 romanov_russia      | `SOV_solidify_the_provisional_government` | closes `SOV_reconvene_the_zemsky_sobor`, the way of the path |
+| 20 communist_france    | `FRA_assistance_treaty`                   | variant b: closes the last focus                             |
+| 18 last_conspiracy     | `GER_found_the_new_german_state`          | closes the interim government                                |
+| 18 last_conspiracy     | `GER_shake_off_the_fascist_yoke`          | the interim government asks that it is not completed         |
+| 1 nazi_germany         | `GER_oppose_hitler_ww`                    | closes the whole path                                        |
+| 1 nazi_germany         | `GER_kill_hitler`                         | closes the whole path                                        |
+| 1 nazi_germany         | `GER_heed_von_neuraths_concerns`          | closes the path behind the Rhineland                         |
+| 8 sanation_revanchism  | `POL_baltic_security`                     | excludes path focuses                                        |
+| 8 sanation_revanchism  | `POL_lithuanian_ultimatum`                | excludes `POL_lithuanian_annexation`                         |
+| 8 sanation_revanchism  | `POL_The_Baltic_Alliance`                 | variant b: closes the last focus                             |
+| 22 arabian_expansion   | `SAU_introduce_the_constitution`          | variant b: excludes `SAU_seek_german_arms`                   |
+| 22 arabian_expansion   | `SAU_maintain_international_neutrality`   | excludes `SAU_move_toward_german_alignment`                  |
+| 22 arabian_expansion   | `SAU_ask_british_colonies`                | variant b: closes the last focus                             |
+| 19 romanov_russia      | `SOV_dismantle_the_zemsky_sobor`          | closes `SOV_romanov_reconstruction`                          |
+| 19 romanov_russia      | `SOV_japanese_overtures`                  | variant b: closes the last focus                             |
+| 4 soviet_west          | `SOV_beaten_but_not_defeated`             | excludes an ancestor of the whole path                       |
+| 4 soviet_west          | `SOV_offer_poland_protection`             | variant b: closes `SOV_demand_eastern_poland`                |
+| 4 soviet_west          | `SOV_form_a_fifth_column`                 | excludes an ancestor of the whole path                       |
+| 16 ottoman_restoration | `TUR_continue_the_policy_of_etatism`      | excludes `TUR_fully_integrate_the_is_bank`                   |
+| 16 ottoman_restoration | `TUR_democratic_transition_focus`         | variant b: excludes an ancestor of the path                  |
+| 16 ottoman_restoration | `TUR_back_the_traditionalist_cause`       | variant b: closes the last focus                             |
+| 16 ottoman_restoration | `TUR_reapproachment_with_the_west`        | variant b: closes the last focus                             |
+| fascist_america        | `USA_cult_of_washington`                  | variant a: closes the last focus                             |
 
 `ITA_a_greater_purpose` stays open: it closes only the `ITA_divino_duce` branch, which the path of arc 2 does not use.
+Arc 2 names the side of the Mediterranean fork in each path: `ITA_towards_a_greater_italy` in variant a,
+`ITA_mare_nostrum_bba` in variant b.
+`GER_oppose_hitler` stays open: it can never be taken (`allow_branch = always = no`).
 
-Two paths are cut or eased so that the peak does not wait for a focus the AI cannot take (2026-12-27):
+Three paths are cut or eased so that the peak does not wait for a focus the AI cannot take:
+- Arc 16 variant a ends at `TUR_reclaim_macedonia`: the suppression of `TUR_reconfigure_our_foreign_policy` closes
+  `TUR_secure_the_iraqi_oil`. The peak ultimatum gives the casus belli against Iraq.
 - Arc 17 ends at `BRA_domination_of_the_americas` in both variants. `BRA_guyana_crisis` and the attacks behind it
   weigh the targets together with their allies (ADR-0013) and can stay closed; the peak ultimatum gives the casus belli.
 - Arc 19 variant b: with Vladivostok promised to Japan (`SOV_CSW_transfer_vladivostok_flag`),

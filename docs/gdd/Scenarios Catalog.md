@@ -187,7 +187,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 2 | ITA | Fascist italy scenario | ENG, FRA | YUG, SWI | `ethiopian_war_logistics_bba`, `italian_highways_bba`, `culto_del_duce`, `strengthen_the_regime`, `subdue_the_sentinels`, `ethiopian_war_logistics_bba`, `italian_highways_bba`, `culto_del_duce`, `strengthen_the_regime`, `all_roads_lead_to_rome` | ready |
+| 2 | ITA | Fascist italy scenario | ENG, FRA | YUG, SWI | `ethiopian_war_logistics_bba`, `italian_highways_bba`, `culto_del_duce`, `strengthen_the_regime`, `towards_a_greater_italy`, `subdue_the_sentinels`, `ethiopian_war_logistics_bba`, `italian_highways_bba`, `culto_del_duce`, `strengthen_the_regime`, `mare_nostrum_bba`, `all_roads_lead_to_rome` | ready |
 
 ### Arc 2: Fascist italy scenario
 
@@ -225,7 +225,7 @@ flowchart TD
         ITA_la_battaglia_del_grano["ITA_la_battaglia_del_grano"]
         ITA_la_battaglia_per_la_terra["ITA_la_battaglia_per_la_terra"]
         ITA_la_battaglia_per_le_nascite["ITA_la_battaglia_per_le_nascite"]
-        ITA_mare_nostrum_bba["ITA_mare_nostrum_bba"]
+        ITA_mare_nostrum_bba[["ITA_mare_nostrum_bba"]]
         ITA_monarchia_d_italia["ITA_monarchia_d_italia"]
         ITA_power_to_the_king["ITA_power_to_the_king"]
         ITA_purge_the_party["ITA_purge_the_party"]
@@ -242,7 +242,7 @@ flowchart TD
         ITA_the_abyssinian_fiasco(["ITA_the_abyssinian_fiasco"])
         ITA_the_fate_of_mussolini["ITA_the_fate_of_mussolini"]
         ITA_the_italian_legions["ITA_the_italian_legions"]
-        ITA_towards_a_greater_italy["ITA_towards_a_greater_italy"]
+        ITA_towards_a_greater_italy[["ITA_towards_a_greater_italy"]]
         ITA_triumph_in_africa_bba["ITA_triumph_in_africa_bba"]
         ITA_undermine_the_duce["ITA_undermine_the_duce"]
         ITA_utilize_the_blackshirts["ITA_utilize_the_blackshirts"]
@@ -1155,15 +1155,15 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 16 | TUR | Ottoman restoration scenario | GRE, IRQ | GRE, YUG | `pivot_to_the_past`, `restore_the_divan`, `return_of_the_sultan`, `purge_the_kemalists`, `reclaiming_our_lost_empire`, `reaffirm_balkan_hegemony`, `reclaim_macedonia`, `secure_the_iraqi_oil`, `pivot_to_the_past`, `restore_the_divan`, `return_of_the_sultan`, `purge_the_kemalists`, `reclaiming_our_lost_empire`, `reaffirm_balkan_hegemony`, `reclaim_macedonia`, `restore_suleinmans_heritage` | ready |
+| 16 | TUR | Ottoman restoration scenario | GRE, IRQ | GRE, YUG | `pivot_to_the_past`, `restore_the_divan`, `return_of_the_sultan`, `purge_the_kemalists`, `reclaiming_our_lost_empire`, `reaffirm_balkan_hegemony`, `reclaim_macedonia`, `pivot_to_the_past`, `restore_the_divan`, `return_of_the_sultan`, `purge_the_kemalists`, `reclaiming_our_lost_empire`, `reaffirm_balkan_hegemony`, `reclaim_macedonia`, `restore_suleinmans_heritage` | ready |
 
 ### Arc 16: Ottoman restoration scenario
 
 The restoration arc: Turkey pivots to the past, restores the divan and
 returns the sultan, whose restored government carries the imperial
 claims that follow - reclaiming our lost empire, reaffirming Balkan
-hegemony and reclaiming Macedonia. Variant A then secures the Iraqi
-oil; variant B restores Suleiman's heritage after Macedonia (the Rt56
+hegemony and reclaiming Macedonia. Variant A ends at Macedonia, and
+the casus belli against Iraq comes from the peak ultimatum; variant B restores Suleiman's heritage after Macedonia (the Rt56
 substitute for the vanilla Austro-Hungarian claim focus, absent here).
 The variant roll picks the southern pair (GRE, IRQ) or the Balkan pair
 (GRE, YUG); the ladder releases claims and incidents at the crises rung
@@ -1175,64 +1175,35 @@ and ultimatums plus join offers at peak.
 flowchart TD
     subgraph arc16
         TUR_aligning_bulgaria["TUR_aligning_bulgaria"]
-        TUR_approve_the_funkplan["TUR_approve_the_funkplan"]
-        TUR_assess_our_future["TUR_assess_our_future"]
-        TUR_continue_the_policy_of_etatism["TUR_continue_the_policy_of_etatism"]
         TUR_fully_integrate_the_is_bank["TUR_fully_integrate_the_is_bank"]
         TUR_holding_our_first_multi_party_election["TUR_holding_our_first_multi_party_election"]
-        TUR_invite_german_officers_to_izmir["TUR_invite_german_officers_to_izmir"]
-        TUR_join_the_axis["TUR_join_the_axis"]
         TUR_lift_the_ban_on_other_political_parties["TUR_lift_the_ban_on_other_political_parties"]
         TUR_one_party_many_faces(["TUR_one_party_many_faces"])
-        TUR_peace_in_the_world["TUR_peace_in_the_world"]
         TUR_pivot_to_the_past[["TUR_pivot_to_the_past"]]
         TUR_privatize_the_anadolu_agency["TUR_privatize_the_anadolu_agency"]
         TUR_purge_the_kemalists[["TUR_purge_the_kemalists"]]
         TUR_reaffirm_balkan_hegemony[["TUR_reaffirm_balkan_hegemony"]]
         TUR_reclaim_macedonia[["TUR_reclaim_macedonia"]]
         TUR_reclaiming_our_lost_empire[["TUR_reclaiming_our_lost_empire"]]
-        TUR_reconfigure_our_foreign_policy["TUR_reconfigure_our_foreign_policy"]
         TUR_restore_suleinmans_heritage[["TUR_restore_suleinmans_heritage"]]
         TUR_restore_the_divan[["TUR_restore_the_divan"]]
         TUR_return_of_the_sultan[["TUR_return_of_the_sultan"]]
-        TUR_secure_the_iraqi_oil[["TUR_secure_the_iraqi_oil"]]
-        TUR_solidify_the_seventh_inonu_government(["TUR_solidify_the_seventh_inonu_government"])
-        TUR_the_clodius_agreement["TUR_the_clodius_agreement"]
-        TUR_the_german_turkish_friendship_treaty["TUR_the_german_turkish_friendship_treaty"]
-        TUR_the_montreux_convention["TUR_the_montreux_convention"]
-        TUR_the_tuz_golu_training_facility["TUR_the_tuz_golu_training_facility"]
         TUR_traditionalize_the_ataturk_legacy["TUR_traditionalize_the_ataturk_legacy"]
         TUR_aligning_bulgaria --> TUR_restore_suleinmans_heritage
-        TUR_approve_the_funkplan --> TUR_join_the_axis
-        TUR_assess_our_future --> TUR_peace_in_the_world
-        TUR_continue_the_policy_of_etatism --> TUR_the_montreux_convention
         TUR_fully_integrate_the_is_bank --> TUR_privatize_the_anadolu_agency
-        TUR_fully_integrate_the_is_bank --> TUR_the_montreux_convention
         TUR_holding_our_first_multi_party_election --> TUR_traditionalize_the_ataturk_legacy
-        TUR_invite_german_officers_to_izmir --> TUR_join_the_axis
-        TUR_join_the_axis --> TUR_the_tuz_golu_training_facility
         TUR_lift_the_ban_on_other_political_parties --> TUR_holding_our_first_multi_party_election
-        TUR_one_party_many_faces --> TUR_continue_the_policy_of_etatism
         TUR_one_party_many_faces --> TUR_fully_integrate_the_is_bank
-        TUR_peace_in_the_world --> TUR_reconfigure_our_foreign_policy
         TUR_pivot_to_the_past --> TUR_restore_the_divan
         TUR_privatize_the_anadolu_agency --> TUR_lift_the_ban_on_other_political_parties
         TUR_reaffirm_balkan_hegemony --> TUR_aligning_bulgaria
         TUR_reaffirm_balkan_hegemony --> TUR_reclaim_macedonia
         TUR_reclaim_macedonia --> TUR_restore_suleinmans_heritage
         TUR_reclaiming_our_lost_empire --> TUR_reaffirm_balkan_hegemony
-        TUR_reconfigure_our_foreign_policy --> TUR_the_german_turkish_friendship_treaty
         TUR_restore_the_divan --> TUR_reclaiming_our_lost_empire
         TUR_restore_the_divan --> TUR_return_of_the_sultan
         TUR_return_of_the_sultan --> TUR_purge_the_kemalists
-        TUR_solidify_the_seventh_inonu_government --> TUR_continue_the_policy_of_etatism
-        TUR_the_clodius_agreement --> TUR_approve_the_funkplan
-        TUR_the_german_turkish_friendship_treaty --> TUR_invite_german_officers_to_izmir
-        TUR_the_german_turkish_friendship_treaty --> TUR_the_clodius_agreement
-        TUR_the_montreux_convention --> TUR_assess_our_future
-        TUR_the_tuz_golu_training_facility --> TUR_secure_the_iraqi_oil
         TUR_traditionalize_the_ataturk_legacy --> TUR_pivot_to_the_past
-        TUR_continue_the_policy_of_etatism x--x TUR_fully_integrate_the_is_bank
     end
 ```
 

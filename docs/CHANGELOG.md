@@ -1,4 +1,6 @@
 v0.7.1:
+* fix: during a scenario the AI that drives it no longer takes focuses that close the scenario's way through the focus tree, such as a rival political choice or a competing alliance, so scenarios no longer stall halfway
+* fix: in the Ottoman Restoration scenario aimed at Greece and Iraq, Turkey no longer waits for Secure the Iraqi Oil, which it could never take; the war goal against Iraq comes from the ultimatum
 * fix: an AI that drives a scenario with more than one possible set of targets now favours the focuses that belong to the set chosen for this game; before, with the first set it favoured the focuses of every set, and with any other set none of the focuses that belong only to it, so it could walk the wrong way and close its own path
 * fix: during a scenario the AI that drives it no longer attacks a country on which it has a war goal while that country and its allies are stronger, also when the country is not one of the scenario's targets; before, its own focuses could send it into a war it had no chance to win. This includes Germany and Poland when the scenario aims at France and Britain: a weak Germany now builds up first, and the scenario may end without a war
 * fix: Honor, Tyranny and the personal rival are now rerolled only when the ruling party really changes; before, a country could get new ones while the same party stayed in power
@@ -28,6 +30,7 @@ v0.7.1:
 * fix: a scenario is no longer chosen for a country that is in a civil war, the American one against the CSA included; it can be chosen later, when another scenario ends after that war is over. Before, a scenario could start for a country too weakened to carry it out
 * fix: while another civil war is running, the AI already refused to start one through an election result, the Greek coup, the Baltic communists or a German coup abroad; it now keeps the same restraint during the pause after a civil war, instead of starting the next one at once
 * fix: during the Japanese and Italian scenarios the AI no longer takes focuses that close the scenario's way through the focus tree for good, such as Okada's military purge speech in Japan or Italy's turn against the Duce
+* fix: during the Romanov Russia scenario the AI no longer solidifies the provisional government, which closed the Zemsky Sobor for good and ended with a democratic Russia
 * fix: a country that leaves a faction and is back in it within the hour no longer loses Honor for leaving
 * fix: the Estado Novo scenario no longer waits for Brazil to take its attack focuses on Bolivia and Chile, which the AI avoids while their allies are strong; after the domination of the Americas it goes straight to its ultimatums
 * fix: in the Romanov Russia scenario aimed at the Pacific, Pacify the Rim no longer asks for Vladivostok when it was promised to Japan, so the scenario no longer stalls there, and the focus no longer builds in Vladivostok while you do not own and control it

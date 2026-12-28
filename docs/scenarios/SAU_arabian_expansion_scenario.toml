@@ -14,7 +14,12 @@ targets = { a = ["YEM", "OMA"], b = ["IRQ", "PER"] }
 # The western alignment fork (verified in Rt56 saudi_arabia.txt, not in
 # the boost closure): suppressing it forces the German alignment road
 # the path runs on.
-suppress = ["SAU_western_alignment"]
+suppress = [
+  "SAU_western_alignment",
+  "SAU_introduce_the_constitution",
+  "SAU_maintain_international_neutrality",
+  "SAU_ask_british_colonies"
+]
 
 # A SAU in a faction cannot found its own (SAU_destabilize_the_east).
 skip_if = "sandbox_sau_faction_way_closed"

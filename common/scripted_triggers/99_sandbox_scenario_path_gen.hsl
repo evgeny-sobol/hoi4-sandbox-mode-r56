@@ -769,16 +769,6 @@ sandbox_ottoman_restoration_path_closed():
       focus = TUR_democratic_transition_focus
       progress > 0
     }
-    has_completed_focus(TUR_join_the_allies)
-    raw focus_progress: {
-      focus = TUR_join_the_allies
-      progress > 0
-    }
-    has_completed_focus(TUR_readdress_the_montreux_convention)
-    raw focus_progress: {
-      focus = TUR_readdress_the_montreux_convention
-      progress > 0
-    }
     has_completed_focus(TUR_reapproachment_with_the_west)
     raw focus_progress: {
       focus = TUR_reapproachment_with_the_west
@@ -792,19 +782,6 @@ sandbox_ottoman_restoration_path_closed():
           progress > 0
         }
       not has_completed_focus(TUR_traditionalize_the_ataturk_legacy)
-    has_completed_focus(TUR_the_mediterranean_entente)
-    raw focus_progress: {
-      focus = TUR_the_mediterranean_entente
-      progress > 0
-    }
-    AND:
-      OR:
-        has_completed_focus(TUR_traditionalize_the_ataturk_legacy)
-        raw focus_progress: {
-          focus = TUR_traditionalize_the_ataturk_legacy
-          progress > 0
-        }
-      not has_completed_focus(TUR_reconfigure_our_foreign_policy)
 
 sandbox_estado_novo_path_closed():
   OR:
