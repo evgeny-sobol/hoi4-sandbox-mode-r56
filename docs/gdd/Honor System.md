@@ -244,6 +244,8 @@ A war declared by a script can be marked the same way. `bftb_greece.48` (ticket 
 
 `peru.w` (ticket 103) fires by date for PRU and has one option, so the war on ECU is no decision of PRU, and nothing that ECU did starts it. Both sides are released from their pact and their guarantees of each other before the declaration (ADR-0020: neither side decided, both are released). The marks leave the windows of a treaty that no snapshot holds, so `$forget_windows` also removes every 6-month window PRU holds towards ECU. An older window ECU holds towards PRU stays: it comes from a drop of its own.
 
+The `Defy` option of an arc ultimatum (ticket 113) ends a pact in force between the aggressor and the defying target before it creates the war goal (`$sandbox_end_pact_on_defy`, cause `arc_defy`). The aggressor started the chain: the target is released, the aggressor stays bound, and nothing is charged at the defy. The weekly diff records the dropped pact in the aggressor's usual 6-month window. While the arc is live, a war of the aggressor on a declared target is exempt from every charge, so the window costs nothing. On a random session the exemption goes when the next scenario is picked after the arc ends; a former aggressor that attacks the former target after that and inside the window pays -50 (`honor_war_break_pact_window`, or `honor_war_break_pact` if the weekly pass has not run since the defy), unless the new arc makes them enemies again. On a pinned session the enemy lists are never cleared, so that war stays exempt.
+
 Known limits:
 
 - An obligation made and ended within one week is in no snapshot: no line, and an older window entry for the same country stays.

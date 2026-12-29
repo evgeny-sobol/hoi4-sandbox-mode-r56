@@ -829,6 +829,1286 @@ sandbox_restraint_YUG:
     id(YUG)
     value(-200)
 
+sandbox_no_pact_AFG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(AFG)
+    AFG in global.sandbox_targets[]
+    not has_non_aggression_pact_with(AFG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(AFG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(AFG)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_ALB:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ALB)
+    ALB in global.sandbox_targets[]
+    not has_non_aggression_pact_with(ALB)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ALB)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ALB)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_AST:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(AST)
+    AST in global.sandbox_targets[]
+    not has_non_aggression_pact_with(AST)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(AST)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(AST)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_AUS:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(AUS)
+    AUS in global.sandbox_targets[]
+    not has_non_aggression_pact_with(AUS)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(AUS)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(AUS)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_BEL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BEL)
+    BEL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(BEL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(BEL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(BEL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_BOL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BOL)
+    BOL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(BOL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(BOL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(BOL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_BRA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BRA)
+    BRA in global.sandbox_targets[]
+    not has_non_aggression_pact_with(BRA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(BRA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(BRA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_BUL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BUL)
+    BUL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(BUL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(BUL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(BUL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_CAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(CAN)
+    CAN in global.sandbox_targets[]
+    not has_non_aggression_pact_with(CAN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(CAN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(CAN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_CHI:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(CHI)
+    CHI in global.sandbox_targets[]
+    not has_non_aggression_pact_with(CHI)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(CHI)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(CHI)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_CHL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(CHL)
+    CHL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(CHL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(CHL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(CHL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_CZE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(CZE)
+    CZE in global.sandbox_targets[]
+    not has_non_aggression_pact_with(CZE)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(CZE)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(CZE)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_ECU:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ECU)
+    ECU in global.sandbox_targets[]
+    not has_non_aggression_pact_with(ECU)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ECU)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ECU)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_ENG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ENG)
+    ENG in global.sandbox_targets[]
+    not has_non_aggression_pact_with(ENG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ENG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ENG)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_EST:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(EST)
+    EST in global.sandbox_targets[]
+    not has_non_aggression_pact_with(EST)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(EST)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(EST)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_FRA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(FRA)
+    FRA in global.sandbox_targets[]
+    not has_non_aggression_pact_with(FRA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(FRA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(FRA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_GER:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(GER)
+    GER in global.sandbox_targets[]
+    not has_non_aggression_pact_with(GER)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(GER)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(GER)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_GRE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(GRE)
+    GRE in global.sandbox_targets[]
+    not has_non_aggression_pact_with(GRE)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(GRE)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(GRE)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_HOL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(HOL)
+    HOL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(HOL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(HOL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(HOL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_HUN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(HUN)
+    HUN in global.sandbox_targets[]
+    not has_non_aggression_pact_with(HUN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(HUN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(HUN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_IRE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(IRE)
+    IRE in global.sandbox_targets[]
+    not has_non_aggression_pact_with(IRE)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(IRE)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(IRE)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_IRQ:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(IRQ)
+    IRQ in global.sandbox_targets[]
+    not has_non_aggression_pact_with(IRQ)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(IRQ)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(IRQ)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_ITA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ITA)
+    ITA in global.sandbox_targets[]
+    not has_non_aggression_pact_with(ITA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ITA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ITA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_JAP:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(JAP)
+    JAP in global.sandbox_targets[]
+    not has_non_aggression_pact_with(JAP)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(JAP)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(JAP)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_LAT:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(LAT)
+    LAT in global.sandbox_targets[]
+    not has_non_aggression_pact_with(LAT)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(LAT)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(LAT)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_LIT:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(LIT)
+    LIT in global.sandbox_targets[]
+    not has_non_aggression_pact_with(LIT)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(LIT)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(LIT)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_LUX:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(LUX)
+    LUX in global.sandbox_targets[]
+    not has_non_aggression_pact_with(LUX)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(LUX)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(LUX)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_MAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(MAN)
+    MAN in global.sandbox_targets[]
+    not has_non_aggression_pact_with(MAN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(MAN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(MAN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_MEX:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(MEX)
+    MEX in global.sandbox_targets[]
+    not has_non_aggression_pact_with(MEX)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(MEX)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(MEX)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_MON:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(MON)
+    MON in global.sandbox_targets[]
+    not has_non_aggression_pact_with(MON)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(MON)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(MON)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_OMA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(OMA)
+    OMA in global.sandbox_targets[]
+    not has_non_aggression_pact_with(OMA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(OMA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(OMA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_PAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PAN)
+    PAN in global.sandbox_targets[]
+    not has_non_aggression_pact_with(PAN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(PAN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(PAN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_PER:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PER)
+    PER in global.sandbox_targets[]
+    not has_non_aggression_pact_with(PER)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(PER)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(PER)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_POL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(POL)
+    POL in global.sandbox_targets[]
+    not has_non_aggression_pact_with(POL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(POL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(POL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_PRC:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PRC)
+    PRC in global.sandbox_targets[]
+    not has_non_aggression_pact_with(PRC)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(PRC)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(PRC)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_PRU:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(PRU)
+    PRU in global.sandbox_targets[]
+    not has_non_aggression_pact_with(PRU)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(PRU)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(PRU)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_ROM:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(ROM)
+    ROM in global.sandbox_targets[]
+    not has_non_aggression_pact_with(ROM)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ROM)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ROM)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_SOV:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(SOV)
+    SOV in global.sandbox_targets[]
+    not has_non_aggression_pact_with(SOV)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(SOV)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(SOV)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_SPR:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(SPR)
+    SPR in global.sandbox_targets[]
+    not has_non_aggression_pact_with(SPR)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(SPR)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(SPR)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_SWI:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(SWI)
+    SWI in global.sandbox_targets[]
+    not has_non_aggression_pact_with(SWI)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(SWI)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(SWI)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_URG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(URG)
+    URG in global.sandbox_targets[]
+    not has_non_aggression_pact_with(URG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(URG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(URG)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_USA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(USA)
+    USA in global.sandbox_targets[]
+    not has_non_aggression_pact_with(USA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(USA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(USA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_VEN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(VEN)
+    VEN in global.sandbox_targets[]
+    not has_non_aggression_pact_with(VEN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(VEN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(VEN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_XIC:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(XIC)
+    XIC in global.sandbox_targets[]
+    not has_non_aggression_pact_with(XIC)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(XIC)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(XIC)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_YEM:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(YEM)
+    YEM in global.sandbox_targets[]
+    not has_non_aggression_pact_with(YEM)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(YEM)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(YEM)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_YUG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(YUG)
+    YUG in global.sandbox_targets[]
+    not has_non_aggression_pact_with(YUG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(YUG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(YUG)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_BRA:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(BRA)
+    BRA->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(BRA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(BRA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(BRA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_CHI:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(CHI)
+    CHI->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(CHI)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(CHI)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(CHI)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_COL:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(COL)
+    COL->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(COL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(COL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(COL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_ENG:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(ENG)
+    ENG->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(ENG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ENG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ENG)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_FRA:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(FRA)
+    FRA->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(FRA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(FRA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(FRA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_GER:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(GER)
+    GER->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(GER)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(GER)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(GER)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_HUN:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(HUN)
+    HUN->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(HUN)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(HUN)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(HUN)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_ITA:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(ITA)
+    ITA->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(ITA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ITA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ITA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_JAP:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(JAP)
+    JAP->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(JAP)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(JAP)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(JAP)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_PER:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(PER)
+    PER->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(PER)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(PER)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(PER)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_POL:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(POL)
+    POL->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(POL)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(POL)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(POL)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_POR:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(POR)
+    POR->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(POR)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(POR)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(POR)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_ROM:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(ROM)
+    ROM->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(ROM)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(ROM)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(ROM)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_SAU:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(SAU)
+    SAU->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(SAU)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(SAU)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(SAU)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_SOV:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(SOV)
+    SOV->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(SOV)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(SOV)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(SOV)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_TUR:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(TUR)
+    TUR->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(TUR)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(TUR)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(TUR)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_USA:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(USA)
+    USA->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(USA)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(USA)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(USA)
+    target(non_aggression_pact)
+    value(-5000)
+
+sandbox_no_pact_with_YUG:
+  allowed:
+    always()
+  enable:
+    THIS in global.sandbox_targets[]
+    country_exists(YUG)
+    YUG->is_live_scenario_driving_aggressor()
+    not has_non_aggression_pact_with(YUG)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(diplo_action_desire)
+    id(YUG)
+    target(non_aggression_pact)
+    value(-5000)
+  ai_strategy:
+    type(diplo_action_acceptance)
+    id(YUG)
+    target(non_aggression_pact)
+    value(-5000)
+
 sandbox_war_goal_hold_BRA:
   reversed()
   allowed:

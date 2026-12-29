@@ -800,6 +800,19 @@ Offensive coalition):
   expires while held is lost. Poland in arc 1 with the targets FRA and ENG is
   held too: a weak Germany no longer reaches that war through the guarantees for
   Poland, and the arc may end without a war.
+- **No pact inside a live arc** (ticket 113): from the seed to the end of the
+  arc the AI of the aggressor and of a declared target neither offers nor
+  accepts a non-aggression pact with the other. The builder emits
+  `sandbox_no_pact_<TAG>` (the aggressor's side, per target) and
+  `sandbox_no_pact_with_<TAG>` (the target's side, per aggressor) into the same
+  file, with `diplo_action_desire` and `diplo_action_acceptance` of -5000 on
+  `non_aggression_pact`. Both blocks drop when the arc ends. A pact already in
+  force, the pact the `Submit` option signs, pacts with a joiner and pacts
+  between two targets are not touched, and a human player is free. The `Defy`
+  option of every ultimatum ends a pact in force with the defying target before
+  it creates the war goal (`$sandbox_end_pact_on_defy`, see "Honor System.md",
+  "Obligations ended by a script"). A pact the live aggressor signs with a
+  declared target is logged as `honor_arc_pact_signed`.
 - **Deterred derail**: if the arc reaches `peak_timeout` while every live
   declared target is restrained (`global.sandbox_scenario_all_restrained == 1`),
   `sandbox_log_peak_timeout_actor()` logs `sc_derail deterred` and `sc_end deterred`
