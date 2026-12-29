@@ -72,26 +72,15 @@ focus_tree[id = philippines_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($JAP) + $opinion_factor($PHI)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($JAP)
-        $force_assessment_target_into($PHI)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($JAP, $PHI)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $JAP->is_friend_of_PREV()
-          $PHI->is_friend_of_PREV()
-      modifier:
         $ai_mic_modifier()
+      modifier:
+        $ai_cooperation_modifier($JAP)
+      modifier:
+        factor(0)
+        $JAP in rivals[]
+        is_sandbox_mode_on()
     available:
-      $JAP->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($JAP)
 
   focus[id = PHI_encourage_japanese_investment]:
     +ai_will_do:
@@ -444,26 +433,26 @@ focus_tree[id = philippines_focus]:
       modifier:
         $ai_mic_modifier()
       modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($USA)
       modifier:
         factor(0)
-        $ROOT in rivals[]
+        $USA in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($USA)
 
   focus[id = PHI_united_states_asiatic_fleet]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_cooperation_modifier($ROOT)
+        $ai_cooperation_modifier($USA)
       modifier:
         factor(0)
-        $ROOT in rivals[]
+        $USA in rivals[]
         is_sandbox_mode_on()
     available:
-      $not_rival_of_PREV($ROOT)
+      $not_rival_of_PREV($USA)
 
   focus[id = PHI_gunboat_diplomacy]:
     +ai_will_do:
@@ -708,14 +697,6 @@ focus_tree[id = philippines_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($ROOT)
-      +modifier:
-        $ai_rivalry_modifier($ROOT)
-      +modifier:
-        $ai_betrayal_modifier_vs($ROOT)
-    available:
-      $ROOT->can_PREV_get_wargoal_on_THIS()
 
   focus[id = PHI_election_overturned]:
     +ai_will_do:
@@ -875,15 +856,13 @@ focus_tree[id = philippines_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($PRC)
       modifier:
-        $ai_antagonism_modifier($PRC)
-      modifier:
-        $ai_rivalry_modifier($PRC)
-      modifier:
-        $ai_betrayal_modifier_vs($PRC)
+        factor(0)
+        $PRC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $PRC->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($PRC)
 
   focus[id = PHI_the_red_sun_over_manila]:
     +ai_will_do:

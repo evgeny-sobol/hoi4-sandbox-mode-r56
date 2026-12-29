@@ -368,13 +368,10 @@ focus_tree[id = korea_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        716->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      716->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = KOR_collaboration_with_japan]:
     ai_will_do:

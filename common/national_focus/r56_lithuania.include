@@ -525,8 +525,6 @@ focus_tree[id = lithuania_focus]:
       +modifier:
         $crossroad_modifier(2)
       +modifier:
-        $ai_cooperation_modifier($LIT)
-      +modifier:
         factor(0)
         $LIT in rivals[]
         is_sandbox_mode_on()
@@ -539,8 +537,6 @@ focus_tree[id = lithuania_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_cooperation_modifier($LIT)
       +modifier:
         factor(0)
         $LIT in rivals[]

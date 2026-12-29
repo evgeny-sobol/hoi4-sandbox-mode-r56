@@ -275,13 +275,10 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_finalize_albanian_irredentism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_finalize_albanian_irredentism()
 
   focus[id = EGY_the_new_egyptian_model]:
     ai_will_do:
@@ -323,14 +320,6 @@ focus_tree[id = egypt_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_cooperation_modifier($PREV)
-      +modifier:
-        factor(0)
-        $PREV in rivals[]
-        is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($PREV)
 
   focus[id = EGY_intervention_force]:
     ai_will_do:
@@ -344,13 +333,15 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          663->owner->sandbox_war_betray_non_ally()
+          450->owner->sandbox_war_betray_non_ally()
+          451->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      663->owner->sandbox_war_gate_non_ally()
+      450->owner->sandbox_war_gate_non_ally()
+      451->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_middle_eastern_diplomacy]:
     ai_will_do:
@@ -429,13 +420,49 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          966->owner->sandbox_war_betray_non_ally()
+          454->owner->sandbox_war_betray_non_ally()
+          1016->owner->sandbox_war_betray_non_ally()
+          1017->owner->sandbox_war_betray_non_ally()
+          949->owner->sandbox_war_betray_non_ally()
+          455->owner->sandbox_war_betray_non_ally()
+          1021->owner->sandbox_war_betray_non_ally()
+          1022->owner->sandbox_war_betray_non_ally()
+          553->owner->sandbox_war_betray_non_ally()
+          554->owner->sandbox_war_betray_non_ally()
+          677->owner->sandbox_war_betray_non_ally()
+          680->owner->sandbox_war_betray_non_ally()
+          1047->owner->sandbox_war_betray_non_ally()
+          675->owner->sandbox_war_betray_non_ally()
+          1045->owner->sandbox_war_betray_non_ally()
+          1046->owner->sandbox_war_betray_non_ally()
+          291->owner->sandbox_war_betray_non_ally()
+          1049->owner->sandbox_war_betray_non_ally()
+          1048->owner->sandbox_war_betray_non_ally()
+          676->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      966->owner->sandbox_war_gate_non_ally()
+      454->owner->sandbox_war_gate_non_ally()
+      1016->owner->sandbox_war_gate_non_ally()
+      1017->owner->sandbox_war_gate_non_ally()
+      949->owner->sandbox_war_gate_non_ally()
+      455->owner->sandbox_war_gate_non_ally()
+      1021->owner->sandbox_war_gate_non_ally()
+      1022->owner->sandbox_war_gate_non_ally()
+      553->owner->sandbox_war_gate_non_ally()
+      554->owner->sandbox_war_gate_non_ally()
+      677->owner->sandbox_war_gate_non_ally()
+      680->owner->sandbox_war_gate_non_ally()
+      1047->owner->sandbox_war_gate_non_ally()
+      675->owner->sandbox_war_gate_non_ally()
+      1045->owner->sandbox_war_gate_non_ally()
+      1046->owner->sandbox_war_gate_non_ally()
+      291->owner->sandbox_war_gate_non_ally()
+      1049->owner->sandbox_war_gate_non_ally()
+      1048->owner->sandbox_war_gate_non_ally()
+      676->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_crush_the_arabian_revolt]:
     ai_will_do:
@@ -444,13 +471,19 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          854->owner->sandbox_war_betray_non_ally()
+          855->owner->sandbox_war_betray_non_ally()
+          679->owner->sandbox_war_betray_non_ally()
+          856->owner->sandbox_war_betray_non_ally()
+          293->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      854->owner->sandbox_war_gate_non_ally()
+      855->owner->sandbox_war_gate_non_ally()
+      679->owner->sandbox_war_gate_non_ally()
+      856->owner->sandbox_war_gate_non_ally()
+      293->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_reclaim_the_sehzade]:
     ai_will_do:
@@ -459,13 +492,10 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_reclaim_the_sehzade()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_reclaim_the_sehzade()
 
   focus[id = EGY_dominate_the_balkans]:
     ai_will_do:
@@ -474,13 +504,67 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          211->owner->sandbox_war_betray_non_ally()
+          801->owner->sandbox_war_betray_non_ally()
+          212->owner->sandbox_war_betray_non_ally()
+          48->owner->sandbox_war_betray_non_ally()
+          184->owner->sandbox_war_betray_non_ally()
+          731->owner->sandbox_war_betray_non_ally()
+          185->owner->sandbox_war_betray_non_ally()
+          47->owner->sandbox_war_betray_non_ally()
+          186->owner->sandbox_war_betray_non_ally()
+          187->owner->sandbox_war_betray_non_ally()
+          182->owner->sandbox_war_betray_non_ally()
+          164->owner->sandbox_war_betray_non_ally()
+          46->owner->sandbox_war_betray_non_ally()
+          81->owner->sandbox_war_betray_non_ally()
+          955->owner->sandbox_war_betray_non_ally()
+          77->owner->sandbox_war_betray_non_ally()
+          106->owner->sandbox_war_betray_non_ally()
+          950->owner->sandbox_war_betray_non_ally()
+          803->owner->sandbox_war_betray_non_ally()
+          802->owner->sandbox_war_betray_non_ally()
+          953->owner->sandbox_war_betray_non_ally()
+          108->owner->sandbox_war_betray_non_ally()
+          107->owner->sandbox_war_betray_non_ally()
+          104->owner->sandbox_war_betray_non_ally()
+          963->owner->sandbox_war_betray_non_ally()
+          105->owner->sandbox_war_betray_non_ally()
+          910->owner->sandbox_war_betray_non_ally()
+          44->owner->sandbox_war_betray_non_ally()
+          805->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      211->owner->sandbox_war_gate_non_ally()
+      801->owner->sandbox_war_gate_non_ally()
+      212->owner->sandbox_war_gate_non_ally()
+      48->owner->sandbox_war_gate_non_ally()
+      184->owner->sandbox_war_gate_non_ally()
+      731->owner->sandbox_war_gate_non_ally()
+      185->owner->sandbox_war_gate_non_ally()
+      47->owner->sandbox_war_gate_non_ally()
+      186->owner->sandbox_war_gate_non_ally()
+      187->owner->sandbox_war_gate_non_ally()
+      182->owner->sandbox_war_gate_non_ally()
+      164->owner->sandbox_war_gate_non_ally()
+      46->owner->sandbox_war_gate_non_ally()
+      81->owner->sandbox_war_gate_non_ally()
+      955->owner->sandbox_war_gate_non_ally()
+      77->owner->sandbox_war_gate_non_ally()
+      106->owner->sandbox_war_gate_non_ally()
+      950->owner->sandbox_war_gate_non_ally()
+      803->owner->sandbox_war_gate_non_ally()
+      802->owner->sandbox_war_gate_non_ally()
+      953->owner->sandbox_war_gate_non_ally()
+      108->owner->sandbox_war_gate_non_ally()
+      107->owner->sandbox_war_gate_non_ally()
+      104->owner->sandbox_war_gate_non_ally()
+      963->owner->sandbox_war_gate_non_ally()
+      105->owner->sandbox_war_gate_non_ally()
+      910->owner->sandbox_war_gate_non_ally()
+      44->owner->sandbox_war_gate_non_ally()
+      805->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_intervene_in_the_turkish_civil_war]:
     ai_will_do:
@@ -665,13 +749,12 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_unify_with_libya()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EGY_unify_with_libya():
+        LBA->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_unify_with_libya()
 
   focus[id = EGY_fund_algerian_independence]:
     ai_will_do:
@@ -680,13 +763,12 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_fund_algerian_independence()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EGY_fund_algerian_independence():
+        ALG->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_fund_algerian_independence()
 
   focus[id = EGY_unify_with_lebanon_and_syria]:
     ai_will_do:
@@ -695,13 +777,14 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_unify_with_lebanon_and_syria()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EGY_unify_with_lebanon_and_syria_2():
+        SYR->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EGY_unify_with_lebanon_and_syria_3():
+        LEB->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_unify_with_lebanon_and_syria()
 
   focus[id = EGY_anti_israeli_coalition]:
     ai_will_do:
@@ -732,13 +815,10 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_bring_the_rest_of_arabia_into_the_fold()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_bring_the_rest_of_arabia_into_the_fold()
 
   focus[id = EGY_defender_of_the_arab_world_focus]:
     ai_will_do:
@@ -794,13 +874,10 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_topple_the_fascist_threat()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_topple_the_fascist_threat()
 
   focus[id = EGY_the_non_alligned_movement]:
     ai_will_do:
@@ -1094,13 +1171,27 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          679->owner->sandbox_war_betray_non_ally()
+          292->owner->sandbox_war_betray_non_ally()
+          678->owner->sandbox_war_betray_non_ally()
+          293->owner->sandbox_war_betray_non_ally()
+          856->owner->sandbox_war_betray_non_ally()
+          855->owner->sandbox_war_betray_non_ally()
+          859->owner->sandbox_war_betray_non_ally()
+          857->owner->sandbox_war_betray_non_ally()
+          854->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      679->owner->sandbox_war_gate_non_ally()
+      292->owner->sandbox_war_gate_non_ally()
+      678->owner->sandbox_war_gate_non_ally()
+      293->owner->sandbox_war_gate_non_ally()
+      856->owner->sandbox_war_gate_non_ally()
+      855->owner->sandbox_war_gate_non_ally()
+      859->owner->sandbox_war_gate_non_ally()
+      857->owner->sandbox_war_gate_non_ally()
+      854->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_support_the_iraqi_golden_square]:
     ai_will_do:
@@ -1114,13 +1205,33 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          966->owner->sandbox_war_betray_non_ally()
+          454->owner->sandbox_war_betray_non_ally()
+          1016->owner->sandbox_war_betray_non_ally()
+          1017->owner->sandbox_war_betray_non_ally()
+          949->owner->sandbox_war_betray_non_ally()
+          455->owner->sandbox_war_betray_non_ally()
+          1021->owner->sandbox_war_betray_non_ally()
+          1022->owner->sandbox_war_betray_non_ally()
+          553->owner->sandbox_war_betray_non_ally()
+          554->owner->sandbox_war_betray_non_ally()
+          677->owner->sandbox_war_betray_non_ally()
+          680->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      966->owner->sandbox_war_gate_non_ally()
+      454->owner->sandbox_war_gate_non_ally()
+      1016->owner->sandbox_war_gate_non_ally()
+      1017->owner->sandbox_war_gate_non_ally()
+      949->owner->sandbox_war_gate_non_ally()
+      455->owner->sandbox_war_gate_non_ally()
+      1021->owner->sandbox_war_gate_non_ally()
+      1022->owner->sandbox_war_gate_non_ally()
+      553->owner->sandbox_war_gate_non_ally()
+      554->owner->sandbox_war_gate_non_ally()
+      677->owner->sandbox_war_gate_non_ally()
+      680->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_demand_libyan_control]:
     ai_will_do:
@@ -1129,13 +1240,12 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_EGY_unify_with_libya()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_EGY_unify_with_libya():
+        LBA->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_EGY_unify_with_libya()
 
   focus[id = EGY_expand_the_sabotage_division]:
     ai_will_do:
@@ -1474,13 +1584,17 @@ focus_tree[id = egypt_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          183->owner->sandbox_war_betray_non_ally()
+          182->owner->sandbox_war_betray_non_ally()
+          116->owner->sandbox_war_betray_non_ally()
+          118->owner->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      183->owner->sandbox_war_gate_non_ally()
+      182->owner->sandbox_war_gate_non_ally()
+      116->owner->sandbox_war_gate_non_ally()
+      118->owner->sandbox_war_gate_non_ally()
 
   focus[id = EGY_reestablish_control_of_the_EAAF]:
     ai_will_do:

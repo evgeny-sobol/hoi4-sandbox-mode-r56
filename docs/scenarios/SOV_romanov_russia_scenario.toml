@@ -18,7 +18,11 @@ targets = { a = ["CAN", "USA"], b = ["MAN", "JAP"] }
 suppress = [
   "SOV_the_path_of_marxism_leninism",
   "SOV_the_left_opposition",
-  "SOV_the_right_opposition"
+  "SOV_the_right_opposition",
+  "SOV_solidify_the_provisional_government",
+  "SOV_dismantle_the_zemsky_sobor",
+  "SOV_japanese_overtures",
+  "SOV_request_imperial_protection"
 ]
 
 notes = """
@@ -39,6 +43,8 @@ skip_if = "sandbox_romanov_path_lost"
 
 [gate]
 hold_ideology = "neutrality"
+hold_focus = "SOV_the_hands_do"
+hold_lost = "sandbox_romanov_purged"
 hold_max_months = 36
 hold_reason = "no_regime_change"
 civil_war_max_months = 24

@@ -55,6 +55,7 @@ country_event:
     CHI:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, kmt_china_ult_2_defy)
 
@@ -84,6 +85,7 @@ country_event:
     CHI:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, kmt_china_ult_3_defy)
 
@@ -114,6 +116,7 @@ country_event:
     CHI:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, kmt_china_ult_6_defy)
 

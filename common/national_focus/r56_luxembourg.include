@@ -176,13 +176,10 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_LUX_preventive_intervention()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_LUX_preventive_intervention()
 
   focus[id = LUX_benelux_alliance]:
     +ai_will_do:
@@ -239,13 +236,23 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          29->owner->is_betrayal_target_of_ROOT()
+          1053->owner->is_betrayal_target_of_ROOT()
+          42->owner->is_betrayal_target_of_ROOT()
+          51->owner->is_betrayal_target_of_ROOT()
+          989->owner->is_betrayal_target_of_ROOT()
+          56->owner->is_betrayal_target_of_ROOT()
+          57->owner->is_betrayal_target_of_ROOT()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      29->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1053->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      42->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      51->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      989->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      56->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      57->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = LUX_announce_colonial_claims]:
     +ai_will_do:
@@ -254,13 +261,57 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          310->owner->is_betrayal_target_of_ROOT()
+          687->owner->is_betrayal_target_of_ROOT()
+          1081->owner->is_betrayal_target_of_ROOT()
+          308->owner->is_betrayal_target_of_ROOT()
+          1082->owner->is_betrayal_target_of_ROOT()
+          691->owner->is_betrayal_target_of_ROOT()
+          1003->owner->is_betrayal_target_of_ROOT()
+          1005->owner->is_betrayal_target_of_ROOT()
+          1004->owner->is_betrayal_target_of_ROOT()
+          498->owner->is_betrayal_target_of_ROOT()
+          1006->owner->is_betrayal_target_of_ROOT()
+          705->owner->is_betrayal_target_of_ROOT()
+          681->owner->is_betrayal_target_of_ROOT()
+          275->owner->is_betrayal_target_of_ROOT()
+          940->owner->is_betrayal_target_of_ROOT()
+          719->owner->is_betrayal_target_of_ROOT()
+          938->owner->is_betrayal_target_of_ROOT()
+          939->owner->is_betrayal_target_of_ROOT()
+          707->owner->is_betrayal_target_of_ROOT()
+          422->owner->is_betrayal_target_of_ROOT()
+          423->owner->is_betrayal_target_of_ROOT()
+          320->owner->is_betrayal_target_of_ROOT()
+          524->owner->is_betrayal_target_of_ROOT()
+          1098->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      310->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      687->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1081->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      308->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1082->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      691->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1003->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1005->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1004->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      498->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1006->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      705->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      681->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      275->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      940->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      719->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      938->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      939->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      707->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      422->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      423->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      320->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      524->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      1098->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = LUX_greater_benelux]:
     +ai_will_do:
@@ -298,13 +349,44 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($FLA) + $opinion_factor($HOL) + $opinion_factor($WLL)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($FLA)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($WLL)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BEL)
+        $rivalry_vs_into($FLA)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($WLL)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BEL->is_friend_of_PREV()
+            BEL->sandbox_war_filter_LUX_liberate_lowlands()
+          and:
+            $FLA->is_friend_of_PREV()
+            FLA->sandbox_war_filter_LUX_liberate_lowlands()
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->sandbox_war_filter_LUX_liberate_lowlands()
+          and:
+            $WLL->is_friend_of_PREV()
+            WLL->sandbox_war_filter_LUX_liberate_lowlands()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BEL->sandbox_war_tag_gate_LUX_liberate_lowlands()
+      FLA->sandbox_war_tag_gate_LUX_liberate_lowlands()
+      HOL->sandbox_war_tag_gate_LUX_liberate_lowlands()
+      WLL->sandbox_war_tag_gate_LUX_liberate_lowlands()
 
   focus[id = LUX_expand_the_customs_union]:
     +ai_will_do:
@@ -330,13 +412,13 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($GER)
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($GER)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($GER)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GER->can_PREV_get_wargoal_on_THIS()
 
   focus[id = LUX_another_declaration_of_neutrality]:
     +ai_will_do:
@@ -560,13 +642,10 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_LUX_destroy_stalinism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_LUX_destroy_stalinism()
 
   focus[id = LUX_follow_moscow_line]:
     +ai_will_do:
@@ -610,13 +689,44 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($FLA) + $opinion_factor($HOL) + $opinion_factor($WLL)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($FLA)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($WLL)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BEL)
+        $rivalry_vs_into($FLA)
+        $rivalry_vs_into($HOL)
+        $rivalry_vs_into($WLL)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BEL->is_friend_of_PREV()
+            BEL->sandbox_war_filter_LUX_invade_benelux()
+          and:
+            $FLA->is_friend_of_PREV()
+            FLA->sandbox_war_filter_LUX_invade_benelux()
+          and:
+            $HOL->is_friend_of_PREV()
+            HOL->sandbox_war_filter_LUX_invade_benelux()
+          and:
+            $WLL->is_friend_of_PREV()
+            WLL->sandbox_war_filter_LUX_invade_benelux()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BEL->sandbox_war_tag_gate_LUX_invade_benelux()
+      FLA->sandbox_war_tag_gate_LUX_invade_benelux()
+      HOL->sandbox_war_tag_gate_LUX_invade_benelux()
+      WLL->sandbox_war_tag_gate_LUX_invade_benelux()
 
   focus[id = LUX_bring_revolution_south]:
     +ai_will_do:
@@ -625,13 +735,14 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($FRA)
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($FRA)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($FRA)
+        FRA->sandbox_war_filter_LUX_invade_benelux()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      FRA->sandbox_war_tag_gate_LUX_invade_benelux()
 
   focus[id = LUX_head_east]:
     +ai_will_do:
@@ -640,13 +751,14 @@ focus_tree[id = luxembourg_tree]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($GER)
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($GER)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($GER)
+        GER->sandbox_war_filter_LUX_invade_benelux()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GER->sandbox_war_tag_gate_LUX_invade_benelux()
 
   focus[id = LUX_expand_benelux]:
     +ai_will_do:

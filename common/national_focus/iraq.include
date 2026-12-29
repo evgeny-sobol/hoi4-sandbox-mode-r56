@@ -143,14 +143,6 @@ focus_tree[id = iraq_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $root_modifier()
-      +modifier:
-        $ai_cooperation_modifier($ROOT)
-      +modifier:
-        factor(0)
-        $ROOT in rivals[]
-        is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($ROOT)
     completion_reward:
       IF:
         ENG:
@@ -685,42 +677,16 @@ focus_tree[id = iraq_focus]:
       $TUN->can_PREV_get_wargoal_on_THIS()
 
   focus[id = IRQ_restore_al_andalus]:
+    available:
+      sandbox_war_open_IRQ_restore_al_andalus()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($RIF) + $opinion_factor($MOR) + $opinion_factor($SPR) + $opinion_factor($POR)) / 4
-        $force_assessment_init()
-        $force_assessment_target_into($RIF)
-        $force_assessment_target_into($MOR)
-        $force_assessment_target_into($SPR)
-        $force_assessment_target_into($POR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($RIF)
-        $rivalry_vs_into($MOR)
-        $rivalry_vs_into($SPR)
-        $rivalry_vs_into($POR)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
         $ai_betrayal_modifier()
-        or:
-          $RIF->is_friend_of_PREV()
-          $MOR->is_friend_of_PREV()
-          $SPR->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
-    available:
-      $RIF->can_PREV_get_wargoal_on_THIS()
-      $MOR->can_PREV_get_wargoal_on_THIS()
-      $SPR->can_PREV_get_wargoal_on_THIS()
-      $POR->can_PREV_get_wargoal_on_THIS()
+        sandbox_war_friend_IRQ_restore_al_andalus()
 
   focus[id = IRQ_party_of_national_brotherhood]:
     ai_will_do:
@@ -918,13 +884,10 @@ focus_tree[id = iraq_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_IRQ_liberate_levant()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_IRQ_liberate_levant()
 
   focus[id = IRQ_liberate_north_africa]:
     ai_will_do:
@@ -933,13 +896,10 @@ focus_tree[id = iraq_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_IRQ_liberate_north_africa()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_IRQ_liberate_north_africa()
 
   focus[id = IRQ_proclaim_united_arab_republic]:
     ai_will_do:
@@ -950,14 +910,6 @@ focus_tree[id = iraq_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_cooperation_modifier($ROOT)
-      +modifier:
-        factor(0)
-        $ROOT in rivals[]
-        is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($ROOT)
 
   focus[id = IRQ_join_axis]:
     ai_will_do:
@@ -1028,14 +980,6 @@ focus_tree[id = iraq_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_civil_war_ignition_modifier()
-      +modifier:
-        $ai_cooperation_modifier($ROOT)
-      +modifier:
-        factor(0)
-        $ROOT in rivals[]
-        is_sandbox_mode_on()
-    available:
-      $not_rival_of_PREV($ROOT)
     completion_reward:
       $sandbox_log_cw_ignition(IRQ_kurdish_revolt)
     completion_reward:

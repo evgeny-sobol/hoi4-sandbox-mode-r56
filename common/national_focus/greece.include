@@ -189,20 +189,18 @@ focus_tree[id = greek_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        antagonism = 1 - ($opinion_factor($TUR) + $opinion_factor($GRE)) / 2
+        antagonism = 1 - $opinion_factor($TUR)
         $force_assessment_init()
         $force_assessment_target_into($TUR)
-        $force_assessment_target_into($GRE)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($TUR, $GRE)
+        $ai_rivalry_modifier($TUR)
       +modifier:
         $ai_betrayal_modifier()
         or:
           $TUR->is_friend_of_PREV()
-          $GRE->is_friend_of_PREV()
     available:
       $TUR->can_PREV_get_wargoal_on_THIS()
 
@@ -647,16 +645,19 @@ focus_tree[id = greek_focus]:
         $crossroad_modifier(3)
       +modifier:
         $ai_war_support_modifier()
+        $CYP->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_antagonism_modifier($CYP)
+        $CYP->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_rivalry_modifier($CYP)
+        $CYP->sandbox_is_outside_hierarchy_of_PREV()
       +modifier:
         $ai_betrayal_modifier_vs($CYP)
       +modifier:
         $ai_mic_modifier()
     +available:
-      $CYP->can_PREV_get_wargoal_on_THIS()
+      CYP->can_PREV_get_wargoal_on_THIS()
 
   focus[id = GRE_clear_the_slums]:
     ai_will_do:

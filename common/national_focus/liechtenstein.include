@@ -302,13 +302,19 @@ focus_tree[id = liechtenstein_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          69->owner->sandbox_war_betray_outsider()
+          9->owner->sandbox_war_betray_outsider()
+          75->owner->sandbox_war_betray_outsider()
+          74->owner->sandbox_war_betray_outsider()
+          1078->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      69->owner->sandbox_war_gate_outsider()
+      9->owner->sandbox_war_gate_outsider()
+      75->owner->sandbox_war_gate_outsider()
+      74->owner->sandbox_war_gate_outsider()
+      1078->owner->sandbox_war_gate_outsider()
 
   focus[id = LIE_the_royal_estates]:
     +ai_will_do:
@@ -334,13 +340,10 @@ focus_tree[id = liechtenstein_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_LIE_march_north()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_LIE_march_north()
 
   focus[id = LIE_into_the_benelux]:
     +ai_will_do:
@@ -349,13 +352,10 @@ focus_tree[id = liechtenstein_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_LIE_into_the_benelux()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_LIE_into_the_benelux()
 
   focus[id = LIE_secure_the_alps]:
     +ai_will_do:
@@ -364,13 +364,10 @@ focus_tree[id = liechtenstein_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_LIE_secure_the_alps()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_LIE_secure_the_alps()
 
   focus[id = LIE_repeal_the_1868_act]:
     +ai_will_do:

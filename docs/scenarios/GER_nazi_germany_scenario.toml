@@ -18,7 +18,11 @@ and ultimatums plus join offers at peak.
 
 suppress = [
   "GER_prioritize_economic_growth",
-  "GER_die_letzte_verschwoerung"
+  "GER_die_letzte_verschwoerung",
+  "GER_oppose_hitler_ww",
+  "GER_kill_hitler",
+  "GER_heed_von_neuraths_concerns",
+  "GER_a_greater_appeal_to_moscow"
 ]
 
 [ladder]

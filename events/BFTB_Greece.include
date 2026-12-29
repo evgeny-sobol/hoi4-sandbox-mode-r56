@@ -1,11 +1,11 @@
-# Pattern B: 207.a stays; AI will not queue bftb_greece.218 while capped.
+# Pattern B: 207.a stays; AI will not queue bftb_greece.218 while capped or cooling down.
 # Skip is silent; log the war option when taken. .218 logs on delivery.
 country_event[id = bftb_greece.207]:
   option[name = bftb_greece.207.b]:
     ai_chance:
       +modifier:
         factor(0)
-        sandbox_civil_war_cap_reached()
+        sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(bftb_greece.207.b)
 
 # Hidden dispatcher. When the four plot flags are set, this queues .105.
@@ -24,3 +24,93 @@ country_event[id = bftb_greece.105]:
 country_event[id = bftb_greece.218]:
   +immediate:
     $sandbox_log_cw_event(bftb_greece.218)
+
+# bftb_greece.69 takes TUR into the Smyrna Pact without asking. In sandbox
+# mode a TUR in a faction stays there (ticket 98). The flag lets the second
+# copy of the event (TUR and GRE each get one) through after the first has
+# taken TUR in.
+country_event[id = bftb_greece.69]:
+  option:
+    if:
+      limit:
+        +OR:
+          is_sandbox_mode_on(no)
+          TUR:
+            OR:
+              is_in_faction(no)
+              has_country_flag(sandbox_smyrna_pact_member)
+      +TUR:
+        set_country_flag:
+          flag(sandbox_smyrna_pact_member)
+          days(30)
+
+# bftb_greece.65 and .66 take TUR in on a Greek request. In sandbox mode a TUR
+# in another faction stays there, the rest goes on and GRE still joins
+# (ticket 99). The effects are written anew inside ROOT, because an include
+# cannot remove the `add_to_faction` lines of an option.
+country_event[id = bftb_greece.65]:
+  option[name = bftb_greece.65.a]:
+    -if:
+    -else_if:
+    -else:
+    +ROOT:
+      if is_in_faction(no):
+        raw create_faction_from_template: { template = faction_template_generic name = spazio_vitale }
+      elif not is_faction_leader():
+        remove_from_faction(ROOT)
+        raw create_faction_from_template: { template = faction_template_generic name = spazio_vitale }
+      add_to_faction(GRE)
+      if TUR->sandbox_free_to_join_PREV():
+        add_to_faction(TUR)
+
+country_event[id = bftb_greece.66]:
+  option[name = bftb_greece.66.a]:
+    -if:
+    -else:
+    +ROOT:
+      +hidden_effect:
+        if is_in_faction():
+          raw add_ai_strategy: { type = alliance id = FROM value = 200 }
+          raw add_ai_strategy: { type = alliance id = TUR value = 200 }
+      if is_in_faction(no):
+        raw create_faction_from_template: { template = faction_template_generic_dominance name = FACTION_NAME_GER_fascism }
+      add_to_faction(GRE)
+      if TUR->sandbox_free_to_join_PREV():
+        add_to_faction(TUR)
+
+# bftb_greece.48 starts a civil war in YUG, makes YUG declare war on GRE and
+# invites a side into the faction of GRE. Its single option is no decision of
+# YUG (ADR-0020), so in sandbox mode YUG pays nothing for that war: its pact,
+# guarantee and 6-month windows towards GRE go before the declaration. GRE
+# started the chain and stays bound. The script invites ROOT, which is YUG
+# itself; in sandbox mode the communist side is invited (ticket 101). The whole
+# hidden_effect is written anew: an include cannot reach into an
+# `event_target:` block.
+country_event[id = bftb_greece.48]:
+  option[name = bftb_greece.48.a]:
+    -hidden_effect:
+    +hidden_effect:
+      +start_civil_war:
+        ruling_party(neutrality)
+        ideology(communism)
+        size(0.2)
+        capital(108)
+        raw states: { 108 106 802 803 }
+      +YUG:
+        $release_pact(ROOT, $GRE, bftb_greece.48)
+        $lapse_guarantee(ROOT, $GRE, bftb_greece.48)
+        forget_dropped_pact_with_FROM()
+        forget_dropped_guarantee_of_FROM()
+        raw declare_war_on: { target = GRE type = topple_government }
+      +random_other_country:
+        +limit:
+          original_tag(YUG)
+          has_government(communism)
+        save_event_target_as(YUG_titoist_revolters)
+      event_target:YUG_titoist_revolters:
+        set_stability(0.5)
+        set_war_support(0.8)
+        if is_sandbox_mode_on():
+          raw GRE: { add_to_faction = PREV }
+        else:
+          raw GRE: { add_to_faction = ROOT }

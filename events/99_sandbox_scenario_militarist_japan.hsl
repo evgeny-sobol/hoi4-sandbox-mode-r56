@@ -43,7 +43,7 @@ country_event:
     # because no Japanese army can walk into Siberia to collect land.
     if tag(CHI):
       sandbox_submit_land = 0
-      $sandbox_submit_state(JAP, 1039)
+      $sandbox_submit_state(JAP, 1118)
       $sandbox_submit_state(JAP, 608)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(JAP)
@@ -63,6 +63,7 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_2_defy)
 
@@ -96,6 +97,7 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_defy)
 

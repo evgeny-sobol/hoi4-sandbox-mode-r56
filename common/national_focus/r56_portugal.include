@@ -262,6 +262,7 @@ focus_tree[id = r56_portuguese_focus]:
         $root_modifier()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(23)
     +completion_reward:
       $sandbox_log_sc_focus(POR_continue_the_public_works_r56)
 
@@ -586,10 +587,6 @@ focus_tree[id = r56_portuguese_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_civil_war_ignition_modifier()
-    +completion_reward:
-      $sandbox_log_cw_ignition(POR_ally_anti_colonial_resistance)
 
   focus[id = POR_storm_the_national_assembly]:
     ai_will_do:
@@ -707,13 +704,10 @@ focus_tree[id = r56_portuguese_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_POR_join_the_global_fight_against_fascism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_POR_join_the_global_fight_against_fascism()
 
   focus[id = POR_restore_civil_liberties]:
     ai_will_do:
@@ -822,10 +816,6 @@ focus_tree[id = r56_portuguese_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_civil_war_ignition_modifier()
-    +completion_reward:
-      $sandbox_log_cw_ignition(POR_center_stage_against_communism)
 
   focus[id = POR_reorientate_the_economy]:
     ai_will_do:
@@ -918,13 +908,13 @@ focus_tree[id = r56_portuguese_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_POR_avenge_the_1821_disaster()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      if sandbox_war_guard_POR_avenge_the_1821_disaster():
+        500->controller->sandbox_war_gate_POR_avenge_the_1821_disaster()
+      if sandbox_war_guard_POR_avenge_the_1821_disaster_2():
+        BRA->can_PREV_get_wargoal_on_THIS()
     +completion_reward:
       $sandbox_log_cw_ignition(POR_avenge_the_1821_disaster)
     +completion_reward:

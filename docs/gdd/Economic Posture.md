@@ -139,6 +139,34 @@ order and lifts at most one slot per test; every lift frees the slot, zeroes
 `embargo_since[]` and records the re-embargo cooldown through
 `sandbox_economic_embargo_cooldown_add()`, which takes the first free cooldown
 slot. Cooldown entries older than six months are expired in the same pass.
+The helper walks the cooldown slots with a variable of its own, never the
+review's `i`: temp variables are shared along the effect chain (ticket 104,
+`.scratch/scripts/check_loop_temps.py` in `_sandbox`).
+
+No embargo is sent to a country the sender is at war with: the two do not trade
+anyway, and it would take one of the two places. The send skips that rival and
+goes on to the next one in the same month.
+
+A held slot is also dropped by the review without a lift in two cases, both
+ahead of the alliance and detente tests:
+
+- The two countries are at war. An embargo the game still shows is broken before
+  the slot is cleared, so none outlives the war without a ledger entry. There is
+  no cooldown: after the war a rival still at Feud can be embargoed again. Writes
+  `ec_embargo_ledger_cleared`.
+- There is no war and the game no longer shows the embargo as ours. The same
+  six-month cooldown as after a lift is recorded, or the send would repeat the
+  embargo at once. Writes `ec_embargo_dropped`. A war that began and ended
+  between two reviews looks like this case and gets the cooldown too; that is
+  accepted. A save made before ticket 104 can hold such slots as well.
+
+The cooldown ledger has three entries. When all are taken the helper records
+nothing: the slot is still cleared, and the same country can be embargoed again
+in that same pass. An entry that expires in this review still counts as taken
+while the slots are walked, because the expiry runs after the walk.
+
+Embargoes sent by game or Rt56 scripts are not in the ledger and are not
+touched.
 
 Licences: the grant side only, because no lever exists for the asking side. At
 most one granted licence per country per 12 months (`last_license_month`), only
@@ -250,6 +278,11 @@ duration, but no free text, so what has no field travels in the event name:
 - `ec_embargo_lifted_detente` / `ec_embargo_lifted_alliance` /
   `ec_embargo_lifted_gone` - the reason is the name's suffix; `age` and `old`
   are the months held, `delta` is their negation, `slot` is the ledger slot.
+- `ec_embargo_ledger_cleared` - same fields; the slot was dropped because the
+  two countries are at war (the embargo, if the game still shows it, is broken).
+  Not a lift, and no cooldown.
+- `ec_embargo_dropped` - same fields; there is no war and the game no longer
+  shows that embargo. Not a lift; the cooldown is recorded.
 - `ec_license_granted_infantry_equipment_3` (and `_2`, `_1`) - receiver is
   `other`, the equipment is the name's suffix, `new` is the tier code,
   `age` is the months since the previous grant.

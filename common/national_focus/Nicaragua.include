@@ -118,8 +118,6 @@ focus_tree[id = nicaraguan_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($NIC)
-      +modifier:
         factor(0)
         $NIC in rivals[]
         is_sandbox_mode_on()

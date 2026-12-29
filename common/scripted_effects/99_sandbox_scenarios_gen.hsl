@@ -43,7 +43,9 @@ gen_nazi_germany_scenario_tick():
 
 gen_nazi_germany_scenario_roll_variant():
   if global.sandbox_scenario == 1:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -118,10 +120,14 @@ gen_nazi_germany_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, ger_gone)
     $sandbox_log_sc(sc_end, ger_gone)
-  elif GER->has_capitulated():
+  elif GER->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, ger_capitulated)
     $sandbox_log_sc(sc_end, ger_capitulated)
+  elif GER->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, ger_subject)
+    $sandbox_log_sc(sc_end, ger_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(GER, CZE, POL)
@@ -137,8 +143,14 @@ gen_nazi_germany_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
     if GER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, nazi_germany)
+    elif GER->is_subject():
+      $sandbox_log_sc(sc_skip_subject, nazi_germany)
+    elif GER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, nazi_germany)
     else:
-      if GER->sandbox_nazi_germany_path_closed():
+      if not GER->has_focus_tree(german_focus):
+        $sandbox_log_sc(sc_skip_tree, nazi_germany)
+      elif GER->sandbox_nazi_germany_path_closed():
         $sandbox_log_sc(sc_skip, nazi_germany)
       else:
         sandbox_variant_dead = 0
@@ -222,7 +234,9 @@ gen_fascist_italy_scenario_tick():
 
 gen_fascist_italy_scenario_roll_variant():
   if global.sandbox_scenario == 2:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -297,10 +311,14 @@ gen_fascist_italy_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, ita_gone)
     $sandbox_log_sc(sc_end, ita_gone)
-  elif ITA->has_capitulated():
+  elif ITA->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, ita_capitulated)
     $sandbox_log_sc(sc_end, ita_capitulated)
+  elif ITA->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, ita_subject)
+    $sandbox_log_sc(sc_end, ita_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(ITA, ENG, FRA)
@@ -316,8 +334,14 @@ gen_fascist_italy_scenario_eligible():
   if country_exists(ITA) and ITA->is_ai(yes) and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
     if ITA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, fascist_italy)
+    elif ITA->is_subject():
+      $sandbox_log_sc(sc_skip_subject, fascist_italy)
+    elif ITA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, fascist_italy)
     else:
-      if ITA->sandbox_fascist_italy_path_closed():
+      if not ITA->has_focus_tree(italian_focus):
+        $sandbox_log_sc(sc_skip_tree, fascist_italy)
+      elif ITA->sandbox_fascist_italy_path_closed():
         $sandbox_log_sc(sc_skip, fascist_italy)
       else:
         sandbox_variant_dead = 0
@@ -401,7 +425,9 @@ gen_militarist_japan_scenario_tick():
 
 gen_militarist_japan_scenario_roll_variant():
   if global.sandbox_scenario == 3:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -476,10 +502,14 @@ gen_militarist_japan_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, jap_gone)
     $sandbox_log_sc(sc_end, jap_gone)
-  elif JAP->has_capitulated():
+  elif JAP->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, jap_capitulated)
     $sandbox_log_sc(sc_end, jap_capitulated)
+  elif JAP->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, jap_subject)
+    $sandbox_log_sc(sc_end, jap_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(JAP, CHI, AST)
@@ -495,8 +525,16 @@ gen_militarist_japan_scenario_eligible():
   if country_exists(JAP) and JAP->is_ai(yes) and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
     if JAP->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, militarist_japan)
+    elif JAP->is_subject():
+      $sandbox_log_sc(sc_skip_subject, militarist_japan)
+    elif JAP->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, militarist_japan)
+    elif JAP->sandbox_japan_rule_against_militarism():
+      $sandbox_log_sc(sc_skip_japan_rule, militarist_japan)
     else:
-      if JAP->sandbox_militarist_japan_path_closed():
+      if not JAP->has_focus_tree(japan_wtt_focus):
+        $sandbox_log_sc(sc_skip_tree, militarist_japan)
+      elif JAP->sandbox_militarist_japan_path_closed():
         $sandbox_log_sc(sc_skip, militarist_japan)
       else:
         sandbox_variant_dead = 0
@@ -581,7 +619,9 @@ gen_soviet_west_scenario_tick():
 
 gen_soviet_west_scenario_roll_variant():
   if global.sandbox_scenario == 4:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -667,10 +707,14 @@ gen_soviet_west_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, sov_gone)
     $sandbox_log_sc(sc_end, sov_gone)
-  elif SOV->has_capitulated():
+  elif SOV->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, sov_capitulated)
     $sandbox_log_sc(sc_end, sov_capitulated)
+  elif SOV->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sov_subject)
+    $sandbox_log_sc(sc_end, sov_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail3(SOV, EST, LAT, LIT)
@@ -686,8 +730,14 @@ gen_soviet_west_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
     if SOV->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, soviet_west)
+    elif SOV->is_subject():
+      $sandbox_log_sc(sc_skip_subject, soviet_west)
+    elif SOV->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, soviet_west)
     else:
-      if SOV->sandbox_soviet_west_path_closed():
+      if not SOV->has_focus_tree(soviet_focus):
+        $sandbox_log_sc(sc_skip_tree, soviet_west)
+      elif SOV->sandbox_soviet_west_path_closed():
         $sandbox_log_sc(sc_skip, soviet_west)
       else:
         sandbox_variant_dead = 0
@@ -760,7 +810,9 @@ gen_napoleonic_france_scenario_tick():
 
 gen_napoleonic_france_scenario_roll_variant():
   if global.sandbox_scenario == 5:
-    variant_roll = randi(0, 0)
+    $sandbox_randi(variant_roll, 0, 0, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
 
@@ -814,10 +866,14 @@ gen_napoleonic_france_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, fra_gone)
     $sandbox_log_sc(sc_end, fra_gone)
-  elif FRA->has_capitulated():
+  elif FRA->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, fra_capitulated)
     $sandbox_log_sc(sc_end, fra_capitulated)
+  elif FRA->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, fra_subject)
+    $sandbox_log_sc(sc_end, fra_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail3(FRA, BEL, HOL, LUX)
@@ -831,8 +887,14 @@ gen_napoleonic_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
     if FRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, napoleonic_france)
+    elif FRA->is_subject():
+      $sandbox_log_sc(sc_skip_subject, napoleonic_france)
+    elif FRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, napoleonic_france)
     else:
-      if FRA->sandbox_napoleonic_france_path_closed():
+      if not FRA->has_focus_tree(french_focus):
+        $sandbox_log_sc(sc_skip_tree, napoleonic_france)
+      elif FRA->sandbox_napoleonic_france_path_closed():
         $sandbox_log_sc(sc_skip, napoleonic_france)
       else:
         sandbox_variant_dead = 0
@@ -944,7 +1006,9 @@ gen_monarchical_great_britain_scenario_tick():
 
 gen_monarchical_great_britain_scenario_roll_variant():
   if global.sandbox_scenario == 6:
-    variant_roll = randi(0, 3)
+    $sandbox_randi(variant_roll, 0, 3, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     elif variant_roll == 1:
@@ -1083,10 +1147,14 @@ gen_monarchical_great_britain_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, eng_gone)
     $sandbox_log_sc(sc_end, eng_gone)
-  elif ENG->has_capitulated():
+  elif ENG->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, eng_capitulated)
     $sandbox_log_sc(sc_end, eng_capitulated)
+  elif ENG->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, eng_subject)
+    $sandbox_log_sc(sc_end, eng_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(ENG, ITA, IRE)
@@ -1106,8 +1174,14 @@ gen_monarchical_great_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
     if ENG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, monarchical_great_britain)
+    elif ENG->is_subject():
+      $sandbox_log_sc(sc_skip_subject, monarchical_great_britain)
+    elif ENG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, monarchical_great_britain)
     else:
-      if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
+      if not ENG->has_focus_tree(british_focus):
+        $sandbox_log_sc(sc_skip_tree, monarchical_great_britain)
+      elif ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
         $sandbox_log_sc(sc_skip, monarchical_great_britain)
       else:
         sandbox_variant_dead = 0
@@ -1201,7 +1275,9 @@ gen_sanation_revanchism_scenario_tick():
 
 gen_sanation_revanchism_scenario_roll_variant():
   if global.sandbox_scenario == 8:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -1276,10 +1352,14 @@ gen_sanation_revanchism_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, pol_gone)
     $sandbox_log_sc(sc_end, pol_gone)
-  elif POL->has_capitulated():
+  elif POL->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, pol_capitulated)
     $sandbox_log_sc(sc_end, pol_capitulated)
+  elif POL->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, pol_subject)
+    $sandbox_log_sc(sc_end, pol_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail1(POL, LIT)
@@ -1295,8 +1375,14 @@ gen_sanation_revanchism_scenario_eligible():
   if country_exists(POL) and POL->is_ai(yes) and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST):
     if POL->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, sanation_revanchism)
+    elif POL->is_subject():
+      $sandbox_log_sc(sc_skip_subject, sanation_revanchism)
+    elif POL->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, sanation_revanchism)
     else:
-      if POL->sandbox_sanation_revanchism_path_closed():
+      if not POL->has_focus_tree(polish_focus):
+        $sandbox_log_sc(sc_skip_tree, sanation_revanchism)
+      elif POL->sandbox_sanation_revanchism_path_closed():
         $sandbox_log_sc(sc_skip, sanation_revanchism)
       else:
         sandbox_variant_dead = 0
@@ -1358,7 +1444,7 @@ gen_balkan_dominance_scenario_tick():
   elif global.sandbox_scenario == 9 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 40:
     if global.sandbox_target_variant == 0:
       ROM:
-        if has_completed_focus(ROM_preempt_the_bulgarian_threat):
+        if has_completed_focus(ROM_neutralize_the_bulgarian_threat):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_balkan_dominance_peak()
@@ -1368,7 +1454,7 @@ gen_balkan_dominance_scenario_tick():
           sandbox_fire_balkan_dominance_peak()
     else:
       ROM:
-        if has_completed_focus(ROM_deal_with_the_hungarians):
+        if has_completed_focus(ROM_prevent_a_resurgent_hungary):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_balkan_dominance_peak()
@@ -1379,7 +1465,9 @@ gen_balkan_dominance_scenario_tick():
 
 gen_balkan_dominance_scenario_roll_variant():
   if global.sandbox_scenario == 9:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -1443,10 +1531,14 @@ gen_balkan_dominance_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, rom_gone)
     $sandbox_log_sc(sc_end, rom_gone)
-  elif ROM->has_capitulated():
+  elif ROM->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, rom_capitulated)
     $sandbox_log_sc(sc_end, rom_capitulated)
+  elif ROM->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, rom_subject)
+    $sandbox_log_sc(sc_end, rom_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail1(ROM, BUL)
@@ -1459,11 +1551,17 @@ gen_balkan_dominance_scenario_pin():
     global.&sandbox_scenario = 9
 
 gen_balkan_dominance_scenario_eligible():
-  if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN):
+  if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN) and has_dlc("To The Bitter End"):
     if ROM->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, balkan_dominance)
+    elif ROM->is_subject():
+      $sandbox_log_sc(sc_skip_subject, balkan_dominance)
+    elif ROM->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, balkan_dominance)
     else:
-      if ROM->sandbox_balkan_dominance_path_closed():
+      if not ROM->has_focus_tree(ba_romanian_focus):
+        $sandbox_log_sc(sc_skip_tree, balkan_dominance)
+      elif ROM->sandbox_balkan_dominance_path_closed():
         $sandbox_log_sc(sc_skip, balkan_dominance)
       else:
         sandbox_variant_dead = 0
@@ -1545,7 +1643,9 @@ gen_habsburg_restoration_scenario_tick():
 
 gen_habsburg_restoration_scenario_roll_variant():
   if global.sandbox_scenario == 10:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -1609,10 +1709,14 @@ gen_habsburg_restoration_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, hun_gone)
     $sandbox_log_sc(sc_end, hun_gone)
-  elif HUN->has_capitulated():
+  elif HUN->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, hun_capitulated)
     $sandbox_log_sc(sc_end, hun_capitulated)
+  elif HUN->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, hun_subject)
+    $sandbox_log_sc(sc_end, hun_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail1(HUN, AUS)
@@ -1628,8 +1732,14 @@ gen_habsburg_restoration_scenario_eligible():
   if country_exists(HUN) and HUN->is_ai(yes) and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE) and has_dlc("Gotterdammerung"):
     if HUN->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, habsburg_restoration)
+    elif HUN->is_subject():
+      $sandbox_log_sc(sc_skip_subject, habsburg_restoration)
+    elif HUN->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, habsburg_restoration)
     else:
-      if HUN->sandbox_habsburg_restoration_path_closed():
+      if not HUN->has_focus_tree(wuw_hungarian_focus):
+        $sandbox_log_sc(sc_skip_tree, habsburg_restoration)
+      elif HUN->sandbox_habsburg_restoration_path_closed():
         $sandbox_log_sc(sc_skip, habsburg_restoration)
       else:
         sandbox_variant_dead = 0
@@ -1711,7 +1821,9 @@ gen_pahlavi_imperium_scenario_tick():
 
 gen_pahlavi_imperium_scenario_roll_variant():
   if global.sandbox_scenario == 11:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -1775,10 +1887,14 @@ gen_pahlavi_imperium_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, per_gone)
     $sandbox_log_sc(sc_end, per_gone)
-  elif PER->has_capitulated():
+  elif PER->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, per_capitulated)
     $sandbox_log_sc(sc_end, per_capitulated)
+  elif PER->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, per_subject)
+    $sandbox_log_sc(sc_end, per_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail1(PER, AFG)
@@ -1794,8 +1910,14 @@ gen_pahlavi_imperium_scenario_eligible():
   if country_exists(PER) and PER->is_ai(yes) and not PER->has_war_with(AFG) and not PER->has_war_with(IRQ) and has_dlc("Graveyard of Empires"):
     if PER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, pahlavi_imperium)
+    elif PER->is_subject():
+      $sandbox_log_sc(sc_skip_subject, pahlavi_imperium)
+    elif PER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, pahlavi_imperium)
     else:
-      if PER->sandbox_pahlavi_imperium_path_closed():
+      if not PER->has_focus_tree(persian_focus_tree):
+        $sandbox_log_sc(sc_skip_tree, pahlavi_imperium)
+      elif PER->sandbox_pahlavi_imperium_path_closed():
         $sandbox_log_sc(sc_skip, pahlavi_imperium)
       else:
         sandbox_variant_dead = 0
@@ -1878,7 +2000,9 @@ gen_communist_america_scenario_tick():
 
 gen_communist_america_scenario_roll_variant():
   if global.sandbox_scenario == 12:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -1953,11 +2077,26 @@ gen_communist_america_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, usa_gone)
     $sandbox_log_sc(sc_end, usa_gone)
-  elif USA->has_capitulated():
+  elif USA->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, usa_capitulated)
     $sandbox_log_sc(sc_end, usa_capitulated)
-  else:
+  elif USA->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, usa_subject)
+    $sandbox_log_sc(sc_end, usa_subject)
+  if global.sandbox_scenario_phase == 0 and global.sandbox_scenario_hold_passed == 0 and country_exists(USA):
+    if USA->sandbox_communist_america_hold_passed():
+      global.&sandbox_scenario_hold_passed = 1
+      global.&sandbox_scenario_hold_months = 0
+    else:
+      global.&sandbox_scenario_hold_months += 1
+      global.&sandbox_scenario_arc_months -= 1
+      if global.sandbox_scenario_hold_months >= 30:
+        global.&sandbox_scenario_phase = 3
+        $sandbox_log_sc(sc_derail, no_communist_support)
+        $sandbox_log_sc(sc_end, no_communist_support)
+  if global.sandbox_scenario_phase < 3:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(USA, ENG, FRA)
     else:
@@ -1972,8 +2111,18 @@ gen_communist_america_scenario_eligible():
   if country_exists(USA) and USA->is_ai(yes) and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER):
     if USA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_america)
+    elif USA->is_subject():
+      $sandbox_log_sc(sc_skip_subject, communist_america)
+    elif USA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_america)
+    elif USA->sandbox_usa_rule_against_communism():
+      $sandbox_log_sc(sc_skip_usa_rule, communist_america)
+    elif USA->sandbox_usa_no_slot_for_browder():
+      $sandbox_log_sc(sc_skip_advisor_slots, communist_america)
     else:
-      if USA->sandbox_communist_america_path_closed():
+      if not USA->has_focus_tree(usa_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_america)
+      elif USA->sandbox_communist_america_path_closed() or USA->sandbox_usa_browder_way_closed():
         $sandbox_log_sc(sc_skip, communist_america)
       else:
         sandbox_variant_dead = 0
@@ -2057,7 +2206,9 @@ gen_kmt_china_scenario_tick():
 
 gen_kmt_china_scenario_roll_variant():
   if global.sandbox_scenario == 13:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -2132,10 +2283,14 @@ gen_kmt_china_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, chi_gone)
     $sandbox_log_sc(sc_end, chi_gone)
-  elif CHI->has_capitulated():
+  elif CHI->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, chi_capitulated)
     $sandbox_log_sc(sc_end, chi_capitulated)
+  elif CHI->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, chi_subject)
+    $sandbox_log_sc(sc_end, chi_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(CHI, PRC, XIC)
@@ -2151,8 +2306,14 @@ gen_kmt_china_scenario_eligible():
   if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(PRC) and not CHI->has_war_with(XIC) and not CHI->has_war_with(MAN):
     if CHI->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, kmt_china)
+    elif CHI->is_subject():
+      $sandbox_log_sc(sc_skip_subject, kmt_china)
+    elif CHI->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, kmt_china)
     else:
-      if CHI->sandbox_kmt_china_path_closed():
+      if not CHI->has_focus_tree(china_nationalist_focus):
+        $sandbox_log_sc(sc_skip_tree, kmt_china)
+      elif CHI->sandbox_kmt_china_path_closed():
         $sandbox_log_sc(sc_skip, kmt_china)
       else:
         sandbox_variant_dead = 0
@@ -2236,7 +2397,9 @@ gen_gran_colombia_scenario_tick():
 
 gen_gran_colombia_scenario_roll_variant():
   if global.sandbox_scenario == 14:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -2311,10 +2474,14 @@ gen_gran_colombia_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, col_gone)
     $sandbox_log_sc(sc_end, col_gone)
-  elif COL->has_capitulated():
+  elif COL->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, col_capitulated)
     $sandbox_log_sc(sc_end, col_capitulated)
+  elif COL->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, col_subject)
+    $sandbox_log_sc(sc_end, col_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(COL, PAN, ECU)
@@ -2330,8 +2497,14 @@ gen_gran_colombia_scenario_eligible():
   if country_exists(COL) and COL->is_ai(yes) and not COL->has_war_with(PAN) and not COL->has_war_with(ECU) and not COL->has_war_with(VEN) and not COL->has_war_with(PRU) and has_dlc("Trial of Allegiance"):
     if COL->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, gran_colombia)
+    elif COL->is_subject():
+      $sandbox_log_sc(sc_skip_subject, gran_colombia)
+    elif COL->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, gran_colombia)
     else:
-      if COL->sandbox_gran_colombia_path_closed():
+      if not COL->has_focus_tree(colombian_focus):
+        $sandbox_log_sc(sc_skip_tree, gran_colombia)
+      elif COL->sandbox_gran_colombia_path_closed():
         $sandbox_log_sc(sc_skip, gran_colombia)
       else:
         sandbox_variant_dead = 0
@@ -2414,7 +2587,9 @@ gen_greater_yugoslavia_scenario_tick():
 
 gen_greater_yugoslavia_scenario_roll_variant():
   if global.sandbox_scenario == 15:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -2478,10 +2653,14 @@ gen_greater_yugoslavia_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, yug_gone)
     $sandbox_log_sc(sc_end, yug_gone)
-  elif YUG->has_capitulated():
+  elif YUG->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, yug_capitulated)
     $sandbox_log_sc(sc_end, yug_capitulated)
+  elif YUG->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, yug_subject)
+    $sandbox_log_sc(sc_end, yug_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail1(YUG, BUL)
@@ -2497,8 +2676,14 @@ gen_greater_yugoslavia_scenario_eligible():
   if country_exists(YUG) and YUG->is_ai(yes) and not YUG->has_war_with(BUL) and not YUG->has_war_with(ALB):
     if YUG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, greater_yugoslavia)
+    elif YUG->is_subject():
+      $sandbox_log_sc(sc_skip_subject, greater_yugoslavia)
+    elif YUG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, greater_yugoslavia)
     else:
-      if YUG->sandbox_greater_yugoslavia_path_closed():
+      if not YUG->has_focus_tree(yugoslavian_focus):
+        $sandbox_log_sc(sc_skip_tree, greater_yugoslavia)
+      elif YUG->sandbox_greater_yugoslavia_path_closed():
         $sandbox_log_sc(sc_skip, greater_yugoslavia)
       else:
         sandbox_variant_dead = 0
@@ -2560,7 +2745,7 @@ gen_ottoman_restoration_scenario_tick():
   elif global.sandbox_scenario == 16 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 34:
     if global.sandbox_target_variant == 0:
       TUR:
-        if has_completed_focus(TUR_secure_the_iraqi_oil):
+        if has_completed_focus(TUR_reclaim_macedonia):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_ottoman_restoration_peak()
@@ -2581,7 +2766,9 @@ gen_ottoman_restoration_scenario_tick():
 
 gen_ottoman_restoration_scenario_roll_variant():
   if global.sandbox_scenario == 16:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -2656,10 +2843,14 @@ gen_ottoman_restoration_scenario_derail():
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, tur_gone)
     $sandbox_log_sc(sc_end, tur_gone)
-  elif TUR->has_capitulated():
+  elif TUR->has_capitulated() or global.sandbox_scenario_capitulated == 1:
     global.&sandbox_scenario_phase = 3
     $sandbox_log_sc(sc_derail, tur_capitulated)
     $sandbox_log_sc(sc_end, tur_capitulated)
+  elif TUR->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, tur_subject)
+    $sandbox_log_sc(sc_end, tur_subject)
   else:
     if global.sandbox_target_variant == 0:
       $sandbox_check_targets_derail2(TUR, GRE, IRQ)
@@ -2675,8 +2866,14 @@ gen_ottoman_restoration_scenario_eligible():
   if country_exists(TUR) and TUR->is_ai(yes) and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
     if TUR->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, ottoman_restoration)
+    elif TUR->is_subject():
+      $sandbox_log_sc(sc_skip_subject, ottoman_restoration)
+    elif TUR->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, ottoman_restoration)
     else:
-      if TUR->sandbox_ottoman_restoration_path_closed():
+      if not TUR->has_focus_tree(turkish_focus):
+        $sandbox_log_sc(sc_skip_tree, ottoman_restoration)
+      elif TUR->sandbox_ottoman_restoration_path_closed():
         $sandbox_log_sc(sc_skip, ottoman_restoration)
       else:
         sandbox_variant_dead = 0
@@ -2739,7 +2936,7 @@ gen_estado_novo_scenario_tick():
   elif global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 28:
     if global.sandbox_target_variant == 0:
       BRA:
-        if has_completed_focus(BRA_attack_bolivia):
+        if has_completed_focus(BRA_domination_of_the_americas):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_estado_novo_peak()
@@ -2749,7 +2946,7 @@ gen_estado_novo_scenario_tick():
           sandbox_fire_estado_novo_peak()
     else:
       BRA:
-        if has_completed_focus(BRA_attack_chile):
+        if has_completed_focus(BRA_domination_of_the_americas):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_estado_novo_peak()
@@ -2760,7 +2957,9 @@ gen_estado_novo_scenario_tick():
 
 gen_estado_novo_scenario_roll_variant():
   if global.sandbox_scenario == 17:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -2831,29 +3030,50 @@ gen_estado_novo_scenario_telemetry():
         $sandbox_log_sc(sc_justify, bra_on_chl)
 
 gen_estado_novo_scenario_derail():
-  if country_exists(BRA) and not BRA->has_government(neutrality):
+  if not country_exists(BRA):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, bra_gone)
+    $sandbox_log_sc(sc_end, bra_gone)
+  elif BRA->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, bra_capitulated)
+    $sandbox_log_sc(sc_end, bra_capitulated)
+  elif BRA->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, bra_subject)
+    $sandbox_log_sc(sc_end, bra_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(BRA) and not BRA->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and BRA->sandbox_estado_novo_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and BRA->sandbox_estado_novo_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and BRA->sandbox_estado_novo_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and BRA->has_completed_focus(BRA_estado_novo) and not BRA->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(BRA):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(BRA):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, bra_gone)
-      $sandbox_log_sc(sc_end, bra_gone)
-    elif BRA->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, bra_capitulated)
-      $sandbox_log_sc(sc_end, bra_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(BRA, BOL, URG)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail2(BRA, BOL, URG)
-      else:
-        $sandbox_check_targets_derail2(BRA, BOL, CHL)
+      $sandbox_check_targets_derail2(BRA, BOL, CHL)
 
 gen_estado_novo_scenario_pin():
   if sandbox_scenario_pin_is_estado_novo():
@@ -2864,8 +3084,14 @@ gen_estado_novo_scenario_eligible():
   if country_exists(BRA) and BRA->is_ai(yes) and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
     if BRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, estado_novo)
+    elif BRA->is_subject():
+      $sandbox_log_sc(sc_skip_subject, estado_novo)
+    elif BRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, estado_novo)
     else:
-      if BRA->sandbox_estado_novo_path_closed():
+      if not BRA->has_focus_tree(brazil_tree):
+        $sandbox_log_sc(sc_skip_tree, estado_novo)
+      elif BRA->sandbox_estado_novo_path_closed():
         $sandbox_log_sc(sc_skip, estado_novo)
       else:
         sandbox_variant_dead = 0
@@ -2948,7 +3174,9 @@ gen_last_conspiracy_scenario_tick():
 
 gen_last_conspiracy_scenario_roll_variant():
   if global.sandbox_scenario == 18:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -3008,29 +3236,50 @@ gen_last_conspiracy_scenario_telemetry():
         $sandbox_log_sc(sc_justify, ger_on_usa)
 
 gen_last_conspiracy_scenario_derail():
-  if country_exists(GER) and not GER->has_government(neutrality):
+  if not country_exists(GER):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, ger_gone)
+    $sandbox_log_sc(sc_end, ger_gone)
+  elif GER->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, ger_capitulated)
+    $sandbox_log_sc(sc_end, ger_capitulated)
+  elif GER->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, ger_subject)
+    $sandbox_log_sc(sc_end, ger_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(GER) and not GER->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and GER->sandbox_last_conspiracy_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and GER->sandbox_last_conspiracy_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and GER->sandbox_last_conspiracy_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and GER->has_completed_focus(GER_die_letzte_verschwoerung) and not GER->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(GER):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(GER):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, ger_gone)
-      $sandbox_log_sc(sc_end, ger_gone)
-    elif GER->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, ger_capitulated)
-      $sandbox_log_sc(sc_end, ger_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail1(GER, SOV)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail1(GER, SOV)
-      else:
-        $sandbox_check_targets_derail2(GER, ITA, USA)
+      $sandbox_check_targets_derail2(GER, ITA, USA)
 
 gen_last_conspiracy_scenario_pin():
   if sandbox_scenario_pin_is_last_conspiracy():
@@ -3041,8 +3290,14 @@ gen_last_conspiracy_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(SOV) and not GER->has_war_with(ITA) and not GER->has_war_with(USA):
     if GER->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, last_conspiracy)
+    elif GER->is_subject():
+      $sandbox_log_sc(sc_skip_subject, last_conspiracy)
+    elif GER->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, last_conspiracy)
     else:
-      if GER->sandbox_last_conspiracy_path_closed():
+      if not GER->has_focus_tree(german_focus):
+        $sandbox_log_sc(sc_skip_tree, last_conspiracy)
+      elif GER->sandbox_last_conspiracy_path_closed():
         $sandbox_log_sc(sc_skip, last_conspiracy)
       else:
         sandbox_variant_dead = 0
@@ -3125,7 +3380,9 @@ gen_romanov_russia_scenario_tick():
 
 gen_romanov_russia_scenario_roll_variant():
   if global.sandbox_scenario == 19:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -3196,29 +3453,50 @@ gen_romanov_russia_scenario_telemetry():
         $sandbox_log_sc(sc_justify, sov_on_jap)
 
 gen_romanov_russia_scenario_derail():
-  if country_exists(SOV) and not SOV->has_government(neutrality):
+  if not country_exists(SOV):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sov_gone)
+    $sandbox_log_sc(sc_end, sov_gone)
+  elif SOV->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sov_capitulated)
+    $sandbox_log_sc(sc_end, sov_capitulated)
+  elif SOV->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sov_subject)
+    $sandbox_log_sc(sc_end, sov_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(SOV) and not SOV->has_government(neutrality):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 36:
+    if global.sandbox_scenario_had_government == 0 and SOV->sandbox_romanov_russia_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and SOV->sandbox_romanov_russia_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and SOV->sandbox_romanov_russia_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and SOV->has_completed_focus(SOV_the_hands_do) and not SOV->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 36:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(SOV):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(SOV):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, sov_gone)
-      $sandbox_log_sc(sc_end, sov_gone)
-    elif SOV->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, sov_capitulated)
-      $sandbox_log_sc(sc_end, sov_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(SOV, CAN, USA)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail2(SOV, CAN, USA)
-      else:
-        $sandbox_check_targets_derail2(SOV, MAN, JAP)
+      $sandbox_check_targets_derail2(SOV, MAN, JAP)
 
 gen_romanov_russia_scenario_pin():
   if sandbox_scenario_pin_is_romanov_russia():
@@ -3229,8 +3507,14 @@ gen_romanov_russia_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
     if SOV->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, romanov_russia)
+    elif SOV->is_subject():
+      $sandbox_log_sc(sc_skip_subject, romanov_russia)
+    elif SOV->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, romanov_russia)
     else:
-      if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
+      if not SOV->has_focus_tree(soviet_focus):
+        $sandbox_log_sc(sc_skip_tree, romanov_russia)
+      elif SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
         $sandbox_log_sc(sc_skip, romanov_russia)
       else:
         sandbox_variant_dead = 0
@@ -3314,7 +3598,9 @@ gen_communist_france_scenario_tick():
 
 gen_communist_france_scenario_roll_variant():
   if global.sandbox_scenario == 20:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -3385,29 +3671,50 @@ gen_communist_france_scenario_telemetry():
         $sandbox_log_sc(sc_justify, fra_on_ita)
 
 gen_communist_france_scenario_derail():
-  if country_exists(FRA) and not FRA->has_government(communism):
+  if not country_exists(FRA):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, fra_gone)
+    $sandbox_log_sc(sc_end, fra_gone)
+  elif FRA->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, fra_capitulated)
+    $sandbox_log_sc(sc_end, fra_capitulated)
+  elif FRA->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, fra_subject)
+    $sandbox_log_sc(sc_end, fra_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(FRA) and not FRA->has_government(communism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and FRA->sandbox_communist_france_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and FRA->sandbox_communist_france_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and FRA->sandbox_communist_france_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and FRA->has_completed_focus(FRA_commune_proclamation) and not FRA->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(FRA):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(FRA):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, fra_gone)
-      $sandbox_log_sc(sc_end, fra_gone)
-    elif FRA->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, fra_capitulated)
-      $sandbox_log_sc(sc_end, fra_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(FRA, ENG, GER)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail2(FRA, ENG, GER)
-      else:
-        $sandbox_check_targets_derail2(FRA, SPR, ITA)
+      $sandbox_check_targets_derail2(FRA, SPR, ITA)
 
 gen_communist_france_scenario_pin():
   if sandbox_scenario_pin_is_communist_france():
@@ -3418,8 +3725,14 @@ gen_communist_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(ENG) and not FRA->has_war_with(GER) and not FRA->has_war_with(SPR) and not FRA->has_war_with(ITA):
     if FRA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_france)
+    elif FRA->is_subject():
+      $sandbox_log_sc(sc_skip_subject, communist_france)
+    elif FRA->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_france)
     else:
-      if FRA->sandbox_communist_france_path_closed():
+      if not FRA->has_focus_tree(french_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_france)
+      elif FRA->sandbox_communist_france_path_closed():
         $sandbox_log_sc(sc_skip, communist_france)
       else:
         sandbox_variant_dead = 0
@@ -3501,7 +3814,9 @@ gen_communist_britain_scenario_tick():
 
 gen_communist_britain_scenario_roll_variant():
   if global.sandbox_scenario == 21:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -3550,29 +3865,50 @@ gen_communist_britain_scenario_telemetry():
         $sandbox_log_sc(sc_justify, eng_on_usa)
 
 gen_communist_britain_scenario_derail():
-  if country_exists(ENG) and not ENG->has_government(communism):
+  if not country_exists(ENG):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, eng_gone)
+    $sandbox_log_sc(sc_end, eng_gone)
+  elif ENG->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, eng_capitulated)
+    $sandbox_log_sc(sc_end, eng_capitulated)
+  elif ENG->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, eng_subject)
+    $sandbox_log_sc(sc_end, eng_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(ENG) and not ENG->has_government(communism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and ENG->sandbox_communist_britain_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and ENG->sandbox_communist_britain_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and ENG->sandbox_communist_britain_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and ENG->has_completed_focus(ENG_concessions_to_the_trade_unions) and not ENG->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(ENG):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(ENG):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, eng_gone)
-      $sandbox_log_sc(sc_end, eng_gone)
-    elif ENG->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, eng_capitulated)
-      $sandbox_log_sc(sc_end, eng_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail1(ENG, GER)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail1(ENG, GER)
-      else:
-        $sandbox_check_targets_derail1(ENG, USA)
+      $sandbox_check_targets_derail1(ENG, USA)
 
 gen_communist_britain_scenario_pin():
   if sandbox_scenario_pin_is_communist_britain():
@@ -3583,8 +3919,14 @@ gen_communist_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
     if ENG->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_britain)
+    elif ENG->is_subject():
+      $sandbox_log_sc(sc_skip_subject, communist_britain)
+    elif ENG->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, communist_britain)
     else:
-      if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
+      if not ENG->has_focus_tree(british_focus):
+        $sandbox_log_sc(sc_skip_tree, communist_britain)
+      elif ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
         $sandbox_log_sc(sc_skip, communist_britain)
       else:
         sandbox_variant_dead = 0
@@ -3666,7 +4008,9 @@ gen_arabian_expansion_scenario_tick():
 
 gen_arabian_expansion_scenario_roll_variant():
   if global.sandbox_scenario == 22:
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
     else:
@@ -3737,29 +4081,50 @@ gen_arabian_expansion_scenario_telemetry():
         $sandbox_log_sc(sc_justify, sau_on_per)
 
 gen_arabian_expansion_scenario_derail():
-  if country_exists(SAU) and not SAU->has_government(fascism):
+  if not country_exists(SAU):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sau_gone)
+    $sandbox_log_sc(sc_end, sau_gone)
+  elif SAU->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sau_capitulated)
+    $sandbox_log_sc(sc_end, sau_capitulated)
+  elif SAU->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, sau_subject)
+    $sandbox_log_sc(sc_end, sau_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(SAU) and not SAU->has_government(fascism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 36:
+    if global.sandbox_scenario_had_government == 0 and SAU->sandbox_arabian_expansion_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and SAU->sandbox_arabian_expansion_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 1 and SAU->sandbox_arabian_expansion_variant_b_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and SAU->has_completed_focus(SAU_spread_islam_force) and not SAU->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 36:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(SAU):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(SAU):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, sau_gone)
-      $sandbox_log_sc(sc_end, sau_gone)
-    elif SAU->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, sau_capitulated)
-      $sandbox_log_sc(sc_end, sau_capitulated)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail2(SAU, YEM, OMA)
     else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail2(SAU, YEM, OMA)
-      else:
-        $sandbox_check_targets_derail2(SAU, IRQ, PER)
+      $sandbox_check_targets_derail2(SAU, IRQ, PER)
 
 gen_arabian_expansion_scenario_pin():
   if sandbox_scenario_pin_is_arabian_expansion():
@@ -3770,8 +4135,14 @@ gen_arabian_expansion_scenario_eligible():
   if country_exists(SAU) and SAU->is_ai(yes) and not SAU->has_war_with(YEM) and not SAU->has_war_with(OMA) and not SAU->has_war_with(IRQ) and not SAU->has_war_with(PER):
     if SAU->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, arabian_expansion)
+    elif SAU->is_subject():
+      $sandbox_log_sc(sc_skip_subject, arabian_expansion)
+    elif SAU->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, arabian_expansion)
     else:
-      if SAU->sandbox_arabian_expansion_path_closed():
+      if not SAU->has_focus_tree(saudi_focus):
+        $sandbox_log_sc(sc_skip_tree, arabian_expansion)
+      elif SAU->sandbox_arabian_expansion_path_closed() or SAU->sandbox_sau_faction_way_closed():
         $sandbox_log_sc(sc_skip, arabian_expansion)
       else:
         sandbox_variant_dead = 0
@@ -3841,7 +4212,9 @@ gen_brazil_revenge_scenario_tick():
 
 gen_brazil_revenge_scenario_roll_variant():
   if global.sandbox_scenario == 23:
-    variant_roll = randi(0, 0)
+    $sandbox_randi(variant_roll, 0, 0, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
 
@@ -3869,27 +4242,44 @@ gen_brazil_revenge_scenario_telemetry():
         $sandbox_log_sc(sc_justify, por_on_bra)
 
 gen_brazil_revenge_scenario_derail():
-  if country_exists(POR) and not POR->has_government(fascism):
+  if not country_exists(POR):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, por_gone)
+    $sandbox_log_sc(sc_end, por_gone)
+  elif POR->has_capitulated() or global.sandbox_scenario_capitulated == 1:
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, por_capitulated)
+    $sandbox_log_sc(sc_end, por_capitulated)
+  elif POR->is_subject():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, por_subject)
+    $sandbox_log_sc(sc_end, por_subject)
+  if global.sandbox_scenario_phase < 3 and country_exists(POR) and not POR->has_government(fascism):
     global.&sandbox_scenario_hold_months += 1
     global.&sandbox_scenario_arc_months = 0
-    if global.sandbox_scenario_hold_months >= 30:
+    if global.sandbox_scenario_had_government == 0 and POR->sandbox_brazil_revenge_government_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and global.sandbox_target_variant == 0 and POR->sandbox_brazil_revenge_variant_a_closed():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    elif global.sandbox_scenario_had_government == 1 and POR->has_completed_focus(POR_march_on_lisbon) and not POR->sandbox_in_civil_war():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, path_closed)
+      $sandbox_log_sc(sc_end, path_closed)
+    if global.sandbox_scenario_phase < 3 and global.sandbox_scenario_hold_months >= 30:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, no_regime_change)
       $sandbox_log_sc(sc_end, no_regime_change)
-  else:
+  elif global.sandbox_scenario_phase < 3:
     global.&sandbox_scenario_hold_months = 0
+    if country_exists(POR):
+      global.&sandbox_scenario_had_government = 1
   if global.sandbox_scenario_phase < 3:
-    if not country_exists(POR):
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, por_gone)
-      $sandbox_log_sc(sc_end, por_gone)
-    elif POR->has_capitulated():
-      global.&sandbox_scenario_phase = 3
-      $sandbox_log_sc(sc_derail, por_capitulated)
-      $sandbox_log_sc(sc_end, por_capitulated)
-    else:
-      if global.sandbox_target_variant == 0:
-        $sandbox_check_targets_derail1(POR, BRA)
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail1(POR, BRA)
 
 gen_brazil_revenge_scenario_pin():
   if sandbox_scenario_pin_is_brazil_revenge():
@@ -3900,8 +4290,14 @@ gen_brazil_revenge_scenario_eligible():
   if country_exists(POR) and POR->is_ai(yes) and not POR->has_war_with(BRA) and has_dlc("Trial of Allegiance"):
     if POR->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, brazil_revenge)
+    elif POR->is_subject():
+      $sandbox_log_sc(sc_skip_subject, brazil_revenge)
+    elif POR->sandbox_in_civil_war():
+      $sandbox_log_sc(sc_skip_civil_war, brazil_revenge)
     else:
-      if POR->sandbox_brazil_revenge_path_closed():
+      if not POR->has_focus_tree(r56_portuguese_focus):
+        $sandbox_log_sc(sc_skip_tree, brazil_revenge)
+      elif POR->sandbox_brazil_revenge_path_closed():
         $sandbox_log_sc(sc_skip, brazil_revenge)
       else:
         sandbox_variant_dead = 0

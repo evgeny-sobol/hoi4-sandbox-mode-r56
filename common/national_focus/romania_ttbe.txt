@@ -1,3 +1,5 @@
+# Compiled from romania_ttbe.include.vanilla by tools/compile_hand_copy.py of the core.
+# Do not edit by hand.
 ### search_filters = { FOCUS_FILTER_POLITICAL }
 ### search_filters = { FOCUS_FILTER_RESEARCH }
 ### search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -3511,8 +3513,24 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				factor = 1.5
 				is_sandbox_mode_on = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_the_new_kingdom sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -3555,6 +3573,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -3563,6 +3585,24 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_rile_up_the_farmers sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -3608,6 +3648,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -3616,6 +3660,24 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_alleviate_the_rural_communities sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -3677,6 +3739,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -3685,6 +3751,24 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_the_general_election sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -3748,6 +3832,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -3806,6 +3894,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_reign_in_press_freedom sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -4551,6 +4655,71 @@ focus_tree = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = BUL
+					}
+					set_temp_variable = { fa_def = BUL.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
+						}
+					}
+				}
 				factor = antagonism
 				is_sandbox_mode_on = yes
 			}
@@ -4837,6 +5006,71 @@ focus_tree = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = TUR
+					}
+					set_temp_variable = { fa_def = TUR.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
+						}
+					}
+				}
 				factor = antagonism
 				is_sandbox_mode_on = yes
 			}
@@ -4965,6 +5199,10 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -5463,6 +5701,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_form_an_unofficial_coalition sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -5513,6 +5767,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_reform_the_liberal_party sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -5582,6 +5852,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_unify_the_agrarian_parties sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -5622,6 +5908,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_align_the_military sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -5724,6 +6026,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_depose_the_king sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -5785,6 +6103,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_pass_a_new_constitution sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -6046,6 +6380,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_increase_cooperation_with_france sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -6135,6 +6485,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_back_czechoslovakia sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -6220,6 +6586,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_industrial_cooperation_with_czechoslovakia sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -6339,6 +6721,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					mic = {
 						value = 1
@@ -6347,6 +6733,18 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_allied_oil_exploration sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -6460,6 +6858,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_embargo_germany sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -6566,6 +6980,10 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -7927,6 +8345,71 @@ focus_tree = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = SOV
+					}
+					set_temp_variable = { fa_def = SOV.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
+						}
+					}
+				}
 				factor = antagonism
 				is_sandbox_mode_on = yes
 			}
@@ -8214,6 +8697,7 @@ focus_tree = {
 					}
 				}
 			}
+			sandbox_war_open_ROM_fight_illegitimate_communism = yes
 		}
 		completion_reward = {
 			every_other_country = {
@@ -8270,6 +8754,7 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_fight_illegitimate_communism = yes
 			}
 		}
 	}
@@ -8386,6 +8871,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_public_work_programmes sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -8486,6 +8987,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_institute_a_royal_dictatorship sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -8521,6 +9038,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					mic = {
 						value = 1
@@ -8529,6 +9050,24 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_constitutional_reform sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -8553,6 +9092,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					mic = {
 						value = 1
@@ -8561,6 +9104,24 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_anti_extremist_laws sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -8585,6 +9146,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					mic = {
 						value = 1
@@ -8593,6 +9158,24 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_strengthen_the_sentinels sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -8622,6 +9205,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -8630,6 +9217,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 
@@ -8674,6 +9267,18 @@ focus_tree = {
 				}
 				custom_effect_tooltip = { localization_key = ROM_modify_relation_group AMOUNT = -1 }
 				add_to_variable = { ROM_relation_var = -1 } 
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_relax_the_royal_dictatorship sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -8809,6 +9414,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_limit_carols_reckless_spending sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -8901,6 +9522,22 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_aggressive_diplomacy sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -9206,6 +9843,10 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
+			}
 		}
 	}
 	focus = {
@@ -9418,6 +10059,10 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
+			}
 		}
 	}
 	focus = {
@@ -9461,6 +10106,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_limited_intervention sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -9490,6 +10151,10 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -9547,6 +10212,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -9555,6 +10224,24 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_dominance_over_the_balkans sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -9608,6 +10295,23 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+				check_variable = { global.sandbox_target_variant = 1 }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_prevent_a_resurgent_hungary sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
 			}
 		}
 	}
@@ -9714,6 +10418,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				factor = has_war_support
 				is_sandbox_mode_on = yes
 			}
@@ -9730,6 +10438,71 @@ focus_tree = {
 								min = -1.0
 								max = 1.0
 							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = BUL
+					}
+					set_temp_variable = { fa_def = BUL.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
 						}
 					}
 				}
@@ -9806,6 +10579,18 @@ focus_tree = {
 				BUL = { is_scenario_enemy_of_PREV = no }
 			}
 		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_neutralize_the_bulgarian_threat sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
+		}
 	}
 	focus = {
 		id = ROM_invite_bulgaria_into_the_pact
@@ -9876,6 +10661,10 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -9962,6 +10751,71 @@ focus_tree = {
 								min = -1.0
 								max = 1.0
 							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = GRE
+					}
+					set_temp_variable = { fa_def = GRE.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
 						}
 					}
 				}
@@ -10131,6 +10985,7 @@ focus_tree = {
 
 		available = {
 			is_subject = no
+			sandbox_war_open_ROM_fight_balkan_extremism = yes
 		}
 		
 		ai_will_do = {
@@ -10185,6 +11040,7 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_fight_balkan_extremism = yes
 			}
 		}
 
@@ -10267,6 +11123,71 @@ focus_tree = {
 								min = -1.0
 								max = 1.0
 							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = ITA
+					}
+					set_temp_variable = { fa_def = ITA.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
 						}
 					}
 				}
@@ -10466,6 +11387,22 @@ focus_tree = {
 				add = 40
 				is_sandbox_mode_on = yes
 			}
+			modifier = {
+				factor = 5
+				is_live_scenario_driving_aggressor = yes
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					is_sandbox_mode_on = yes
+					has_global_flag = sandbox_log_scenarios
+				}
+				if = {
+					limit = { is_scenario_actor = yes }
+					log = "#sandbox [GetDateText] [THIS.GetTag] sc_focus ROM_cordon_sanitaire_ba sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]"
+				}
+			}
 		}
 	}
 	focus = {
@@ -10526,6 +11463,10 @@ focus_tree = {
 				factor = 0
 				add = 40
 				is_sandbox_mode_on = yes
+			}
+			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -11405,6 +12346,10 @@ focus_tree = {
 				is_sandbox_mode_on = yes
 			}
 			modifier = {
+				factor = 0
+				is_live_scenario_driving_aggressor = yes
+			}
+			modifier = {
 				set_temp_variable = {
 					f = {
 						value = 1
@@ -12230,6 +13175,71 @@ focus_tree = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = YUG
+					}
+					set_temp_variable = { fa_def = YUG.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
+						}
+					}
+				}
 				factor = antagonism
 				is_sandbox_mode_on = yes
 			}
@@ -12388,6 +13398,71 @@ focus_tree = {
 								min = -1.0
 								max = 1.0
 							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						country_exists = HUN
+					}
+					set_temp_variable = { fa_def = HUN.defensive_power }
+					if = {
+						limit = {
+							check_variable = { fa_def < 1 }
+						}
+						set_temp_variable = { fa_def = 1 }
+					}
+					set_temp_variable = {
+						fa_ratio = {
+							value = offensive_power
+							divide = fa_def
+						}
+					}
+					if = {
+						limit = {
+							check_variable = { var=fa_ratio value=0.5 compare=less_than_or_equals }
+						}
+						set_temp_variable = { fa_mult = 0 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.0 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = {
+									value = fa_ratio
+									subtract = 0.5
+								}
+								multiply = 2
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							check_variable = { fa_ratio < 1.5 }
+						}
+						set_temp_variable = {
+							fa_mult = {
+								value = 1
+								add = {
+									value = {
+										value = fa_ratio
+										subtract = 1
+									}
+									multiply = 0.5
+								}
+							}
+						}
+					}
+					else = {
+						set_temp_variable = { fa_mult = 1.25 }
+					}
+					set_temp_variable = {
+						antagonism = {
+							value = antagonism
+							multiply = fa_mult
 						}
 					}
 				}
@@ -12608,6 +13683,27 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				sandbox_war_friend_ROM_to_reclaim_our_land = yes
+			}
+		}
+		available = {
+			if = {
+				limit = { sandbox_war_guard_ROM_to_reclaim_our_land = yes }
+				80 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+				78 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+				766 = {
+					owner = { sandbox_war_gate_outsider = yes }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { sandbox_war_guard_ROM_to_reclaim_our_land = yes }
+				}
+				SOV = { can_PREV_get_wargoal_on_THIS = yes }
 			}
 		}
 	}
@@ -13055,6 +14151,18 @@ focus_tree = {
 
 		available = {
 			is_subject = no
+			229 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			230 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			231 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
+			826 = {
+				owner = { sandbox_war_gate_outsider = yes }
+			}
 		}
 
 		bypass = {
@@ -13158,6 +14266,20 @@ focus_tree = {
 				}
 				factor = betrayal
 				is_sandbox_mode_on = yes
+				or = {
+					229 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					230 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					231 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+					826 = {
+						owner = { sandbox_war_betray_outsider = yes }
+					}
+				}
 			}
 		}
 	}

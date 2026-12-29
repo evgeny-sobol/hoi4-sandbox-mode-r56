@@ -959,13 +959,10 @@ focus_tree[id = quebec_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_QUE_fight_against_the_ideological_enemy()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_QUE_fight_against_the_ideological_enemy()
 
   focus[id = QUE_claim_new_bruinswick]:
     ai_will_do:

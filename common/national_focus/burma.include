@@ -48,13 +48,10 @@ focus_tree[id = burma_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_BRM_unite_the_burmese_people()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_BRM_unite_the_burmese_people()
 
   focus[id = BRM_seize_colonial_stockpiles]:
     ai_will_do:

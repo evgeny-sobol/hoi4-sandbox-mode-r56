@@ -22,7 +22,7 @@ the vanilla mod; a ticked box means the code pins the result.
 Shared code lives in `core/` and syncs into both mods; the two per-mod files are the opinion-modifier values and the generated AI plans.
 
 - `core/common/scripted_effects/99_sandbox_scripted_effects.hsl`: selection (`select_major_rival`, `select_minor_rival`), slot discipline (`set_rival`, `clear_rival`, `reroll_leader_rival`, `add_rivalry_vs`, `become_event_rival`), monthly loop (`review_rivals`, `update_rivalry_monthly`, `fill_rival_vacancies`, `expire_former_rivals`), hooks (`apply_rivalry_on_declare_war`, `apply_rivalry_on_capitulation`, `clear_annexed_from_rivals`).
-- `core/common/macros.hml`: `$add_rivalry`, `$rivalry_vs_into`, `$ai_rivalry_modifier`, `$ai_rivalry_modifier_max`, `$not_rival_of_PREV`, `$is_rival_of`, `$sandbox_add_rivalry_vs`, `$sandbox_seed_rival`, the AI-plan macros `rival_base` / `rival_contain` / `rival_feud`, and the economic-posture band predicates that ride on top of them (`$is_rivalry_at_least`, `$is_rival_or_above`, `$is_feud`, `$is_cold_band`; ADR-0007).
+- `core/common/macros.hml`: `$add_rivalry`, `$rivalry_vs_into`, `$ai_rivalry_modifier`, `$ai_rivalry_modifier_max`, `$not_rival_of_PREV`, `$is_rival_of`, `$sandbox_add_rivalry_vs`, `$sandbox_seed_rival`, `$sandbox_seed_arc_rival`, the AI-plan macros `rival_base` / `rival_contain` / `rival_feud`, and the economic-posture band predicates that ride on top of them (`$is_rivalry_at_least`, `$is_rival_or_above`, `$is_feud`, `$is_cold_band`; ADR-0007).
 - `core/common/ai_strategy/99_sandbox_rivals_system.hsl`: three plan bodies per tag (`<TAG>_is_rival`, `<TAG>_is_rival_contain`, `<TAG>_is_rival_feud`), each a one-line call to the matching macro. The file is synced from core, so the tag list is shared by both mods; edit core, never the mod copy.
 - `core/common/scorers/country/99_sandbox_scorer.hsl`: `major_rivals_scorer` (from `global.majors`, ideology-driven), `minor_rivals_scorer` (from `global.countries`, geography-driven), plus `scenario_join_scorer` for the scenario join lever. The scorer file is on the sync **exclude** list (`tools/sync_core.py` `EXCLUDE`): core holds the vanilla copy, each mod keeps its own, and Rt56 doubles only the join-staircase thresholds. An edit to a scorer has to be applied to `_sandbox` and `_sandbox-r56` separately.
 - `common/opinion_modifiers/99_sandbox_opinion_modifiers.hsl` (per mod, also on the sync exclude list): the modifier **values** are doubled in Rt56; `core/` holds the vanilla-magnitude copy.
@@ -87,7 +87,7 @@ The dead `rival_ideology` branch is gone from `$ideology_factor`, so the scorers
 
 ### Ruler change
 
-On `on_ruling_party_change` and for the winner of `on_civil_war_end`: `reroll_leader_rival()` runs - it sets `sandbox_clear_rival_no_cooldown`, calls `clear_rival()` on slot 0, clears the flag, then `select_major_rival()` immediately. A side that still has an opponent in the civil war keeps its personal rival (`docs/gdd/Honor System.md`, "Leader change"). National slots are untouched. A new ruler therefore always has a fresh personal enemy, matching the tooltip.
+On `on_ruling_party_change`, only when the ruling party really changed (`docs/gdd/Honor System.md`, "Leader change"), and for the winner of `on_civil_war_end`: `reroll_leader_rival()` runs - it sets `sandbox_clear_rival_no_cooldown`, calls `clear_rival()` on slot 0, clears the flag, then `select_major_rival()` immediately. A side that still has an opponent in the civil war keeps its personal rival (`docs/gdd/Honor System.md`, "Leader change"). National slots are untouched. A new ruler therefore always has a fresh personal enemy, matching the tooltip.
 
 ### Losing a rival
 
@@ -202,7 +202,8 @@ Effects in `core/common/scripted_effects/99_sandbox_scripted_effects.hsl` (scrip
 - `select_major_rival()` / `select_minor_rival()`: weighted-random body; they call `set_rival()` instead of writing `&rivals[i]` so the opinion modifier is applied. `select_minor_rival()` adds one slot per call, so `initialize_country_for_sandbox_mode()` loops `for i in range(2)`.
 - `reroll_leader_rival()`: slots-0 re-roll for a new ruler (clears without a cooldown entry, then `select_major_rival()`).
 - `become_event_rival()`: the event-driven rule (free national slot, else the lowest slot if it is below 25).
-- `$sandbox_seed_rival(_tag_, _intensity_)` (macro): the scenario director's seeding path, same slot discipline, raising an already-listed rival to `_intensity_` instead of duplicating it.
+- `$sandbox_seed_rival(_tag_, _intensity_)` (macro): seeds a given rival with the same slot discipline, raising an already-listed rival to `_intensity_` instead of duplicating it; an empty national slot wins, else the one with the lowest `rivalry` is replaced. Used by `Declare National Rival`.
+- `$sandbox_seed_arc_rival(_tag_, _intensity_)` (macro): the scenario director's seeding path. As above, but a living target of the current arc is never replaced, so a target may get no slot (`docs/gdd/Scenarios.md`, "Levers").
 - `apply_rivalry_on_declare_war()`, `apply_rivalry_on_capitulation()`, `clear_annexed_from_rivals()`: the hook bodies.
 
 There is no slot-lookup helper in the shipped code. Slot lookups are written out per site: `set_rival()` / `clear_rival()` take `rival_slot` as a temp, and `apply_rivalry_on_declare_war()` computes the highest `rivalry` over the three slots with an inline `if` chain. Code that needs "which slot holds this tag" writes the three comparisons; do not assume a helper exists.
@@ -211,7 +212,7 @@ Cross-scope reads of temp variables (`var:PREV.some_temp`) are not used anywhere
 
 Hooks (`core/common/on_actions/99_sandbox_core_on_actions.hsl`, copied into each mod as the generated `99_sandbox_on_actions.hsl`):
 - `on_monthly`: `expire_former_rivals()`, `review_rivals()`, `update_rivalry_monthly()`, `fill_rival_vacancies()` after `months_elapsed += 1`; `sandbox_economic_posture_monthly()` runs after them so the bands are settled.
-- `on_ruling_party_change`: through `inherit_honor_on_ruling_party_change()` -> `reroll_leader_rival()`.
+- `on_ruling_party_change`: `sandbox_on_ruling_party_change()`; on a real change, through `inherit_honor_on_ruling_party_change()` -> `reroll_leader_rival()`.
 - `on_civil_war_end` (ROOT winner): through `reset_honor_for_new_ruler()` -> `reroll_leader_rival()`.
 - `on_declare_war` (ROOT attacker, FROM target): `apply_rivalry_on_declare_war()` - attacker side war-support bonus at `rivalry >= 50`; target side `+25` plus `become_event_rival()` plus `+0.10` war support; every other country `+15` if it is a friend of FROM and ROOT is in its `rivals[]`. Both parties then run `sandbox_feud_war_spirit()`. The engine does not show the new war inside this hook (`has_war_with` is false for the pair), so the hook names each side's enemy in the temp `sandbox_new_enemy`.
 - `on_capitulation` (ROOT capitulating, FROM winner): `apply_rivalry_on_capitulation()` - FROM `-50` toward ROOT; ROOT `+25` (or `become_event_rival()` if FROM was not already a rival). Then `sandbox_feud_war_spirit()`.

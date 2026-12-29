@@ -55,6 +55,7 @@ country_event:
     ENG:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, communist_britain_ult_2_defy)
 
@@ -85,6 +86,7 @@ country_event:
     ENG:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $sandbox_end_pact_on_defy(PREV)
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, communist_britain_ult_6_defy)
 

@@ -36,6 +36,7 @@ democratic, and the domination focuses ask for the new government.
 
 [gate]
 hold_ideology = "neutrality"
+hold_focus = "BRA_estado_novo"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 
@@ -51,25 +52,14 @@ n = 2
 invite_event = "sandbox_estado_novo.4"
 require = ["same_continent"]
 
+# Both variants end at the domination focus: the AI's war focuses behind it
+# stay closed while the targets' allies are too strong, and the ultimatum of
+# the peak gives the casus belli.
 [[paths]]
-variants = ["a"]
 focuses = [
   "BRA_tribunal_de_seguranca_nacional",
   "BRA_ensure_continued_military_support",
   "BRA_estado_novo",
   "BRA_the_polaca",
-  "BRA_domination_of_the_americas",
-  "BRA_attack_bolivia"
-]
-
-[[paths]]
-variants = ["b"]
-focuses = [
-  "BRA_tribunal_de_seguranca_nacional",
-  "BRA_ensure_continued_military_support",
-  "BRA_estado_novo",
-  "BRA_the_polaca",
-  "BRA_domination_of_the_americas",
-  "BRA_attack_bolivia",
-  "BRA_attack_chile"
+  "BRA_domination_of_the_americas"
 ]

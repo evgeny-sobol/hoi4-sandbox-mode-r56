@@ -380,13 +380,9 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($PREV)
-      +modifier:
-        factor(0)
-        $PREV in rivals[]
+        cooperation = 1 + ($opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($NIC)) / 3
+        factor(cooperation)
         is_sandbox_mode_on()
-    +available:
-      $not_rival_of_PREV($PREV)
 
   focus[id = ELS_guarantee_our_neighbors]:
     ai_will_do:
@@ -706,13 +702,92 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BAH) + $opinion_factor($BLZ) + $opinion_factor($COS) + $opinion_factor($CUB) + $opinion_factor($DOM) + $opinion_factor($GUA) + $opinion_factor($HAI) + $opinion_factor($HON) + $opinion_factor($JAM) + $opinion_factor($NIC) + $opinion_factor($PAN) + $opinion_factor($TRI)) / 12
+        $force_assessment_init()
+        $force_assessment_target_into($BAH)
+        $force_assessment_target_into($BLZ)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($JAM)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($PAN)
+        $force_assessment_target_into($TRI)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BAH)
+        $rivalry_vs_into($BLZ)
+        $rivalry_vs_into($COS)
+        $rivalry_vs_into($CUB)
+        $rivalry_vs_into($DOM)
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HAI)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($JAM)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($PAN)
+        $rivalry_vs_into($TRI)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BAH->is_friend_of_PREV()
+            BAH->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $BLZ->is_friend_of_PREV()
+            BLZ->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $COS->is_friend_of_PREV()
+            COS->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $CUB->is_friend_of_PREV()
+            CUB->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $DOM->is_friend_of_PREV()
+            DOM->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $HAI->is_friend_of_PREV()
+            HAI->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $HON->is_friend_of_PREV()
+            HON->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $JAM->is_friend_of_PREV()
+            JAM->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN->sandbox_war_filter_ELS_defend_the_hemisphere()
+          and:
+            $TRI->is_friend_of_PREV()
+            TRI->sandbox_war_filter_ELS_defend_the_hemisphere()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BAH->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      BLZ->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      COS->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      CUB->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      DOM->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      GUA->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      HAI->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      HON->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      JAM->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      NIC->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      PAN->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
+      TRI->sandbox_war_tag_gate_ELS_defend_the_hemisphere()
 
   focus[id = ELS_settle_the_bolson_dispute]:
     ai_will_do:
@@ -736,13 +811,92 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($BAH) + $opinion_factor($BLZ) + $opinion_factor($COS) + $opinion_factor($CUB) + $opinion_factor($DOM) + $opinion_factor($GUA) + $opinion_factor($HAI) + $opinion_factor($HON) + $opinion_factor($JAM) + $opinion_factor($NIC) + $opinion_factor($PAN) + $opinion_factor($TRI)) / 12
+        $force_assessment_init()
+        $force_assessment_target_into($BAH)
+        $force_assessment_target_into($BLZ)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($JAM)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($PAN)
+        $force_assessment_target_into($TRI)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($BAH)
+        $rivalry_vs_into($BLZ)
+        $rivalry_vs_into($COS)
+        $rivalry_vs_into($CUB)
+        $rivalry_vs_into($DOM)
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HAI)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($JAM)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($PAN)
+        $rivalry_vs_into($TRI)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $BAH->is_friend_of_PREV()
+            BAH->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $BLZ->is_friend_of_PREV()
+            BLZ->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $COS->is_friend_of_PREV()
+            COS->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $CUB->is_friend_of_PREV()
+            CUB->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $DOM->is_friend_of_PREV()
+            DOM->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $HAI->is_friend_of_PREV()
+            HAI->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $HON->is_friend_of_PREV()
+            HON->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $JAM->is_friend_of_PREV()
+            JAM->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN->sandbox_war_filter_ELS_the_isthmian_new_order()
+          and:
+            $TRI->is_friend_of_PREV()
+            TRI->sandbox_war_filter_ELS_the_isthmian_new_order()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      BAH->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      BLZ->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      COS->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      CUB->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      DOM->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      GUA->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      HAI->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      HON->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      JAM->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      NIC->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      PAN->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
+      TRI->sandbox_war_tag_gate_ELS_the_isthmian_new_order()
 
   focus[id = ELS_soviet_scientific_cooperation]:
     ai_will_do:
@@ -834,13 +988,56 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($NIC) + $opinion_factor($COS) + $opinion_factor($PAN) + $opinion_factor($BLZ)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($PAN)
+        $force_assessment_target_into($BLZ)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($COS)
+        $rivalry_vs_into($PAN)
+        $rivalry_vs_into($BLZ)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA->sandbox_war_filter_ELS_against_the_dictators()
+          and:
+            $HON->is_friend_of_PREV()
+            HON->sandbox_war_filter_ELS_against_the_dictators()
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC->sandbox_war_filter_ELS_against_the_dictators()
+          and:
+            $COS->is_friend_of_PREV()
+            COS->sandbox_war_filter_ELS_against_the_dictators()
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN->sandbox_war_filter_ELS_against_the_dictators()
+          and:
+            $BLZ->is_friend_of_PREV()
+            BLZ->sandbox_war_filter_ELS_against_the_dictators()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GUA->sandbox_war_tag_gate_ELS_against_the_dictators()
+      HON->sandbox_war_tag_gate_ELS_against_the_dictators()
+      NIC->sandbox_war_tag_gate_ELS_against_the_dictators()
+      COS->sandbox_war_tag_gate_ELS_against_the_dictators()
+      PAN->sandbox_war_tag_gate_ELS_against_the_dictators()
+      BLZ->sandbox_war_tag_gate_ELS_against_the_dictators()
 
   focus[id = ELS_morazans_sword]:
     ai_will_do:
@@ -849,13 +1046,44 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($NIC) + $opinion_factor($COS)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($COS)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($COS)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $HON->is_friend_of_PREV()
+            HON->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC->sandbox_war_filter_ELS_morazans_sword()
+          and:
+            $COS->is_friend_of_PREV()
+            COS->sandbox_war_filter_ELS_morazans_sword()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GUA->sandbox_war_tag_gate_ELS_morazans_sword()
+      HON->sandbox_war_tag_gate_ELS_morazans_sword()
+      NIC->sandbox_war_tag_gate_ELS_morazans_sword()
+      COS->sandbox_war_tag_gate_ELS_morazans_sword()
 
   focus[id = ELS_smash_reaction_in_the_isthmus]:
     ai_will_do:
@@ -864,13 +1092,56 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        antagonism = 1 - ($opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($NIC) + $opinion_factor($COS) + $opinion_factor($PAN) + $opinion_factor($BLZ)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($PAN)
+        $force_assessment_target_into($BLZ)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        rivalry_vs = 0
+        $rivalry_vs_into($GUA)
+        $rivalry_vs_into($HON)
+        $rivalry_vs_into($NIC)
+        $rivalry_vs_into($COS)
+        $rivalry_vs_into($PAN)
+        $rivalry_vs_into($BLZ)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $GUA->is_friend_of_PREV()
+            GUA->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
+          and:
+            $HON->is_friend_of_PREV()
+            HON->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
+          and:
+            $NIC->is_friend_of_PREV()
+            NIC->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
+          and:
+            $COS->is_friend_of_PREV()
+            COS->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
+          and:
+            $PAN->is_friend_of_PREV()
+            PAN->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
+          and:
+            $BLZ->is_friend_of_PREV()
+            BLZ->sandbox_war_filter_ELS_smash_reaction_in_the_isthmus()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      GUA->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
+      HON->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
+      NIC->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
+      COS->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
+      PAN->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
+      BLZ->sandbox_war_tag_gate_ELS_smash_reaction_in_the_isthmus()
 
   focus[id = ELS_appeal_to_moscow]:
     ai_will_do:
@@ -911,13 +1182,10 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ELS_the_caribbean_revolution()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ELS_the_caribbean_revolution()
 
   focus[id = ELS_revolution_in_colombia]:
     ai_will_do:
@@ -1241,13 +1509,13 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          475->owner->sandbox_war_betray_not_at_war()
+          474->owner->sandbox_war_betray_not_at_war()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      475->owner->sandbox_war_gate_not_at_war()
+      474->owner->sandbox_war_gate_not_at_war()
 
   focus[id = ELS_mastery_of_the_caribbean]:
     ai_will_do:
@@ -1256,13 +1524,10 @@ focus_tree[id = el_salvador_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ELS_mastery_of_the_caribbean()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ELS_mastery_of_the_caribbean()
 
   focus[id = ELS_integrate_the_conquests]:
     ai_will_do:

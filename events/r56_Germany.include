@@ -1,10 +1,10 @@
-# Pattern B: r56.ger.39.a stays; AI will not pick the war option at cap.
+# Pattern B: r56.ger.39.a stays; AI will not pick the war option at cap or cooldown.
 country_event[id = r56.ger.39]:
   option[name = r56.ger.39.b]:
     ai_chance:
       +modifier:
         factor(0)
-        sandbox_civil_war_cap_reached()
+        sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(r56.ger.39.b)
 
 # Valkyrie / KPD payloads. Not fire_only_once. Discard for a capped AI;
@@ -31,5 +31,5 @@ country_event[id = new_ger.90]:
     ai_chance:
       +modifier:
         factor(0)
-        sandbox_civil_war_cap_reached()
+        sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(new_ger.90.b)

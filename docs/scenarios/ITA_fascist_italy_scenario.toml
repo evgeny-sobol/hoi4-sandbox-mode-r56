@@ -8,6 +8,12 @@ key = "fascist_italy"
 
 targets = { a = ["ENG", "FRA"], b = ["YUG", "SWI"] }
 
+# Closes ITA_culto_del_duce and what the path holds behind it.
+suppress = [
+  "ITA_defy_the_duce",
+  "ITA_royal_intervention"
+]
+
 notes = """
 The historical arc: Italy consolidates at home and in Ethiopia, then presses
 its rivals around the Mediterranean. The variant roll picks the western pair
@@ -33,6 +39,7 @@ focuses = [
   "ITA_italian_highways_bba",
   "ITA_culto_del_duce",
   "ITA_strengthen_the_regime",
+  "ITA_towards_a_greater_italy",
   "ITA_subdue_the_sentinels"
 ]
 
@@ -43,5 +50,6 @@ focuses = [
   "ITA_italian_highways_bba",
   "ITA_culto_del_duce",
   "ITA_strengthen_the_regime",
+  "ITA_mare_nostrum_bba",
   "ITA_all_roads_lead_to_rome"
 ]

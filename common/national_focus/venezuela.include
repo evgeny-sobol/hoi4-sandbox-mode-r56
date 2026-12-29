@@ -151,13 +151,13 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          305->owner->is_betrayal_target_of_ROOT()
+          490->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      305->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      490->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = VEN_attack_peru]:
     ai_will_do:
@@ -166,13 +166,10 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        491->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      491->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = VEN_demand_guyana]:
     ai_will_do:
@@ -246,13 +243,21 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          316->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          311->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          317->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          312->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          314->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
+          313->owner->sandbox_war_betray_r56_CAN_secure_greenland_and_iceland()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      316->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      311->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      317->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      312->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      314->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
+      313->owner->sandbox_war_gate_r56_CAN_secure_greenland_and_iceland()
 
   focus[id = VEN_alliance_with_mexico]:
     ai_will_do:
@@ -353,13 +358,10 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        315->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      315->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = VEN_attack_hispaniola]:
     ai_will_do:
@@ -368,13 +370,13 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          319->owner->is_betrayal_target_of_ROOT()
+          318->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      319->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      318->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = VEN_intergrate_caribbean]:
     ai_will_do:
@@ -422,13 +424,39 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          686->owner->sandbox_war_betray_outsider()
+          694->owner->sandbox_war_betray_outsider()
+          308->owner->sandbox_war_betray_outsider()
+          692->owner->sandbox_war_betray_outsider()
+          689->owner->sandbox_war_betray_outsider()
+          690->owner->sandbox_war_betray_outsider()
+          693->owner->sandbox_war_betray_outsider()
+          1079->owner->sandbox_war_betray_outsider()
+          1080->owner->sandbox_war_betray_outsider()
+          1081->owner->sandbox_war_betray_outsider()
+          1082->owner->sandbox_war_betray_outsider()
+          1083->owner->sandbox_war_betray_outsider()
+          1084->owner->sandbox_war_betray_outsider()
+          1085->owner->sandbox_war_betray_outsider()
+          972->owner->sandbox_war_betray_outsider()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      686->owner->sandbox_war_gate_outsider()
+      694->owner->sandbox_war_gate_outsider()
+      308->owner->sandbox_war_gate_outsider()
+      692->owner->sandbox_war_gate_outsider()
+      689->owner->sandbox_war_gate_outsider()
+      690->owner->sandbox_war_gate_outsider()
+      693->owner->sandbox_war_gate_outsider()
+      1079->owner->sandbox_war_gate_outsider()
+      1080->owner->sandbox_war_gate_outsider()
+      1081->owner->sandbox_war_gate_outsider()
+      1082->owner->sandbox_war_gate_outsider()
+      1083->owner->sandbox_war_gate_outsider()
+      1084->owner->sandbox_war_gate_outsider()
+      1085->owner->sandbox_war_gate_outsider()
+      972->owner->sandbox_war_gate_outsider()
 
   focus[id = VEN_intervention_in_brazil]:
     ai_will_do:
@@ -1021,13 +1049,10 @@ focus_tree[id = venezuela_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_VEN_latin_america_guardian()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_VEN_latin_america_guardian()
     completion_reward:
       every_other_country:
         USA:

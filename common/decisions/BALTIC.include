@@ -2,3 +2,12 @@ infiltrate_belarus_decisions:
   BALTIC_belarus_uprising:
     activation:
       sandbox_civil_war_ai_allowed()
+
+# The Entente takes in every country that once agreed to it. In sandbox mode one
+# that has since joined another faction stays there (ticket 99).
+BALTIC_entente:
+  formalize_the_entente:
+    complete_effect:
+      every_country:
+        limit:
+          sandbox_free_to_join_PREV()

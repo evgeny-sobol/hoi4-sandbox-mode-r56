@@ -68,27 +68,18 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SPD)
-        $force_assessment_target_into($SPR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       +modifier:
-        $ai_rivalry_modifier_max($SPD, $SPR)
-      +modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          and:
-            country_exists($SPD)
-            $SPD->is_friend_of_PREV()
-          $SPR->is_friend_of_PREV()
+          $SPD in rivals[]
+          $SPR in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
-      $SPR->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SPD)
+      $not_rival_of_PREV($SPR)
 
   focus[id = AUS_invite_spanish_exiles]:
     ai_will_do:
@@ -134,15 +125,13 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SOU)
       +modifier:
-        $ai_antagonism_modifier($SOU)
-      +modifier:
-        $ai_rivalry_modifier($SOU)
-      +modifier:
-        $ai_betrayal_modifier_vs($SOU)
+        factor(0)
+        $SOU in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SOU)
+      $not_rival_of_PREV($SOU)
 
   focus[id = AUS_politicized_general_staff]:
     ai_will_do:
@@ -285,13 +274,15 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          88->owner->is_betrayal_target_of_ROOT()
+          89->owner->is_betrayal_target_of_ROOT()
+          91->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      88->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      89->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      91->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = AUS_hold_elections]:
     ai_will_do:
@@ -321,34 +312,9 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($USA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
+        factor(cooperation)
         is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($FRA)
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($USA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $FRA->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
-          $USA->is_friend_of_PREV()
-    +available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $USA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = AUS_stabilize_the_political_climate]:
     ai_will_do:
@@ -514,13 +480,10 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AUS_end_european_fascism()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_AUS_end_european_fascism()
 
   focus[id = AUS_the_danubian_federation]:
     ai_will_do:
@@ -669,13 +632,10 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_AUS_crusade_on_communism()
     +available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_AUS_crusade_on_communism()
 
   focus[id = AUS_demand_hungarian_submission]:
     ai_will_do:
@@ -922,49 +882,22 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($FRA)
-        $force_assessment_target_into($ENG)
-        $force_assessment_target_into($USA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
+        factor(cooperation)
         is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($FRA)
-        $rivalry_vs_into($ENG)
-        $rivalry_vs_into($USA)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $FRA->is_friend_of_PREV()
-          $ENG->is_friend_of_PREV()
-          $USA->is_friend_of_PREV()
-    +available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
-      $ENG->can_PREV_get_wargoal_on_THIS()
-      $USA->can_PREV_get_wargoal_on_THIS()
 
   focus[id = AUS_reach_out_to_italy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($ITA)
       +modifier:
-        $ai_antagonism_modifier($ITA)
-      +modifier:
-        $ai_rivalry_modifier($ITA)
-      +modifier:
-        $ai_betrayal_modifier_vs($ITA)
+        factor(0)
+        $ITA in rivals[]
+        is_sandbox_mode_on()
     +available:
-      $ITA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($ITA)
 
   focus[id = AUS_refine_vaterlandische_front]:
     ai_will_do:
@@ -1007,15 +940,13 @@ focus_tree[id = austria_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPA)
       +modifier:
-        $ai_antagonism_modifier($SPA)
-      +modifier:
-        $ai_rivalry_modifier($SPA)
-      +modifier:
-        $ai_betrayal_modifier_vs($SPA)
+        factor(0)
+        $SPA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPA)
+      $not_rival_of_PREV($SPA)
 
   focus[id = AUS_demand_part_of_spanish_winnings]:
     ai_will_do:

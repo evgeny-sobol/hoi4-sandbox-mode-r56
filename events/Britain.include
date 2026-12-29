@@ -4,3 +4,46 @@
 country_event[id = britain.23]:
   +trigger:
     sandbox_civil_war_ai_allowed()
+
+# britain.14.b takes YUG into the faction of ENG. In sandbox mode a YUG in
+# another faction stays there and the rest goes on (ticket 99). The option is
+# written anew because `add_to_faction` is not a block the include can remove.
+country_event[id = britain.14]:
+  -option[name = britain.14.b]:
+  +option:
+    name(britain.14.b)
+    ai_chance:
+      factor(10)
+      modifier:
+        factor(0)
+        is_in_faction_with(GER)
+    if is_in_faction_with(GER) and is_faction_leader():
+      remove_from_faction(GER)
+    if is_in_faction_with(GER) and not is_faction_leader():
+      GER->remove_from_faction(ENG)
+    add_political_power(-200)
+    add_stability(-0.05)
+    add_opinion_modifier:
+      target(GER)
+      modifier(condemn_aggression)
+    effect_tooltip:
+      GER:
+        create_wargoal:
+          type(take_state_focus)
+          target(YUG)
+          raw generator: { 102 956 853 }
+    if YUG->sandbox_free_to_join_PREV():
+      add_to_faction(YUG)
+    YUG:
+      add_ai_strategy:
+        type(alliance)
+        id("ENG")
+        value(200)
+    if FRA->is_subject(no) and not FRA->has_war_with(YUG):
+      FRA->country_event:
+        id(france.26)
+        hours(2)
+    YUG:
+      add_opinion_modifier:
+        target(ENG)
+        modifier(offered_support)

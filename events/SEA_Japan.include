@@ -32,3 +32,36 @@ country_event[id = SEA_japan_foreign_policy.68]:
 country_event[id = SEA_japan_foreign_policy.69]:
   +trigger:
     sandbox_civil_war_ai_allowed()
+
+# docs/gdd/Scenarios.md "Arc 3 militarist line": while JAP drives arc 3 the
+# February 26 event has one answer for the AI, option a. The fascist flag gives it
+# 100; a JAP AI game rule would give the rule's own option the same, so the
+# other four are zeroed. This is what lets a pinned arc win over the rule.
+country_event[id = SEA_japan.1]:
+  option[name = SEA_japan.1.b]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        global.sandbox_scenario == 3
+        is_live_scenario_driving_aggressor()
+
+  option[name = SEA_japan.1.c]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        global.sandbox_scenario == 3
+        is_live_scenario_driving_aggressor()
+
+  option[name = SEA_japan.1.d]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        global.sandbox_scenario == 3
+        is_live_scenario_driving_aggressor()
+
+  option[name = SEA_japan.1.e]:
+    ai_chance:
+      +modifier:
+        factor(0)
+        global.sandbox_scenario == 3
+        is_live_scenario_driving_aggressor()

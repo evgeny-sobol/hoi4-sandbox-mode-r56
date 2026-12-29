@@ -124,3 +124,34 @@ sandbox_cw_pair_partner:
     AND:
       tag(VCW)
       PREV->tag(VEN)
+
+# The Sanation arc while this country drives it (ticket
+# scenario-engine-regressions/84): POL_align_with_the_west drops its rival rule.
+sandbox_is_sanation_arc_aggressor:
+  global.sandbox_scenario == 8
+  is_live_scenario_driving_aggressor()
+
+
+# THIS = a state. The tests of the Rt56 reward of SOV_pacify_the_rim, which
+# sandbox_pacify_the_rim_reward() copies. Raw lines: HSL reads `air_base < 10`
+# as a variable check.
+sandbox_free_slots_for_arms_factories:
+  free_building_slots:
+    building(arms_factory)
+    raw size > 1
+    include_locked(yes)
+
+
+sandbox_air_base_below_10:
+  raw air_base < 10
+
+
+sandbox_air_base_below_8:
+  raw air_base < 8
+
+
+# arabian_expansion: SAU is already in a faction, so it cannot take
+# SAU_destabilize_the_east, which founds its own.
+sandbox_sau_faction_way_closed:
+  is_in_faction()
+  not has_completed_focus(SAU_destabilize_the_east)

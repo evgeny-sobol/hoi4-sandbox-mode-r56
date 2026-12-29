@@ -41,6 +41,7 @@ holds its clock until the fascist government lands.
 
 [gate]
 hold_ideology = "fascism"
+hold_focus = "POR_march_on_lisbon"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 

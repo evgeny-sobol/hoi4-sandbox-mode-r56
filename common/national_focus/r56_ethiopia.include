@@ -333,13 +333,13 @@ focus_tree[id = eth_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          293->owner->sandbox_war_betray_ETH_reclaim_aksum()
+          659->owner->sandbox_war_betray_ETH_reclaim_aksum()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      293->owner->sandbox_war_gate_ETH_reclaim_aksum()
+      659->owner->sandbox_war_gate_ETH_reclaim_aksum()
 
   focus[id = ETH_death_to_saudis]:
     ai_will_do:
@@ -348,13 +348,10 @@ focus_tree[id = eth_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        679->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      679->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ETH_demand_french_somalia]:
     ai_will_do:
@@ -363,13 +360,10 @@ focus_tree[id = eth_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        268->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      268->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ETH_demand_british_somalia]:
     ai_will_do:
@@ -378,13 +372,10 @@ focus_tree[id = eth_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        269->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      269->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ETH_demand_solomon_kingdom]:
     ai_will_do:
@@ -393,10 +384,20 @@ focus_tree[id = eth_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          453->controller->sandbox_war_betray_non_ally()
+          454->controller->sandbox_war_betray_non_ally()
+          1016->controller->sandbox_war_betray_non_ally()
+          1017->controller->sandbox_war_betray_non_ally()
+          949->controller->sandbox_war_betray_non_ally()
+          966->controller->sandbox_war_betray_non_ally()
+          455->controller->sandbox_war_betray_non_ally()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      453->controller->sandbox_war_gate_non_ally()
+      454->controller->sandbox_war_gate_non_ally()
+      1016->controller->sandbox_war_gate_non_ally()
+      1017->controller->sandbox_war_gate_non_ally()
+      949->controller->sandbox_war_gate_non_ally()
+      966->controller->sandbox_war_gate_non_ally()
+      455->controller->sandbox_war_gate_non_ally()

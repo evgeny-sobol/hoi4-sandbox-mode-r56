@@ -651,18 +651,22 @@ focus_tree[id = ethiopia_tree]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_ETH_pan_africanism()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_ETH_pan_africanism()
 
   focus[id = ETH_the_one_true_heir_of_solomon]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        1016->owner->is_betrayal_target_of_ROOT()
+    available:
+      1016->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = ETH_jah]:
     ai_will_do:
@@ -920,15 +924,13 @@ focus_tree[id = ethiopia_tree]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPC)
       modifier:
-        $ai_antagonism_modifier($SPC)
-      modifier:
-        $ai_rivalry_modifier($SPC)
-      modifier:
-        $ai_betrayal_modifier_vs($SPC)
+        factor(0)
+        $SPC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPC)
+      $not_rival_of_PREV($SPC)
 
   focus[id = ETH_the_rif]:
     +ai_will_do:

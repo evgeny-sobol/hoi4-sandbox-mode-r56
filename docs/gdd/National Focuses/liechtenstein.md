@@ -379,62 +379,66 @@ swimlane-beta TD
     end
     subgraph tier_2["Tier 2"]
         n115["LIE_eliminate_the_vestiges"]
-        n116["LIE_full_german_military_integration"]
+        n116{"LIE_full_german_military_integration"}
         n117["LIE_service_abroad"]
     end
     subgraph tier_3["Tier 3"]
         n118["LIE_alliance_with_the_industrialists"]
-        n119{"LIE_german_equipment"}
-        n120["LIE_ministry_of_public_enlightenment"]
-        n121{"LIE_the_liechtenstein_ss"}
+        n119["LIE_complete_integration"]
+        n120{"LIE_german_equipment"}
+        n121["LIE_ministry_of_public_enlightenment"]
+        n122{"LIE_the_liechtenstein_ss"}
     end
     subgraph tier_4["Tier 4"]
-        n122["LIE_brothers_in_arms"]
-        n123["LIE_our_own_path"]
-        n124["LIE_radical_autarky"]
-        n125["LIE_social_welfare"]
+        n123["LIE_brothers_in_arms"]
+        n124["LIE_our_own_path"]
+        n125["LIE_radical_autarky"]
+        n126["LIE_social_welfare"]
     end
     subgraph tier_5["Tier 5"]
-        n126["LIE_abwehr_contacts_2"]
-        n127["LIE_eradicate_communism"]
-        n128{"LIE_foreign_recruitment"}
+        n127["LIE_abwehr_contacts_2"]
+        n128["LIE_eradicate_communism"]
+        n129{"LIE_foreign_recruitment"}
     end
     subgraph tier_6["Tier 6"]
-        n129["LIE_invade_the_soviets"]
-        n130["LIE_over_the_alps"]
-        n131["LIE_through_the_alps"]
+        n130["LIE_invade_the_soviets"]
+        n131["LIE_over_the_alps"]
+        n132["LIE_through_the_alps"]
     end
     subgraph tier_7["Tier 7"]
-        n132["LIE_a_stab_in_the_back"]
+        n133["LIE_a_stab_in_the_back"]
     end
-    n131 --> n132
-    n130 --> n132
-    n122 --> n126
+    n132 --> n133
+    n131 --> n133
+    n123 --> n127
     n116 --> n118
     n115 --> n118
-    n119 --> n122
+    n120 --> n123
+    n116 --> n119
     n6 --> n114
     n114 --> n115
-    n122 --> n127
-    n123 --> n127
-    n122 --> n128
     n123 --> n128
+    n124 --> n128
+    n123 --> n129
+    n124 --> n129
     n114 --> n116
-    n116 --> n119
-    n127 --> n129
-    n115 --> n120
-    n121 --> n123
+    n116 --> n120
     n128 --> n130
-    n118 --> n124
-    n114 --> n117
-    n118 --> n125
-    n115 --> n125
     n115 --> n121
-    n128 --> n131
-    n122 x--x n123
+    n122 --> n124
+    n129 --> n131
+    n118 --> n125
+    n114 --> n117
+    n118 --> n126
+    n115 --> n126
+    n115 --> n122
+    n129 --> n132
+    n123 x--x n119
+    n123 x--x n124
+    n119 x--x n124
     n2 x--x n6
     n3 x--x n6
-    n130 x--x n131
+    n131 x--x n132
 ```
 
 # LIE_tools_modernization
@@ -448,7 +452,7 @@ swimlane-beta TD
     end
     subgraph tier_1["Tier 1"]
         n56["LIE_binnenkanal"]
-        n133["LIE_develop_domestic_railways"]
+        n134["LIE_develop_domestic_railways"]
     end
     subgraph tier_2["Tier 2"]
         n59["LIE_resource_commission"]
@@ -465,10 +469,10 @@ swimlane-beta TD
     n55 --> n56
     n59 --> n60
     n54 --> n60
-    n55 --> n133
+    n55 --> n134
     n58 --> n61
     n59 --> n61
     n56 --> n59
-    n133 --> n54
+    n134 --> n54
     n61 --> n62
 ```

@@ -196,14 +196,6 @@ focus_tree[id = australia_taog_focus]:
         is_sandbox_mode_on()
       modifier:
         $ai_rivalry_modifier_max($MAL, $BRM)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $MAL->is_friend_of_PREV()
-          $BRM->is_friend_of_PREV()
-    available:
-      $MAL->can_PREV_get_wargoal_on_THIS()
-      $BRM->can_PREV_get_wargoal_on_THIS()
 
   focus[id = AST_taking_the_helm]:
     +ai_will_do:
@@ -744,27 +736,18 @@ focus_tree[id = australia_taog_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
-      modifier:
-        antagonism = 1 - ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($SPD)
-        $force_assessment_target_into($SPR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        cooperation = 1 + ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
+        factor(cooperation)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($SPD, $SPR)
-      modifier:
-        $ai_betrayal_modifier()
+        factor(0)
         or:
-          and:
-            country_exists($SPD)
-            $SPD->is_friend_of_PREV()
-          $SPR->is_friend_of_PREV()
+          $SPD in rivals[]
+          $SPR in rivals[]
+        is_sandbox_mode_on()
     available:
-      $can_get_wargoal_on($SPD)
-      $SPR->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($SPD)
+      $not_rival_of_PREV($SPR)
 
   focus[id = AST_workers_defence_corps_sparks_anew]:
     +ai_will_do:
@@ -851,7 +834,7 @@ focus_tree[id = australia_taog_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($IRE) + $opinion_factor($AST)) / 3
+        cooperation = 1 + ($opinion_factor($ENG) + $opinion_factor($IRE)) / 2
         factor(cooperation)
         is_sandbox_mode_on()
 
@@ -895,15 +878,13 @@ focus_tree[id = australia_taog_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($PRC)
       modifier:
-        $ai_antagonism_modifier($PRC)
-      modifier:
-        $ai_rivalry_modifier($PRC)
-      modifier:
-        $ai_betrayal_modifier_vs($PRC)
+        factor(0)
+        $PRC in rivals[]
+        is_sandbox_mode_on()
     available:
-      $PRC->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($PRC)
 
   focus[id = AST_westward_battles]:
     +ai_will_do:
@@ -921,7 +902,7 @@ focus_tree[id = australia_taog_focus]:
           $AST in rivals[]
         is_sandbox_mode_on()
       modifier:
-        cooperation = 1 + ($opinion_factor($PRC) + $opinion_factor($AST)) / 2
+        cooperation = 1 + $opinion_factor($PRC)
         factor(cooperation)
         is_sandbox_mode_on()
     available:

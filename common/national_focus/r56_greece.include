@@ -765,13 +765,10 @@ focus_tree[id = r56_greek_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        341->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      341->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = GRE_aid_the_pcr]:
     ai_will_do:

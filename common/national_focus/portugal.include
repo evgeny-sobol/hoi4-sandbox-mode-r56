@@ -27,34 +27,6 @@ focus_tree[id = portuguese_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        antagonism = 1 - ($opinion_factor($ANG) + $opinion_factor($MZB) + $opinion_factor($POR)) / 3
-        $force_assessment_init()
-        $force_assessment_target_into($ANG)
-        $force_assessment_target_into($MZB)
-        $force_assessment_target_into($POR)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
-        is_sandbox_mode_on()
-      +modifier:
-        rivalry_vs = 0
-        $rivalry_vs_into($ANG)
-        $rivalry_vs_into($MZB)
-        $rivalry_vs_into($POR)
-        f = 1 + rivalry_vs / 50
-        factor(f)
-        is_sandbox_mode_on()
-      +modifier:
-        $ai_betrayal_modifier()
-        or:
-          $ANG->is_friend_of_PREV()
-          $MZB->is_friend_of_PREV()
-          $POR->is_friend_of_PREV()
-    available:
-      $ANG->can_PREV_get_wargoal_on_THIS()
-      $MZB->can_PREV_get_wargoal_on_THIS()
 
   focus[id = POR_haven_of_neutrality_macau]:
     +ai_will_do:
@@ -454,15 +426,13 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($FRA)
       modifier:
-        $ai_antagonism_modifier($FRA)
-      modifier:
-        $ai_rivalry_modifier($FRA)
-      modifier:
-        $ai_betrayal_modifier_vs($FRA)
+        factor(0)
+        $FRA in rivals[]
+        is_sandbox_mode_on()
     available:
-      $FRA->can_PREV_get_wargoal_on_THIS()
+      $not_rival_of_PREV($FRA)
 
   focus[id = POR_anti_fascism]:
     ai_will_do:
@@ -471,13 +441,10 @@ focus_tree[id = portuguese_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_FRA_fascist_threat()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_FRA_fascist_threat()
 
   focus[id = POR_support_the_spanish_republic]:
     +ai_will_do:
@@ -486,26 +453,13 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_civil_war_root_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPD)
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPD)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($POR)
-        $force_assessment_target_into($SPD)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $SPD in rivals[]
         is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($POR, $SPD)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $POR->is_friend_of_PREV()
-          and:
-            country_exists($SPD)
-            $SPD->is_friend_of_PREV()
     available:
-      $can_get_wargoal_on($SPD)
+      $not_rival_of_PREV($SPD)
     +completion_reward:
       $sandbox_log_cw_root(POR_support_the_spanish_republic)
 
@@ -516,7 +470,7 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_civil_war_ignition_modifier()
       modifier:
-        cooperation = 1 + ($opinion_factor($SPD) + $opinion_factor($POR)) / 2
+        cooperation = 1 + $opinion_factor($SPD)
         factor(cooperation)
         is_sandbox_mode_on()
       modifier:
@@ -624,13 +578,15 @@ focus_tree[id = portuguese_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($SPR)
       +modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($SPR)
       +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($SPR)
+        SPR:
+          not has_government(ROOT)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      SPR->sandbox_war_tag_gate_POR_intervention_in_spain()
 
   focus[id = POR_join_the_allies]:
     +ai_will_do:
@@ -678,26 +634,13 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPA)
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPA)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($POR)
-        $force_assessment_target_into($SPA)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $SPA in rivals[]
         is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($POR, $SPA)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $POR->is_friend_of_PREV()
-          and:
-            country_exists($SPA)
-            $SPA->is_friend_of_PREV()
     available:
-      $can_get_wargoal_on($SPA)
+      $not_rival_of_PREV($SPA)
 
   focus[id = POR_portuguese_legion]:
     +ai_will_do:
@@ -723,13 +666,15 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
+        $ai_antagonism_modifier($SPR)
       modifier:
-        $ai_rivalry_modifier($PREV)
+        $ai_rivalry_modifier($SPR)
       modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier_vs($SPR)
+        SPR:
+          not has_government(ROOT)
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      SPR->sandbox_war_tag_gate_POR_intervention_in_spain()
 
   focus[id = POR_strengthen_the_regime]:
     ai_will_do:
@@ -836,13 +781,27 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          592->owner->is_betrayal_target_of_ROOT()
+          594->owner->is_betrayal_target_of_ROOT()
+          325->owner->is_betrayal_target_of_ROOT()
+          613->owner->is_betrayal_target_of_ROOT()
+          622->owner->is_betrayal_target_of_ROOT()
+          604->owner->is_betrayal_target_of_ROOT()
+          615->owner->is_betrayal_target_of_ROOT()
+          611->owner->is_betrayal_target_of_ROOT()
+          328->owner->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      592->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      594->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      325->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      613->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      622->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      604->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      615->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      611->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      328->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = POR_deal_with_the_japanese_threat]:
     +ai_will_do:
@@ -866,19 +825,17 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($ENG)) / 2
+        antagonism = 1 - $opinion_factor($ENG)
         $force_assessment_init()
-        $force_assessment_target_into($POR)
         $force_assessment_target_into($ENG)
         $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
-        $ai_rivalry_modifier_max($POR, $ENG)
+        $ai_rivalry_modifier($ENG)
       modifier:
         $ai_betrayal_modifier()
         or:
-          $POR->is_friend_of_PREV()
           $ENG->is_friend_of_PREV()
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
@@ -925,26 +882,13 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_sandbox_modifier()
       modifier:
-        $ai_war_support_modifier()
+        $ai_cooperation_modifier($SPB)
       modifier:
-        antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPB)) / 2
-        $force_assessment_init()
-        $force_assessment_target_into($POR)
-        $force_assessment_target_into($SPB)
-        $force_assessment_scale(antagonism)
-        factor(antagonism)
+        factor(0)
+        $SPB in rivals[]
         is_sandbox_mode_on()
-      modifier:
-        $ai_rivalry_modifier_max($POR, $SPB)
-      modifier:
-        $ai_betrayal_modifier()
-        or:
-          $POR->is_friend_of_PREV()
-          and:
-            country_exists($SPB)
-            $SPB->is_friend_of_PREV()
     available:
-      $can_get_wargoal_on($SPB)
+      $not_rival_of_PREV($SPB)
 
   focus[id = POR_assist_the_requetes]:
     +ai_will_do:
@@ -1041,13 +985,10 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_FRA_fascist_threat()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_FRA_fascist_threat()
 
   focus[id = POR_latin_america]:
     +ai_will_do:
@@ -1090,10 +1031,7 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_war_support_modifier()
       modifier:
-        $ai_antagonism_modifier($PREV)
-      modifier:
-        $ai_rivalry_modifier($PREV)
-      modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        sandbox_war_friend_POR_the_communist_threat()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      sandbox_war_open_POR_the_communist_threat()

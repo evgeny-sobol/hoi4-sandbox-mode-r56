@@ -419,13 +419,15 @@ focus_tree[id = bhutan_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        or:
+          323->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
+          1091->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
+          1013->controller->sandbox_war_betray_BHU_reclamation_of_the_lost_lands()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      323->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
+      1091->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
+      1013->controller->sandbox_war_gate_BHU_reclamation_of_the_lost_lands()
 
   focus[id = BHU_attack_the_plateau]:
     ai_will_do:
@@ -434,13 +436,10 @@ focus_tree[id = bhutan_focus]:
       +modifier:
         $ai_war_support_modifier()
       +modifier:
-        $ai_antagonism_modifier($PREV)
-      +modifier:
-        $ai_rivalry_modifier($PREV)
-      +modifier:
-        $ai_betrayal_modifier_vs($PREV)
+        $ai_betrayal_modifier()
+        757->controller->is_betrayal_target_of_ROOT()
     available:
-      $PREV->can_PREV_get_wargoal_on_THIS()
+      757->controller->sandbox_can_ROOT_get_wargoal_on_THIS()
 
   focus[id = BHU_swallow_the_white_sun]:
     ai_will_do:
@@ -448,6 +447,63 @@ focus_tree[id = bhutan_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_war_support_modifier()
+      +modifier:
+        antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($PRC) + $opinion_factor($SIK) + $opinion_factor($XSM) + $opinion_factor($MON) + $opinion_factor($MEN) + $opinion_factor($TAN)) / 7
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($MEN)
+        $force_assessment_target_into($TAN)
+        $force_assessment_scale(antagonism)
+        factor(antagonism)
+        is_sandbox_mode_on()
+      +modifier:
+        rivalry_vs = 0
+        $rivalry_vs_into($CHI)
+        $rivalry_vs_into($PRC)
+        $rivalry_vs_into($SIK)
+        $rivalry_vs_into($XSM)
+        $rivalry_vs_into($MON)
+        $rivalry_vs_into($MEN)
+        $rivalry_vs_into($TAN)
+        f = 1 + rivalry_vs / 50
+        factor(f)
+        is_sandbox_mode_on()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          and:
+            $CHI->is_friend_of_PREV()
+            CHI->sandbox_war_filter_non_faction()
+          and:
+            $PRC->is_friend_of_PREV()
+            PRC->sandbox_war_filter_non_faction()
+          and:
+            $SIK->is_friend_of_PREV()
+            SIK->sandbox_war_filter_non_faction()
+          and:
+            $XSM->is_friend_of_PREV()
+            XSM->sandbox_war_filter_non_faction()
+          and:
+            $MON->is_friend_of_PREV()
+            MON->sandbox_war_filter_non_faction()
+          and:
+            $MEN->is_friend_of_PREV()
+            MEN->sandbox_war_filter_non_faction()
+          and:
+            $TAN->is_friend_of_PREV()
+            TAN->sandbox_war_filter_non_faction()
+    available:
+      CHI->sandbox_war_tag_gate_non_faction()
+      PRC->sandbox_war_tag_gate_non_faction()
+      SIK->sandbox_war_tag_gate_non_faction()
+      XSM->sandbox_war_tag_gate_non_faction()
+      MON->sandbox_war_tag_gate_non_faction()
+      MEN->sandbox_war_tag_gate_non_faction()
+      TAN->sandbox_war_tag_gate_non_faction()
 
   focus[id = BHU_extinguish_the_red_sun]:
     ai_will_do:

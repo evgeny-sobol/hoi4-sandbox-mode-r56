@@ -33,6 +33,8 @@ skip_if = "sandbox_eng_refused_to_abdicate"
 
 [gate]
 hold_ideology = "communism"
+hold_focus = "ENG_concessions_to_the_trade_unions"
+hold_lost = "sandbox_eng_refused_to_abdicate"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 

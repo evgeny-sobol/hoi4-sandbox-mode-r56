@@ -40,8 +40,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        $unless_drives_arc(22)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(22)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_deal_with_bp)
 
@@ -54,8 +56,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        $unless_drives_arc(22)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(22)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_invite_brabag)
 
@@ -68,8 +72,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        $unless_drives_arc(22)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(22)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_2_Invite_the_Soviet_oil_barons)
 
@@ -82,8 +88,10 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(4)
+        $unless_drives_arc(22)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(22)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_concessions_to_standard_oil)
 
@@ -161,6 +169,8 @@ focus_tree[id = saudi_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = SAU_democraticize_the_administration]:
     ai_will_do:
@@ -172,7 +182,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_invite_western_advisors)
 
@@ -238,7 +248,13 @@ focus_tree[id = saudi_focus]:
       $sandbox_log_sc_focus(SAU_provide_shelter_for_fritz_gobba)
 
 
+  # The path goes on to found a faction of its own, which a member of GER's
+  # cannot: while SAU is the live aggressor it makes no offer (ticket 97).
   focus[id = SAU_move_toward_german_alignment]:
+    completion_reward:
+      -GER:
+      if not is_live_scenario_driving_aggressor():
+        GER->country_event(generic.2)
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -252,6 +268,8 @@ focus_tree[id = saudi_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = SAU_join_the_comintern]:
     ai_will_do:
@@ -280,7 +298,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_mic_modifier()
     +completion_reward:
@@ -417,8 +435,12 @@ focus_tree[id = saudi_focus]:
       modifier:
         $ai_sandbox_modifier()
 
+  # Rt56 gives this focus an unconditional zero (its first modifier), and the
+  # game honours it over our weights (ticket 97).
   focus[id = SAU_spread_islam_force]:
     ai_will_do:
+      modifier:
+        is_sandbox_mode_on(no)
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
@@ -441,6 +463,8 @@ focus_tree[id = saudi_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       modifier:
         $crossroad_modifier(2)
 
@@ -452,6 +476,7 @@ focus_tree[id = saudi_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(22)
     +completion_reward:
       $sandbox_log_sc_focus(SAU_destabilize_the_east)
 
@@ -461,7 +486,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(a)
+        $ai_scenario_focus_boost_variant(0)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -525,7 +550,7 @@ focus_tree[id = saudi_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
+        $ai_scenario_focus_boost_variant(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -592,3 +617,8 @@ focus_tree[id = saudi_focus]:
           $ENG->is_friend_of_PREV()
           $FRA->is_friend_of_PREV()
           $ITA->is_friend_of_PREV()
+    +available:
+      IRQ->can_PREV_get_wargoal_on_THIS()
+      ENG->can_PREV_get_wargoal_on_THIS()
+      FRA->can_PREV_get_wargoal_on_THIS()
+      ITA->can_PREV_get_wargoal_on_THIS()

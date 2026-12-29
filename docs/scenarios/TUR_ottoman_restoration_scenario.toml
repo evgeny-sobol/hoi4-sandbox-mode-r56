@@ -14,21 +14,26 @@ has_dlc = ["Battle for the Bosporus"]
 targets = { a = ["GRE", "IRQ"], b = ["GRE", "YUG"] }
 
 # Vanilla suppress list minus TUR_support_the_golden_square, which does
-# not exist in Rt56 turkey.txt. TUR_reconfigure_our_foreign_policy sits
-# in variant A's boost closure (ancestor of the Iraqi oil focus), so
-# suppress wins over its boost there, as in the vanilla mod.
+# not exist in Rt56 turkey.txt. TUR_reconfigure_our_foreign_policy stays
+# suppressed; in Rt56 it also closes TUR_secure_the_iraqi_oil, so variant A
+# ends at TUR_reclaim_macedonia and the war goal on IRQ comes from the peak
+# ultimatum alone.
 suppress = [
   "TUR_continue_to_prioritise_balkan_integrity",
   "TUR_reconfigure_our_foreign_policy",
-  "TUR_turanist_ambition"
+  "TUR_turanist_ambition",
+  "TUR_continue_the_policy_of_etatism",
+  "TUR_democratic_transition_focus",
+  "TUR_back_the_traditionalist_cause",
+  "TUR_reapproachment_with_the_west"
 ]
 
 notes = """
 The restoration arc: Turkey pivots to the past, restores the divan and
 returns the sultan, whose restored government carries the imperial
 claims that follow - reclaiming our lost empire, reaffirming Balkan
-hegemony and reclaiming Macedonia. Variant A then secures the Iraqi
-oil; variant B restores Suleiman's heritage after Macedonia (the Rt56
+hegemony and reclaiming Macedonia. Variant A ends at Macedonia, and
+the casus belli against Iraq comes from the peak ultimatum; variant B restores Suleiman's heritage after Macedonia (the Rt56
 substitute for the vanilla Austro-Hungarian claim focus, absent here).
 The variant roll picks the southern pair (GRE, IRQ) or the Balkan pair
 (GRE, YUG); the ladder releases claims and incidents at the crises rung
@@ -56,8 +61,7 @@ focuses = [
   "TUR_purge_the_kemalists",
   "TUR_reclaiming_our_lost_empire",
   "TUR_reaffirm_balkan_hegemony",
-  "TUR_reclaim_macedonia",
-  "TUR_secure_the_iraqi_oil"
+  "TUR_reclaim_macedonia"
 ]
 
 [[paths]]

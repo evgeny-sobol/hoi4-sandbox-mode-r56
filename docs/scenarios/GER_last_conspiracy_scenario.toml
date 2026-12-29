@@ -14,7 +14,12 @@ targets = { a = ["SOV"], b = ["ITA", "USA"] }
 
 # The Nazi root focus (verified in Rt56 germany.txt): arc 1 boosts it
 # under its own arc scope, this arc suppresses it under arc 18's.
-suppress = ["GER_remilitarize_the_rhineland"]
+suppress = [
+  "GER_remilitarize_the_rhineland",
+  "GER_found_the_new_german_state",
+  "GER_shake_off_the_fascist_yoke",
+  "GER_a_greater_appeal_to_moscow"
+]
 
 notes = """
 The conspiracy arc: Germany's conspirators end the old regime from
@@ -31,6 +36,7 @@ join offers at peak.
 
 [gate]
 hold_ideology = "neutrality"
+hold_focus = "GER_die_letzte_verschwoerung"
 hold_max_months = 30
 hold_reason = "no_regime_change"
 civil_war_max_months = 18
