@@ -3585,6 +3585,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -3654,6 +3660,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -3739,6 +3751,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -9032,6 +9050,12 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -9080,6 +9104,12 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -9128,6 +9158,12 @@ focus_tree = {
 				}
 				factor = mic
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {
@@ -9181,6 +9217,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 
@@ -10182,6 +10224,12 @@ focus_tree = {
 				}
 				factor = f
 				is_sandbox_mode_on = yes
+				NOT = {
+					AND = {
+						is_live_scenario_driving_aggressor = yes
+						check_variable = { global.sandbox_scenario = 9 }
+					}
+				}
 			}
 		}
 		completion_reward = {

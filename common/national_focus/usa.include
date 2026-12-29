@@ -319,6 +319,7 @@ focus_tree[id = usa_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(12)
     +completion_reward:
       $sandbox_log_sc_focus(USA_agricultural_adjustment_act)
 

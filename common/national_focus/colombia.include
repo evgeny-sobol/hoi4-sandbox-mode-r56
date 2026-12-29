@@ -156,6 +156,7 @@ focus_tree[id = colombian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(14)
     +completion_reward:
       $sandbox_log_sc_focus(COL_collectivist_ethos)
 
@@ -173,6 +174,7 @@ focus_tree[id = colombian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(14)
     +completion_reward:
       $sandbox_log_sc_focus(COL_nationalism_focus)
 

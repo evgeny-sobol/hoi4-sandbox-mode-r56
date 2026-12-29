@@ -1222,6 +1222,7 @@ focus_tree[id = german_focus]:
         $ai_scenario_focus_boost_arc(1)
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -1351,6 +1352,7 @@ focus_tree[id = german_focus]:
         $ai_scenario_focus_boost_arc(1)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(1)
       +modifier:
         $ai_war_support_modifier()
       +modifier:

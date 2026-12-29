@@ -956,6 +956,7 @@ focus_tree[id = polish_focus]:
           $EST->is_friend_of_PREV()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc_variant(8, 1)
     available:
       $LAT->can_PREV_get_wargoal_on_THIS()
       $EST->can_PREV_get_wargoal_on_THIS()

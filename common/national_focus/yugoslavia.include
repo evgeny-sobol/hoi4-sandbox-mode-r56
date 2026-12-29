@@ -65,6 +65,7 @@ focus_tree[id = yugoslavian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(15)
     +completion_reward:
       $sandbox_log_sc_focus(YUG_attract_axis_capital)
 

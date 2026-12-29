@@ -283,6 +283,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_rile_up_the_farmers)
 
@@ -295,6 +296,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_alleviate_the_rural_communities)
 
@@ -307,6 +309,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(3)
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_the_general_election)
 
@@ -844,6 +847,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_constitutional_reform)
 
@@ -856,6 +860,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_anti_extremist_laws)
 
@@ -868,6 +873,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_strengthen_the_sentinels)
 
@@ -880,6 +886,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_relax_the_royal_dictatorship)
 
@@ -991,6 +998,7 @@ focus_tree[id = ba_romanian_focus]:
         $ai_scenario_focus_boost()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(9)
     +completion_reward:
       $sandbox_log_sc_focus(ROM_dominance_over_the_balkans)
 

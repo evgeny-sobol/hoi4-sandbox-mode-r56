@@ -10,6 +10,7 @@ focus_tree[id = italian_focus]:
         $root_modifier()
       modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(2)
     +completion_reward:
       $sandbox_log_sc_focus(ITA_ethiopian_war_logistics_bba)
 
@@ -24,6 +25,7 @@ focus_tree[id = italian_focus]:
         $root_modifier()
       modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(2)
     +completion_reward:
       $sandbox_log_sc_focus(ITA_italian_highways_bba)
 
@@ -1051,6 +1053,7 @@ focus_tree[id = italian_focus]:
         $ai_scenario_focus_boost()
       modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(2)
     +completion_reward:
       $sandbox_log_sc_focus(ITA_la_battaglia_del_grano)
 
@@ -1166,6 +1169,7 @@ focus_tree[id = italian_focus]:
         $ai_scenario_focus_boost_variant(0)
       modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc_variant(2, 0)
       modifier:
         $ai_war_support_modifier()
       modifier:
@@ -1826,8 +1830,10 @@ focus_tree[id = italian_focus]:
         $ai_scenario_focus_boost_variant(1)
       modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc_variant(2, 1)
       modifier:
         $ai_mic_modifier()
+        $unless_drives_arc_variant(2, 1)
     +completion_reward:
       $sandbox_log_sc_focus(ITA_mare_nostrum_bba)
 
@@ -1860,6 +1866,7 @@ focus_tree[id = italian_focus]:
         $ai_scenario_focus_boost_variant(1)
       modifier:
         $ai_mic_modifier()
+        $unless_drives_arc_variant(2, 1)
       modifier:
         $ai_war_support_modifier()
       modifier:

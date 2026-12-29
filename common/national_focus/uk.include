@@ -1812,6 +1812,7 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_variant_arc(6, 0)
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc_variant(6, 0)
       +modifier:
         $ai_cooperation_modifier($GER)
       +modifier:
@@ -1833,6 +1834,8 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_variant_arc(6, 0)
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc_variant(6, 0)
+        $unless_drives_arc_variant(6, 2)
       +modifier:
         $ai_cooperation_modifier($GER)
     +completion_reward:
@@ -2021,6 +2024,8 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_variant_arc(6, 2)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc_variant(6, 2)
+        $unless_drives_arc_variant(6, 3)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_ceylon_forward_operating_base)
 
@@ -2294,6 +2299,7 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_arc(21)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(21)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_for_the_good_of_the_revolution)
 
@@ -2429,6 +2435,7 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_arc(21)
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(21)
       +modifier:
         $ai_cooperation_modifier($SOV)
       +modifier:
@@ -2494,6 +2501,7 @@ focus_tree[id = british_focus]:
         $ai_scenario_focus_boost_variant_arc(21, 1)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc_variant(21, 1)
     +completion_reward:
       $sandbox_log_sc_focus(ENG_bermuda_invasion_launch_point)
 

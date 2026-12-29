@@ -354,6 +354,7 @@ focus_tree[id = french_focus]:
         $ai_scenario_focus_boost_arc(20)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(20)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_collectivisation)
 
@@ -1543,6 +1544,7 @@ focus_tree[id = french_focus]:
         $root_modifier()
       +modifier:
         $crossroad_modifier(2)
+        $unless_drives_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_de_gaulle_strategy)
 
@@ -1555,6 +1557,7 @@ focus_tree[id = french_focus]:
         $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_motorized_focus)
 
@@ -1591,6 +1594,7 @@ focus_tree[id = french_focus]:
         $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_artillery_focus)
 
@@ -1603,6 +1607,7 @@ focus_tree[id = french_focus]:
         $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_infantry_tanks)
 
@@ -1620,6 +1625,7 @@ focus_tree[id = french_focus]:
         $ai_scenario_focus_boost_arc(5)
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(5)
     +completion_reward:
       $sandbox_log_sc_focus(FRA_army_reform)
 

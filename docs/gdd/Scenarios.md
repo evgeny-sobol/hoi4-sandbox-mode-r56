@@ -507,6 +507,10 @@ keep the unscoped forms). Every boosted focus also gets
 `$sandbox_log_sc_focus(FOCUS_ID)` in its completion reward, which is the only
 evidence that the AI is actually walking the path.
 
+On every focus a wired arc needs, the builder also switches off the crossroad and
+the MIC factor while the country drives that arc (ticket 111; rule in
+"National Focuses.md", "Crossroad and MIC factors in a live scenario arc").
+
 Focuses that would close an arc's own path are suppressed while the arc is live:
 
 | Arc                    | Suppressed focus                          | Why                                                          |

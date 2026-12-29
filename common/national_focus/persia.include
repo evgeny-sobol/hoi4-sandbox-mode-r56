@@ -1100,6 +1100,7 @@ focus_tree[id = persian_focus_tree]:
         $ai_scenario_focus_boost()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(11)
     +completion_reward:
       $sandbox_log_sc_focus(PER_imperial_expansionism)
 

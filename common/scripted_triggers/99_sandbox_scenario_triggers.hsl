@@ -45,13 +45,6 @@ sandbox_scenario_pin_is_arabian_expansion:
 sandbox_scenario_pin_is_brazil_revenge:
   raw has_game_rule: { rule = sandbox_scenario option = brazil_revenge }
 
-# Ticket 109: SAU drives arc 22, so the path it needs keeps the plain boosted
-# weight (no crossroad or MIC factor in saudi_arabia.include). Not true for
-# a SAU that is a declared target of another arc.
-sandbox_sau_drives_arabian_arc:
-  is_live_scenario_driving_aggressor()
-  global.sandbox_scenario == 22
-
 # AFG BoP total-control range that starts a fascist war inline. Rt56-only:
 # vanilla common/bop/ has no AFG. Used as the state re-check in
 # sandbox_retry_afg_bop_civil_war_fuse (common/scripted_effects/99_sandbox_scenarios.hsl),

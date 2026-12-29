@@ -262,6 +262,7 @@ focus_tree[id = r56_portuguese_focus]:
         $root_modifier()
       +modifier:
         $ai_mic_modifier()
+        $unless_drives_arc(23)
     +completion_reward:
       $sandbox_log_sc_focus(POR_continue_the_public_works_r56)
 
