@@ -367,6 +367,7 @@ sandbox_pick_scenario():
   gen_brazil_revenge_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
+  sandbox_record_arc_pacts()
   gen_nazi_germany_scenario_pick_log()
   gen_fascist_italy_scenario_pick_log()
   gen_militarist_japan_scenario_pick_log()
@@ -537,6 +538,7 @@ sandbox_scenario_maybe_repick():
       gen_brazil_revenge_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
+      sandbox_record_arc_pacts()
       if global.sandbox_scenario == 1:
         $sandbox_log_sc(sc_repick, nazi_germany)
         $sandbox_log_sc(sc_pick, nazi_germany)

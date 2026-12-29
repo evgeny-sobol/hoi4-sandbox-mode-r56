@@ -810,19 +810,26 @@ Offensive coalition):
   expires while held is lost. Poland in arc 1 with the targets FRA and ENG is
   held too: a weak Germany no longer reaches that war through the guarantees for
   Poland, and the arc may end without a war.
-- **No pact inside a live arc** (ticket 113): from the seed to the end of the
-  arc the AI of the aggressor and of a declared target neither offers nor
-  accepts a non-aggression pact with the other. The builder emits
-  `sandbox_no_pact_<TAG>` (the aggressor's side, per target) and
-  `sandbox_no_pact_with_<TAG>` (the target's side, per aggressor) into the same
-  file, with `diplo_action_desire` and `diplo_action_acceptance` of -5000 on
-  `non_aggression_pact`. Both blocks drop when the arc ends. A pact already in
-  force, the pact the `Submit` option signs, pacts with a joiner and pacts
-  between two targets are not touched, and a human player is free. The `Defy`
-  option of every ultimatum ends a pact in force with the defying target before
-  it creates the war goal (`$sandbox_end_pact_on_defy`, see "Honor System.md",
-  "Obligations ended by a script"). A pact the live aggressor signs with a
-  declared target is logged as `honor_arc_pact_signed`.
+- **No pact inside a live arc** (ticket 113): the AI of the aggressor keeps no
+  non-aggression pact with an AI declared target. The AI did not obey
+  `diplo_action_desire` / `diplo_action_acceptance` strategies for pacts (a game
+  log shows a pact signed with both in force), so there are none: the weekly
+  pass of the aggressor (`sandbox_end_arc_pacts()`) ends a pact signed during
+  the arc, within a week, and releases both sides, so nobody pays Honor (cause
+  `arc_pact`). "Signed during the arc" means not among the pacts recorded at the
+  pick (`sandbox_record_arc_pacts()`, after `sandbox_seed_actors()`). Not
+  touched: a pact older than the arc, the pact the `Submit` option signs
+  (`global.sandbox_submitted_targets[]`), a pact with a human on either side,
+  pacts with a joiner and pacts between two targets. A pact of a focus or event
+  outside the arc's path is ended like any other. A save made before this rule
+  has no record and keeps its pacts until the next pick. The `Defy` option of
+  every ultimatum ends a pact in force with the defying target before it creates
+  the war goal (`$sandbox_end_pact_on_defy`, see "Honor System.md",
+  "Obligations ended by a script"). A new pact of the live aggressor with a
+  declared target is logged as `honor_arc_pact_signed`; one that is still in
+  force after the attempt to end it as `honor_arc_pact_end_failed`, and it is
+  tried again the next week. `NAP_UNBREAKABLE_MONTHS` is 12; whether it also
+  binds a script is not verified.
 - **Deterred derail**: if the arc reaches `peak_timeout` while every live
   declared target is restrained (`global.sandbox_scenario_all_restrained == 1`),
   `sandbox_log_peak_timeout_actor()` logs `sc_derail deterred` and `sc_end deterred`
