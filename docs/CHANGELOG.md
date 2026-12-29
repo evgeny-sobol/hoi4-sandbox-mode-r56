@@ -1,4 +1,5 @@
 v0.7.1:
+* fix: a country that a scenario is aimed at no longer follows the path of its own scenario with the scenario's focus weights; only the country that drives the running scenario gets them. Before, for example, Japan as a target of the communist America scenario chased the militarist path as if its own scenario were running
 * fix: in the Arabian expansion scenario the AI Saudi Arabia now sticks to the scenario's path in the choice between oil partners and in the step after the fascist government; before, those steps weighed less than or about as much as the army branch, so it could leave the path for years and the scenario ran out of time
 * fix: a scenario whose driving country capitulates, becomes a subject, or loses the government the scenario needs after spending the focus for it now ends within a month, and a subject is no longer chosen to drive one; before, such a scenario could go on for years with nothing to do. A civil war of the scenario's own path does not end it
 * fix: an AI embargo that ends without a war now gets the same six-month pause as one the AI lifts itself; before, the same embargo could be sent again at once, month after month

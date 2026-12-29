@@ -3514,7 +3514,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				factor = 1.5
@@ -3574,7 +3574,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -3643,7 +3643,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -3728,7 +3728,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -3815,7 +3815,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -3879,7 +3879,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -5184,7 +5184,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -5685,7 +5685,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -5752,7 +5752,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -5836,7 +5836,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -5893,7 +5893,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6010,7 +6010,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6088,7 +6088,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6364,7 +6364,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6469,7 +6469,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6571,7 +6571,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6704,7 +6704,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -6842,7 +6842,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -6965,7 +6965,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -8855,7 +8855,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -8971,7 +8971,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -9021,7 +9021,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -9069,7 +9069,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -9117,7 +9117,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -9170,7 +9170,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -9374,7 +9374,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -9483,7 +9483,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -9803,7 +9803,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -10019,7 +10019,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -10066,7 +10066,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -10112,7 +10112,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -10171,7 +10171,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {
@@ -10250,7 +10250,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 				check_variable = { global.sandbox_target_variant = 1 }
 			}
 		}
@@ -10371,7 +10371,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				factor = has_war_support
@@ -10616,7 +10616,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -11341,7 +11341,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 5
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 		completion_reward = {
@@ -11418,7 +11418,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 		}
 	}
@@ -12299,7 +12299,7 @@ focus_tree = {
 			}
 			modifier = {
 				factor = 0
-				is_live_scenario_aggressor = yes
+				is_live_scenario_driving_aggressor = yes
 			}
 			modifier = {
 				set_temp_variable = {

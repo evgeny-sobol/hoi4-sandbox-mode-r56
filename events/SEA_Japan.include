@@ -43,25 +43,25 @@ country_event[id = SEA_japan.1]:
       +modifier:
         factor(0)
         global.sandbox_scenario == 3
-        is_live_scenario_aggressor()
+        is_live_scenario_driving_aggressor()
 
   option[name = SEA_japan.1.c]:
     ai_chance:
       +modifier:
         factor(0)
         global.sandbox_scenario == 3
-        is_live_scenario_aggressor()
+        is_live_scenario_driving_aggressor()
 
   option[name = SEA_japan.1.d]:
     ai_chance:
       +modifier:
         factor(0)
         global.sandbox_scenario == 3
-        is_live_scenario_aggressor()
+        is_live_scenario_driving_aggressor()
 
   option[name = SEA_japan.1.e]:
     ai_chance:
       +modifier:
         factor(0)
         global.sandbox_scenario == 3
-        is_live_scenario_aggressor()
+        is_live_scenario_driving_aggressor()

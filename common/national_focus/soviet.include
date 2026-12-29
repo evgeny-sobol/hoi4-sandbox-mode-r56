@@ -3977,7 +3977,7 @@ focus_tree[id = soviet_focus]:
     # asked for, and nothing is built there unless SOV owns and controls it.
     -available:
     +available:
-      if not (has_country_flag(SOV_CSW_transfer_vladivostok_flag) and is_live_scenario_aggressor() and global.sandbox_scenario == 19 and global.sandbox_target_variant == 1):
+      if not (has_country_flag(SOV_CSW_transfer_vladivostok_flag) and is_live_scenario_driving_aggressor() and global.sandbox_scenario == 19 and global.sandbox_target_variant == 1):
         has_full_control_of_state(408)
       has_full_control_of_state(409)
       has_full_control_of_state(657)

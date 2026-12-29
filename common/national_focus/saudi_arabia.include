@@ -253,7 +253,7 @@ focus_tree[id = saudi_focus]:
   focus[id = SAU_move_toward_german_alignment]:
     completion_reward:
       -GER:
-      if not is_live_scenario_aggressor():
+      if not is_live_scenario_driving_aggressor():
         GER->country_event(generic.2)
     ai_will_do:
       +modifier:

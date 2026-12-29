@@ -479,6 +479,10 @@ Slot rule of the seeding (both mods):
   beforehand the first two get the slots and the third gets none; a third target
   that already holds a slot keeps it, and only the first of the others gets one.
 
+**Who is weighted**: every scenario focus weight (boost, `after`, suppress) tests
+`is_live_scenario_driving_aggressor()`. A declared target keeps the weights of a
+free game, also on the focuses of an arc of its own.
+
 **Focus weights**: `$ai_scenario_focus_boost()` (x5, live aggressor only) is
 spliced onto the arc's war focuses and the transitive ancestor closure of their
 prerequisites, so the AI actually walks the war branch (the s10 lesson: a boost
