@@ -329,7 +329,8 @@ sandbox_pick_scenario():
       # the size into a plain temp variable first (vanilla form), then roll.
       eligible_last = eligible[].size()
       eligible_last -= 1
-      roll = randi(0, eligible_last)
+      $sandbox_randi(roll, 0, eligible_last, global.sandbox_seed_arc)
+      sc_arc_draw = sandbox_draw
       global.&sandbox_scenario = eligible[roll]
   global.&sandbox_scenario_phase = 0
   global.&sandbox_scenario_civil_war_months = 0
@@ -498,7 +499,8 @@ sandbox_scenario_maybe_repick():
       # repicks). Taking eligible[0] walked the arcs in ascending id order.
       repick_last = eligible[].size()
       repick_last -= 1
-      repick_roll = randi(0, repick_last)
+      $sandbox_randi(repick_roll, 0, repick_last, global.sandbox_seed_arc)
+      sc_arc_draw = sandbox_draw
       global.&sandbox_scenario = eligible[repick_roll]
       global.&sandbox_scenario_phase = 0
       global.&sandbox_scenario_civil_war_months = 0

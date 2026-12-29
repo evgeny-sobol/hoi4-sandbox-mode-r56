@@ -43,10 +43,8 @@ gen_nazi_germany_scenario_tick():
 
 gen_nazi_germany_scenario_roll_variant():
   if global.sandbox_scenario == 1:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -236,10 +234,8 @@ gen_fascist_italy_scenario_tick():
 
 gen_fascist_italy_scenario_roll_variant():
   if global.sandbox_scenario == 2:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -429,10 +425,8 @@ gen_militarist_japan_scenario_tick():
 
 gen_militarist_japan_scenario_roll_variant():
   if global.sandbox_scenario == 3:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -625,10 +619,8 @@ gen_soviet_west_scenario_tick():
 
 gen_soviet_west_scenario_roll_variant():
   if global.sandbox_scenario == 4:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -818,7 +810,9 @@ gen_napoleonic_france_scenario_tick():
 
 gen_napoleonic_france_scenario_roll_variant():
   if global.sandbox_scenario == 5:
-    variant_roll = randi(0, 0)
+    $sandbox_randi(variant_roll, 0, 0, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
 
@@ -1012,10 +1006,8 @@ gen_monarchical_great_britain_scenario_tick():
 
 gen_monarchical_great_britain_scenario_roll_variant():
   if global.sandbox_scenario == 6:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 3)
+    $sandbox_randi(variant_roll, 0, 3, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -1283,10 +1275,8 @@ gen_sanation_revanchism_scenario_tick():
 
 gen_sanation_revanchism_scenario_roll_variant():
   if global.sandbox_scenario == 8:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -1475,10 +1465,8 @@ gen_balkan_dominance_scenario_tick():
 
 gen_balkan_dominance_scenario_roll_variant():
   if global.sandbox_scenario == 9:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -1655,10 +1643,8 @@ gen_habsburg_restoration_scenario_tick():
 
 gen_habsburg_restoration_scenario_roll_variant():
   if global.sandbox_scenario == 10:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -1835,10 +1821,8 @@ gen_pahlavi_imperium_scenario_tick():
 
 gen_pahlavi_imperium_scenario_roll_variant():
   if global.sandbox_scenario == 11:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2016,10 +2000,8 @@ gen_communist_america_scenario_tick():
 
 gen_communist_america_scenario_roll_variant():
   if global.sandbox_scenario == 12:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2224,10 +2206,8 @@ gen_kmt_china_scenario_tick():
 
 gen_kmt_china_scenario_roll_variant():
   if global.sandbox_scenario == 13:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2417,10 +2397,8 @@ gen_gran_colombia_scenario_tick():
 
 gen_gran_colombia_scenario_roll_variant():
   if global.sandbox_scenario == 14:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2609,10 +2587,8 @@ gen_greater_yugoslavia_scenario_tick():
 
 gen_greater_yugoslavia_scenario_roll_variant():
   if global.sandbox_scenario == 15:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2790,10 +2766,8 @@ gen_ottoman_restoration_scenario_tick():
 
 gen_ottoman_restoration_scenario_roll_variant():
   if global.sandbox_scenario == 16:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -2983,10 +2957,8 @@ gen_estado_novo_scenario_tick():
 
 gen_estado_novo_scenario_roll_variant():
   if global.sandbox_scenario == 17:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -3202,10 +3174,8 @@ gen_last_conspiracy_scenario_tick():
 
 gen_last_conspiracy_scenario_roll_variant():
   if global.sandbox_scenario == 18:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -3410,10 +3380,8 @@ gen_romanov_russia_scenario_tick():
 
 gen_romanov_russia_scenario_roll_variant():
   if global.sandbox_scenario == 19:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -3630,10 +3598,8 @@ gen_communist_france_scenario_tick():
 
 gen_communist_france_scenario_roll_variant():
   if global.sandbox_scenario == 20:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -3848,10 +3814,8 @@ gen_communist_britain_scenario_tick():
 
 gen_communist_britain_scenario_roll_variant():
   if global.sandbox_scenario == 21:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -4044,10 +4008,8 @@ gen_arabian_expansion_scenario_tick():
 
 gen_arabian_expansion_scenario_roll_variant():
   if global.sandbox_scenario == 22:
-    roll_probe_1 = randi(0, 99)
-    roll_probe_2 = randi(0, 99)
-    roll_probe_3 = randi(0, 99)
-    variant_roll = randi(0, 1)
+    $sandbox_randi(variant_roll, 0, 1, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
     $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
@@ -4250,7 +4212,9 @@ gen_brazil_revenge_scenario_tick():
 
 gen_brazil_revenge_scenario_roll_variant():
   if global.sandbox_scenario == 23:
-    variant_roll = randi(0, 0)
+    $sandbox_randi(variant_roll, 0, 0, global.sandbox_seed_variant)
+    sc_variant_draw = sandbox_draw
+    $sandbox_log_sc_rolls()
     if variant_roll == 0:
       global.&sandbox_target_variant = 0
 
