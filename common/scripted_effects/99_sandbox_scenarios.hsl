@@ -764,7 +764,7 @@ sandbox_fire_nazi_germany_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, cze_gone)
-      if country_exists(CZE) and not GER->has_war_with(CZE):
+      if country_exists(CZE) and not GER->has_war_with(CZE) and not CZE in global.sandbox_covered_targets[]:
         CZE:
           country_event:
             id(sandbox_nazi_germany.2)
@@ -774,7 +774,7 @@ sandbox_fire_nazi_germany_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, pol_gone)
-      if country_exists(POL) and not GER->has_war_with(POL):
+      if country_exists(POL) and not GER->has_war_with(POL) and not POL in global.sandbox_covered_targets[]:
         POL:
           country_event:
             id(sandbox_nazi_germany.3)
@@ -785,7 +785,7 @@ sandbox_fire_nazi_germany_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, fra_gone)
-      if country_exists(FRA) and not GER->has_war_with(FRA):
+      if country_exists(FRA) and not GER->has_war_with(FRA) and not FRA in global.sandbox_covered_targets[]:
         FRA:
           country_event:
             id(sandbox_nazi_germany.6)
@@ -795,7 +795,7 @@ sandbox_fire_nazi_germany_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, eng_gone)
-      if country_exists(ENG) and not GER->has_war_with(ENG):
+      if country_exists(ENG) and not GER->has_war_with(ENG) and not ENG in global.sandbox_covered_targets[]:
         ENG:
           country_event:
             id(sandbox_nazi_germany.7)
@@ -831,7 +831,7 @@ sandbox_fire_fascist_italy_peak():
       else:
         ITA:
           $sandbox_log_sc(sc_target, eng_gone)
-      if country_exists(ENG) and not ITA->has_war_with(ENG):
+      if country_exists(ENG) and not ITA->has_war_with(ENG) and not ENG in global.sandbox_covered_targets[]:
         ENG:
           country_event:
             id(sandbox_fascist_italy.2)
@@ -841,7 +841,7 @@ sandbox_fire_fascist_italy_peak():
       else:
         ITA:
           $sandbox_log_sc(sc_target, fra_gone)
-      if country_exists(FRA) and not ITA->has_war_with(FRA):
+      if country_exists(FRA) and not ITA->has_war_with(FRA) and not FRA in global.sandbox_covered_targets[]:
         FRA:
           country_event:
             id(sandbox_fascist_italy.3)
@@ -852,7 +852,7 @@ sandbox_fire_fascist_italy_peak():
       else:
         ITA:
           $sandbox_log_sc(sc_target, yug_gone)
-      if country_exists(YUG) and not ITA->has_war_with(YUG):
+      if country_exists(YUG) and not ITA->has_war_with(YUG) and not YUG in global.sandbox_covered_targets[]:
         YUG:
           country_event:
             id(sandbox_fascist_italy.2)
@@ -862,7 +862,7 @@ sandbox_fire_fascist_italy_peak():
       else:
         ITA:
           $sandbox_log_sc(sc_target, swi_gone)
-      if country_exists(SWI) and not ITA->has_war_with(SWI):
+      if country_exists(SWI) and not ITA->has_war_with(SWI) and not SWI in global.sandbox_covered_targets[]:
         SWI:
           country_event:
             id(sandbox_fascist_italy.3)
@@ -898,7 +898,7 @@ sandbox_fire_militarist_japan_peak():
       else:
         JAP:
           $sandbox_log_sc(sc_target, chi_gone)
-      if country_exists(CHI) and not JAP->has_war_with(CHI):
+      if country_exists(CHI) and not JAP->has_war_with(CHI) and not CHI in global.sandbox_covered_targets[]:
         CHI:
           country_event:
             id(sandbox_militarist_japan.2)
@@ -908,7 +908,7 @@ sandbox_fire_militarist_japan_peak():
       else:
         JAP:
           $sandbox_log_sc(sc_target, ast_gone)
-      if country_exists(AST) and not JAP->has_war_with(AST):
+      if country_exists(AST) and not JAP->has_war_with(AST) and not AST in global.sandbox_covered_targets[]:
         AST:
           country_event:
             id(sandbox_militarist_japan.3)
@@ -919,7 +919,7 @@ sandbox_fire_militarist_japan_peak():
       else:
         JAP:
           $sandbox_log_sc(sc_target, sov_gone)
-      if country_exists(SOV) and not JAP->has_war_with(SOV):
+      if country_exists(SOV) and not JAP->has_war_with(SOV) and not SOV in global.sandbox_covered_targets[]:
         SOV:
           country_event:
             id(sandbox_militarist_japan.2)
@@ -929,7 +929,7 @@ sandbox_fire_militarist_japan_peak():
       else:
         JAP:
           $sandbox_log_sc(sc_target, mon_gone)
-      if country_exists(MON) and not JAP->has_war_with(MON):
+      if country_exists(MON) and not JAP->has_war_with(MON) and not MON in global.sandbox_covered_targets[]:
         MON:
           country_event:
             id(sandbox_militarist_japan.3)
@@ -965,7 +965,7 @@ sandbox_fire_soviet_west_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, est_gone)
-      if country_exists(EST) and not SOV->has_war_with(EST):
+      if country_exists(EST) and not SOV->has_war_with(EST) and not EST in global.sandbox_covered_targets[]:
         EST:
           country_event:
             id(sandbox_soviet_west.2)
@@ -975,7 +975,7 @@ sandbox_fire_soviet_west_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, lat_gone)
-      if country_exists(LAT) and not SOV->has_war_with(LAT):
+      if country_exists(LAT) and not SOV->has_war_with(LAT) and not LAT in global.sandbox_covered_targets[]:
         LAT:
           country_event:
             id(sandbox_soviet_west.3)
@@ -985,7 +985,7 @@ sandbox_fire_soviet_west_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, lit_gone)
-      if country_exists(LIT) and not SOV->has_war_with(LIT):
+      if country_exists(LIT) and not SOV->has_war_with(LIT) and not LIT in global.sandbox_covered_targets[]:
         LIT:
           country_event:
             id(sandbox_soviet_west.5)
@@ -996,7 +996,7 @@ sandbox_fire_soviet_west_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, pol_gone)
-      if country_exists(POL) and not SOV->has_war_with(POL):
+      if country_exists(POL) and not SOV->has_war_with(POL) and not POL in global.sandbox_covered_targets[]:
         POL:
           country_event:
             id(sandbox_soviet_west.2)
@@ -1006,7 +1006,7 @@ sandbox_fire_soviet_west_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, rom_gone)
-      if country_exists(ROM) and not SOV->has_war_with(ROM):
+      if country_exists(ROM) and not SOV->has_war_with(ROM) and not ROM in global.sandbox_covered_targets[]:
         ROM:
           country_event:
             id(sandbox_soviet_west.3)
@@ -1039,7 +1039,7 @@ sandbox_fire_napoleonic_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, bel_gone)
-      if country_exists(BEL) and not FRA->has_war_with(BEL):
+      if country_exists(BEL) and not FRA->has_war_with(BEL) and not BEL in global.sandbox_covered_targets[]:
         BEL:
           country_event:
             id(sandbox_napoleonic_france.2)
@@ -1049,7 +1049,7 @@ sandbox_fire_napoleonic_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, hol_gone)
-      if country_exists(HOL) and not FRA->has_war_with(HOL):
+      if country_exists(HOL) and not FRA->has_war_with(HOL) and not HOL in global.sandbox_covered_targets[]:
         HOL:
           country_event:
             id(sandbox_napoleonic_france.3)
@@ -1059,7 +1059,7 @@ sandbox_fire_napoleonic_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, lux_gone)
-      if country_exists(LUX) and not FRA->has_war_with(LUX):
+      if country_exists(LUX) and not FRA->has_war_with(LUX) and not LUX in global.sandbox_covered_targets[]:
         LUX:
           country_event:
             id(sandbox_napoleonic_france.5)
@@ -1092,7 +1092,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ita_gone)
-      if country_exists(ITA) and not ENG->has_war_with(ITA):
+      if country_exists(ITA) and not ENG->has_war_with(ITA) and not ITA in global.sandbox_covered_targets[]:
         ITA:
           country_event:
             id(sandbox_monarchical_great_britain.2)
@@ -1102,7 +1102,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ire_gone)
-      if country_exists(IRE) and not ENG->has_war_with(IRE):
+      if country_exists(IRE) and not ENG->has_war_with(IRE) and not IRE in global.sandbox_covered_targets[]:
         IRE:
           country_event:
             id(sandbox_monarchical_great_britain.3)
@@ -1113,7 +1113,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, jap_gone)
-      if country_exists(JAP) and not ENG->has_war_with(JAP):
+      if country_exists(JAP) and not ENG->has_war_with(JAP) and not JAP in global.sandbox_covered_targets[]:
         JAP:
           country_event:
             id(sandbox_monarchical_great_britain.2)
@@ -1123,7 +1123,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ire_gone)
-      if country_exists(IRE) and not ENG->has_war_with(IRE):
+      if country_exists(IRE) and not ENG->has_war_with(IRE) and not IRE in global.sandbox_covered_targets[]:
         IRE:
           country_event:
             id(sandbox_monarchical_great_britain.3)
@@ -1134,7 +1134,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, sov_gone)
-      if country_exists(SOV) and not ENG->has_war_with(SOV):
+      if country_exists(SOV) and not ENG->has_war_with(SOV) and not SOV in global.sandbox_covered_targets[]:
         SOV:
           country_event:
             id(sandbox_monarchical_great_britain.2)
@@ -1144,7 +1144,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ire_gone)
-      if country_exists(IRE) and not ENG->has_war_with(IRE):
+      if country_exists(IRE) and not ENG->has_war_with(IRE) and not IRE in global.sandbox_covered_targets[]:
         IRE:
           country_event:
             id(sandbox_monarchical_great_britain.3)
@@ -1155,7 +1155,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, usa_gone)
-      if country_exists(USA) and not ENG->has_war_with(USA):
+      if country_exists(USA) and not ENG->has_war_with(USA) and not USA in global.sandbox_covered_targets[]:
         USA:
           country_event:
             id(sandbox_monarchical_great_britain.2)
@@ -1165,7 +1165,7 @@ sandbox_fire_monarchical_great_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ire_gone)
-      if country_exists(IRE) and not ENG->has_war_with(IRE):
+      if country_exists(IRE) and not ENG->has_war_with(IRE) and not IRE in global.sandbox_covered_targets[]:
         IRE:
           country_event:
             id(sandbox_monarchical_great_britain.3)
@@ -1203,7 +1203,7 @@ sandbox_fire_sanation_revanchism_peak():
       else:
         POL:
           $sandbox_log_sc(sc_target, lit_gone)
-      if country_exists(LIT) and not POL->has_war_with(LIT):
+      if country_exists(LIT) and not POL->has_war_with(LIT) and not LIT in global.sandbox_covered_targets[]:
         LIT:
           country_event:
             id(sandbox_sanation_revanchism.2)
@@ -1214,7 +1214,7 @@ sandbox_fire_sanation_revanchism_peak():
       else:
         POL:
           $sandbox_log_sc(sc_target, lit_gone)
-      if country_exists(LIT) and not POL->has_war_with(LIT):
+      if country_exists(LIT) and not POL->has_war_with(LIT) and not LIT in global.sandbox_covered_targets[]:
         LIT:
           country_event:
             id(sandbox_sanation_revanchism.2)
@@ -1224,7 +1224,7 @@ sandbox_fire_sanation_revanchism_peak():
       else:
         POL:
           $sandbox_log_sc(sc_target, lat_gone)
-      if country_exists(LAT) and not POL->has_war_with(LAT):
+      if country_exists(LAT) and not POL->has_war_with(LAT) and not LAT in global.sandbox_covered_targets[]:
         LAT:
           country_event:
             id(sandbox_sanation_revanchism.3)
@@ -1234,7 +1234,7 @@ sandbox_fire_sanation_revanchism_peak():
       else:
         POL:
           $sandbox_log_sc(sc_target, est_gone)
-      if country_exists(EST) and not POL->has_war_with(EST):
+      if country_exists(EST) and not POL->has_war_with(EST) and not EST in global.sandbox_covered_targets[]:
         EST:
           country_event:
             id(sandbox_sanation_revanchism.5)
@@ -1271,7 +1271,7 @@ sandbox_fire_balkan_dominance_peak():
       else:
         ROM:
           $sandbox_log_sc(sc_target, bul_gone)
-      if country_exists(BUL) and not ROM->has_war_with(BUL):
+      if country_exists(BUL) and not ROM->has_war_with(BUL) and not BUL in global.sandbox_covered_targets[]:
         BUL:
           country_event:
             id(sandbox_balkan_dominance.2)
@@ -1282,7 +1282,7 @@ sandbox_fire_balkan_dominance_peak():
       else:
         ROM:
           $sandbox_log_sc(sc_target, bul_gone)
-      if country_exists(BUL) and not ROM->has_war_with(BUL):
+      if country_exists(BUL) and not ROM->has_war_with(BUL) and not BUL in global.sandbox_covered_targets[]:
         BUL:
           country_event:
             id(sandbox_balkan_dominance.2)
@@ -1292,7 +1292,7 @@ sandbox_fire_balkan_dominance_peak():
       else:
         ROM:
           $sandbox_log_sc(sc_target, hun_gone)
-      if country_exists(HUN) and not ROM->has_war_with(HUN):
+      if country_exists(HUN) and not ROM->has_war_with(HUN) and not HUN in global.sandbox_covered_targets[]:
         HUN:
           country_event:
             id(sandbox_balkan_dominance.3)
@@ -1329,7 +1329,7 @@ sandbox_fire_habsburg_restoration_peak():
       else:
         HUN:
           $sandbox_log_sc(sc_target, aus_gone)
-      if country_exists(AUS) and not HUN->has_war_with(AUS):
+      if country_exists(AUS) and not HUN->has_war_with(AUS) and not AUS in global.sandbox_covered_targets[]:
         AUS:
           country_event:
             id(sandbox_habsburg_restoration.2)
@@ -1340,7 +1340,7 @@ sandbox_fire_habsburg_restoration_peak():
       else:
         HUN:
           $sandbox_log_sc(sc_target, aus_gone)
-      if country_exists(AUS) and not HUN->has_war_with(AUS):
+      if country_exists(AUS) and not HUN->has_war_with(AUS) and not AUS in global.sandbox_covered_targets[]:
         AUS:
           country_event:
             id(sandbox_habsburg_restoration.2)
@@ -1350,7 +1350,7 @@ sandbox_fire_habsburg_restoration_peak():
       else:
         HUN:
           $sandbox_log_sc(sc_target, cze_gone)
-      if country_exists(CZE) and not HUN->has_war_with(CZE):
+      if country_exists(CZE) and not HUN->has_war_with(CZE) and not CZE in global.sandbox_covered_targets[]:
         CZE:
           country_event:
             id(sandbox_habsburg_restoration.6)
@@ -1387,7 +1387,7 @@ sandbox_fire_pahlavi_imperium_peak():
       else:
         PER:
           $sandbox_log_sc(sc_target, afg_gone)
-      if country_exists(AFG) and not PER->has_war_with(AFG):
+      if country_exists(AFG) and not PER->has_war_with(AFG) and not AFG in global.sandbox_covered_targets[]:
         AFG:
           country_event:
             id(sandbox_pahlavi_imperium.2)
@@ -1398,7 +1398,7 @@ sandbox_fire_pahlavi_imperium_peak():
       else:
         PER:
           $sandbox_log_sc(sc_target, afg_gone)
-      if country_exists(AFG) and not PER->has_war_with(AFG):
+      if country_exists(AFG) and not PER->has_war_with(AFG) and not AFG in global.sandbox_covered_targets[]:
         AFG:
           country_event:
             id(sandbox_pahlavi_imperium.2)
@@ -1408,7 +1408,7 @@ sandbox_fire_pahlavi_imperium_peak():
       else:
         PER:
           $sandbox_log_sc(sc_target, irq_gone)
-      if country_exists(IRQ) and not PER->has_war_with(IRQ):
+      if country_exists(IRQ) and not PER->has_war_with(IRQ) and not IRQ in global.sandbox_covered_targets[]:
         IRQ:
           country_event:
             id(sandbox_pahlavi_imperium.6)
@@ -1449,7 +1449,7 @@ sandbox_fire_communist_america_peak():
       else:
         USA:
           $sandbox_log_sc(sc_target, eng_gone)
-      if country_exists(ENG) and not USA->has_war_with(ENG):
+      if country_exists(ENG) and not USA->has_war_with(ENG) and not ENG in global.sandbox_covered_targets[]:
         ENG:
           country_event:
             id(sandbox_communist_america.2)
@@ -1459,7 +1459,7 @@ sandbox_fire_communist_america_peak():
       else:
         USA:
           $sandbox_log_sc(sc_target, fra_gone)
-      if country_exists(FRA) and not USA->has_war_with(FRA):
+      if country_exists(FRA) and not USA->has_war_with(FRA) and not FRA in global.sandbox_covered_targets[]:
         FRA:
           country_event:
             id(sandbox_communist_america.3)
@@ -1470,7 +1470,7 @@ sandbox_fire_communist_america_peak():
       else:
         USA:
           $sandbox_log_sc(sc_target, jap_gone)
-      if country_exists(JAP) and not USA->has_war_with(JAP):
+      if country_exists(JAP) and not USA->has_war_with(JAP) and not JAP in global.sandbox_covered_targets[]:
         JAP:
           country_event:
             id(sandbox_communist_america.6)
@@ -1480,7 +1480,7 @@ sandbox_fire_communist_america_peak():
       else:
         USA:
           $sandbox_log_sc(sc_target, ger_gone)
-      if country_exists(GER) and not USA->has_war_with(GER):
+      if country_exists(GER) and not USA->has_war_with(GER) and not GER in global.sandbox_covered_targets[]:
         GER:
           country_event:
             id(sandbox_communist_america.7)
@@ -1521,7 +1521,7 @@ sandbox_fire_kmt_china_peak():
       else:
         CHI:
           $sandbox_log_sc(sc_target, prc_gone)
-      if country_exists(PRC) and not CHI->has_war_with(PRC):
+      if country_exists(PRC) and not CHI->has_war_with(PRC) and not PRC in global.sandbox_covered_targets[]:
         PRC:
           country_event:
             id(sandbox_kmt_china.2)
@@ -1531,7 +1531,7 @@ sandbox_fire_kmt_china_peak():
       else:
         CHI:
           $sandbox_log_sc(sc_target, xic_gone)
-      if country_exists(XIC) and not CHI->has_war_with(XIC):
+      if country_exists(XIC) and not CHI->has_war_with(XIC) and not XIC in global.sandbox_covered_targets[]:
         XIC:
           country_event:
             id(sandbox_kmt_china.3)
@@ -1542,7 +1542,7 @@ sandbox_fire_kmt_china_peak():
       else:
         CHI:
           $sandbox_log_sc(sc_target, man_gone)
-      if country_exists(MAN) and not CHI->has_war_with(MAN):
+      if country_exists(MAN) and not CHI->has_war_with(MAN) and not MAN in global.sandbox_covered_targets[]:
         MAN:
           country_event:
             id(sandbox_kmt_china.6)
@@ -1552,7 +1552,7 @@ sandbox_fire_kmt_china_peak():
       else:
         CHI:
           $sandbox_log_sc(sc_target, prc_gone)
-      if country_exists(PRC) and not CHI->has_war_with(PRC):
+      if country_exists(PRC) and not CHI->has_war_with(PRC) and not PRC in global.sandbox_covered_targets[]:
         PRC:
           country_event:
             id(sandbox_kmt_china.2)
@@ -1593,7 +1593,7 @@ sandbox_fire_gran_colombia_peak():
       else:
         COL:
           $sandbox_log_sc(sc_target, pan_gone)
-      if country_exists(PAN) and not COL->has_war_with(PAN):
+      if country_exists(PAN) and not COL->has_war_with(PAN) and not PAN in global.sandbox_covered_targets[]:
         PAN:
           country_event:
             id(sandbox_gran_colombia.2)
@@ -1603,7 +1603,7 @@ sandbox_fire_gran_colombia_peak():
       else:
         COL:
           $sandbox_log_sc(sc_target, ecu_gone)
-      if country_exists(ECU) and not COL->has_war_with(ECU):
+      if country_exists(ECU) and not COL->has_war_with(ECU) and not ECU in global.sandbox_covered_targets[]:
         ECU:
           country_event:
             id(sandbox_gran_colombia.3)
@@ -1614,7 +1614,7 @@ sandbox_fire_gran_colombia_peak():
       else:
         COL:
           $sandbox_log_sc(sc_target, ven_gone)
-      if country_exists(VEN) and not COL->has_war_with(VEN):
+      if country_exists(VEN) and not COL->has_war_with(VEN) and not VEN in global.sandbox_covered_targets[]:
         VEN:
           country_event:
             id(sandbox_gran_colombia.6)
@@ -1624,7 +1624,7 @@ sandbox_fire_gran_colombia_peak():
       else:
         COL:
           $sandbox_log_sc(sc_target, pru_gone)
-      if country_exists(PRU) and not COL->has_war_with(PRU):
+      if country_exists(PRU) and not COL->has_war_with(PRU) and not PRU in global.sandbox_covered_targets[]:
         PRU:
           country_event:
             id(sandbox_gran_colombia.7)
@@ -1661,7 +1661,7 @@ sandbox_fire_greater_yugoslavia_peak():
       else:
         YUG:
           $sandbox_log_sc(sc_target, bul_gone)
-      if country_exists(BUL) and not YUG->has_war_with(BUL):
+      if country_exists(BUL) and not YUG->has_war_with(BUL) and not BUL in global.sandbox_covered_targets[]:
         BUL:
           country_event:
             id(sandbox_greater_yugoslavia.2)
@@ -1672,7 +1672,7 @@ sandbox_fire_greater_yugoslavia_peak():
       else:
         YUG:
           $sandbox_log_sc(sc_target, bul_gone)
-      if country_exists(BUL) and not YUG->has_war_with(BUL):
+      if country_exists(BUL) and not YUG->has_war_with(BUL) and not BUL in global.sandbox_covered_targets[]:
         BUL:
           country_event:
             id(sandbox_greater_yugoslavia.2)
@@ -1682,7 +1682,7 @@ sandbox_fire_greater_yugoslavia_peak():
       else:
         YUG:
           $sandbox_log_sc(sc_target, alb_gone)
-      if country_exists(ALB) and not YUG->has_war_with(ALB):
+      if country_exists(ALB) and not YUG->has_war_with(ALB) and not ALB in global.sandbox_covered_targets[]:
         ALB:
           country_event:
             id(sandbox_greater_yugoslavia.6)
@@ -1719,7 +1719,7 @@ sandbox_fire_ottoman_restoration_peak():
       else:
         TUR:
           $sandbox_log_sc(sc_target, gre_gone)
-      if country_exists(GRE) and not TUR->has_war_with(GRE):
+      if country_exists(GRE) and not TUR->has_war_with(GRE) and not GRE in global.sandbox_covered_targets[]:
         GRE:
           country_event:
             id(sandbox_ottoman_restoration.2)
@@ -1729,7 +1729,7 @@ sandbox_fire_ottoman_restoration_peak():
       else:
         TUR:
           $sandbox_log_sc(sc_target, irq_gone)
-      if country_exists(IRQ) and not TUR->has_war_with(IRQ):
+      if country_exists(IRQ) and not TUR->has_war_with(IRQ) and not IRQ in global.sandbox_covered_targets[]:
         IRQ:
           country_event:
             id(sandbox_ottoman_restoration.6)
@@ -1740,7 +1740,7 @@ sandbox_fire_ottoman_restoration_peak():
       else:
         TUR:
           $sandbox_log_sc(sc_target, gre_gone)
-      if country_exists(GRE) and not TUR->has_war_with(GRE):
+      if country_exists(GRE) and not TUR->has_war_with(GRE) and not GRE in global.sandbox_covered_targets[]:
         GRE:
           country_event:
             id(sandbox_ottoman_restoration.2)
@@ -1750,7 +1750,7 @@ sandbox_fire_ottoman_restoration_peak():
       else:
         TUR:
           $sandbox_log_sc(sc_target, yug_gone)
-      if country_exists(YUG) and not TUR->has_war_with(YUG):
+      if country_exists(YUG) and not TUR->has_war_with(YUG) and not YUG in global.sandbox_covered_targets[]:
         YUG:
           country_event:
             id(sandbox_ottoman_restoration.3)
@@ -1786,7 +1786,7 @@ sandbox_fire_estado_novo_peak():
       else:
         BRA:
           $sandbox_log_sc(sc_target, bol_gone)
-      if country_exists(BOL) and not BRA->has_war_with(BOL):
+      if country_exists(BOL) and not BRA->has_war_with(BOL) and not BOL in global.sandbox_covered_targets[]:
         BOL:
           country_event:
             id(sandbox_estado_novo.2)
@@ -1796,7 +1796,7 @@ sandbox_fire_estado_novo_peak():
       else:
         BRA:
           $sandbox_log_sc(sc_target, urg_gone)
-      if country_exists(URG) and not BRA->has_war_with(URG):
+      if country_exists(URG) and not BRA->has_war_with(URG) and not URG in global.sandbox_covered_targets[]:
         URG:
           country_event:
             id(sandbox_estado_novo.3)
@@ -1807,7 +1807,7 @@ sandbox_fire_estado_novo_peak():
       else:
         BRA:
           $sandbox_log_sc(sc_target, bol_gone)
-      if country_exists(BOL) and not BRA->has_war_with(BOL):
+      if country_exists(BOL) and not BRA->has_war_with(BOL) and not BOL in global.sandbox_covered_targets[]:
         BOL:
           country_event:
             id(sandbox_estado_novo.2)
@@ -1817,7 +1817,7 @@ sandbox_fire_estado_novo_peak():
       else:
         BRA:
           $sandbox_log_sc(sc_target, chl_gone)
-      if country_exists(CHL) and not BRA->has_war_with(CHL):
+      if country_exists(CHL) and not BRA->has_war_with(CHL) and not CHL in global.sandbox_covered_targets[]:
         CHL:
           country_event:
             id(sandbox_estado_novo.6)
@@ -1858,7 +1858,7 @@ sandbox_fire_last_conspiracy_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, sov_gone)
-      if country_exists(SOV) and not GER->has_war_with(SOV):
+      if country_exists(SOV) and not GER->has_war_with(SOV) and not SOV in global.sandbox_covered_targets[]:
         SOV:
           country_event:
             id(sandbox_last_conspiracy.2)
@@ -1869,7 +1869,7 @@ sandbox_fire_last_conspiracy_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, ita_gone)
-      if country_exists(ITA) and not GER->has_war_with(ITA):
+      if country_exists(ITA) and not GER->has_war_with(ITA) and not ITA in global.sandbox_covered_targets[]:
         ITA:
           country_event:
             id(sandbox_last_conspiracy.6)
@@ -1879,7 +1879,7 @@ sandbox_fire_last_conspiracy_peak():
       else:
         GER:
           $sandbox_log_sc(sc_target, usa_gone)
-      if country_exists(USA) and not GER->has_war_with(USA):
+      if country_exists(USA) and not GER->has_war_with(USA) and not USA in global.sandbox_covered_targets[]:
         USA:
           country_event:
             id(sandbox_last_conspiracy.7)
@@ -1920,7 +1920,7 @@ sandbox_fire_romanov_russia_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, can_gone)
-      if country_exists(CAN) and not SOV->has_war_with(CAN):
+      if country_exists(CAN) and not SOV->has_war_with(CAN) and not CAN in global.sandbox_covered_targets[]:
         CAN:
           country_event:
             id(sandbox_romanov_russia.2)
@@ -1930,7 +1930,7 @@ sandbox_fire_romanov_russia_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, usa_gone)
-      if country_exists(USA) and not SOV->has_war_with(USA):
+      if country_exists(USA) and not SOV->has_war_with(USA) and not USA in global.sandbox_covered_targets[]:
         USA:
           country_event:
             id(sandbox_romanov_russia.3)
@@ -1941,7 +1941,7 @@ sandbox_fire_romanov_russia_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, man_gone)
-      if country_exists(MAN) and not SOV->has_war_with(MAN):
+      if country_exists(MAN) and not SOV->has_war_with(MAN) and not MAN in global.sandbox_covered_targets[]:
         MAN:
           country_event:
             id(sandbox_romanov_russia.6)
@@ -1951,7 +1951,7 @@ sandbox_fire_romanov_russia_peak():
       else:
         SOV:
           $sandbox_log_sc(sc_target, jap_gone)
-      if country_exists(JAP) and not SOV->has_war_with(JAP):
+      if country_exists(JAP) and not SOV->has_war_with(JAP) and not JAP in global.sandbox_covered_targets[]:
         JAP:
           country_event:
             id(sandbox_romanov_russia.7)
@@ -1992,7 +1992,7 @@ sandbox_fire_communist_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, eng_gone)
-      if country_exists(ENG) and not FRA->has_war_with(ENG):
+      if country_exists(ENG) and not FRA->has_war_with(ENG) and not ENG in global.sandbox_covered_targets[]:
         ENG:
           country_event:
             id(sandbox_communist_france.2)
@@ -2002,7 +2002,7 @@ sandbox_fire_communist_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, ger_gone)
-      if country_exists(GER) and not FRA->has_war_with(GER):
+      if country_exists(GER) and not FRA->has_war_with(GER) and not GER in global.sandbox_covered_targets[]:
         GER:
           country_event:
             id(sandbox_communist_france.3)
@@ -2013,7 +2013,7 @@ sandbox_fire_communist_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, spr_gone)
-      if country_exists(SPR) and not FRA->has_war_with(SPR):
+      if country_exists(SPR) and not FRA->has_war_with(SPR) and not SPR in global.sandbox_covered_targets[]:
         SPR:
           country_event:
             id(sandbox_communist_france.7)
@@ -2023,7 +2023,7 @@ sandbox_fire_communist_france_peak():
       else:
         FRA:
           $sandbox_log_sc(sc_target, ita_gone)
-      if country_exists(ITA) and not FRA->has_war_with(ITA):
+      if country_exists(ITA) and not FRA->has_war_with(ITA) and not ITA in global.sandbox_covered_targets[]:
         ITA:
           country_event:
             id(sandbox_communist_france.6)
@@ -2064,7 +2064,7 @@ sandbox_fire_communist_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, ger_gone)
-      if country_exists(GER) and not ENG->has_war_with(GER):
+      if country_exists(GER) and not ENG->has_war_with(GER) and not GER in global.sandbox_covered_targets[]:
         GER:
           country_event:
             id(sandbox_communist_britain.2)
@@ -2075,7 +2075,7 @@ sandbox_fire_communist_britain_peak():
       else:
         ENG:
           $sandbox_log_sc(sc_target, usa_gone)
-      if country_exists(USA) and not ENG->has_war_with(USA):
+      if country_exists(USA) and not ENG->has_war_with(USA) and not USA in global.sandbox_covered_targets[]:
         USA:
           country_event:
             id(sandbox_communist_britain.6)
@@ -2116,7 +2116,7 @@ sandbox_fire_arabian_expansion_peak():
       else:
         SAU:
           $sandbox_log_sc(sc_target, yem_gone)
-      if country_exists(YEM) and not SAU->has_war_with(YEM):
+      if country_exists(YEM) and not SAU->has_war_with(YEM) and not YEM in global.sandbox_covered_targets[]:
         YEM:
           country_event:
             id(sandbox_arabian_expansion.2)
@@ -2126,7 +2126,7 @@ sandbox_fire_arabian_expansion_peak():
       else:
         SAU:
           $sandbox_log_sc(sc_target, oma_gone)
-      if country_exists(OMA) and not SAU->has_war_with(OMA):
+      if country_exists(OMA) and not SAU->has_war_with(OMA) and not OMA in global.sandbox_covered_targets[]:
         OMA:
           country_event:
             id(sandbox_arabian_expansion.3)
@@ -2137,7 +2137,7 @@ sandbox_fire_arabian_expansion_peak():
       else:
         SAU:
           $sandbox_log_sc(sc_target, irq_gone)
-      if country_exists(IRQ) and not SAU->has_war_with(IRQ):
+      if country_exists(IRQ) and not SAU->has_war_with(IRQ) and not IRQ in global.sandbox_covered_targets[]:
         IRQ:
           country_event:
             id(sandbox_arabian_expansion.6)
@@ -2147,7 +2147,7 @@ sandbox_fire_arabian_expansion_peak():
       else:
         SAU:
           $sandbox_log_sc(sc_target, per_gone)
-      if country_exists(PER) and not SAU->has_war_with(PER):
+      if country_exists(PER) and not SAU->has_war_with(PER) and not PER in global.sandbox_covered_targets[]:
         PER:
           country_event:
             id(sandbox_arabian_expansion.7)
@@ -2183,7 +2183,7 @@ sandbox_fire_brazil_revenge_peak():
     else:
       POR:
         $sandbox_log_sc(sc_target, bra_gone)
-    if country_exists(BRA) and not POR->has_war_with(BRA):
+    if country_exists(BRA) and not POR->has_war_with(BRA) and not BRA in global.sandbox_covered_targets[]:
       BRA:
         country_event:
           id(sandbox_brazil_revenge.2)

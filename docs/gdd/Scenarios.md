@@ -686,6 +686,53 @@ events live in `events/99_sandbox_scenario_news.hsl` (`sandbox_news.1`-`.72`
 in this mod; the Rt56-only arcs use the 55-72 range, see the schema note on
 shared localisation numbering).
 
+**Overlords and subjects** (ticket 116): at the peak a declared target that is a
+subject of another declared target gets no ultimatum; its overlord answers for
+both. `sandbox_record_covered_targets()` asks who is whose subject once, from
+`sandbox_scenario_stamp_submit_threshold()`, before the first ultimatum, and
+keeps the pairs in `global.sandbox_covered_targets[]` / `sandbox_covered_by[]`
+until the next pick. A chain of declared targets goes to the top one. A subject
+of a country outside the arc keeps its own ultimatum, as does one whose overlord
+is at war with the aggressor and so is not asked.
+
+A human player is treated like any other country, on either side (user decision,
+2026-12-29): a human subject gets no ultimatum of its own and its overlord
+answers for it.
+
+- The overlord submits: it pays its usual price, and each covered subject counts
+  as submitted (`sc_submit yielded_by_overlord`) without paying or signing
+  anything. The weekly pass skips it like any submitted target, and an arc with
+  every target submitted ends as an appeasement in the same event.
+- The overlord defies: each covered subject's pact with the aggressor ends and
+  the aggressor gets the same war goal on it. The subject gets no war support or
+  rivalry of its own.
+
+The ultimatum says so (ticket 117): every ultimatum description ends with
+`[GetSandboxBoundSubjects]`, which is empty unless the recipient covers a
+declared target, and then names the one or two subject states ("The answer will
+also bind the subject state: ..."). The record sets `sandbox_bound_count`,
+`sandbox_bound_1` and `sandbox_bound_2` on each declared target for it. A new
+ultimatum ends its description the same way, in all ten languages.
+
+Each send in a `sandbox_fire_<arc>_peak()` carries
+`not <TAG> in global.sandbox_covered_targets[]`; a new arc's sends need it too.
+The `sc_target` line of a covered subject reads `overlord_answers`. A subject of
+a declared target's subject through an undeclared country is not covered.
+
+**War goals after a submit** (ticket 118): a submit takes back every war goal of
+the aggressor, of any type, on the target that yields and on each subject that
+yields with it (`$sandbox_take_back_wargoal(submit)` in
+`sandbox_submit_record()`, before the appeasement check), for an AI and a human
+alike. While the arc is live the weekly pass of an AI aggressor also takes back
+a war goal it gets on a submitted target later, for example from a path focus
+(`sandbox_take_back_arc_wargoals()`); a human aggressor keeps such a later one.
+After the arc ends nothing more is taken back. Not touched: war goals of other
+countries, war goals on a target that defied, and a target at war with the
+aggressor. A justification in progress is not a war goal and goes on; if it
+completes while the arc is live, the weekly pass takes the AI aggressor's war
+goal. Telemetry: `sc_wargoal_removed <submit|weekly>` and `sc_wargoal_kept` when
+the war goal is still there after the attempt.
+
 ## Lifecycle
 
 The `sandbox_scenario_phase` value is `0` smolder, `1` crises, `2` peak, `3`
@@ -843,7 +890,7 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Monthly host chain: `on_weekly` and `on_monthly` run per country, so the global upkeep runs in exactly one host country (`sandbox_is_host`). HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts` (the per-mod trigger, never true in vanilla, FRA-then-HUN in Rt56). The host runs the weekly civil-war recount, backing sweep and `cw_pulse`; monthly it advances `global.sandbox_host_months` and runs `sandbox_civil_war_cooldown_tick()`, `sandbox_cw_backing_monthly()` and the scenario tick. After the host changes, the new one stays idle until 7 days (weekly steps) or 31 days (monthly steps) have passed since the last run, so no step runs twice; one period may pass without a run.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`); `on_capitulation` only records the defeat that pass reads, and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_rolls`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_war_hold`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_subject`, `sc_skip_civil_war`, `sc_skip_tree`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_rolls`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_war_hold`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_subject`, `sc_skip_civil_war`, `sc_skip_tree`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`, `sc_wargoal_removed`, `sc_wargoal_kept`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
