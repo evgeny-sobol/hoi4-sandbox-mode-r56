@@ -1091,6 +1091,8 @@ focus_tree[id = polish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         f = 1 + mtth:communism_factor
         factor(f)
         is_sandbox_mode_on()
@@ -2240,6 +2242,8 @@ focus_tree[id = polish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = POL_Draw_Closer_To_The_USSR]:
     ai_will_do:

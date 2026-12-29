@@ -4227,6 +4227,10 @@ focus_tree[id = german_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress_arc(18)
+      +modifier:
+        $ai_scenario_focus_suppress_arc(1)
 
   focus[id = GER_appeal_for_autonomy]:
     ai_will_do:

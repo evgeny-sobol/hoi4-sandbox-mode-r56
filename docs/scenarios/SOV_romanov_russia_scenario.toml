@@ -21,7 +21,8 @@ suppress = [
   "SOV_the_right_opposition",
   "SOV_solidify_the_provisional_government",
   "SOV_dismantle_the_zemsky_sobor",
-  "SOV_japanese_overtures"
+  "SOV_japanese_overtures",
+  "SOV_request_imperial_protection"
 ]
 
 notes = """

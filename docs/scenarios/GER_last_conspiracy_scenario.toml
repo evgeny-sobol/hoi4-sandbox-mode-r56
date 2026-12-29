@@ -17,7 +17,8 @@ targets = { a = ["SOV"], b = ["ITA", "USA"] }
 suppress = [
   "GER_remilitarize_the_rhineland",
   "GER_found_the_new_german_state",
-  "GER_shake_off_the_fascist_yoke"
+  "GER_shake_off_the_fascist_yoke",
+  "GER_a_greater_appeal_to_moscow"
 ]
 
 notes = """

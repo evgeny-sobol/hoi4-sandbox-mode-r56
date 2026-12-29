@@ -507,6 +507,11 @@ keep the unscoped forms). Every boosted focus also gets
 `$sandbox_log_sc_focus(FOCUS_ID)` in its completion reward, which is the only
 evidence that the AI is actually walking the path.
 
+**A focus that would make the aggressor a subject** (ticket 115) is in the
+`suppress` list of its arc: a subject cannot drive an arc. Focuses the AI can
+never take, focuses for a country that already is a subject, decisions, event
+options and lost wars are not covered.
+
 On every focus a wired arc needs, the builder also switches off the crossroad and
 the MIC factor while the country drives that arc (ticket 111; rule in
 "National Focuses.md", "Crossroad and MIC factors in a live scenario arc").

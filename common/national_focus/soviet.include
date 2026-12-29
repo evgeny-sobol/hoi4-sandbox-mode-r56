@@ -2862,6 +2862,8 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress_arc(19)
+      +modifier:
         factor(0.0)
         or:
           and:

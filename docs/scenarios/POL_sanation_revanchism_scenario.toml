@@ -22,7 +22,9 @@ suppress = [
   "POL_radicalize_the_front",
   "POL_baltic_security",
   "POL_lithuanian_ultimatum",
-  "POL_The_Baltic_Alliance"
+  "POL_The_Baltic_Alliance",
+  "POL_surrender_the_east",
+  "POL_Beck_Molotov_Pact"
 ]
 
 notes = """
